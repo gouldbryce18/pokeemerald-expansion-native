@@ -2666,6 +2666,50 @@ not trip on ownership, that the `again/` directory's save reaches the last
 stage intact, that a run by hand and the nightly share the caches as
 intended, and that the token's fetch of `${{ github.sha }}` works (a scheduled or manual run on a fork-less private or public repository; if the fetch of a bare SHA is refused, fetch the branch and check out the SHA).
 
+## 2026-11-09: The Windows cross-build on Ubuntu 26.04's toolchain: no format check, and the layout rule ends at .bss
+
+Ubuntu 26.04 ships GCC 13.2 (`win32` threads), binutils 2.45.90 and
+mingw-w64 13.0.0 for `x86_64-w64-mingw32`. Ubuntu 24.04, where CI builds,
+ships older ones, and the cross-build passed there unchanged. On 26.04 it
+failed twice, and each failure had a cause outside our sources.
+
+First, every `%zu` in the platform was a `-Wformat` error. mingw-w64 13's
+`<stdio.h>`, under `__USE_MINGW_ANSI_STDIO`, redirects the printf family to
+`__mingw_fprintf` and the others through `__asm__` labels on the standard
+declarations, where earlier versions defined inline wrappers that called
+them. GCC still takes a declaration named `fprintf` for its builtin and
+checks the format as `ms_printf`, the C runtime's dialect, which has no
+`%z`; the call at run time goes to `__mingw_fprintf`, which does. The proof:
+with `-fno-builtin-fprintf` alone, `bios_internal.c` compiled. Chosen:
+`WARNINGS += -Wno-format` under `ifeq ($(TARGET_OS),windows)` in
+`platform/Makefile`. Rejected: `-fno-builtin-*` for the whole family, which
+also loses GCC's constant folding and its other checks of those calls, for
+no gain in checking; a cast of every `size_t` argument, which edits dozens
+of correct lines to suit one toolchain's declaration; a `format
+(gnu_printf, ...)` attribute, which can be put on our declarations but not
+on the C library's. What it costs: on Windows alone, a bad format string is
+found by the Linux build of the same sources (gate "platform"), not by the
+cross-build.
+
+Second, `check_pe_layout.py` refused every link: `.idata` is read-only but
+follows the writable `.bss`. binutils 2.45 marks `.idata` READONLY, where
+earlier versions left it writable; the default script places it after
+`.bss`, and the check, "read-only first, writable after" over every kept
+section, had tolerated a writable `.idata` there without saying so. Chosen:
+the rule ends at `.bss`, where `host_image_writable` ends (`__bss_end__`).
+`.idata`, `.CRT` and `.tls` after it are the C runtime's and the loader's,
+outside the stretch the rule protects, and the loader writes the import
+address table whatever the section's flags say. Rejected: moving `.idata`
+among the read-only sections with `INSERT AFTER .xdata` in
+`gba_game.pe.ld`. The default script's own `.idata` output section stays,
+with its `LONG(0)` terminators, 0x18 bytes of it, and its
+`__IAT_start__`/`__IAT_end__` definitions win over the moved section's, so
+the PE's import address table directory is empty and the executable cannot
+start. What it costs: nothing the rule protected; the self-test gained a
+case for a read-only section between the data and `.bss`, which still
+fails, and the case for a kept read-only section after `.bss` now expects
+no problem.
+
 ## 2026-11-19: A trainerbattle command's arguments are decoded in C at 64 bits, not widened in the macro
 
 Reported: the 64-bit game closed when the player talked to the rival on
@@ -2691,3 +2735,50 @@ What it costs: the 40-byte layout is written twice, in the macro and in
 `DecodeTrainerBattleArgs`; an upgrade that changes the macro must change the
 decoder. `test/trainer_battle_args.c` sets every field and fails if the two
 disagree.
+
+## 2026-11-29: The Windows build keeps its format check: the printf builtins are switched off, not -Wformat
+
+This supersedes the first choice of "The Windows cross-build on Ubuntu
+26.04's toolchain" (2026-11-09), `-Wno-format` for `TARGET_OS=windows`; the
+layout rule of that section stands.
+
+That section rejected `-fno-builtin-*` for the printf family as "no gain in
+checking". Measured on both toolchains, it is the whole gain. mingw-w64 13's
+declarations carry `format(gnu_printf)` beside their `__asm__` label; GCC
+adds its builtin's `ms_printf` to it, and that second check is the one that
+refuses `%zu`. With the builtin off, the header's `gnu_printf` is the only
+check, and it is the right one for a call that goes to `__mingw_fprintf`.
+A file with three wrong formats (`%s` given an int, `%d` given a `size_t`,
+an argument missing) and the flags of the platform's build:
+
+| | mingw-w64 11 (Ubuntu 24.04) | mingw-w64 13 (Ubuntu 26.04) |
+|---|---|---|
+| no extra flag (the tree before these changes) | 3 errors | does not build: every correct `%zu` is an error |
+| `-Wno-format` (2026-11-09) | none | none |
+| `-fno-builtin-` and each of the family | 3 errors | 3 errors, `%zu` accepted |
+
+Chosen: `-fno-builtin-printf`, `-fprintf`, `-sprintf`, `-snprintf`,
+`-vprintf`, `-vfprintf`, `-vsprintf` and `-vsnprintf` under
+`ifeq ($(TARGET_OS),windows)` in `platform/Makefile`, in place of
+`-Wno-format`, on every release, so that one set of flags is built and
+tested. The Windows cross-build passes with them on both: Ubuntu 24.04
+(`native`, the unit tests, the platform gate) and a clean `ubuntu:26.04`
+container with the README's install line (`native` and the unit tests),
+where the tree before these changes stops at `bios_internal.c`'s `%zx`.
+
+Why it matters more than the earlier section's cost said: "a bad format
+string is found by the Linux build of the same sources" is true of the
+sources both builds compile. `host_windows.c`, `host_windows_console.c`,
+`host_windows_fault.c`, `host_windows_stack.c` and `host_windows_thread.c`
+are compiled for Windows only, and with `-Wno-format` nothing checked their
+eighteen printf calls.
+
+Rejected: `-Wno-format` on mingw-w64 13 only and the check kept elsewhere (a
+version test in the Makefile, and two configurations of which CI builds
+one); a cast of every `size_t` argument and a `format (gnu_printf, ...)`
+attribute of our own, for the reasons of 2026-11-09. What it costs: on the
+Windows build GCC no longer folds a printf call (a `printf("...\n")` into
+`puts`, an `snprintf` of a constant into a copy); nothing here is timed by
+them. A printf function added to the platform outside these eight (the wide
+ones, `asprintf`) would meet the first error again on 26.04, which is how it
+would be found.
