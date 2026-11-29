@@ -374,6 +374,23 @@ PTEST(init_refuses_a_keymap_with_a_scancode_out_of_range)
     input_shutdown();
 }
 
+/* The debug menu's key is the one that may be none (the settings file's `debug_menu = none`):
+ * init takes such a keymap, and refuses a debug menu key outside what SDL could report. */
+PTEST(init_takes_a_keymap_with_no_debug_menu_key_and_refuses_one_out_of_range)
+{
+    struct input_keymap keymap = input_default_keymap();
+    keymap.debug_menu = INPUT_NO_SCANCODE;
+    PT_ASSERT_EQ_INT(input_init(INPUT_SOURCE_SCRIPT, &keymap), 0);
+    input_shutdown();
+    keymap.debug_menu = INPUT_NO_SCANCODE - 1;
+    PT_ASSERT(input_init(INPUT_SOURCE_SCRIPT, &keymap) != 0);
+    keymap.debug_menu = SDL_NUM_SCANCODES;
+    PT_ASSERT(input_init(INPUT_SOURCE_SCRIPT, &keymap) != 0);
+    keymap.debug_menu = SDL_NUM_SCANCODES - 1;
+    PT_ASSERT_EQ_INT(input_init(INPUT_SOURCE_SCRIPT, &keymap), 0);
+    input_shutdown();
+}
+
 /* ---- the help overlay has the keys ---- */
 
 static void no_text(overlay_line_sink sink, void *context)

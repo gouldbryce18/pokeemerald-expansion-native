@@ -152,7 +152,9 @@ those screens run, which is where the platform's bugs were.
 drives expansion's own debug menu (`DEBUG_OVERWORLD_MENU`, hold R and press
 Start) exactly as a player would: list menus with A and B, numeric entries with
 the D-pad (UP and DOWN change the digit under the cursor by its place value,
-LEFT and RIGHT move to the next digit). It uses no cheat of ours.
+LEFT and RIGHT move to the next digit). It uses no cheat of ours. After the
+save and Continue it leaves the menu and ends on foot, in the battle with the
+rival on Route 103 ([below](#the-rival-on-route-103-a-battle-started-by-a-script)).
 
 ```
 tests/smoke/run_debug_menu.sh build/native32/pokeemerald-native out/            # exit 0 if every dump and screenshot matches
@@ -164,8 +166,8 @@ It shares `lib.sh` with `run.sh`: the expectations are in
 `expected_debug_menu/` (dumps compared minus `frame`, screenshot md5s), sanitizer
 reports in stderr fail it, and what was saved (`14_saved`) must be what Continue
 loads after the restart (`15_continued`: name, map, party, PC box; the replay also
-expects the lead's extras and moves before the save and after Continue). 28
-seconds plain (measured on 32 cores, 2026-10-08). Both builds must produce the same dumps and screenshots.
+expects the lead's extras and moves before the save and after Continue). 34
+seconds plain (measured on 32 cores, 2026-11-29; 29 before the rival's step). Both builds must produce the same dumps and screenshots.
 
 What it does, in order:
 
@@ -179,6 +181,7 @@ What it does, in order:
 | Battle | Trainers > Trainer 1 = 10, Try Battle: a real trainer battle with the party as it is; A through the intro to the player's choice (`battle_main=HandleTurnActionSelectionState`, screenshot: `a_battle`, `b_battle` differ by the lead), then mashed to the end | `in_battle` transitions, no crash |
 | Phase B | Party > Clear Party, then Turtwig 387 (complex give: shiny, move 1 Tackle, Dynamax 10, Gmax factor, Tera Grass; `party_extras:0`, `party_move:0:M`), Snivy 495 (5), Chespin 650 (6), Rowlet 722 (7), Grookey 810 (8), Sprigatito 1289 (9); display and battle again | as above |
 | Save | Save, `restart`, Continue | the same party, PC box, bag, flag and var |
+| The rival | Flags & Vars > Set Var XYZ: var 16417 (`VAR_REPEL_STEP_COUNT`) to 250; Utilities > Warp to map warp: group 0, map 10, warp 3, the door of Oldale Town's Mart; then on foot, north onto Route 103 and through its tall grass to the rival, A; the battle her script starts (the lead's Tackle against her Torchic, `c_battle`), and the rest of her script after it | `map_name`, `pos`, `in_battle`, `battle_main`; afterwards the trainer's flag (`flag:1812`), `flag:130`, `flag:723`, `flag:979`, `var:16516`, `var:16583` |
 
 The numeric entries are checked as they are made: `debug_input` is the number on
 the entry's screen, `debug_step` its step, so `expect debug_input=1289` proves
@@ -198,6 +201,39 @@ The summary screen's own state is static in expansion's code, so
 `summary_species` is the party menu's slot at the time the summary was opened
 (moving to another Pokemon inside the summary screen is not followed; the script
 opens each member from the party menu).
+
+## The rival on Route 103: a battle started by a script
+
+The two battles of the phases are started by the debug menu's Try Battle,
+which sets the battle's parameters in C. Every trainer of the game is started
+by a script's `trainerbattle` command instead, whose arguments
+`src/battle_setup.c` reads out of the script (`TrainerBattleLoadArgs`): the
+trainer, the texts, and where the script goes on afterwards. At 64 bits that
+reading was wrong until 2026-11-19, and the first such battle of the game, the
+rival on Route 103, closed it, while both replays passed
+(`docs/DECISIONS.md`, 2026-11-19 and 2026-11-29). The replay's last step is
+that battle:
+
+- The debug menu brings the player there and no further. Set Var XYZ gives a
+  Repel's 250 steps, so the tall grass on the way starts no wild battle (the
+  lead is level 100, and a Repel keeps away what is below the lead's level);
+  Warp to map warp goes to a door of Oldale Town, the nearest warp, since
+  Route 103's only one is across the water.
+- From the door the keys are a player's: the walk (`hold`, `wait-until pos`),
+  A on the rival, A through her script's two speeches into the battle, A
+  through the battle, A through what her script says and does after it.
+- What shows that the arguments were read: the battle starts and ends (the
+  64-bit build before the fix ends in a segmentation fault at this A), the
+  flag of the trainer the command names is set (`flag:1812`,
+  `TRAINER_MAY_ROUTE_103_TREECKO`), and the script went on behind the command
+  to its end, which hides the rival (`flag:723`), sets
+  `FLAG_DEFEATED_RIVAL_ROUTE103` (`flag:130`), `VAR_BIRCH_LAB_STATE` to 4
+  (`var:16516`) and `VAR_OLDALE_RIVAL_STATE` to 1 (`var:16583`), and shows
+  her in Oldale Town (`flag:979` cleared).
+
+Not covered: a trainer who sees the player and speaks first (the intro
+speech), a double battle and a rematch; `test/trainer_battle_args.c` checks
+that every argument of the command is read at its place in the script.
 
 # Gate (h): a save carried between the 32-bit and the 64-bit build
 
