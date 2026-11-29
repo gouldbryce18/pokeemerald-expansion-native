@@ -190,8 +190,12 @@ ships them:
 - **Flags & Vars**: Set Flag XYZ and Set Var XYZ by number; the Pokédex
   flags; toggles for the Pokédex, the National Dex, the PokéNav, Match Call,
   the Running Shoes, the Fly flags, all badges, Game clear and the Frontier
-  Pass; and the cheats proper, Collision OFF (walk through walls), Encounter
-  OFF, Trainer See OFF, Catching OFF and Bag Use OFF.
+  Pass. The last five entries, Collision OFF, Encounter OFF, Trainer See
+  OFF, Catching OFF and Bag Use OFF, do nothing in this build: each needs a
+  flag or a variable of the save assigned to it in expansion's configuration
+  (`include/config/overworld.h`, `wild_encounter.h`, `battle.h`), this build
+  assigns none, and choosing one closes the menu with expansion's "Feature
+  unavailable!".
 - **Sound**: play any music or sound effect. **ROM Info**: expansion's
   version and the save's free space.
 
