@@ -297,7 +297,7 @@ PTEST(a_speed_key_on_another_fast_forward_key_is_refused_on_the_later_line)
     PT_ASSERT_EQ_U32(s.problem_count, 1u);
     parse("fast_forward_faster = f9\nfast_forward_slower = f9\nfast_forward_toggle = f2\n", &s);
     PT_ASSERT(is_key(&s.fast_forward.faster, SDL_SCANCODE_F9, 0u));
-    PT_ASSERT(is_key(&s.fast_forward.slower, SDL_SCANCODE_F2, 0u)); /* line 2 refused, the default */
+    PT_ASSERT(is_key(&s.fast_forward.slower, SDL_SCANCODE_F2, 0u));                 /* line 2 refused, the default */
     PT_ASSERT(is_key(&s.fast_forward.toggle, SDL_SCANCODE_TAB, FASTFORWARD_SHIFT)); /* line 3: now F2 is taken */
     PT_ASSERT_EQ_U32(s.problem_count, 2u);
     PT_ASSERT_EQ_U32(s.problems[0].line, 2u);

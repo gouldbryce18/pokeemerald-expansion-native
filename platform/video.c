@@ -68,7 +68,7 @@ static struct {
     SDL_Texture *overlay;   /* NULL unless the overlay is started */
     SDL_Texture *indicator; /* NULL unless fast-forward is started */
     SDL_Rect indicator_place;
-    uint32_t indicator_speed; /* the speed the indicator was painted for */
+    uint32_t indicator_speed;     /* the speed the indicator was painted for */
     SDL_Point overlay_size;       /* the overlay texture's pixels */
     bool overlay_painted_for_pad; /* which hint it shows (overlay_hint_for_pad) */
 } state;

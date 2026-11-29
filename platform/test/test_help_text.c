@@ -191,20 +191,20 @@ PTEST(fast_forwards_keys_speed_and_sound_as_set)
         .speed = 4u,
         .audio = FASTFORWARD_AUDIO_MUTE,
     };
-    static const char *const four[] = {"Fast-forward:",         "  Hold       Space",    "  Toggle     Ctrl+Alt+F",
-                                       "  Faster     Shift+Keypad +", "  Slower     Keypad -", "  Speed      4x",
-                                       "  Sound      muted"};
+    static const char *const four[] = {
+        "Fast-forward:",         "  Hold       Space", "  Toggle     Ctrl+Alt+F", "  Faster     Shift+Keypad +",
+        "  Slower     Keypad -", "  Speed      4x",    "  Sound      muted"};
     check_fast_forward(&fast_forward, four);
     fast_forward.speed = FASTFORWARD_UNLIMITED;
     fast_forward.audio = FASTFORWARD_AUDIO_PLAY;
-    static const char *const unlimited[] = {"Fast-forward:",         "  Hold       Space",    "  Toggle     Ctrl+Alt+F",
-                                            "  Faster     Shift+Keypad +", "  Slower     Keypad -", "  Speed      unlimited",
-                                            "  Sound      sped up"};
+    static const char *const unlimited[] = {
+        "Fast-forward:",         "  Hold       Space",     "  Toggle     Ctrl+Alt+F", "  Faster     Shift+Keypad +",
+        "  Slower     Keypad -", "  Speed      unlimited", "  Sound      sped up"};
     check_fast_forward(&fast_forward, unlimited);
     fast_forward.speed = 3u;
-    static const char *const three[] = {"Fast-forward:",         "  Hold       Space",    "  Toggle     Ctrl+Alt+F",
-                                        "  Faster     Shift+Keypad +", "  Slower     Keypad -", "  Speed      3x",
-                                        "  Sound      sped up"};
+    static const char *const three[] = {
+        "Fast-forward:",         "  Hold       Space", "  Toggle     Ctrl+Alt+F", "  Faster     Shift+Keypad +",
+        "  Slower     Keypad -", "  Speed      3x",    "  Sound      sped up"};
     check_fast_forward(&fast_forward, three);
 }
 

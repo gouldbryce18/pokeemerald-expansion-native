@@ -53,7 +53,7 @@ static struct {
     bool enabled;
     bool held;
     bool toggled;
-    bool pad_held; /* the controller's hold was pressed and is not yet released */
+    bool pad_held;         /* the controller's hold was pressed and is not yet released */
     uint32_t flash_frames; /* frames left of the indicator after a speed key, fast-forward off */
     struct fastforward_settings settings;
 } fastforward;

@@ -344,8 +344,8 @@ static void keep_apart(struct parse *parse)
     const struct fastforward_settings defaults = fastforward_defaults();
     for (size_t later = find_key_clash(parse); later != FASTFORWARD_KEY_COUNT; later = find_key_clash(parse)) {
         add_problem(parse->settings, parse->keys[later].line, SETTINGS_SAME_FAST_FORWARD_KEY, parse->keys[later].value);
-        *fastforward_settings_key_mutable(&parse->settings->fast_forward, later)
-            = *fastforward_settings_key(&defaults, later);
+        *fastforward_settings_key_mutable(&parse->settings->fast_forward, later) = *fastforward_settings_key(&defaults,
+                                                                                                             later);
         parse->keys[later].line = 0;
     }
 }
@@ -499,9 +499,10 @@ static void print_setting_names(FILE *out)
     const struct input_button *const buttons = input_buttons();
     for (size_t i = 0; i < INPUT_BUTTON_COUNT; i++)
         (void)fprintf(out, "%s, ", buttons[i].setting);
-    (void)fputs(SCALE_SETTING ", " FAST_FORWARD_SETTING ", " FAST_FORWARD_TOGGLE_SETTING ", " FAST_FORWARD_FASTER_SETTING
-                              ", " FAST_FORWARD_SLOWER_SETTING ", " FAST_FORWARD_SPEED_SETTING ", " FAST_FORWARD_AUDIO_SETTING
-                              ", " DEBUG_MENU_SETTING ", " FULLSCREEN_SETTING ", " FULLSCREEN_KEY_SETTING,
+    (void)fputs(SCALE_SETTING ", " FAST_FORWARD_SETTING ", " FAST_FORWARD_TOGGLE_SETTING
+                              ", " FAST_FORWARD_FASTER_SETTING ", " FAST_FORWARD_SLOWER_SETTING
+                              ", " FAST_FORWARD_SPEED_SETTING ", " FAST_FORWARD_AUDIO_SETTING ", " DEBUG_MENU_SETTING
+                              ", " FULLSCREEN_SETTING ", " FULLSCREEN_KEY_SETTING,
                 out);
     const struct controller_function_info *const functions = controller_functions();
     for (size_t i = 0; i < CONTROLLER_FUNCTION_COUNT; i++)
