@@ -11,6 +11,11 @@
 // the script's own layout at both widths (src/battle_setup.c). Before the fix, at 64
 // bits, the rival on Route 103 faulted in ShowTrainerIntroSpeech: its NULL intro text
 // was read together with the defeat text's word as one pointer.
+// Each test ends with InitTrainerBattleParameter(): the parameters are a global that the
+// runner does not reset between tests, and a battle test that follows in the same runner
+// process expands defeatTextA when its trainer loses (GetTrainerALoseText). Left set to a
+// script's address, it crashed "AI will not try to withstand hit with absorbing move if
+// it will still be KO'd" in the 32-bit suite.
 #if PLATFORM_NATIVE
 
 extern const u8 Route103_EventScript_OpenAlteringCave[];
@@ -58,6 +63,7 @@ TEST("trainerbattle_no_intro of the rival on Route 103 is read as the script lay
     EXPECT(after == script + 1 + TRAINERBATTLE_SCRIPT_ARGS_SIZE);
     EXPECT_EQ(after[0], SCR_OP_GOTO);
     EXPECT_EQ(ReadScriptWord(after + 1), (uintptr_t)Route103_EventScript_AfterMayBattle);
+    InitTrainerBattleParameter(); // nothing left for the tests that follow (above)
 }
 
 TEST("Every field of a trainerbattle is read from the script's offsets, for trainer A and trainer B")
@@ -105,6 +111,7 @@ TEST("Every field of a trainerbattle is read from the script's offsets, for trai
     EXPECT(TRAINER_BATTLE_PARAM.defeatTextB == Route103_EventScript_Rival);
     EXPECT(TRAINER_BATTLE_PARAM.battleScriptRetAddrB == Route103_EventScript_RivalMay);
     EXPECT(!TRAINER_BATTLE_PARAM.playMusicB); // playMusicA's 0 over the 1 above
+    InitTrainerBattleParameter(); // nothing left for the tests that follow (above)
 }
 
 #endif
