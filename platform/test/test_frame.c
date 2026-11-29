@@ -670,6 +670,34 @@ PTEST(q_with_the_overlay_hidden_does_not_end_the_game)
     PT_ASSERT(!shown);
 }
 
+/* --- fast-forward's speed keys ---------------------------------------------- */
+
+/* A speed key pressed while fast-forward is off shows the indicator for FASTFORWARD_FLASH_FRAMES
+ * frames, and it is the loop that counts them (fastforward_end_frame, once a frame): the frame
+ * that reads the key is the first, and after the last the indicator is gone. */
+PTEST(the_loop_counts_a_speed_keys_flash_down_once_a_frame)
+{
+    const struct fastforward_settings settings = fastforward_defaults();
+    const bool fast_forward_started = fastforward_init(&settings) == 0;
+    PT_ASSERT(start_windowed());
+    const bool pushed = push_key(SDL_SCANCODE_F3, SDLK_F3);
+    bool shown_on_every_frame_of_the_flash = true;
+    for (uint32_t i = 0; i < FASTFORWARD_FLASH_FRAMES - 1u; i++) {
+        (void)frame_run();
+        shown_on_every_frame_of_the_flash = shown_on_every_frame_of_the_flash && fastforward_indicator_shown();
+    }
+    (void)frame_run();
+    const bool shown_after_the_flash = fastforward_indicator_shown();
+    const uint32_t speed = fastforward_speed();
+    const uint32_t frames = frame_count();
+    stop();
+    PT_ASSERT(fast_forward_started && pushed);
+    PT_ASSERT_EQ_U32(frames, FASTFORWARD_FLASH_FRAMES);
+    PT_ASSERT_EQ_U32(speed, 3u); /* the key reached fast-forward through the loop: one step up from 2 */
+    PT_ASSERT(shown_on_every_frame_of_the_flash);
+    PT_ASSERT(!shown_after_the_flash);
+}
+
 PTEST(frame_run_before_init_ends_the_loop)
 {
     frame_shutdown();
