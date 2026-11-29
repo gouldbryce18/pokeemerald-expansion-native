@@ -2826,3 +2826,63 @@ Windows build GCC no longer folds a printf call (a `printf("...\n")` into
 them. A printf function added to the platform outside these eight (the wide
 ones, `asprintf`) would meet the first error again on 26.04, which is how it
 would be found.
+
+## 2026-11-29: The debug-menu replay ends in a battle that a script starts, the rival on Route 103
+
+The trainerbattle fault of 2026-11-19 passed every gate. A 64-bit build
+closed at the first trainer of the game while both replays were green,
+because the only trainer battles they played were the debug menu's Try
+Battle, which fills in the battle's parameters in C and never reads a
+script's `trainerbattle` arguments. The unit tests that came with the fix
+(`test/trainer_battle_args.c`) check the reading; nothing played such a
+battle.
+
+Chosen: `tests/smoke/debug_menu.replay` goes on after its Continue to the
+rival on Route 103, the battle that closed the game. The debug menu brings
+the player there and no further: Set Var XYZ gives a Repel's steps
+(`VAR_REPEL_STEP_COUNT` to 250), so that the tall grass on the way starts
+no wild battle under a level 100 lead, and Warp to map warp goes to the
+door of Oldale Town's Mart. From there the script walks north onto Route
+103, presses A on the rival and mashes A through her speeches, the battle
+and what her script does after it. It expects the flag of the trainer the
+command names and everything the script's end sets (flags 130, 723 and
+979, vars 16516 and 16583), so a script that goes on at the wrong place
+fails as one that crashes does. It runs wherever gate (e) runs, the four
+Linux builds and the Windows runner, with no new runner and no new step in
+a workflow. `inspect.c`'s table of map names gained `MAP_ROUTE103`.
+
+Measured against the fault: with `src/battle_setup.c` as it was before the
+fix (bb3fd05706's) in the 64-bit build of this tree, the replay ends with
+status 139, a segmentation fault, at the A on the rival, `17_rival` the
+last dump written; with the fix it passes at both widths, with the same
+dumps and screenshots.
+
+Rejected:
+
+- Going there on foot in `opening.replay`, from the lab, the story's own
+  way. With a level 5 starter the grass of Routes 101 and 103 starts wild
+  battles whose number the script cannot know (the grammar has no loop and
+  no condition), a battle between two level 5 starters is not one that A
+  alone is sure to win, and `opening.replay` is also what the gates that
+  carry a save play (`run_cross_width.sh`, `run_cross_os.sh`), which would
+  all grow by it.
+- A third replay with a runner of its own: one more step in the gate and
+  in both workflows, to build again the state that gate (e) has at its
+  end, a party that wins.
+- Using a Repel from the bag rather than setting its variable: more menu
+  steps, which show nothing about a trainer battle. The variable is what
+  the item sets.
+- Walking with A mashed and a direction held, to fight whatever the grass
+  starts: a direction held in a battle moves the cursor (RIGHT is the
+  bag), and the walk has to go east through grass.
+
+What it costs: five seconds more for each run of gate (e), 34 in place of
+29 on the plain 32-bit build. The walk depends on the layout of Oldale Town
+and of Route 103 and on the tile the rival stands on: an upstream change to
+any of them fails a `wait-until pos` with its line number, and the walk is
+then written again. The Repel's count is set by the debug menu, not by
+the item.
+
+Still not played by any replay: a trainer who sees the player and speaks
+first (the intro speech, `src/trainer_see.c`), a double battle and a
+rematch.
