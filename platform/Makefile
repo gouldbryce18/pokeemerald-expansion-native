@@ -97,14 +97,21 @@ WARNINGS := -Wall -Wextra -Wshadow -Wstrict-prototypes -Wconversion -Werror
 
 # MinGW-w64 13 (Ubuntu 26.04's mingw-w64-common) redirects the printf family
 # to __mingw_* through __asm__ labels instead of the inline wrappers earlier
-# versions used under __USE_MINGW_ANSI_STDIO. GCC still takes a declaration
-# named fprintf for its builtin and checks the format as ms_printf, which
-# knows no %z, so every "%zu" in the platform is an error under -Werror. The
-# runtime call is __mingw_fprintf, which does know %zu, and the Linux build
-# checks the same sources with glibc's gnu_printf, so the Windows build only
-# drops the check it cannot do right.
+# versions used under __USE_MINGW_ANSI_STDIO. Its declarations carry
+# format(gnu_printf), but GCC still takes a declaration named fprintf for its
+# builtin and checks the format as the builtin's ms_printf too, which knows no
+# %z, so every "%zu" in the platform is an error under -Werror. The runtime
+# call is __mingw_fprintf, which does know %zu. With the builtins off, only
+# the header's gnu_printf is left, the dialect the call really takes, so
+# -Wformat stays on and stays right: it passes "%zu" and still refuses a
+# wrong format, in the sources only this target compiles (host_windows*.c)
+# too. The list is every printf the platform calls and the rest of the
+# family; MinGW-w64 11 (Ubuntu 24.04, CI) builds the same with it
+# (docs/DECISIONS.md, 2026-11-29). The flags sit with the warnings because
+# the check is why they are here.
 ifeq ($(TARGET_OS),windows)
-WARNINGS += -Wno-format
+WARNINGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-sprintf -fno-builtin-snprintf \
+            -fno-builtin-vprintf -fno-builtin-vfprintf -fno-builtin-vsprintf -fno-builtin-vsnprintf
 endif
 
 # -O1, not -O0 or -O2: GCC's flow-based warnings (-Wmaybe-uninitialized,

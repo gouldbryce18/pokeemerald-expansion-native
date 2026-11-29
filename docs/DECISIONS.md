@@ -2709,3 +2709,50 @@ start. What it costs: nothing the rule protected; the self-test gained a
 case for a read-only section between the data and `.bss`, which still
 fails, and the case for a kept read-only section after `.bss` now expects
 no problem.
+
+## 2026-11-29: The Windows build keeps its format check: the printf builtins are switched off, not -Wformat
+
+This supersedes the first choice of "The Windows cross-build on Ubuntu
+26.04's toolchain" (2026-11-09), `-Wno-format` for `TARGET_OS=windows`; the
+layout rule of that section stands.
+
+That section rejected `-fno-builtin-*` for the printf family as "no gain in
+checking". Measured on both toolchains, it is the whole gain. mingw-w64 13's
+declarations carry `format(gnu_printf)` beside their `__asm__` label; GCC
+adds its builtin's `ms_printf` to it, and that second check is the one that
+refuses `%zu`. With the builtin off, the header's `gnu_printf` is the only
+check, and it is the right one for a call that goes to `__mingw_fprintf`.
+A file with three wrong formats (`%s` given an int, `%d` given a `size_t`,
+an argument missing) and the flags of the platform's build:
+
+| | mingw-w64 11 (Ubuntu 24.04) | mingw-w64 13 (Ubuntu 26.04) |
+|---|---|---|
+| no extra flag (the tree before these changes) | 3 errors | does not build: every correct `%zu` is an error |
+| `-Wno-format` (2026-11-09) | none | none |
+| `-fno-builtin-` and each of the family | 3 errors | 3 errors, `%zu` accepted |
+
+Chosen: `-fno-builtin-printf`, `-fprintf`, `-sprintf`, `-snprintf`,
+`-vprintf`, `-vfprintf`, `-vsprintf` and `-vsnprintf` under
+`ifeq ($(TARGET_OS),windows)` in `platform/Makefile`, in place of
+`-Wno-format`, on every release, so that one set of flags is built and
+tested. The Windows cross-build passes with them on both: Ubuntu 24.04
+(`native`, the unit tests, the platform gate) and a clean `ubuntu:26.04`
+container with the README's install line (`native` and the unit tests),
+where the tree before these changes stops at `bios_internal.c`'s `%zx`.
+
+Why it matters more than the earlier section's cost said: "a bad format
+string is found by the Linux build of the same sources" is true of the
+sources both builds compile. `host_windows.c`, `host_windows_console.c`,
+`host_windows_fault.c`, `host_windows_stack.c` and `host_windows_thread.c`
+are compiled for Windows only, and with `-Wno-format` nothing checked their
+eighteen printf calls.
+
+Rejected: `-Wno-format` on mingw-w64 13 only and the check kept elsewhere (a
+version test in the Makefile, and two configurations of which CI builds
+one); a cast of every `size_t` argument and a `format (gnu_printf, ...)`
+attribute of our own, for the reasons of 2026-11-09. What it costs: on the
+Windows build GCC no longer folds a printf call (a `printf("...\n")` into
+`puts`, an `snprintf` of a constant into a copy); nothing here is timed by
+them. A printf function added to the platform outside these eight (the wide
+ones, `asprintf`) would meet the first error again on 26.04, which is how it
+would be found.
