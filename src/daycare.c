@@ -813,22 +813,11 @@ static void GiveParentSharedLevelUpMoves(struct Pokemon *egg, enum Move *fatherM
     }
 
     const struct LevelUpMove *levelupLearnset = GetSpeciesLevelUpLearnset(species);
-#if PLATFORM_NATIVE
-    // Upstream's inner loop (the #else branch) advances i, not j, so it scans sharedMoves and
-    // the stack after it until a halfword equals levelupLearnset[0].move, then adds that move.
-    // The GBA always finds one; natively the scan runs off the stack. Net effect kept: the
-    // first level-up move is added once when there is a shared move.
-    if (sharedMoves[0] != MOVE_NONE && levelupLearnset[0].move != LEVEL_UP_MOVE_END)
-    {
-        ADD_OR_REPLACE_MOVE(levelupLearnset[0].move)
-    }
-#else
-#line 816
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         if (sharedMoves[i] == MOVE_NONE)
             break;
-        for (j = 0; levelupLearnset[j].move != LEVEL_UP_MOVE_END; i++)
+        for (j = 0; levelupLearnset[j].move != LEVEL_UP_MOVE_END; j++)
         {
             if (sharedMoves[i] == levelupLearnset[j].move)
             {
@@ -837,8 +826,6 @@ static void GiveParentSharedLevelUpMoves(struct Pokemon *egg, enum Move *fatherM
             }
         }
     }
-#endif
-#line 829
 }
 
 static const struct {

@@ -13,7 +13,7 @@
 #   run.sh BINARY OUTDIR --update   run, then rewrite the expectations
 #
 # Builds nothing. BINARY is build/native32/pokeemerald-native (or the
-# SANITIZE=1 one, build/native32-san/pokeemerald-native-san; run it with
+# SANITIZE=1 one, build/native32-san/pokeemerald-native; run it with
 # ASAN_OPTIONS=halt_on_error=0 so that every finding is listed, not only the
 # first). OUTDIR gets a fresh work/ directory with the replay's screenshots
 # (.ppm), dumps (.txt), the save file and the game's stdout and stderr.

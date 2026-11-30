@@ -74,7 +74,7 @@ file, the controller and where the save is.
 
 ## What this is
 
-The game code is expansion's, pinned at the tag `expansion/1.17.1`, compiled
+The game code is expansion's, pinned at the tag `expansion/1.17.2`, compiled
 for x86 instead of the GBA's ARM. A platform layer under `platform/` stands
 in for the hardware and reaches the screen and the keyboard through SDL2.
 
@@ -98,8 +98,8 @@ build tools included, is logged with its reason in
 it with the tree, fetch upstream's tag first, then diff:
 
 ```
-git fetch https://github.com/rh-hideout/pokeemerald-expansion.git tag expansion/1.17.1
-git diff --stat expansion/1.17.1
+git fetch https://github.com/rh-hideout/pokeemerald-expansion.git tag expansion/1.17.2
+git diff --stat expansion/1.17.2
 ```
 
 [docs/UPGRADING.md](docs/UPGRADING.md) is the runbook for moving to a newer
@@ -187,8 +187,10 @@ are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), "Known
 divergences from the GBA".
 
 **Which expansion version is this, and how are upgrades done?**
-`expansion/1.17.1`. The runbook moves the pin to a newer tag and re-verifies
-every guarded line against the new code. It has not been run yet.
+`expansion/1.17.2`. Upgrades are done by hand with the runbook
+[docs/UPGRADING.md](docs/UPGRADING.md): it merges a newer tag and re-verifies
+every guarded line against the new code. It was run once, from 1.17.1 to
+1.17.2 on 2026-11-29.
 
 **Does it run on Apple silicon?** Not yet. The macOS build on `work/macos`
 is x86-64 and would run through Rosetta 2. An arm64 build needs a different

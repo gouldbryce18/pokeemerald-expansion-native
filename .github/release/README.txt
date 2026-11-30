@@ -1,4 +1,4 @@
-pokeemerald-native: a native PC build of pokeemerald-expansion (expansion/1.17.1).
+pokeemerald-native: a native PC build of pokeemerald-expansion (expansion/1.17.2).
 
 Start it from anywhere (on Linux, pokeemerald-native.sh runs it with the SDL2 in
 this folder): the save, the clock's file and an optional

@@ -43,13 +43,13 @@ the GBA test suite; no mGBA build is needed.
 
 ```
 make -j"$(nproc)"          # pokeemerald.gba
-sha1sum pokeemerald.gba    # e2d4600d4e7b1269ac50c28bc96ece2b758ded9e for 1.17.1
+sha1sum pokeemerald.gba    # c5eabb9bca66e218063a623e3dcd0d357f4e68d5 for 1.17.2
 make -j"$(nproc)" check    # expansion's test suite on mgba-rom-test
 ```
 
-The sha1 is the reference for expansion 1.17.1: a change that moves it changes
+The sha1 is the reference for expansion 1.17.2: a change that moves it changes
 GBA behaviour (`docs/UPGRADING.md` records a new one for each upgrade). Expected
-test results for 1.17.1 are in `docs/research/gba-baseline-1.17.1.md`.
+test results for 1.17.2 are in `docs/research/gba-baseline-1.17.2.md`.
 
 ### Native target (32-bit and 64-bit)
 
@@ -262,7 +262,7 @@ bank, so the GBA read the next bytes of ROM, which is harmless there, and the na
 build read past the object (AddressSanitizer). The native build therefore runs
 `gbagfx` through `platform/build_glue/gbagfx_pad.sh`, which pads each `.gbapal` it
 writes under `build/assets-native/` with zero colours to a whole bank. Nothing is
-padded elsewhere, so the GBA ROM is unaffected (sha1 `e2d4600d...` before and after).
+padded elsewhere, so the GBA ROM is unaffected (the same sha1 before and after).
 
 Five palettes must stay as they are, because the game takes the array's size
 (`sizeof`, `ARRAY_COUNT`, an explicit size, or a `[MODE_COUNT][2]` initializer):
@@ -293,7 +293,7 @@ replay's outputs; the sanitized replays are run with
 | (a) | the native build from a clean clone with the prerequisites above (before a release or after a large change) | `make -f Makefile.native -j"$(nproc)" native BITS=32`, then `BITS=64` |
 | platform | style, lint, the sanitized unit tests at both widths, ThreadSanitizer, the tools and glue self-tests | `make -C platform gate` |
 | (b) | expansion's test suite on the native build equals the GBA baseline, per test, but for the nine benchmarks (assumption failures by decision); the same at both widths | `make -f Makefile.native -j"$(nproc)" check BITS=32`, `BITS=64`, and each with `SANITIZE=1` |
-| (c) | the GBA target builds, its ROM is unchanged (sha1 `e2d4600d4e7b1269ac50c28bc96ece2b758ded9e` for 1.17.1) and its suite equals the baseline | `make -j"$(nproc)"`, `sha1sum pokeemerald.gba`, then `make -j"$(nproc)" check`, whose totals must be 5862 total, 5414 passed, 18 known failing, 9 expected failing, 421 to-do, rc 0 (`docs/research/gba-baseline-1.17.1.md`); the nightly's `gba` job runs all three. Building the ROM alone does not compile `test/`, so it cannot pass this gate |
+| (c) | the GBA target builds, its ROM is unchanged (sha1 `c5eabb9bca66e218063a623e3dcd0d357f4e68d5` for 1.17.2) and its suite equals the baseline | `make -j"$(nproc)"`, `sha1sum pokeemerald.gba`, then `make -j"$(nproc)" check`, whose totals must be 5876 total, 5429 passed, 19 known failing, 9 expected failing, 419 to-do, rc 0 (`docs/research/gba-baseline-1.17.2.md`); the nightly's `gba` job runs all three. Building the ROM alone does not compile `test/`, so it cannot pass this gate |
 | (d) | the opening, replayed: dumps and screenshots match, at both widths, plain and sanitized | `tests/smoke/run.sh build/native32/pokeemerald-native out/`, likewise `native32-san`, `native64`, `native64-san` |
 | (e) | expansion's debug menu driven natively, the same four builds | `tests/smoke/run_debug_menu.sh build/native32/pokeemerald-native out/`, likewise the other three |
 | (f) | the unit tests, both replays and the suite are clean under AddressSanitizer and UndefinedBehaviorSanitizer at both widths | (platform) `make -C platform test BITS=32`, `BITS=64`; the sanitized runs of (b), (d) and (e) |

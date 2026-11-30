@@ -2,7 +2,7 @@
 
 This repository is the native PC build of pokeemerald-expansion. It holds two
 kinds of code. Expansion's (`src/`, `include/`, `data/`, `test/` and the
-rest) is pinned at `expansion/1.17.1`. Ours is `platform/`, `tests/`,
+rest) is pinned at `expansion/1.17.2`. Ours is `platform/`, `tests/`,
 `Makefile.native`, the build glue and the documents. The rules differ for the
 two; `docs/ARCHITECTURE.md` explains the boundary.
 
@@ -107,13 +107,13 @@ alters behaviour updates the documents describing it in the same branch
   sanitized runs, and the two widths, must produce the same dumps and
   screenshots.
 - Gate (b), expansion's suite on the native build, must equal the GBA
-  baseline (`docs/research/gba-baseline-1.17.1.md`) per test, except the nine
+  baseline (`docs/research/gba-baseline-1.17.2.md`) per test, except the nine
   benchmarks, which are assumption failures natively by decision. The counts
   are the same at `BITS=64`: a width-dependent result is a bug in a guard,
   not a new baseline. A sanitized comparison of widths uses
   `ASAN_OPTIONS=suppress_equal_pcs=0` (`platform/test_runner/SUITE-LOG.md`).
 - Gate (c), the GBA target: the ROM is unchanged (`sha1sum pokeemerald.gba`
-  against the value for 1.17.1 in `docs/BUILDING.md`, "GBA target"), and
+  against the value for 1.17.2 in `docs/BUILDING.md`, "GBA target"), and
   `TEST=1 make -j"$(nproc)" check` equals the baseline. A change that moves
   the ROM changes GBA behaviour and is a bug.
 - Gate (f), the sanitizers, is the sanitized runs of the unit tests, the
