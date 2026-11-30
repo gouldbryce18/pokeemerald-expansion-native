@@ -2886,3 +2886,229 @@ the item.
 Still not played by any replay: a trainer who sees the player and speaks
 first (the intro speech, `src/trainer_see.c`), a double battle and a
 rematch.
+
+## 2026-11-29: An item used from the bag menu in battle: the NULL Pokémon's HP is taken as not 0
+
+Found while the replay for the debug menu's on/off entries was being
+written (the section after next): USE on a Poké Ball in a battle ended the
+game with a segmentation fault, in the tree before these changes
+(d4761a81db) at both widths, with no cheat involved. Every ball thrown from
+the bag did. `ItemUseInBattle_BagMenu` checks the item with
+`CannotUseItemsInBattle(gSpecialVar_ItemId, NULL)`, and the first thing
+that function does is read the Pokémon's HP. No replay had thrown a ball,
+and the suite's battles throw them without the bag's screen.
+
+On the GBA the read is of address 0x56, inside the BIOS, which a program
+cannot read: it gets the opcode the BIOS fetched last (GBATEK, "BIOS
+Protection"), one of four words, none with a zero half. So `hp` is never 0
+there, and the checks that use it for a bag-menu item (`hp == 0` refuses an
+X item or a Dire Hit in a single battle) never refuse on its account. The
+ball's own check does not use it.
+
+Chosen: under `#if PLATFORM_NATIVE`, `hp` is the Pokémon's HP, or 1 for a
+NULL Pokémon (`src/item_use.c`, `#line 1201` and `#line 1202`). Not 0 is
+what the GBA has, and what is true: the item is for the battler that is
+choosing its action, which has not fainted. `test/item_use_bag_menu.c`
+checks that a Dire Hit is allowed with a NULL Pokémon, which 0 would
+refuse; the replay of the on/off entries has a ball refused (Catching OFF)
+and a ball thrown (at a Trainer's Pokémon, where the Trainer blocks it, so
+the result does not depend on a catch).
+
+Still reading the NULL Pokémon: the cases for an HP, status or PP item,
+which a bag-menu item reaches only as the e-Reader's Enigma Berry
+(`ITEM_USE_BAG_MENU`, with whatever effect the berry's data names). This
+build has no way to such a berry, so they are left as they are.
+
+Rejected: passing the battler's party Pokémon instead of NULL in
+`ItemUseInBattle_BagMenu`, what a corrected upstream would probably do: it
+changes which Pokémon the other cases of the function see, where the one
+line changes one value, to what the GBA has. This is an upstream bug that
+the GBA hides; not reported upstream (the standing rule on reports).
+
+## 2026-11-29: A soft reset lets one frame pass
+
+Found the same way: the replay pressed A+B+Start+Select to see what a soft
+reset does to the menu's four flags, and the game never ran another frame.
+`AgbMainLoop` reads the keys, sees the four, and calls `DoSoftReset`; the
+game starts again and reads the keys again before its first
+`VBlankIntrWait`. On the GBA `KEYINPUT`
+follows the buttons, so the resets stop when the player lets go. Natively
+the register is written once a frame (`frame.h`, step 6), from SDL's
+keyboard state, which itself only changes when the frame polls SDL's
+events, or from a replay's script, which is stepped at a frame. No frame
+passes between one reset and the next read, so the four stay held for ever.
+Measured under a replay, in d4761a81db at both widths: the run hangs at the
+four keys. For a player the code says the same, a window that stops
+answering; that was not tried by hand.
+
+Chosen: `bios_soft_reset` (`platform/bios_control.c`) calls the frame hook
+once, after clearing IME and before clearing anything else, as `Halt`
+calls it. The frame is an ordinary one of the game as it stood (the picture
+it last drew is shown once more, no handler of the game runs with IME off),
+and in it SDL's events are polled, a replay is stepped and `KEYINPUT` is
+written. Holding the four keys now resets once a frame until they are let
+go, as holding them on the GBA resets for as long. The other ways to a soft
+reset (the credits' end, the save-clearing screen, the Battle Frontier's)
+take one frame longer and are otherwise as before.
+
+Tests: `platform/test/test_bios_control.c`, that a soft reset lets exactly
+one frame pass and that the frame sees the memory not yet cleared, and that
+without a reset target no frame passes; the last step of the replay of the
+on/off entries (the next section), which resets with the keys and continues
+the saved game.
+
+Rejected: a frame after the reset, in `main.c`, before `AgbMain` is entered
+again: `frame_run` would then run on a game whose variables are all zero,
+a state it never meets otherwise. Reading the keys again in
+`frame_power_on` without a frame: the replay's keys change only at a step,
+and SDL's only at a poll, which is most of a frame.
+
+## 2026-11-29: The debug menu's five on/off entries work in the native build: four unsaved flags and one save variable
+
+Pull request #2 gave the debug menu a key (F4) and the guide named the menu
+as this build's cheats. Its Flags & Vars list ends with Collision OFF,
+Encounter OFF, Trainer See OFF, Catching OFF and Bag Use, and all five
+answered "Feature unavailable!": expansion's configuration leaves
+`OW_FLAG_NO_COLLISION`, `OW_FLAG_NO_TRAINER_SEE`, `WE_FLAG_NO_ENCOUNTER`,
+`WE_FLAG_NO_CATCHING` and `B_VAR_NO_BAG_USE` at 0. Pull request #3 offered a
+menu of its own for three of them, on save flags. The owner decided:
+expansion's menu is where cheats live, all five are switched on, in the
+native build only, and no second menu is kept (#3 is closed).
+
+Chosen:
+
+- The four flags are special flags, `(SPECIAL_FLAGS_END - 0)` down to
+  `(SPECIAL_FLAGS_END - 3)` (16511 to 16508), under `#if PLATFORM_NATIVE` in
+  `include/config/overworld.h` and `wild_encounter.h`. The special flags
+  (`SPECIAL_FLAGS_START`, 0x4000, to `SPECIAL_FLAGS_END`, 0x407F) go through
+  the same `FlagGet` and `FlagSet` as the others but live in `sSpecialFlags`
+  (`src/event_data.c`), which is not part of a save block. A cheat such as
+  walking through walls is therefore never written to a save file, and is
+  off again when the game starts. Expansion names its own special flags from
+  the bottom of the range (six so far); these four are the top four.
+- Bag Use is `VAR_UNUSED_0x40FF`, the last save variable. It cannot be
+  unsaved: the menu's entry is compiled out unless the variable lies between
+  `VARS_START` and `VARS_END` (`src/debug.c`), which is the save's range. So
+  this one setting is stored in the save, and the guide says so.
+- Nothing rejects a special flag for these settings at compile time: the
+  only assertions on feature flags (`FEATURE_FLAG_ASSERT`, `item_use.c`'s)
+  are about the Exp. Share's. The reverse is now asserted:
+  `test/debug_toggles.c` fails to compile if one of the four is not a
+  special flag, or the variable not a save variable.
+- The GBA build is untouched: the `#else` of each block is upstream's line,
+  and the ROM's sha1 is the one before.
+
+How long each lasts, as the game does it (the guide, `docs/RUNNING.md`,
+says the same):
+
+| | A save | Quit and start, Continue | Soft reset, Continue | Whiteout | New Game |
+|---|---|---|---|---|---|
+| The four flags | not in it | off | off | Catching OFF off; the other three stay | off |
+| Bag Use | in it | as saved | as saved | Inactive | Inactive |
+
+- Loading a save does not touch `sSpecialFlags`. What clears it is the start
+  itself: the array is zero in a new process, and a soft reset zeroes the
+  game's variables (`crt0_restart`). `InitEventData`, the only code of the
+  game that clears it, runs for New Game only. Played by the replay: all
+  four on and Bag Use at 2, Save, `restart`, Continue: the flags read 0 and
+  the variable 2; then one flag on and the variable to 0, A+B+Start+Select,
+  Continue: the flag reads 0 and the variable the saved 2.
+- `Overworld_ResetBattleFlagsAndVars` (`src/overworld.c`,
+  `B_RESET_FLAGS_VARS_AFTER_WHITEOUT`, TRUE) sets `B_VAR_NO_BAG_USE` to 0 and
+  clears `WE_FLAG_NO_CATCHING`, with other battle settings; `DoWhiteOut`
+  calls it through `Overworld_ResetStateAfterWhiteOut`, and nothing else
+  does. `test/debug_toggles.c` calls it and checks both, and that the other
+  three flags stay.
+
+The test, in `tests/smoke/debug_menu.replay`, after the rival. Each entry is
+switched in the menu and then shown to do what it says, beside the same
+keys doing the ordinary thing with the entry the other way. The debug menu
+warps the player onto Route 102 (a route has no warp, so the game puts the
+player at the middle of the map), where Bug Catcher Rick's line of sight, a
+row of tall grass ending at trees, and Youngster Calvin are a few steps
+apart:
+
+| Entry | On | The other way |
+|---|---|---|
+| Trainer See OFF | south through Rick's two tiles of sight to the tile in front of him: no script, no battle | later, at the first of those tiles, he sees the player, walks up and speaks first |
+| Encounter OFF | 75 steps to and fro in the grass: no battle | the same keys again, 72 steps: a wild Pokémon |
+| Collision OFF | the player walks into the trees that stopped every pass | before and after: the trees stop the player |
+| Catching OFF | in the wild battle, USE on a Poké Ball: "POKé BALLS cannot be used right now!", the three balls still there | against Calvin, the same keys throw the ball ("The Trainer blocked your Poké Ball!") |
+| Bag Use, VS Trainers | against Rick, BAG: "Items can't be used now.", and the bag's screen never comes | the bag opened in the wild battle at the same setting, and against Calvin at Inactive |
+
+`platform/inspect_args.c`'s `flag:ID` fact took ids below `FLAGS_COUNT`
+only; it now also takes `SPECIAL_FLAGS_START` to `SPECIAL_FLAGS_END`, and
+nothing between or above (`GetFlagPointer` indexes `sSpecialFlags` with
+whatever it is given). The replay's Rick is also the first trainer a replay
+meets who sees the player and speaks first, which the section on the
+rival's replay, above, listed as not played.
+
+The suite: every native run passes 5422 tests where it passed 5420, the
+two tests added here (`test/debug_toggles.c`, `test/item_use_bag_menu.c`),
+which the GBA build does not compile (5414 there, as before). The nine
+failed assumptions of each native run are the nine `BENCHMARK` tests, which
+need the GBA's cycle timing; none of them, and no other test, was skipped
+because these settings were 0. `test/battle/item_effect/throw_ball.c` has a
+`TO_DO_BATTLE_TEST` for `WE_FLAG_NO_CATCHING`, still to do upstream.
+
+What Collision OFF is in expansion, found by a review of this change and
+written into the guide. `GetCollisionAtCoords` returns `COLLISION_NONE` for
+every object while the flag is set, not for the player only, and before
+every other check:
+
+- Wandering people walk through walls and out of their ranges. No trainer
+  sees the player (`CheckPathBetweenTrainerAndPlayer` ends on a collision
+  with the player, which never comes). Surf and rods are refused
+  (`IsPlayerFacingSurfableFishableWater` needs the elevation mismatch).
+- The player can leave the map, which `GetVanillaCollision` otherwise
+  prevents. Eight tiles past the edge, on a side where the map has a
+  connection, `GetMapBorderIdAt` names that connection, `GetIncomingConnection`
+  finds none there, and `assertf(connection)` fails. On the GBA that is
+  expansion's assertion screen. Natively the game stops: the screen's loop
+  (`src/assertf.c`, `BusyWaitForVBlank`) polls `VCOUNT` and `KEYINPUT` with
+  no `VBlankIntrWait`, so no frame passes, the screen is never shown and
+  Start is never seen. Measured: on Route 103, south at column 26, the step
+  onto y=29 hangs the 64-bit build; north, where the route has no
+  connection, the player was 112 tiles out and came back.
+- A save made while the player stands outside the map (north of the top
+  edge is enough) makes `SaveMapView` read `sBackupMapData` at a negative
+  index, and Continue (`LoadSavedMapView`) write there. Measured on the
+  sanitized 64-bit build, one tile north of Route 102's top edge: Save
+  reports index -40 at `src/fieldmap.c:541`, and Continue the same index
+  at line 595.
+
+None of this is changed here: it is expansion's flag, "mainly intended for
+debugging purposes" in its own words, and the owner asked for it as it is.
+The guide tells the player to stay on the map and never to save outside it.
+The assertion screen that stops the game is a gap of this port whatever
+reaches it (any failed `assertf` in a build that is neither `RELEASE` nor
+`TESTING`); it is left for a task of its own.
+
+Rejected:
+
+- Save flags (`FLAG_UNUSED_0x020` and the like), as pull request #3 had
+  them: a save made with walk-through-walls on would load with it on, in
+  this build and in none other.
+- Clearing Bag Use at every start, to make it behave like the four: a
+  write to a save variable that expansion does not make, for a setting that
+  is a handicap, not a cheat, and that expansion means to be kept.
+- Named flags in `include/constants/flags.h`: one more of expansion's files
+  changed, for names used in three lines.
+- A walk on the spot against a wall for the Encounter test. It looked like
+  a way to roll for an encounter without a fixed number of steps, and 375
+  bumps in tall grass with encounters on started none: only a step rolls.
+  The test as first written would have passed with the flag ignored; the
+  walk with the entry off, which must end in a battle, is what showed it.
+
+What it costs: gate (e) is longer by about 20 seconds on the plain 32-bit
+build (52 in place of 34) and a third process: the script now has two
+`restart`s. The walk on Route 102 depends on that map's layout and on where
+Rick and Calvin stand; an upstream change fails a `wait-until pos` with its
+line. The wild Pokémon comes at whichever of the 72 steps the game's random
+numbers choose, and the keys of the rest of the walk then go to the battle,
+where LEFT and RIGHT only move the cursor (nothing presses A until the walk
+is over, and LEFT and UP put the cursor on FIGHT before the script goes on).
+72 steps at Route 102's rate (20, one step in nine, after the four steps
+that never roll) pass without a wild Pokémon about once in 3000 tries, so a
+change that shifts the random numbers will almost certainly move the step,
+not remove the battle.

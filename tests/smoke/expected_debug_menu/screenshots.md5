@@ -15,6 +15,14 @@ bbd298827ae76ce31d22fe198a7ee89f  15_continued.ppm
 d0c28b96d3e1fa203516c21e717b3cf4  16_oldale.ppm
 35c7b8b7071f8d043ece61f10d7622e1  17_rival.ppm
 a4408cfcf883a3c97f46feb1ff2cc126  18_rival_beaten.ppm
+972ad361c50f1923f1770abfc24b1618  19_toggles.ppm
+7ec2e6c350e44a96f9ca6164bcfd244e  20_route102.ppm
+56e0007a7f7fb0151f68c5d48694bc99  21_unseen.ppm
+bf7ce9a3d07542fdfcf6cf07bb35cd4d  23_in_the_trees.ppm
+4c85aa9ba73f06ee1df1594ec897c6df  24_seen.ppm
+3475908eaa9f10021f2e581c265fc2b2  25_saved_again.ppm
+3475908eaa9f10021f2e581c265fc2b2  26_continued_again.ppm
+3475908eaa9f10021f2e581c265fc2b2  27_after_soft_reset.ppm
 4e43d2795d26ee913a8be1d78dcf6ca4  a_battle.ppm
 5d4c03a03a4fc45f290ec52622cfaa96  a_battle_end.ppm
 820882f2699e7fafc092edfa62cf3bf5  b_battle.ppm
@@ -22,6 +30,10 @@ a4408cfcf883a3c97f46feb1ff2cc126  18_rival_beaten.ppm
 24e3f35bfb0f5d5e06b8e9081194c721  bag_items.ppm
 b7a0fca7d01b12ab615ab0eb68f5bbe7  bag_key_items.ppm
 2e84be869d5c8157d0c8675a9a737d70  c_battle.ppm
+6a4cc54c13f1f0cdb109511ef81a7ed5  d_ball_refused.ppm
+0aad5686c507989a86daab2f82f4474b  d_battle.ppm
+43679379ef68e222db47fc326bdfe6f2  e_bag_refused.ppm
+deb6f72edea0c61494b19472699589ed  f_ball_blocked.ppm
 4e09f5e6f64b4aebac5f11b98624dda7  summary_a0.ppm
 d1b00a3efa705172483fbb2154bcd066  summary_a1.ppm
 a6d9797db66f7a8d9d7fc002074744c6  summary_a2.ppm

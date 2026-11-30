@@ -43,9 +43,14 @@ static const struct bound_case bound_cases[] = {
     {"pc_box_count", 0, TOTAL_BOXES_COUNT, false},
     {"pc_box_species", 0, TOTAL_BOXES_COUNT - 1, true},
     {"pc_box_species", 0, TOTAL_BOXES_COUNT, false},
+    /* flags: the save block's, then the unsaved special ones, nothing between or after */
     {"flag", 0, 0, true},
     {"flag", 0, FLAGS_COUNT - 1, true},
     {"flag", 0, FLAGS_COUNT, false},
+    {"flag", 0, SPECIAL_FLAGS_START - 1, false},
+    {"flag", 0, SPECIAL_FLAGS_START, true},
+    {"flag", 0, SPECIAL_FLAGS_END, true},
+    {"flag", 0, SPECIAL_FLAGS_END + 1, false},
     {"flag", 0, 65535, false},
     /* variables: the save block's, then the special ones, nothing between or around */
     {"var", 0, 0, false},
@@ -99,6 +104,7 @@ struct parse_case {
 
 static const struct parse_case parse_cases[] = {
     {"flag", "2144", 0, 2144, 0},    {"flag", "2400", -1, 0, 0},        {"flag", "", -1, 0, 0},
+    {"flag", "16383", -1, 0, 0},     {"flag", "16511", 0, 16511, 0},    {"flag", "16512", -1, 0, 0},
     {"flag", "1:2", -1, 0, 0},       {"flag", "-1", -1, 0, 0},          {"flag", "12a", -1, 0, 0},
     {"var", "16384", 0, 16384, 0},   {"var", "20000", -1, 0, 0},        {"var", "40000", -1, 0, 0},
     {"var", "32768", 0, 32768, 0},   {"var", "99999", -1, 0, 0},        {"var", "100000", -1, 0, 0},

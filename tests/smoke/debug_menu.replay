@@ -1141,3 +1141,550 @@ expect var:16583=1
 expect party_species=387,495,650,722,810,1289
 dump 18_rival_beaten
 screenshot 18_rival_beaten
+
+# ---- The five on/off entries that end Flags & Vars -------------------------------------------
+# Collision OFF, Encounter OFF, Trainer See OFF, Catching OFF and Bag Use. expansion's config
+# leaves their flags and the variable unassigned, and the menu then answers "Feature
+# unavailable!"; the native build assigns them (include/config/overworld.h, wild_encounter.h,
+# battle.h; docs/DECISIONS.md, 2026-11-29). Each entry is switched in the menu and then shown to
+# do what it says, beside the same keys doing the ordinary thing with the entry the other way.
+# All of it on Route 102, around the tall grass between Bug Catcher Rick and Youngster Calvin.
+# Flags: 16508 WE_FLAG_NO_CATCHING, 16509 WE_FLAG_NO_ENCOUNTER, 16510 OW_FLAG_NO_TRAINER_SEE,
+# 16511 OW_FLAG_NO_COLLISION: the last four special flags, which no save holds. 1895 and 1598 are
+# the trainer flags of TRAINER_RICK and TRAINER_CALVIN_1.
+# Vars: 16639 (VAR_UNUSED_0x40FF) is B_VAR_NO_BAG_USE: 0 the Bag is allowed, 1 not against a
+# Trainer, 2 in no battle. Item 1 is the Poke Ball.
+expect flag:16508=0
+expect flag:16509=0
+expect flag:16510=0
+expect flag:16511=0
+expect var:16639=0
+expect flag:1895=0
+expect flag:1598=0
+expect bag_item_count:1=0
+
+# Flags & Vars > Set Var XYZ: the Repel that kept the grass of Route 103 quiet is ended
+# (VAR_REPEL_STEP_COUNT to 0), so that from here on only Encounter OFF does that
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Set Var XYZ
+press A
+wait-until debug_step=0.0 max 60
+press UP times 3
+press RIGHT
+press UP times 3
+expect debug_input=16417
+press A
+wait-until debug_step=1.0 max 60
+expect debug_input=205 # the steps the Repel had left
+press RIGHT times 3
+press DOWN # 205 - 1000: the entry stops at its minimum
+expect debug_input=0
+press A
+wait-until var:16417=0 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
+
+# Encounter OFF, Trainer See OFF and Catching OFF on; Bag Use from Inactive to VS Trainers
+press DOWN times 14 # Encounter OFF
+press A
+wait-until flag:16509=1 max 10
+press DOWN # Trainer See OFF
+press A
+wait-until flag:16510=1 max 10
+press DOWN # Catching OFF
+press A
+wait-until flag:16508=1 max 10
+press DOWN # Bag Use
+press A
+wait-until var:16639=1 max 10
+wait 10  # the list is drawn again
+expect flag:16511=0
+dump 19_toggles
+screenshot 19_toggles
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+
+# Give X > Give item: three Poke Balls (item 1, the entry's first number)
+press DOWN times 3 # Give X
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press A # Give item
+wait-until debug_step=0.0 max 60
+expect debug_input=1
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+expect debug_input=3
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+expect bag_item_count:1=3
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Give X -> the main menu
+
+# Utilities > Warp to map warp: group 0, map 17 (MAP_ROUTE102), warp 0. The route has no warp,
+# so the game puts the player at the middle of the map (SetPlayerCoordsFromWarp), (25,10)
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+expect debug_input=0
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP
+press LEFT
+press UP times 7
+expect debug_input=17
+press A
+wait-until debug_step=2.0 max 60
+expect debug_input=0
+press A
+wait-until map_name=MAP_ROUTE102 max 600
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait-until task_last=Task_RunTimeBasedEvents max 600 # the map's name has left the screen
+wait 20  # settle
+expect debug_menu_open=0
+expect pos=25,10
+dump 20_route102
+screenshot 20_route102
+
+# Trainer See OFF. Rick stands at (25,15) and looks north, two tiles far: (25,14) and (25,13).
+# South through both, to the tile in front of him: he does nothing
+hold DOWN
+wait-until pos=25,14 max 200
+release DOWN
+wait 20  # step finishes
+expect script_running=0
+expect controls_locked=0
+expect in_battle=0
+dump 21_unseen
+screenshot 21_unseen
+
+# Encounter OFF. East into the tall grass and north to its row 13, x 28 to 31, with trees at
+# its east end; then 75 steps to and fro in it (13 times east until the trees stop the player,
+# three steps and a bump in 64 frames; 12 times three steps west, 40 frames, the fourth would
+# start at 48): no wild Pokemon. The same keys meet one further down, with the entry off.
+# (Walking on the spot against the trees would not do: 375 bumps with encounters on started
+# no battle. Only a step rolls for one.)
+hold RIGHT
+wait-until pos=28,14 max 200
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until pos=28,13 max 200
+release UP
+wait 20  # step finishes
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+wait 20  # the last bump finishes
+expect pos=31,13
+expect in_battle=0
+expect script_running=0
+dump 22_no_encounter
+
+# Collision OFF: the player walks into the trees that stopped every pass above, and out again
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=1 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+hold RIGHT
+wait-until pos=32,13 max 200
+release RIGHT
+wait 20  # step finishes
+dump 23_in_the_trees
+screenshot 23_in_the_trees
+hold LEFT
+wait-until pos=31,13 max 200
+release LEFT
+wait 20  # step finishes
+
+# Collision OFF and Encounter OFF off again: the trees stop the player, and the same keys (72
+# steps from here, the row's east end) meet a wild Pokemon, at whichever step the game's random
+# numbers choose. The keys go on to the end of the walk whenever that is: in a battle LEFT and
+# RIGHT only move its menu's cursor, nothing presses A, and the cursor is put back on FIGHT below
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=0 max 10
+press DOWN # Encounter OFF
+press A
+wait-until flag:16509=0 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+hold RIGHT for 40
+wait 20  # the bump finishes
+expect pos=31,13
+expect in_battle=0
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+hold LEFT for 40
+hold RIGHT for 64
+wait-until in_battle=1 max 600
+wait-until callback2=BattleMainCB2 max 1500
+mash A until battle_main=HandleTurnActionSelectionState max 3000 # through the intro text to the player's choice
+wait 30  # the prompt is drawn
+press LEFT
+press UP # the cursor is on FIGHT
+wait 10  # the cursor is drawn
+dump d_battle
+screenshot d_battle
+
+# Catching OFF, and Bag Use at VS Trainers, in a wild battle: the Bag opens (this is no
+# Trainer), and its Poke Ball is refused. USE on a ball is also the path that closed the game
+# at both widths until 2026-11-29 (CannotUseItemsInBattle reads a NULL Pokemon's HP; docs/DECISIONS.md)
+press RIGHT # BAG
+press A
+wait-until callback2=CB2_BagMenuRun max 300
+wait-until fade_active=0 max 120
+wait 20  # the bag is drawn
+press RIGHT
+wait 30  # the pocket switches to the Poke Balls
+press A # the Poke Ball
+wait-until task_first=Task_ItemContext_SingleRow max 60
+press A # USE
+wait 200  # "POKe BALLS cannot be used right now!" prints
+dump d_ball_refused
+screenshot d_ball_refused
+expect bag_item_count:1=3
+expect callback2=CB2_BagMenuRun
+press A # the message closes
+wait-until task_first=Task_BagMenu_HandleInput max 120
+press B # the bag closes
+wait-until callback2=BattleMainCB2 max 600
+wait-until fade_active=0 max 120
+wait 30  # the prompt is drawn again
+expect battle_main=HandleTurnActionSelectionState
+press LEFT # from BAG back to FIGHT
+mash A until in_battle=0 max 12000 # the first move, to the end
+wait-until callback2=CB2_Overworld max 1500
+wait-until controls_locked=0 max 1500
+wait 20  # settle
+expect bag_item_count:1=3
+expect party_species=387,495,650,722,810,1289
+expect pc_box_species:0=3,907
+
+# Trainer See OFF off again, and Encounter OFF on for the grass on the way. West along row 13:
+# at (25,13), where he did nothing before, Rick sees the player, walks up and speaks first (the
+# intro of his script's `trainerbattle` command), and the battle starts
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 14 # Encounter OFF
+press A
+wait-until flag:16509=1 max 10
+press DOWN # Trainer See OFF
+press A
+wait-until flag:16510=0 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+hold LEFT
+wait-until script_running=1 max 300
+release LEFT
+expect pos=25,13
+wait 60  # his exclamation mark is up
+dump 24_seen
+screenshot 24_seen
+mash A until in_battle=1 max 3000
+wait-until callback2=BattleMainCB2 max 1500
+mash A until battle_main=HandleTurnActionSelectionState max 3000 # through the intro text to the player's choice
+wait 30  # the prompt is drawn
+press LEFT
+press UP # the cursor is on FIGHT
+wait 10  # the cursor is drawn
+
+# Bag Use at VS Trainers, against a Trainer: BAG is answered "Items can't be used now." and the
+# bag does not open (callback2 stays the battle's), where it opened in the wild battle above
+press RIGHT # BAG
+press A
+wait 120  # the message prints
+dump e_bag_refused
+screenshot e_bag_refused
+expect callback2=BattleMainCB2
+wait 120  # the message leaves and the prompt is drawn again
+expect callback2=BattleMainCB2
+expect battle_main=HandleTurnActionSelectionState
+press LEFT # from BAG back to FIGHT
+mash A until battle_main=RunTurnActionsFunctions max 600 # FIGHT, the first move
+mash A until battle_main=RunBattleScriptCommands_PopCallbacksStack max 3000 # his first Wurmple faints
+mash B until battle_main=HandleTurnActionSelectionState max 3000 # B: No to "Will you switch your Pokemon?"; his second
+wait 30  # the prompt is drawn
+mash A until in_battle=0 max 12000
+wait-until callback2=CB2_Overworld max 1500
+wait-until controls_locked=0 max 1500
+wait 20  # settle
+expect script_running=0
+expect flag:1895=1
+
+# Catching OFF off; Bag Use on to Active (the Bag in no battle) and round to Inactive
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 16 # Catching OFF
+press A
+wait-until flag:16508=0 max 10
+press DOWN # Bag Use
+press A
+wait-until var:16639=2 max 10
+press A
+wait-until var:16639=0 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+
+# East along row 13 and south through the grass (Encounter OFF is still on) to (31,15), then
+# east: at (33,15), in front of Calvin, who stands at (33,14) and looks south, he sees the player
+hold RIGHT
+wait-until pos=31,13 max 300
+release RIGHT
+wait 20  # step finishes
+hold DOWN
+wait-until pos=31,15 max 200
+release DOWN
+wait 20  # step finishes
+expect in_battle=0
+expect script_running=0
+hold RIGHT
+wait-until script_running=1 max 200
+release RIGHT
+expect pos=33,15
+mash A until in_battle=1 max 3000
+wait-until callback2=BattleMainCB2 max 1500
+mash A until battle_main=HandleTurnActionSelectionState max 3000 # through the intro text to the player's choice
+wait 30  # the prompt is drawn
+press LEFT
+press UP # the cursor is on FIGHT
+wait 10  # the cursor is drawn
+
+# Bag Use at Inactive and Catching OFF off, against a Trainer: the Bag opens, at the Poke
+# Balls where it was left, and USE throws the ball. The Trainer blocks it, and the ball is not
+# used up (B_TRY_CATCH_TRAINER_BALL is GEN_LATEST). A thrown ball takes the same path through
+# CannotUseItemsInBattle as the refused one
+press RIGHT # BAG
+press A
+wait-until callback2=CB2_BagMenuRun max 300
+wait-until fade_active=0 max 120
+wait 20  # the bag is drawn
+press A # the Poke Ball
+wait-until task_first=Task_ItemContext_SingleRow max 60
+press A # USE
+wait-until callback2=BattleMainCB2 max 600
+wait-until battle_main=RunTurnActionsFunctions max 600
+wait 350  # "You used Poke Ball!", then "The Trainer blocked your Poke Ball!" prints
+dump f_ball_blocked
+screenshot f_ball_blocked
+mash A until battle_main=HandleTurnActionSelectionState max 3000 # "Don't be a thief!", his Poochyena's move, the next turn
+wait 30  # the prompt is drawn
+expect bag_item_count:1=3
+press LEFT # from BAG back to FIGHT
+mash A until in_battle=0 max 12000
+wait-until callback2=CB2_Overworld max 1500
+wait-until controls_locked=0 max 1500
+wait 20  # settle
+expect script_running=0
+expect flag:1598=1
+
+# ---- How long the five last: a save and a cold start, then a soft reset ----------------------
+# All four flags on (Encounter OFF is on already) and Bag Use at Active; then Save, `restart`,
+# Continue. The flags are off: they are not in the save, and a start clears them. Bag Use is as
+# it was saved: its variable is the save's
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=1 max 10
+expect flag:16509=1
+press DOWN times 2 # Trainer See OFF
+press A
+wait-until flag:16510=1 max 10
+press DOWN # Catching OFF
+press A
+wait-until flag:16508=1 max 10
+press DOWN # Bag Use
+press A
+wait-until var:16639=1 max 10
+press A
+wait-until var:16639=2 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+press START
+wait-until task_last=Task_ShowStartMenu max 60
+wait 10  # settle
+press DOWN times 3 # SAVE
+press A
+mash A until controls_locked=0 max 3000 # Yes to saving, Yes to overwriting the save
+wait 20  # settle
+expect save_counter=2
+expect flag:16508=1
+expect flag:16509=1
+expect flag:16510=1
+expect flag:16511=1
+expect var:16639=2
+dump 25_saved_again
+screenshot 25_saved_again
+restart
+
+wait-until callback2=MainCB2_Intro max 1000
+wait 30  # the intro has begun
+press A # to the title screen
+wait-until task_first=Task_TitleScreenPhase3 max 600
+press START
+wait-until task_first=Task_HandleMainMenuInput max 600
+press A # CONTINUE
+wait-until callback2=CB2_Overworld max 1200
+wait 10  # settle
+wait-until controls_locked=0 max 600
+expect save_counter=2
+expect flag:16508=0
+expect flag:16509=0
+expect flag:16510=0
+expect flag:16511=0
+expect var:16639=2
+expect flag:1895=1
+expect flag:1598=1
+expect bag_item_count:1=3
+dump 26_continued_again
+screenshot 26_continued_again
+
+# The soft reset, A+B+START+SELECT, which froze the game until 2026-11-29 (platform/bios.h,
+# bios_soft_reset; docs/DECISIONS.md). Collision OFF on and Bag Use round to Inactive, neither
+# saved; the reset; A leaves the intro for the title screen; Continue. The flag is off, since a
+# soft reset clears the game's memory as a start does, and Bag Use is back at the saved Active
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=1 max 10
+press DOWN times 4 # Bag Use
+press A
+wait-until var:16639=0 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+expect save_counter=2
+press A,B,START,SELECT
+wait-until callback2=CB2_InitCopyrightScreenAfterBootup max 60 # the game starts again
+wait-until callback2=MainCB2_Intro max 1000
+wait 30  # the intro has begun
+press A # to the title screen
+wait-until task_first=Task_TitleScreenPhase3 max 600
+press START
+wait-until task_first=Task_HandleMainMenuInput max 600
+press A # CONTINUE
+wait-until callback2=CB2_Overworld max 1200
+wait 10  # settle
+wait-until controls_locked=0 max 600
+expect save_counter=2
+expect flag:16508=0
+expect flag:16509=0
+expect flag:16510=0
+expect flag:16511=0
+expect var:16639=2
+expect pos=33,15
+dump 27_after_soft_reset
+screenshot 27_after_soft_reset

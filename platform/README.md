@@ -420,6 +420,9 @@ check `INTR_CHECK` at 3007FF8h as the BIOS does; with `NULL` they return at
 once), and `bios_set_reset_target(&jmp_buf)` registers where `SoftReset`
 longjmps after clearing what the BIOS clears. Without a target `SoftReset`
 prints and returns; `bios_soft_reset()` returns `BIOS_ERR_NO_RESET_TARGET`.
+`SoftReset` lets one frame pass before it clears anything: the keys are read
+once a frame, and without a frame the game that A+B+Start+Select restarted
+would read them still held and reset again, for ever (`bios.h`).
 
 Every range a call touches whose length comes from the game is checked with
 `transfer_bounds_ok()` first (so `transfer_bounds_init()` must have run); a

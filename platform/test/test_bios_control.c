@@ -272,6 +272,54 @@ PTEST(soft_reset_clears_and_longjmps)
     teardown();
 }
 
+/* A soft reset lets one frame pass before it clears anything. The keys are read at a frame
+ * (frame.h, step 6): with none between the reset and the game's first ReadKeys, A+B+Start+Select
+ * would still read as held, and AgbMainLoop would reset again, for ever. IME is already off in
+ * that frame, so no handler of the game runs in it. */
+static int ewram_as_the_frame_saw_it;
+static u16 ime_as_the_frame_saw_it;
+
+static void frame_that_looks_at_ewram(void)
+{
+    frames++;
+    ewram_as_the_frame_saw_it = all_bytes(GBA_EWRAM_BASE, GBA_EWRAM_SIZE, PATTERN);
+    ime_as_the_frame_saw_it = REG_IME;
+}
+
+PTEST(soft_reset_lets_one_frame_pass_before_it_clears)
+{
+    setup_with_hook(1, 0);
+    PT_ASSERT_EQ_INT(bios_init(frame_that_looks_at_ewram), BIOS_OK);
+    ewram_as_the_frame_saw_it = 0;
+    ime_as_the_frame_saw_it = 1;
+    fill_all_regions();
+    REG_IME = 1;
+    bios_set_reset_target(&reset_target);
+    volatile int jumped = 0;
+    if (setjmp(reset_target) == 0) {
+        SoftReset(BIOS_RESET_EWRAM);
+    } else {
+        jumped = 1;
+    }
+    int ewram_cleared = all_bytes(GBA_EWRAM_BASE, GBA_EWRAM_SIZE, 0);
+    clear_all_regions();
+    PT_ASSERT(jumped);
+    PT_ASSERT_EQ_U32(frames, 1);
+    PT_ASSERT(ewram_as_the_frame_saw_it);
+    PT_ASSERT_EQ_U32(ime_as_the_frame_saw_it, 0);
+    PT_ASSERT(ewram_cleared);
+    teardown();
+}
+
+/* Without a reset target nothing is reset, and no frame passes either. */
+PTEST(soft_reset_without_target_lets_no_frame_pass)
+{
+    setup_with_hook(1, 0);
+    PT_ASSERT_EQ_INT(bios_soft_reset(BIOS_RESET_EWRAM), BIOS_ERR_NO_RESET_TARGET);
+    PT_ASSERT_EQ_U32(frames, 0);
+    teardown();
+}
+
 /* SoftResetExram keeps EWRAM whatever the flags say; SoftResetRom does not. */
 PTEST(soft_reset_rom_and_exram)
 {

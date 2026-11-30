@@ -305,7 +305,13 @@
 #define NO_BAG_IN_BATTLE         2
 #define NO_BAG_INVALID_VALUE     3
 
+#if PLATFORM_NATIVE
+// Native build: assigned, so that the debug menu's Bag Use entry works (docs/UPSTREAM_MODIFICATIONS.md). A save variable,
+// since the menu takes no other kind (src/debug.c), so unlike the menu's four flags its value is stored in the save file.
+#define B_VAR_NO_BAG_USE         VAR_UNUSED_0x40FF
+#else
 #define B_VAR_NO_BAG_USE         0     // If set to 1, the ability to use the Bag is disabled in Trainer battles. If set to 2, it is also disabled in wild battles.
+#endif
 
 // Sky Battles
 #define B_FLAG_SKY_BATTLE                 0     // If this flag has a value, the player will be able to engage in scripted Sky Battles.

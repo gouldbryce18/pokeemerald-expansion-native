@@ -131,7 +131,8 @@ ASAN_OPTIONS=halt_on_error=0 tests/smoke/run.sh build/native32-san/pokeemerald-n
 
 Gate (e), expansion's own debug menu driven natively (gives of every generation and
 of expansion-only forms and items, the party menu, summary screens, the bag, trainer
-battles, flags and vars, a save and a restart):
+battles, flags and vars, a save and a restart, the rival's battle on Route 103, the
+menu's five on/off entries on Route 102, a second save and restart and a soft reset):
 
 ```
 tests/smoke/run_debug_menu.sh build/native32/pokeemerald-native out/
