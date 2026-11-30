@@ -3140,3 +3140,58 @@ On Windows the replays run in the job's default shell, Git's bash
 every run of that job: confirmed from the workflow, not assumed. The runs
 by frame count (`--frames N` in `run_cross_width.sh` and `save_steps.sh`)
 have no limit: they are not replays, and they end by the count.
+
+## 2026-11-29: Expansion's assertion screen gets its frames: its wait for V-blank is the BIOS's Halt natively
+
+`assertf` in a build that is neither `RELEASE` nor `TESTING` puts up
+expansion's assertion screen (`src/assertf.c`, `CrashScreen`) and waits for
+Start. The game is such a build, and the screen stopped it: the wait polls
+`KEYINPUT` between calls of `BusyWaitForVBlank`, which spins on `VCOUNT`
+with interrupts off. Natively the LCD stands still while the game's code
+runs. `VCOUNT` rests at 161, so the function returned at once, no frame
+passed, the screen was never shown and the key never seen. Found by the
+review of the on/off entries: Collision OFF lets the player walk to where
+`CameraMove`'s `assertf(connection)` fails.
+
+Chosen: under `#if PLATFORM_NATIVE`, `BusyWaitForVBlank` calls the BIOS's
+`Halt` (`#line 314`, `#line 318`). On the GBA `Halt` sleeps until an
+interrupt is requested, whatever IME says, which with the V-blank request
+enabled is the wait this function is; natively it lets one frame pass
+(`platform/bios.h`). With IME off, as the screen leaves it, no handler of
+the game runs in that frame: the random numbers, the sound and the game's
+V-blank callback stand still as they do on the GBA.
+
+The fatal screen (`fatal_assertf`, `MODE_FATALF`) was thought to share the
+fault, since `CrashScreen` calls `BusyWaitForVBlank` before it looks at
+the mode. It did not: that first call returned at once, and the fatal
+screen's own loop is `VBlankIntrWait`, which passes frames. Measured before
+the fix, in a build of the tree with `assertf(connection)` made a
+`fatal_assertf` for the run: the fatal screen is shown and 120 frames
+later still is. After the fix, by the same run: the same screen, and START
+changes nothing on it, as a fatal screen should. No gate plays it: nothing
+a replay can do raises a `fatal_assertf`.
+
+The proof, in `tests/smoke/debug_menu.replay`: Collision OFF on, east over
+the water of Route 103 to column 26 and south; at the step onto y=29 the
+screen is up. A new fact reads it, `io:N`, the I/O register number N as
+the game last wrote it: `io:0`, DISPCNT, is 0x0100 while the screen shows
+(mode 0, BG0 alone) and the overworld's 0x7F60 before and after. The
+screen is not compared as a picture: it prints two return addresses, which
+differ from build to build. START goes back to the game, and the sanitized
+builds report nothing on the way. With `BusyWaitForVBlank` as upstream has
+it the replay never gets past the step, which the gate reports as a run
+that did not end (the section before this one).
+
+After Start the game is not quite as it was, and that is left as
+expansion has it. `assertf(connection)` has a recovery, `return
+gCamera.active;`, which leaves `CameraMove` before the position is moved
+on. The player has taken the step, `gSaveBlock1Ptr->pos` has not: the
+record is one tile behind the player. Measured: the game plays on, a step
+back north and one south again raise nothing; the next time the map is
+drawn from the record (the party screen and back) the player stands on the
+recorded tile, one behind. The next map load ends it. On the GBA the same
+code does the same.
+
+Not handled: an assertion inside an interrupt handler would call `Halt`
+from within a frame. None of expansion's handlers asserts, and upstream's
+loop would not end there either.

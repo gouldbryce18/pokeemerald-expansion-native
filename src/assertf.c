@@ -311,10 +311,21 @@ static void Vprintf(enum Mode mode, const void *return1, const void *return0, co
 
 static void BusyWaitForVBlank(void)
 {
+#if PLATFORM_NATIVE
+    // The LCD stands still while the game's code runs: VCOUNT rests at 161, so the loop below
+    // never waits, and KEYINPUT is written once a frame, so the wait for Start never saw the key.
+    // The BIOS's Halt lets one frame pass (platform/bios.h): the screen is shown and the keys
+    // are read. With IME off, as it is here, no handler of the game runs in that frame.
+    extern void Halt(void);
+    Halt();
+#else
+#line 314
     // Interrupts are disabled so we have to busy loop to wait for
     // v-blanks.
     while (REG_VCOUNT < 160)
         ;
+#endif
+#line 318
 }
 
 struct Backup

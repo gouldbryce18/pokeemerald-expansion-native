@@ -192,7 +192,8 @@ What it does, in order:
 | Phase B | Party > Clear Party, then Turtwig 387 (complex give: shiny, move 1 Tackle, Dynamax 10, Gmax factor, Tera Grass; `party_extras:0`, `party_move:0:M`), Snivy 495 (5), Chespin 650 (6), Rowlet 722 (7), Grookey 810 (8), Sprigatito 1289 (9); display and battle again | as above |
 | Save | Save, `restart`, Continue | the same party, PC box, bag, flag and var |
 | The rival | Flags & Vars > Set Var XYZ: var 16417 (`VAR_REPEL_STEP_COUNT`) to 250; Utilities > Warp to map warp: group 0, map 10, warp 3, the door of Oldale Town's Mart; then on foot, north onto Route 103 and through its tall grass to the rival, A; the battle her script starts (the lead's Tackle against her Torchic, `c_battle`), and the rest of her script after it | `map_name`, `pos`, `in_battle`, `battle_main`; afterwards the trainer's flag (`flag:1812`), `flag:130`, `flag:723`, `flag:979`, `var:16516`, `var:16583` |
-| The five on/off entries | Flags & Vars: the Repel ended (var 16417 to 0), Encounter OFF, Trainer See OFF, Catching OFF on, Bag Use to VS Trainers; three Poke Balls; Warp to map warp onto Route 102; then on foot past Rick unseen, 75 steps in tall grass without a wild Pokemon, into the trees with Collision OFF, the same keys to a wild Pokemon and a refused ball, Rick's battle with the bag refused, Calvin's with a ball thrown | `flag:16508` to `flag:16511`, `var:16639`, `pos`, `in_battle`, `script_running`, `callback2`, `bag_item_count:1`, the trainers' flags (`flag:1895`, `flag:1598`) |
+| The assertion screen | Collision OFF on, east over Route 103's water to column 26 and south off the map: eight tiles past the edge expansion's `assertf(connection)` fails and its screen comes up; START goes on | `io:0` (DISPCNT: 0x0100 while the screen shows, 0x7F60 before and after), `pos` (26,28: the failed step is not recorded) |
+| The five on/off entries | Flags & Vars: Collision OFF off again, the Repel ended (var 16417 to 0), Encounter OFF, Trainer See OFF, Catching OFF on, Bag Use to VS Trainers; three Poke Balls; Warp to map warp onto Route 102; then on foot past Rick unseen, 75 steps in tall grass without a wild Pokemon, into the trees with Collision OFF, the same keys to a wild Pokemon and a refused ball, Rick's battle with the bag refused, Calvin's with a ball thrown | `flag:16508` to `flag:16511`, `var:16639`, `pos`, `in_battle`, `script_running`, `callback2`, `bag_item_count:1`, the trainers' flags (`flag:1895`, `flag:1598`) |
 | How long they last | all four flags on and Bag Use at Active, Save, `restart`, Continue; then Collision OFF on and Bag Use to Inactive, A+B+START+SELECT, Continue | after each Continue the four flags 0 and `var:16639` the saved 2; `save_counter=2` |
 
 The numeric entries are checked as they are made: `debug_input` is the number on
@@ -208,6 +209,10 @@ those of the expansion, which is written to `OUTDIR/work/expanded.replay`) and
 
 Limitation: a fact that does not exist (or an argument out of range) is found when the
 command runs, not when the script is parsed.
+
+One fact reads the hardware's side and not the game's variables: `io:N`, the
+I/O register number N (the halfword at 04000000h + 2N) as the game last
+wrote it. The assertion screen is seen through it.
 
 The summary screen's own state is static in expansion's code, so
 `summary_species` is the party menu's slot at the time the summary was opened
@@ -257,7 +262,18 @@ no save holds, and the save variable 16639), and the replay shows each doing
 what it says, beside the same keys doing the ordinary thing with the entry
 the other way:
 
-- The debug menu ends the Repel of the rival's walk (so that nothing but
+- First expansion's assertion screen, on Route 103 where the rival stood:
+  Collision OFF on, east over the water to column 26, south off the map. At
+  the step onto y=29 `CameraMove`'s `assertf(connection)` fails and the
+  screen is up: `io:0`, DISPCNT, reads 0x0100 (mode 0, BG0 alone) where the
+  overworld has 0x7F60. START goes back to the game. There is no screenshot
+  of the screen, which prints two return addresses that differ from build
+  to build; `18b_assertion_screen` is its dump. Until 2026-11-29 the game
+  stopped here. Afterwards `pos` is 26,28: the step that failed is not
+  recorded, and the record stays one tile behind the player until the warp
+  below.
+- The debug menu switches Collision OFF off again, ends the Repel of the
+  rival's walk (so that nothing but
   Encounter OFF keeps the grass quiet), switches Encounter OFF, Trainer See
   OFF and Catching OFF on and Bag Use to VS Trainers, gives three Poke
   Balls, and warps to Route 102: map 17 has no warp, and the game then puts
@@ -297,9 +313,8 @@ the other way:
 
 Not covered: Bag Use at Active in a battle, Trainer See OFF with a trainer
 who walks or turns, and what a whiteout resets (`test/debug_toggles.c`
-calls the function a whiteout calls). Not played on purpose: Collision OFF
-past a map's edge, where the game stops, and a save made outside the map
-(`docs/DECISIONS.md`, 2026-11-29, has both).
+calls the function a whiteout calls). Not played on purpose: a save made
+outside the map (`docs/DECISIONS.md`, 2026-11-29).
 
 # Gate (h): a save carried between the 32-bit and the 64-bit build
 

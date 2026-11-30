@@ -1163,6 +1163,55 @@ expect flag:1895=0
 expect flag:1598=0
 expect bag_item_count:1=0
 
+# expansion's assertion screen. Collision OFF on, east over the water to column 26 and south off
+# the map: at the step onto y=29, eight tiles past the edge on the side where Oldale Town joins,
+# CameraMove's assertf(connection) fails (src/fieldmap.c) and the screen comes up, "PRESS START
+# TO CONTINUE."; it takes DISPCNT over (io:0: mode 0 and BG0 only, 0x0100; the overworld's is
+# 0x7F60). Until 2026-11-29 the screen's wait for START never got a frame in this build and the
+# game stopped there (docs/DECISIONS.md). No screenshot of the screen: it prints two return
+# addresses, which differ from build to build
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=1 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
+wait 10  # settle
+hold RIGHT
+wait-until pos=26,4 max 600
+release RIGHT
+wait 20  # step finishes
+expect io:0=0x7F60
+hold DOWN
+wait-until pos=26,28 max 900
+wait-until io:0=0x0100 max 200 # the screen is up
+release DOWN
+wait 30  # a few frames of the screen
+expect io:0=0x0100
+dump 18b_assertion_screen
+# START goes back to the game. The step that failed is not recorded: the assert's own recovery
+# leaves CameraMove before the position is moved on, so pos stays one tile behind the player
+# until the next map is loaded, here the warp below
+press START
+wait-until io:0=0x7F60 max 60
+wait 30  # settle
+expect pos=26,28
+expect callback2=CB2_Overworld
+expect controls_locked=0
+expect script_running=0
+expect in_battle=0
+dump 18c_after_assertion
+screenshot 18c_after_assertion
+
 # Flags & Vars > Set Var XYZ: the Repel that kept the grass of Route 103 quiet is ended
 # (VAR_REPEL_STEP_COUNT to 0), so that from here on only Encounter OFF does that
 hold R
@@ -1181,17 +1230,21 @@ press UP times 3
 expect debug_input=16417
 press A
 wait-until debug_step=1.0 max 60
-expect debug_input=205 # the steps the Repel had left
+expect debug_input=164 # the steps the Repel had left
 press RIGHT times 3
-press DOWN # 205 - 1000: the entry stops at its minimum
+press DOWN # 164 - 1000: the entry stops at its minimum
 expect debug_input=0
 press A
 wait-until var:16417=0 max 10
 press B
 wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
 
-# Encounter OFF, Trainer See OFF and Catching OFF on; Bag Use from Inactive to VS Trainers
-press DOWN times 14 # Encounter OFF
+# Collision OFF off again; Encounter OFF, Trainer See OFF and Catching OFF on; Bag Use from
+# Inactive to VS Trainers
+press DOWN times 13 # Collision OFF
+press A
+wait-until flag:16511=0 max 10
+press DOWN # Encounter OFF
 press A
 wait-until flag:16509=1 max 10
 press DOWN # Trainer See OFF

@@ -6,6 +6,7 @@
 
 #include <string.h>
 
+#include "gba_memmap.h"
 #include "inspect_decode.h"
 
 #include "global.h"
@@ -40,6 +41,8 @@ static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
     /* VarGet: ids below VARS_START return the id, so they are not variables; between
      * VARS_END and SPECIAL_VARS_START and above SPECIAL_VARS_END there is no storage. */
     [INSPECT_ARG_VAR] = {"var", 1, {{VARS_START, VARS_END, true, SPECIAL_VARS_START, SPECIAL_VARS_END}, NO_LIMITS}},
+    /* An I/O register by its number: the halfword at GBA_IO_BASE + 2 * N, so none is misaligned. */
+    [INSPECT_ARG_IO] = {"io", 1, {LIMITS(0, GBA_IO_SIZE / 2 - 1), NO_LIMITS}},
 };
 
 const struct inspect_arg_spec *inspect_arg_find(const char *name, size_t name_length)

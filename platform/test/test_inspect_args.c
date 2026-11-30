@@ -10,6 +10,8 @@
 
 #include <string.h>
 
+#include "gba_memmap.h"
+
 #include "global.h"
 #include "constants/flags.h"
 #include "constants/global.h"
@@ -65,6 +67,10 @@ static const struct bound_case bound_cases[] = {
     {"var", 0, SPECIAL_VARS_END + 1, false},
     {"var", 0, 40000, false},
     {"var", 0, 65535, false},
+    /* I/O registers by number: the page's 512 halfwords and no more */
+    {"io", 0, 0, true},
+    {"io", 0, GBA_IO_SIZE / 2 - 1, true},
+    {"io", 0, GBA_IO_SIZE / 2, false},
     /* an argument the fact does not have */
     {"var", 1, VARS_START, false},
     {"party_species", 1, 0, false},
@@ -103,14 +109,33 @@ struct parse_case {
 };
 
 static const struct parse_case parse_cases[] = {
-    {"flag", "2144", 0, 2144, 0},    {"flag", "2400", -1, 0, 0},        {"flag", "", -1, 0, 0},
-    {"flag", "16383", -1, 0, 0},     {"flag", "16511", 0, 16511, 0},    {"flag", "16512", -1, 0, 0},
-    {"flag", "1:2", -1, 0, 0},       {"flag", "-1", -1, 0, 0},          {"flag", "12a", -1, 0, 0},
-    {"var", "16384", 0, 16384, 0},   {"var", "20000", -1, 0, 0},        {"var", "40000", -1, 0, 0},
-    {"var", "32768", 0, 32768, 0},   {"var", "99999", -1, 0, 0},        {"var", "100000", -1, 0, 0},
-    {"party_move", "0:3", 0, 0, 3},  {"party_move", "5:0", 0, 5, 0},    {"party_move", "5", -1, 0, 0},
-    {"party_move", "5:", -1, 0, 0},  {"party_move", ":1", -1, 0, 0},    {"party_move", "0:4", -1, 0, 0},
-    {"party_move", "6:0", -1, 0, 0}, {"party_move", "0:1:2", -1, 0, 0}, {"party_level", "2:1", -1, 0, 0},
+    {"flag", "2144", 0, 2144, 0},
+    {"flag", "2400", -1, 0, 0},
+    {"flag", "", -1, 0, 0},
+    {"flag", "16383", -1, 0, 0},
+    {"flag", "16511", 0, 16511, 0},
+    {"flag", "16512", -1, 0, 0},
+    {"io", "0", 0, 0, 0},
+    {"io", "511", 0, 511, 0},
+    {"io", "512", -1, 0, 0},
+    {"flag", "1:2", -1, 0, 0},
+    {"flag", "-1", -1, 0, 0},
+    {"flag", "12a", -1, 0, 0},
+    {"var", "16384", 0, 16384, 0},
+    {"var", "20000", -1, 0, 0},
+    {"var", "40000", -1, 0, 0},
+    {"var", "32768", 0, 32768, 0},
+    {"var", "99999", -1, 0, 0},
+    {"var", "100000", -1, 0, 0},
+    {"party_move", "0:3", 0, 0, 3},
+    {"party_move", "5:0", 0, 5, 0},
+    {"party_move", "5", -1, 0, 0},
+    {"party_move", "5:", -1, 0, 0},
+    {"party_move", ":1", -1, 0, 0},
+    {"party_move", "0:4", -1, 0, 0},
+    {"party_move", "6:0", -1, 0, 0},
+    {"party_move", "0:1:2", -1, 0, 0},
+    {"party_level", "2:1", -1, 0, 0},
 };
 
 PTEST(parses_one_or_two_arguments_and_checks_each_range)
