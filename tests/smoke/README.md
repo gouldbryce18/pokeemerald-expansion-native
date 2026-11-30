@@ -40,6 +40,11 @@ looks for no data directory and reads no settings file, so a replay never
 touches the player's per-user directory, `platform/data_dir.h`), then
 compares:
 
+- that the run ended at all: after 900 seconds (`SMOKE_TIME_LIMIT` sets
+  another number) the game is stopped and the run fails with "the replay did
+  not end within ... seconds", since a game that no longer runs frames never
+  reaches its script's next step and would hang the gate (`lib.sh`;
+  `docs/DECISIONS.md`, 2026-11-29);
 - every dump with `expected/<name>.txt`, fact by fact; the `frame` fact is
   left out (it counts this build's timing, which any change to the engine
   shifts, and nothing depends on it);

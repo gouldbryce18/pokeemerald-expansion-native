@@ -3112,3 +3112,31 @@ is over, and LEFT and UP put the cursor on FIGHT before the script goes on).
 that never roll) pass without a wild Pokémon about once in 3000 tries, so a
 change that shifts the random numbers will almost certainly move the step,
 not remove the battle.
+
+## 2026-11-29: Every replay run has a time limit
+
+A replay fails a `wait-until` or a `mash` after its `max N` frames. A game
+that stops running frames never reaches the count: the script's next step
+never comes, and the gate hung with the game, twice on 2026-11-29 (the soft
+reset's four keys, and expansion's assertion screen, the next section),
+with nothing to say which step.
+
+Chosen: `tests/smoke/lib.sh` starts every replay under `timeout`, 900
+seconds, and a run it had to end is a failure of its own kind: "the replay
+did not end within 900 seconds and was stopped: the game no longer runs
+frames (its last dumps and screenshots are in ...), or this machine needs
+a longer SMOKE_TIME_LIMIT". The last dump written names the step. The
+slowest run known takes 140 seconds, the debug menu on the sanitized
+32-bit build, here and on GitHub's runners alike (165 seconds for both
+replays there before this day's steps); the limit is six times that.
+`SMOKE_TIME_LIMIT` sets another, which the limit's test needs
+(`platform/test_runner/test_smoke_time_limit.sh`, in `make -C platform
+tools-test`: a game that only sleeps, a limit of 2 seconds, the gate fails
+in 4 with the message; without the limit the test fails after 80).
+
+On Windows the replays run in the job's default shell, Git's bash
+(`.github/workflows/windows.yml`), the shell in which
+`platform/test_runner/run_windows_smoke.sh` already calls `timeout` in
+every run of that job: confirmed from the workflow, not assumed. The runs
+by frame count (`--frames N` in `run_cross_width.sh` and `save_steps.sh`)
+have no limit: they are not replays, and they end by the count.
