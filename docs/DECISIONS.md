@@ -2886,3 +2886,36 @@ the item.
 Still not played by any replay: a trainer who sees the player and speaks
 first (the intro speech, `src/trainer_see.c`), a double battle and a
 rematch.
+
+## 2026-11-29: An item used from the bag menu in battle: the NULL Pokémon's HP is taken as not 0
+
+Found while the replay for the debug menu's on/off entries was being
+written (the section after next): USE on a Poké Ball in a battle ended the
+game with a segmentation fault, in the tree before these changes
+(d4761a81db) at both widths, with no cheat involved. Every ball thrown from
+the bag did. `ItemUseInBattle_BagMenu` checks the item with
+`CannotUseItemsInBattle(gSpecialVar_ItemId, NULL)`, and the first thing
+that function does is read the Pokémon's HP. No replay had thrown a ball,
+and the suite's battles throw them without the bag's screen.
+
+On the GBA the read is of address 0x56, inside the BIOS, which a program
+cannot read: it gets the opcode the BIOS fetched last (GBATEK, "BIOS
+Protection"), one of four words, none with a zero half. So `hp` is never 0
+there, and the checks that use it for a bag-menu item (`hp == 0` refuses an
+X item or a Dire Hit in a single battle) never refuse on its account. The
+ball's own check does not use it.
+
+Chosen: under `#if PLATFORM_NATIVE`, `hp` is the Pokémon's HP, or 1 for a
+NULL Pokémon (`src/item_use.c`, `#line 1201` and `#line 1202`). Not 0 is
+what the GBA has, and what is true: the item is for the battler that is
+choosing its action, which has not fainted. `test/item_use_bag_menu.c`
+checks that a Dire Hit is allowed with a NULL Pokémon, which 0 would
+refuse; the replay of the on/off entries has a ball refused (Catching OFF)
+and a ball thrown (at a Trainer's Pokémon, where the Trainer blocks it, so
+the result does not depend on a catch).
+
+Rejected: passing the battler's party Pokémon instead of NULL in
+`ItemUseInBattle_BagMenu`, what a corrected upstream would probably do: it
+changes which Pokémon the other cases of the function see, where the one
+line changes one value, to what the GBA has. This is an upstream bug that
+the GBA hides; not reported upstream (the standing rule on reports).

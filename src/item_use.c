@@ -1198,7 +1198,15 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
     bool8 cannotUse = FALSE;
     const u8* failStr = NULL;
     u32 i, battlerTarget;
+#if PLATFORM_NATIVE
+    // The bag menu passes NULL (ItemUseInBattle_BagMenu: a Poke Ball, an X item in a single battle). The GBA read
+    // hp out of its BIOS, which reads as the last opcode the BIOS fetched, never 0; the battler choosing has not fainted.
+    u16 hp = (mon != NULL) ? GetMonData(mon, MON_DATA_HP) : 1;
+#else
+#line 1201
     u16 hp = GetMonData(mon, MON_DATA_HP);
+#endif
+#line 1202
 
     if (gPartyMenu.slotId == 0)
         battlerTarget = B_POSITION_PLAYER_LEFT;
