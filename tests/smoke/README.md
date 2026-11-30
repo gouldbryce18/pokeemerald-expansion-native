@@ -175,8 +175,8 @@ It shares `lib.sh` with `run.sh`: the expectations are in
 `expected_debug_menu/` (dumps compared minus `frame`, screenshot md5s), sanitizer
 reports in stderr fail it, and what was saved (`14_saved`) must be what Continue
 loads after the restart (`15_continued`: name, map, party, PC box; the replay also
-expects the lead's extras and moves before the save and after Continue). 52
-seconds plain on the 32-bit build and 42 on the 64-bit (measured on 32 cores,
+expects the lead's extras and moves before the save and after Continue). 53
+seconds plain on the 32-bit build and 43 on the 64-bit (measured on 32 cores,
 2026-11-29; 34 before the five entries' steps, 29 before the rival's). Both builds must produce the same dumps and screenshots.
 
 What it does, in order:
@@ -194,7 +194,7 @@ What it does, in order:
 | The rival | Flags & Vars > Set Var XYZ: var 16417 (`VAR_REPEL_STEP_COUNT`) to 250; Utilities > Warp to map warp: group 0, map 10, warp 3, the door of Oldale Town's Mart; then on foot, north onto Route 103 and through its tall grass to the rival, A; the battle her script starts (the lead's Tackle against her Torchic, `c_battle`), and the rest of her script after it | `map_name`, `pos`, `in_battle`, `battle_main`; afterwards the trainer's flag (`flag:1812`), `flag:130`, `flag:723`, `flag:979`, `var:16516`, `var:16583` |
 | The assertion screen | Collision OFF on, east over Route 103's water to column 26 and south off the map: eight tiles past the edge expansion's `assertf(connection)` fails and its screen comes up; START goes on | `io:0` (DISPCNT: 0x0100 while the screen shows, 0x7F60 before and after), `pos` (26,28: the failed step is not recorded) |
 | The five on/off entries | Flags & Vars: Collision OFF off again, the Repel ended (var 16417 to 0), Encounter OFF, Trainer See OFF, Catching OFF on, Bag Use to VS Trainers; three Poke Balls; Warp to map warp onto Route 102; then on foot past Rick unseen, 75 steps in tall grass without a wild Pokemon, into the trees with Collision OFF, the same keys to a wild Pokemon and a refused ball, Rick's battle with the bag refused, Calvin's with a ball thrown | `flag:16508` to `flag:16511`, `var:16639`, `pos`, `in_battle`, `script_running`, `callback2`, `bag_item_count:1`, the trainers' flags (`flag:1895`, `flag:1598`) |
-| How long they last | all four flags on and Bag Use at Active, Save, `restart`, Continue; then Collision OFF on and Bag Use to Inactive, A+B+START+SELECT, Continue | after each Continue the four flags 0 and `var:16639` the saved 2; `save_counter=2` |
+| How long they last | all four flags on and Bag Use at Active, north to one tile past the map's top edge, Save, `restart`, Continue; then Collision OFF on and Bag Use to Inactive, A+B+START+SELECT, Continue | after each Continue the four flags 0 and `var:16639` the saved 2; `save_counter=2`; `pos` 33,-1; on the sanitized builds, no report from the map view saved and loaded out there |
 
 The numeric entries are checked as they are made: `debug_input` is the number on
 the entry's screen, `debug_step` its step, so `expect debug_input=1289` proves
@@ -305,16 +305,18 @@ the other way:
   (`f_ball_blocked`), so that the result does not depend on a catch. USE on a
   ball, refused or thrown, is the path that ended the game with a
   segmentation fault until 2026-11-29 (`docs/DECISIONS.md`).
-- How long they last: all four flags on and Bag Use at Active, Save,
+- How long they last: all four flags on and Bag Use at Active, north
+  through Calvin and the trees to one tile past the map's top edge, Save,
   `restart`, Continue (the intro left with A): the flags are off and Bag Use
-  as saved. Then Collision OFF on and Bag Use to Inactive, unsaved, and the
+  as saved. Out there the map view a save keeps starts before
+  `sBackupMapData`; until 2026-11-29 the save read, and Continue wrote,
+  outside the array, which the sanitized builds report. Then Collision OFF on and Bag Use to Inactive, unsaved, and the
   soft reset, A+B+START+SELECT, which froze the game until 2026-11-29: after
   Continue the flag is off and Bag Use is the saved Active.
 
 Not covered: Bag Use at Active in a battle, Trainer See OFF with a trainer
 who walks or turns, and what a whiteout resets (`test/debug_toggles.c`
-calls the function a whiteout calls). Not played on purpose: a save made
-outside the map (`docs/DECISIONS.md`, 2026-11-29).
+calls the function a whiteout calls).
 
 # Gate (h): a save carried between the 32-bit and the 64-bit build
 

@@ -3061,28 +3061,19 @@ every other check:
   with the player, which never comes). Surf and rods are refused
   (`IsPlayerFacingSurfableFishableWater` needs the elevation mismatch).
 - The player can leave the map, which `GetVanillaCollision` otherwise
-  prevents. Eight tiles past the edge, on a side where the map has a
-  connection, `GetMapBorderIdAt` names that connection, `GetIncomingConnection`
-  finds none there, and `assertf(connection)` fails. On the GBA that is
-  expansion's assertion screen. Natively the game stops: the screen's loop
-  (`src/assertf.c`, `BusyWaitForVBlank`) polls `VCOUNT` and `KEYINPUT` with
-  no `VBlankIntrWait`, so no frame passes, the screen is never shown and
-  Start is never seen. Measured: on Route 103, south at column 26, the step
-  onto y=29 hangs the 64-bit build; north, where the route has no
-  connection, the player was 112 tiles out and came back.
-- A save made while the player stands outside the map (north of the top
-  edge is enough) makes `SaveMapView` read `sBackupMapData` at a negative
-  index, and Continue (`LoadSavedMapView`) write there. Measured on the
-  sanitized 64-bit build, one tile north of Route 102's top edge: Save
-  reports index -40 at `src/fieldmap.c:541`, and Continue the same index
-  at line 595.
+  prevents. Two faults were reached that way, and both are fixed at their
+  cause, not by keeping the player in (the sections on the assertion screen
+  and on the saved map view, below): the assertion screen that stopped the game eight tiles past an
+  edge, and the save made outside the map that read and wrote outside
+  `sBackupMapData`.
 
-None of this is changed here: it is expansion's flag, "mainly intended for
-debugging purposes" in its own words, and the owner asked for it as it is.
-The guide tells the player to stay on the map and never to save outside it.
-The assertion screen that stops the game is a gap of this port whatever
-reaches it (any failed `assertf` in a build that is neither `RELEASE` nor
-`TESTING`); it is left for a task of its own.
+None of the flag's behaviour is changed: it is expansion's, "mainly
+intended for debugging purposes" in its own words, and the owner asked for
+it as it is. What is left of the two faults is in the guide: past the edge
+expansion's assertion screen comes up and Start goes on, with the game's
+record of the player's position one tile behind until the next map is
+loaded; and a game saved inside something solid starts with the player
+unable to move until Collision OFF is on again.
 
 Rejected:
 
@@ -3195,3 +3186,43 @@ code does the same.
 Not handled: an assertion inside an interrupt handler would call `Halt`
 from within a frame. None of expansion's handlers asserts, and upstream's
 loop would not end there either.
+
+## 2026-11-29: The saved map view stays inside sBackupMapData
+
+`SaveMapView` and `LoadSavedMapView` (`src/fieldmap.c`) copy the 15 by 14
+blocks from the player's position on between `sBackupMapData` and the
+save, with no check of the index. With the player on the map every index
+is inside the array. Outside the map, where Collision OFF lets one walk,
+it is not: one tile north of the top edge the first row's indices are
+negative. The GBA reads the memory before the array into the save, and
+Continue writes it back there; natively the same, over `gMapHeader` and
+its neighbours. `CameraMove` calls `SaveMapView` too.
+
+Chosen: under `#if PLATFORM_NATIVE`, a block whose index is outside the
+array is saved as `MAPGRID_UNDEFINED`, what the array holds where there is
+no map, and is not loaded; a block is also not loaded when the one that
+`SkipCopyingMetatileFromSavedMap` would look at, a row above or below, is
+outside (`#line 528`, `541`, `542`, `595`, `597`). Nothing changes for a
+position on the map, and nothing else is added: the save is not refused
+and the player is not moved.
+
+The test is the replay's second save, now made one tile north of Route
+102's top edge, with Continue after it. The plain builds cannot tell the
+difference. The sanitized ones report the index. In the tree before the
+fix, at column 25: `index -40 out of bounds for type 'u16 [10240]'` at
+`src/fieldmap.c:541` on Save and at line 595 on Continue. In this tree, at
+the replay's column 33, with `SaveMapView`'s check taken out: index -32 in
+`SaveMapView`, and the gate fails on the report. With `LoadSavedMapView`'s
+two taken out: index -32 there, and then a stop in the map's loading,
+since what Continue wrote before the array went over `gMapHeader`'s
+pointer to the map's layout. Nothing smaller shows it: `LoadSavedMapView`
+is static, and only the sanitizer sees a read that lands in mapped memory.
+
+Two mutants survive, and the geometry says why. `LoadSavedMapView`'s two
+conditions, the block's own index and the looked-at block's, cannot be
+told apart one tile north of an edge: in the one row that lies outside,
+both indices do, so either condition alone still passes the replay. The
+first alone matters only fourteen tiles north of a map or on a map that
+fills the array; the second alone three tiles west of a map on its second
+row. Neither position is played. Both conditions are kept: the decision
+was that both functions stay inside the buffer.
