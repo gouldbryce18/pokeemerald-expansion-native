@@ -168,7 +168,7 @@ The cheats are expansion's own debug menu (`src/debug.c`,
 `DEBUG_OVERWORLD_MENU` in `include/config/debug.h`), which this build keeps
 switched on. In the overworld, hold R and press Start (S then Return on the
 default keys), or press F4, which presses the two for you; the menu opens
-over the map, A chooses, B goes back. Its sub-menus, as expansion 1.17.1
+over the map, A chooses, B goes back. Its sub-menus, as expansion 1.17.2
 ships them:
 
 - **Utilities**: Fly to map, Warp to map warp, Set weather, Time Functions

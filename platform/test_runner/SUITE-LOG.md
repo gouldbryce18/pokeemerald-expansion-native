@@ -2,10 +2,12 @@
 
 The native TEST=1 binary run through expansion's own hydra
 (`make -f Makefile.native -j32 check BITS=32`), compared with the GBA
-baseline (`docs/research/gba-baseline-1.17.1.md`: 5862 total, 5414 passed,
-18 known failing, 9 expected failing, 421 to-do, exit 0). Each failure
+baseline (`docs/research/gba-baseline-1.17.2.md`: 5876 total, 5429 passed,
+19 known failing, 9 expected failing, 419 to-do, exit 0). Each failure
 class: how many tests it took, the root cause, and the fix or status.
-Newest runs last.
+Newest runs last. Everything up to the upgrade of 2026-11-29 was run
+against 1.17.1's baseline (`gba-baseline-1.17.1.md`: 5862 total, 5414
+passed, 18 known failing, 9 expected failing, 421 to-do).
 
 ## How a failure is found
 
@@ -108,7 +110,7 @@ it as a stack.
 
 | Site | Tests | GBA | Native fix |
 |---|---|---|---|
-| `src/daycare.c` `GiveParentSharedLevelUpMoves`: the inner loop increments `i`, not `j`, and scans past `sharedMoves` | daycare egg tests | scans memory (stack, IWRAM mirrors, at the latest the learnset in ROM) until a halfword equals `levelupLearnset[0].move`, then adds that move | does the same without the scan |
+| `src/daycare.c` `GiveParentSharedLevelUpMoves`: the inner loop increments `i`, not `j`, and scans past `sharedMoves` | daycare egg tests | scans memory (stack, IWRAM mirrors, at the latest the learnset in ROM) until a halfword equals `levelupLearnset[0].move`, then adds that move | did the same without the scan, until upstream fixed the loop in 1.17.2 and the guard was removed |
 | `src/party_menu.c` `BufferBattlePartyOrderBySide`: with one Pokémon on a two-battler side (2v1, 1v2) `j` reaches 6 and writes `partyIndexes[6]` | 2v1 and 1v2 battles | one byte of stack padding | bounded (`-fstack-protector` aborted natively) |
 | `test/pokemon.c` "BoxPokemon encryption works": `u8 nickname[12]` receives 12 characters and an EOS | 1 | stack padding | `nickname[POKEMON_NAME_LENGTH + 1]` |
 | Integer division by zero: `ComputeBallShakeOdds` (a ball that cannot catch), `GetHealthPercentage` (empty battler), `AnimSparkElectricityFlashing_Step` (`% data[4]` with 0) | 9 | libgcc's `__udivsi3`/`__divsi3`/`__modsi3` return (0xFFFFFFFF or INT_MAX/INT_MIN or 0) instead of trapping | platform: `arm_division` completes x86's divide error with libgcc's results (no game change) |
@@ -177,6 +179,8 @@ run compared with it test by test.
 | 11 | 5862 | 5405 | 18 | 9 | 421 | 0 | 0 | after merging main (the script-tag untagging): class 4 closed; per test equal to the GBA baseline but for the 9 benchmarks; 44 s |
 | SANITIZE=1 | 5862 | 5402 | 18 | 9 | 421 | 3 | 1 | the sanitized run below, before the palettes were padded: 3 CRASH (fatal AddressSanitizer reports), 9 assumption failures; 78 s |
 | SANITIZE=1 | 5862 | 5405 | 18 | 9 | 421 | 0 | 0 | eight battle-animation palettes padded; per test the GBA baseline but for the 9 benchmarks; 76 s |
+| GBA baseline, 1.17.2 | 5876 | 5429 | 19 | 9 | 419 | 0 | 0 | `docs/research/gba-baseline-1.17.2.md` |
+| 1.17.2 | 5893 | 5437 | 19 | 9 | 419 | 0 | 0 | 2026-11-29, after the upgrade, the same in all four builds (32 and 64 bits, plain and SANITIZE=1): per test the GBA baseline but for the 9 benchmarks (assumption failures) and the 17 tests of ours that the GBA does not compile |
 
 ## Notes from review
 

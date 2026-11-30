@@ -13,7 +13,10 @@
 // test trainers (test/test_runner_battle.c), not src/data/trainers.h, so
 // these copy three early trainers (Calvin, Brendan on Route 103, Roxanne).
 // The constants come from the 32-bit build and pin its value; the 64-bit
-// build, whose struct is 4 bytes bigger, must hash the same bytes.
+// build, whose struct is 4 bytes bigger, must hash the same bytes. They change
+// when upstream changes struct Trainer's layout, as expansion 1.17.2 did
+// (encounterMusic grew from 4 bits to 5): take the new ones from the 32-bit
+// build then, and check that the 64-bit build agrees.
 #if PLATFORM_NATIVE
 
 static const struct TrainerMon sDummyPartyA[1] = { { .lvl = 5 } };
@@ -82,9 +85,9 @@ static void ExpectSeed(const struct Trainer *trainer, u32 a, u32 b, u32 c, u32 c
 TEST("The trainer party seed is the same at 32 and 64 bits")
 {
     SetPlayerId();
-    ExpectSeed(&sCalvin, 2902204328u, 46989602u, 2644691145u, 17);
-    ExpectSeed(&sBrendan, 3741775284u, 933305786u, 2072414657u, 17);
-    ExpectSeed(&sRoxanne, 2912847067u, 4275315168u, 3306250338u, 17);
+    ExpectSeed(&sCalvin, 244659238u, 3692744122u, 147515836u, 17);
+    ExpectSeed(&sBrendan, 879772798u, 1242410598u, 209862851u, 17);
+    ExpectSeed(&sRoxanne, 1174326537u, 3363592100u, 345767456u, 17);
 }
 
 TEST("The trainer party seed does not depend on the party table's address")

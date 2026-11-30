@@ -3226,3 +3226,96 @@ first alone matters only fourteen tiles north of a map or on a map that
 fills the array; the second alone three tiles west of a map on its second
 row. Neither position is played. Both conditions are kept: the decision
 was that both functions stay inside the buffer.
+
+## 2026-11-29: The pin moves to expansion 1.17.2
+
+`expansion/1.17.2` is upstream's newest release: a patch release of 31
+October 2026, 34 commits after 1.17.1, bug fixes, tests and overworld
+sprites for more forms. It was merged by `docs/UPGRADING.md`, the runbook's
+first run; the runbook is corrected in the same change.
+
+What was found, in the runbook's order.
+
+The merge. Conflicts only in files this project moved or replaced:
+upstream's three issue forms, which we had deleted, are deleted again;
+`README.md` stays ours and upstream's new one is `docs/upstream-README.md`.
+No guarded block conflicted.
+
+The rows of `UPSTREAM_MODIFICATIONS.md`. Upstream changed eleven of the
+files that carry guards. One guarded site was fixed there:
+`GiveParentSharedLevelUpMoves`'s inner loop in `src/daycare.c`, which we
+had reported (rh-hideout #10892, fixed by #10899). The guard is gone, the
+file is upstream's again and the row is under "Removed modifications". The
+game changes with it, on the GBA as natively: an egg gets the level-up
+moves that both parents know, where 1.17.1 gave it its species' first
+level-up move whenever the parents shared any move. No other guarded site
+was touched, and upstream's added lines hold none of the patterns of the
+runbook's checklist.
+
+`#line`. Nine values moved, in `src/battle_script_commands.c`,
+`src/battle_util.c`, `src/field_door.c` and `src/pokemon.c`. A tenth was
+wrong on `main` before the upgrade: `#line 592` in
+`src/battle_anim_effects_3.c` stood inside the native branch, so the GBA
+build never read it and numbered the rest of that file five lines too
+high. No line number from that part of the file is in the ROM, so gate (c)
+could not show it. It stands after the `#endif` now. The 68 files of
+upstream's that carry a guard were then compared with the tag: the lines
+the GBA compiles are upstream's lines in upstream's order, each with
+upstream's number.
+
+The GBA build. The merged tree's ROM has the sha1 of the tag built alone
+in its own worktree, `c5eabb9bca66e218063a623e3dcd0d357f4e68d5`, and its
+suite has the same result for each of the 5876 tests: 5429 passed, 19
+known failing, 9 expected failing, 419 to-do
+(`docs/research/gba-baseline-1.17.2.md`).
+
+The build glue. Upstream changed no Makefile, linker script, assembly
+source, `include/gba` header or tool, so there was nothing to mirror. The
+64-bit data converts for macOS and for Windows as before (`check-flat`,
+both targets), the palette check passes with upstream's new palettes, and
+the Windows cross-build, its unit tests and its lint pass.
+
+The native suite. 5437 passed and 9 assumption failures of 5893, in all
+four builds: per test the GBA's results but for the nine benchmarks and
+the 17 tests of ours that the GBA does not compile. One of ours failed
+first, the pinned party seeds of `test/trainer_util.c`. Upstream widened
+`struct Trainer`'s `encounterMusic` from 4 bits to 5 (#10849, for
+FireRed's approach music), which moves the bit-fields after it, and the
+seed is a hash of the struct's bytes ("The trainer party seed does not
+hash the party table's address", above). So every trainer's seed is
+another one, on the GBA too. The struct is 52 bytes at 32 bits as before,
+and both widths gave the same three new seeds, which the test pins now.
+The sanitized suites report no kind of finding that `main`'s did not, and
+one fewer: the read past `u32 [2]` in `src/battle_move_resolution.c`,
+which upstream bounded (#10997).
+
+The saves. No saved structure changed (`test/save.c`'s sizes hold), so
+`SAVE_FILE_LAYOUT_ID` stays. A save written by the 1.17.1 build continues
+in this one: `tests/smoke/run_cross_width.sh` with the old build writing
+and the new one continuing, from each width to the other. So does one
+written by the new build, the gate's two runs.
+
+The replays. The opening's is unchanged. In the debug menu's, every dump
+is unchanged and four screenshots are not, for two reasons, each measured
+before the expectations were updated:
+
+- `c_battle`: the rival's Torchic on Route 103 is male where it was female
+  (24 pixels, the sign beside its name). The new seed.
+- `25_saved_again`, `26_continued_again`, `27_after_soft_reset`: the boy
+  who wanders in the north-east of Route 102 stands in view at the lower
+  right, where before he was out of it (181 pixels). Upstream's #10890
+  ("fix close range trainer approach") changed how a trainer who sees the
+  player from the next tile begins: Calvin's battle now starts 80 frames
+  sooner after he sees the player in front of him. The random number
+  generator advances every frame, so what is random afterwards differs,
+  and on these three screenshots that is where the boy has wandered to.
+  Shown by putting 1.17.1's four lines back into `src/trainer_see.c` in
+  the merged tree: the 80 frames return and the three screenshots are the
+  old ones byte for byte.
+
+The expectations were written by the 32-bit build; the 64-bit build and
+both sanitized builds agree with them, and the sanitizers report nothing
+in either replay.
+
+Not done: anything about upstream's other fixes. They are upstream's, the
+suite that tests them passes, and none of them is at a guarded site.

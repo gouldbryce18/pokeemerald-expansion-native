@@ -68,7 +68,7 @@ concurrency:
 
 env:
   # The GBA ROM this repository's main must produce (docs/BUILDING.md, gate (c)).
-  ROM_SHA1: e2d4600d4e7b1269ac50c28bc96ece2b758ded9e
+  ROM_SHA1: c5eabb9bca66e218063a623e3dcd0d357f4e68d5
   # The replays and the suite run headless.
   SDL_VIDEODRIVER: dummy
   SDL_AUDIODRIVER: dummy
@@ -169,17 +169,17 @@ jobs:
           sha1sum pokeemerald.gba
           echo "$ROM_SHA1  pokeemerald.gba" | sha1sum -c -
 
-      - name: The GBA suite builds and equals the baseline (docs/research/gba-baseline-1.17.1.md)
+      - name: The GBA suite builds and equals the baseline (docs/research/gba-baseline-1.17.2.md)
         run: |
           set -o pipefail
           make -j"$(nproc)" check 2>&1 | tee gba-check.log
           sed 's/\x1b\[[0-9;]*m//g' gba-check.log | grep '^- Tests' | tr -s ' ' > gba-totals.txt
           cat > gba-expected.txt <<'EOF'
-          - Tests KNOWN_FAILING: 18
-          - Tests TO_DO: 421
+          - Tests KNOWN_FAILING: 19
+          - Tests TO_DO: 419
           - Tests EXPECT_FAILING: 9
-          - Tests PASSED: 5414
-          - Tests TOTAL: 5862
+          - Tests PASSED: 5429
+          - Tests TOTAL: 5876
           EOF
           sed -i 's/^ *//' gba-expected.txt
           diff gba-expected.txt gba-totals.txt

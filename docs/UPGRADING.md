@@ -1,12 +1,25 @@
 # Upgrading the expansion pin
 
-This is the runbook for moving from `expansion/1.17.1` to a newer rh-hideout tag.
+This is the runbook for moving from the pinned rh-hideout tag to a newer one.
 It was derived from how the tree is built and from the logs of the first
-port; it has not been run yet, so expect to correct it on the first
-upgrade and do so in the same change.
+port, and corrected on its first run, a patch release. A minor release
+changes more, so expect to correct it again and do so in the same change.
 
-Last upgrade: none. The pin is `expansion/1.17.1`, the fork point
-(`DECISIONS.md`, "Fork point and remote").
+Last upgrade: `expansion/1.17.1` (the fork point) to `expansion/1.17.2` on
+2026-11-29 (`DECISIONS.md`, "2026-11-29: The pin moves to expansion 1.17.2").
+
+- What broke: nine `#line` values in four files; the three pinned seeds of
+  `test/trainer_util.c` (upstream changed `struct Trainer`'s layout); four
+  screenshots of the debug-menu replay (two of upstream's fixes, understood
+  before the expectations were updated). One guard went because upstream
+  fixed its site (`src/daycare.c`). Upstream changed nothing that step 7
+  mirrors.
+- What this runbook got wrong: step 2 committed the merge before anything was
+  verified, and did not say how a form we deleted conflicts; step 8 listed
+  the 32-bit builds and runs only, and gave the suite's expected count
+  without this repository's own tests; nothing mentioned the pinned seeds, the
+  workflow's own copy of the sha1 and the totals, or that the sanitized
+  suite's reports are compared by kind. All corrected below.
 
 Throughout, `NEW` is the new tag, for example `expansion/1.18.0`, and `OLD`
 is the current one. Where a name is used for a directory or a branch, use
@@ -34,7 +47,8 @@ git diff --stat OLD NEW | tail -1  # how big the move is
 ```
 
 Read upstream's changelog for the range (`docs/changelogs/` carries
-upstream's own). Make a branch for the work: `git switch -c upgrade/NEW`.
+upstream's own). Make a branch for the work: `git switch -c upgrade/NEW`
+(or a worktree of its own for it, so that `main` stays buildable).
 
 Build a reference of the new tag in its own worktree, before merging
 anything, so there is a ROM and a baseline that contain none of our
@@ -51,20 +65,24 @@ cd -                                                  # back to the main checkou
 `rom.sha1` in the repository root is pret's hash of the original Emerald
 ROM, inherited from pret (`f3ae0881...`). `make compare` sets `COMPARE` and
 checks against it, so it fails by design for expansion; do not use it. The
-reference is the sha1 recorded in `BUILDING.md`, "Gates" (`e2d4600d...` for 1.17.1)
+reference is the sha1 recorded in `BUILDING.md`, "Gates" (`c5eabb9b...` for 1.17.2)
 and, per upgrade, the fresh build of the new tag made here.
 
 ## 2. Merge
 
 ```
-git merge NEW
+git merge --no-commit --no-ff NEW
 ```
+
+The merge is committed at the end (step 11), with everything below in it,
+so that no commit of the branch is a tree that was not verified.
 
 Conflicts will be in files with rows in `UPSTREAM_MODIFICATIONS.md` and in
 the files we moved (`README.md`, `CONTRIBUTING.md`, `CREDITS.md`; the
 whole-file table at the top of that file). For the moved files keep ours
 and move upstream's new text into `docs/upstream-README.md` or
-`docs/upstream-CONTRIBUTING.md` if it changed. For a guarded block, take
+`docs/upstream-CONTRIBUTING.md` if it changed (`git show NEW:README.md >
+docs/upstream-README.md`). For a guarded block, take
 upstream's new code for the `#else` / `#if !PLATFORM_NATIVE` side and
 re-apply the native side on top of it.
 
@@ -76,7 +94,9 @@ Under `.github/`, this project's files win over upstream's on an upgrade:
 the issue forms and `config.yml` under `ISSUE_TEMPLATE/`, `pull_request_template.md`,
 the workflows `native.yml`, `windows.yml` and `release.yml`, `actions/` and
 `release/`. Keep ours in a conflict, and move upstream's new text into a note
-only if it says something about the game that our files should too. The
+only if it says something about the game that our files should too. A form
+of upstream's that we deleted and upstream edited conflicts as "deleted by
+us": `git rm` it again. The
 upstream workflows we kept inert (`build.yml`, `labels.yml`) are merged as
 the whole-file table says.
 
@@ -89,7 +109,7 @@ For each row of "Source modifications", in table order:
 2. Did upstream fix the site? Where the row has a "Reported upstream" link
    (`grep -o 'issues/[0-9]*' docs/UPSTREAM_MODIFICATIONS.md`), look at the
    issue and at the tag's source for the fixed code. Seven issues were
-   filed (rh-hideout #10892 to #10898) and closed by the maintainer (the rows marked "Reported upstream" in `UPSTREAM_MODIFICATIONS.md`); check whether the code was fixed independently. A row without a link may be fixed
+   filed (rh-hideout #10892 to #10898) and closed by the maintainer (the rows marked "Reported upstream" in `UPSTREAM_MODIFICATIONS.md`); check whether the code was fixed independently, as #10892's was in 1.17.2. A row without a link may be fixed
    too, so read the diff for every row, not just the linked ones.
 3. If the site is fixed: delete the guarded block, keep upstream's code,
    remove the row. Policy: a row leaves the table when its modification
@@ -157,13 +177,16 @@ TEST=1 make -j"$(nproc)" check 2>&1 | tee check.log
 ```
 
 Write `docs/research/gba-baseline-<tag>.md` in the form of
-`gba-baseline-1.17.1.md`: date, toolchain versions, the five counts
+`gba-baseline-1.17.2.md`: date, toolchain versions, the five counts
 (PASSED, KNOWN_FAILING, EXPECT_FAILING, TO_DO, TOTAL) and the exit code.
-It must agree with the reference build in the worktree from step 1;
+It must agree with the reference build in the worktree from step 1, test by
+test (`platform/test_runner/compare_suite_results.sh` takes the two logs);
 if it does not, the guards changed what the GBA tests do. Update the
-totals quoted in `README.md`, `ARCHITECTURE.md`, `BUILDING.md`,
-`platform/test_runner/SUITE-LOG.md`'s header and this file when the new
-baseline is the one to compare against (`git grep -n 5862` finds them).
+totals quoted in `BUILDING.md`, `platform/test_runner/SUITE-LOG.md`'s header,
+this file and the `gba` job of `.github/workflows/native.yml`, which holds
+its own copy of the five counts and of the ROM's sha1 (`ROM_SHA1`), when the
+new baseline is the one to compare against (`git grep -n 5876` and `git grep
+-n c5eabb9b` find them).
 
 ## 7. Native build glue that mirrors upstream
 
@@ -256,6 +279,9 @@ make -f Makefile.native -j32 check BITS=32
 make -f Makefile.native -j32 check BITS=32 SANITIZE=1
 ```
 
+and the same four native commands with `BITS=64`: every gate holds at both
+widths (`BUILDING.md`, "Gates").
+
 (The first build converts every graphic; `make -f Makefile.native
 seed-assets` after the GBA build makes it faster. `BUILDING.md`.)
 
@@ -269,11 +295,25 @@ make -C platform lint TARGET_OS=windows BITS=64
 ```
 
 - The suite must equal the new baseline per test, except the benchmarks
-  (`DECISIONS.md`, "Benchmarks are assumption failures natively"). The
-  expected totals are the new baseline's, with the benchmark count moved
-  from PASSED to assumption failures: for 1.17.1 that is 5405 passed, 9
-  assumption failures against 5414 passed. The benchmark count can change
-  with the tag.
+  (`DECISIONS.md`, "Benchmarks are assumption failures natively") and this
+  repository's own tests, which the GBA build does not compile
+  (`platform/test_runner/compare_suite_results.sh` with the GBA log and a
+  native log lists exactly those). The expected totals are the new
+  baseline's, with the benchmark count moved from PASSED to assumption
+  failures and our tests added: for 1.17.2 that is 5437 passed (5429, less 9
+  benchmarks, plus 17 of ours) and 9 assumption failures, of 5893. The
+  benchmark count can change with the tag.
+- `test/trainer_util.c` pins the party seeds of three trainers. They are
+  hashes of `struct Trainer`'s bytes, so a change to the struct's layout
+  moves them, as 1.17.2's did, and with them the personality (so the
+  gender) of every trainer's Pokémon in the game and in the replays'
+  screenshots. Take the new values from the 32-bit build; the 64-bit build
+  must give the same ones.
+- The sanitized suite prints the reports `SUITE-LOG.md` lists and passes
+  with them. Compare the kinds of report (file and message; the line
+  moves with upstream's edits) with the last run's on `main`, at the same
+  `-j`: a report is printed once per process for a site, so the counts
+  follow the number of processes, and a new kind is a new site.
 - A new failure class: use `platform/test_runner/SUITE-LOG.md`, "How a
   failure is found" to locate the site, then fix it under a guard with a
   row (the checklist at the end says what to look for).
@@ -286,11 +326,17 @@ make -C platform lint TARGET_OS=windows BITS=64
   ASAN_OPTIONS=halt_on_error=0 tests/smoke/run_debug_menu.sh build/native32-san/pokeemerald-native out-san/
   ```
 
+  and the same four with `build/native64` and `build/native64-san`.
+
   A replay that fails because a screen, a string or a script changed on
   purpose is not a regression, but understand the change first: read the
   screenshot, `out/work/failed.ppm`, and the dump diff. Only then run the
   plain build with `--update`, read `git diff tests/smoke/expected*`, and
-  confirm that the sanitized build agrees. Facts that read expansion's
+  confirm that the sanitized build and the 64-bit builds agree. A changed
+  screenshot with unchanged dumps is found by comparing the two builds'
+  `frame` facts dump by dump (the first dump whose frame number moved is
+  after the change) and, in a battle, by the seeds above; 1.17.2 moved four
+  screenshots that way (`DECISIONS.md`). Facts that read expansion's
   structures (`platform/inspect*.c`) and the argument ranges in
   `inspect_args.c` follow expansion's constants and are compiled against
   its headers, so a renamed variable is a compile error there, but a
@@ -324,7 +370,7 @@ follow the host ABI").
 
 - `test/save.c`: under `PLATFORM_NATIVE` it holds the native sizes
   of `SaveBlock1`, `SaveBlock2`, `SaveBlock3` and `PokemonStorage` (15496,
-  3848, 1, 34144 for 1.17.1; `SaveBlock1` is 15768 at 64 bits). If
+  3848, 1, 34144 for 1.17.1 and 1.17.2; `SaveBlock1` is 15768 at 64 bits). If
   upstream added fields, the suite fails there. The sizes must be re-measured, and so must the offsets that
   matter to the layout id below.
 - `SAVE_FILE_LAYOUT_ID` in `platform/save_file.h`: a change to the
@@ -350,10 +396,13 @@ follow the host ABI").
 
 ## 11. Finish
 
-- Record in the upgrade's commit message what was verified by which gate, the date,
-  and the new tag.
-- Update the README's and `BUILDING.md`'s pin and any 1.17.1 references:
-  `git grep -n '1\.17\.1'`.
+- Update the pin where it is stated as the current one: `README.md`,
+  `CONTRIBUTING.md`, `BUILDING.md`, `RUNNING.md` (the debug menu "as
+  expansion ships" it), `.github/release/README.txt` and the workflow
+  (step 6). `git grep -n '1\.17\.2'` lists them with the places that say
+  what was measured at a version, which stay as they are.
+- Commit the merge. Record in its message what was verified by which gate,
+  the date, and the new tag.
 - Set the "Last upgrade" line at the top of this file: tag, date, what
   broke, what this runbook got wrong.
 - Merge `upgrade/NEW` into `main` and remove the reference worktree
