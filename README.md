@@ -127,7 +127,8 @@ A gate is a check a change must pass before it merges. The commands are in
   battle, a save, a restart and Continue. The game's state and screenshots
   are compared after every step.
 - A second replay drives expansion's debug menu: the party, bag and summary
-  screens, a trainer battle, a save and Continue.
+  screens, a trainer battle, a save and Continue, and each of the menu's
+  five on/off cheats beside the same keys without it.
 - Both replays at 32 and 64 bits, plain and sanitized, must produce the
   same state and the same screenshots.
 - Expansion's suite on the native build, at both widths, plain and

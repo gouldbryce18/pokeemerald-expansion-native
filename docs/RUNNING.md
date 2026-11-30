@@ -190,12 +190,8 @@ ships them:
 - **Flags & Vars**: Set Flag XYZ and Set Var XYZ by number; the Pokédex
   flags; toggles for the Pokédex, the National Dex, the PokéNav, Match Call,
   the Running Shoes, the Fly flags, all badges, Game clear and the Frontier
-  Pass. The last five entries, Collision OFF, Encounter OFF, Trainer See
-  OFF, Catching OFF and Bag Use OFF, do nothing in this build: each needs a
-  flag or a variable of the save assigned to it in expansion's configuration
-  (`include/config/overworld.h`, `wild_encounter.h`, `battle.h`), this build
-  assigns none, and choosing one closes the menu with expansion's "Feature
-  unavailable!".
+  Pass. The last five entries are the on/off cheats
+  ([below](#the-onoff-cheats)).
 - **Sound**: play any music or sound effect. **ROM Info**: expansion's
   version and the save's free space.
 
@@ -204,10 +200,56 @@ In a battle, Select opens expansion's battle debug menu
 
 What the menu changes is saved with your game like anything else: a
 Pokémon it gives is a Pokémon in your save, and a save made after "cheat
-start" is a save past the opening. The menu is not available in a replay,
-which drives the game with scripted keys, nor to the test runner. The F4
+start" is a save past the opening. The four on/off cheats below are the
+exception: no save holds them. The F4 key is not read in a replay, whose
+script presses the game's buttons itself (R and Start open the menu there
+too), nor by the test runner. The F4
 key can be moved or removed in the settings file (`debug_menu`; `none`
 leaves R+Start alone to open it).
+
+### The on/off cheats
+
+The last five entries of **Flags & Vars** each switch one thing in the game
+off until you switch it back. Go down to the entry and press A to change it.
+The first four are written in red while they do nothing and in green while
+they are at work:
+
+| Entry | While it is green |
+|---|---|
+| Collision OFF | Nothing stops you: you walk through walls, trees, water and people, and up a ledge. Doors still work, a ledge still jumps you down, and a tile where the story has an event still starts it. |
+| Encounter OFF | No wild Pokémon appears as you walk through tall grass or a cave, or surf. |
+| Trainer See OFF | Trainers who see you do not stop you. Talk to one and the battle starts as usual. |
+| Catching OFF | A Poké Ball is refused in battle: "POKé BALLS cannot be used right now!" |
+
+The fifth, **No Bag**, has three settings, and A goes to the next:
+
+| Setting | In a battle |
+|---|---|
+| Inactive | The Bag works. This is how the game starts. |
+| VS Trainers | Against a Trainer, choosing Bag answers "Items can't be used now." Against a wild Pokémon the Bag works. |
+| Active | Choosing Bag answers that in every battle. |
+
+How long they last:
+
+- **The first four are not part of your save.** They stay as you set them
+  while the game runs, through battles, other maps and saving, and all four
+  are off again each time the game starts: after you quit and start it, and
+  after a soft reset (A, B, Start and Select pressed together, which starts
+  the game again from its title screen, as on the GBA). Saving with one on
+  does not keep it.
+- **No Bag is part of your save**, like everything else the game remembers:
+  save with it at VS Trainers and it is at VS Trainers when you continue.
+  Set it back to Inactive before you save if you do not want that.
+- Losing a battle with all your Pokémon fainted switches Catching OFF off
+  and sets No Bag to Inactive; the other three stay.
+
+With Collision OFF you can also walk off the edge of a map, where the
+trees or rocks that border it go on without end, or onto water, and you can
+switch it off while you stand inside a wall. Nothing is lost by any of that:
+switch it on again and walk back.
+
+On the GBA build of this source the five entries answer "Feature
+unavailable!", as expansion ships them; only this PC build assigns them.
 
 ## Fullscreen
 

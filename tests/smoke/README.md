@@ -153,8 +153,12 @@ drives expansion's own debug menu (`DEBUG_OVERWORLD_MENU`, hold R and press
 Start) exactly as a player would: list menus with A and B, numeric entries with
 the D-pad (UP and DOWN change the digit under the cursor by its place value,
 LEFT and RIGHT move to the next digit). It uses no cheat of ours. After the
-save and Continue it leaves the menu and ends on foot, in the battle with the
-rival on Route 103 ([below](#the-rival-on-route-103-a-battle-started-by-a-script)).
+save and Continue it leaves the menu for the battle with the rival on Route
+103, on foot ([below](#the-rival-on-route-103-a-battle-started-by-a-script)),
+and then plays the menu's five on/off entries on Route 102, each beside the
+same keys with the entry the other way, and how long they last: a second
+save and restart, and a soft reset
+([below](#the-five-onoff-entries-of-flags--vars-on-route-102)).
 
 ```
 tests/smoke/run_debug_menu.sh build/native32/pokeemerald-native out/            # exit 0 if every dump and screenshot matches
@@ -166,8 +170,9 @@ It shares `lib.sh` with `run.sh`: the expectations are in
 `expected_debug_menu/` (dumps compared minus `frame`, screenshot md5s), sanitizer
 reports in stderr fail it, and what was saved (`14_saved`) must be what Continue
 loads after the restart (`15_continued`: name, map, party, PC box; the replay also
-expects the lead's extras and moves before the save and after Continue). 34
-seconds plain (measured on 32 cores, 2026-11-29; 29 before the rival's step). Both builds must produce the same dumps and screenshots.
+expects the lead's extras and moves before the save and after Continue). 52
+seconds plain on the 32-bit build and 42 on the 64-bit (measured on 32 cores,
+2026-11-29; 34 before the five entries' steps, 29 before the rival's). Both builds must produce the same dumps and screenshots.
 
 What it does, in order:
 
@@ -182,6 +187,8 @@ What it does, in order:
 | Phase B | Party > Clear Party, then Turtwig 387 (complex give: shiny, move 1 Tackle, Dynamax 10, Gmax factor, Tera Grass; `party_extras:0`, `party_move:0:M`), Snivy 495 (5), Chespin 650 (6), Rowlet 722 (7), Grookey 810 (8), Sprigatito 1289 (9); display and battle again | as above |
 | Save | Save, `restart`, Continue | the same party, PC box, bag, flag and var |
 | The rival | Flags & Vars > Set Var XYZ: var 16417 (`VAR_REPEL_STEP_COUNT`) to 250; Utilities > Warp to map warp: group 0, map 10, warp 3, the door of Oldale Town's Mart; then on foot, north onto Route 103 and through its tall grass to the rival, A; the battle her script starts (the lead's Tackle against her Torchic, `c_battle`), and the rest of her script after it | `map_name`, `pos`, `in_battle`, `battle_main`; afterwards the trainer's flag (`flag:1812`), `flag:130`, `flag:723`, `flag:979`, `var:16516`, `var:16583` |
+| The five on/off entries | Flags & Vars: the Repel ended (var 16417 to 0), Encounter OFF, Trainer See OFF, Catching OFF on, Bag Use to VS Trainers; three Poke Balls; Warp to map warp onto Route 102; then on foot past Rick unseen, 75 steps in tall grass without a wild Pokemon, into the trees with Collision OFF, the same keys to a wild Pokemon and a refused ball, Rick's battle with the bag refused, Calvin's with a ball thrown | `flag:16508` to `flag:16511`, `var:16639`, `pos`, `in_battle`, `script_running`, `callback2`, `bag_item_count:1`, the trainers' flags (`flag:1895`, `flag:1598`) |
+| How long they last | all four flags on and Bag Use at Active, Save, `restart`, Continue; then Collision OFF on and Bag Use to Inactive, A+B+START+SELECT, Continue | after each Continue the four flags 0 and `var:16639` the saved 2; `save_counter=2` |
 
 The numeric entries are checked as they are made: `debug_input` is the number on
 the entry's screen, `debug_step` its step, so `expect debug_input=1289` proves
@@ -231,9 +238,61 @@ that battle:
   (`var:16516`) and `VAR_OLDALE_RIVAL_STATE` to 1 (`var:16583`), and shows
   her in Oldale Town (`flag:979` cleared).
 
-Not covered: a trainer who sees the player and speaks first (the intro
-speech), a double battle and a rematch; `test/trainer_battle_args.c` checks
-that every argument of the command is read at its place in the script.
+Not covered here: a trainer who sees the player and speaks first (the intro
+speech; Rick, in the next section, is one), a double battle and a rematch;
+`test/trainer_battle_args.c` checks that every argument of the command is
+read at its place in the script.
+
+## The five on/off entries of Flags & Vars, on Route 102
+
+Collision OFF, Encounter OFF, Trainer See OFF, Catching OFF and Bag Use end
+the Flags & Vars list. The native build assigns their flags and variable
+(`docs/DECISIONS.md`, 2026-11-29: four special flags, 16508 to 16511, which
+no save holds, and the save variable 16639), and the replay shows each doing
+what it says, beside the same keys doing the ordinary thing with the entry
+the other way:
+
+- The debug menu ends the Repel of the rival's walk (so that nothing but
+  Encounter OFF keeps the grass quiet), switches Encounter OFF, Trainer See
+  OFF and Catching OFF on and Bag Use to VS Trainers, gives three Poke
+  Balls, and warps to Route 102: map 17 has no warp, and the game then puts
+  the player at the middle of the map, (25,10).
+- Trainer See OFF: south through the two tiles Bug Catcher Rick looks at, to
+  the tile in front of him. Nothing happens (`21_unseen`). Later, with the
+  entry off, he sees the player at the first of those tiles (`24_seen`).
+- Encounter OFF: 75 steps to and fro in the row of tall grass east of him,
+  three tiles west and back until the trees at its end stop the player, by
+  time (`hold KEYS for N`), not by position. No wild Pokemon. With the entry
+  off the same keys (72 steps, from the row's east end) meet one, at
+  whichever step the game chooses; the keys
+  of the rest of the walk then go to the battle, where LEFT and RIGHT move
+  the cursor and nothing presses A, and LEFT and UP put the cursor on FIGHT
+  before the script goes on. Bumping into the trees does not count as a
+  step: 375 bumps with encounters on started nothing, which is why the walk
+  is of real steps and has the second half.
+- Collision OFF: the player walks into those trees (`23_in_the_trees`) and
+  out; before and after, they stop the player.
+- Catching OFF, in the wild battle: the Bag opens (Bag Use is at VS
+  Trainers, and this is no Trainer), USE on the Poke Ball is refused
+  (`d_ball_refused`), and the three balls are still there.
+- Bag Use at VS Trainers, against Rick: BAG is answered "Items can't be used
+  now." and `callback2` stays the battle's (`e_bag_refused`). Rick has two
+  Pokemon: after the first faints the script answers "Will you switch your
+  Pokemon?" with B.
+- Catching OFF off and Bag Use at Inactive, against Youngster Calvin: the
+  Bag opens and USE throws the ball, which the Trainer blocks
+  (`f_ball_blocked`), so that the result does not depend on a catch. USE on a
+  ball, refused or thrown, is the path that ended the game with a
+  segmentation fault until 2026-11-29 (`docs/DECISIONS.md`).
+- How long they last: all four flags on and Bag Use at Active, Save,
+  `restart`, Continue (the intro left with A): the flags are off and Bag Use
+  as saved. Then Collision OFF on and Bag Use to Inactive, unsaved, and the
+  soft reset, A+B+START+SELECT, which froze the game until 2026-11-29: after
+  Continue the flag is off and Bag Use is the saved Active.
+
+Not covered: Bag Use at Active in a battle, Trainer See OFF with a trainer
+who walks or turns, and what a whiteout resets (`test/debug_toggles.c`
+calls the function a whiteout calls).
 
 # Gate (h): a save carried between the 32-bit and the 64-bit build
 

@@ -332,6 +332,8 @@ static void fact_flash_dirty_writes(char *out, size_t size)
     (void)snprintf(out, size, "%u", (unsigned)flash_write_count());
 }
 
+/* Every flag reads 0 until the save blocks exist: the special flags are not stored in them,
+ * but the game sets none before its boot has set the blocks up. */
 static void arg_flag(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, size_t size)
 {
     (void)snprintf(out, size, "%u", (inspect_save_blocks_ready() && FlagGet((u16)arguments[0])) ? 1u : 0u);

@@ -34,7 +34,8 @@ enum inspect_arg_fact {
 #define INSPECT_MAX_ARGUMENTS 2u
 
 /* One argument's valid values: first..last, and optionally a second range
- * (var: the save block's variables and the special variables). */
+ * (var: the save block's variables and the special variables; flag: the save
+ * block's flags and the special flags). */
 struct inspect_arg_limits {
     uint32_t first;
     uint32_t last;
