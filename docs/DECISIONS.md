@@ -2919,3 +2919,41 @@ Rejected: passing the battler's party Pokémon instead of NULL in
 changes which Pokémon the other cases of the function see, where the one
 line changes one value, to what the GBA has. This is an upstream bug that
 the GBA hides; not reported upstream (the standing rule on reports).
+
+## 2026-11-29: A soft reset lets one frame pass
+
+Found the same way: the replay pressed A+B+Start+Select to see what a soft
+reset does to the menu's four flags, and the game never ran another frame.
+`AgbMainLoop` reads the keys, sees the four, and calls `DoSoftReset`; the
+game starts again and reads the keys again before its first
+`VBlankIntrWait`. On the GBA `KEYINPUT`
+follows the buttons, so the resets stop when the player lets go. Natively
+the register is written once a frame (`frame.h`, step 6), from SDL's
+keyboard state, which itself only changes when the frame polls SDL's
+events, or from a replay's script, which is stepped at a frame. No frame
+passes between one reset and the next read, so the four stay held for ever.
+Measured under a replay, in d4761a81db at both widths: the run hangs at the
+four keys. For a player the code says the same, a window that stops
+answering; that was not tried by hand.
+
+Chosen: `bios_soft_reset` (`platform/bios_control.c`) calls the frame hook
+once, after clearing IME and before clearing anything else, as `Halt`
+calls it. The frame is an ordinary one of the game as it stood (the picture
+it last drew is shown once more, no handler of the game runs with IME off),
+and in it SDL's events are polled, a replay is stepped and `KEYINPUT` is
+written. Holding the four keys now resets once a frame until they are let
+go, as holding them on the GBA resets for as long. The other ways to a soft
+reset (the credits' end, the save-clearing screen, the Battle Frontier's)
+take one frame longer and are otherwise as before.
+
+Tests: `platform/test/test_bios_control.c`, that a soft reset lets exactly
+one frame pass and that the frame sees the memory not yet cleared, and that
+without a reset target no frame passes; the last step of the replay of the
+on/off entries (the next section), which resets with the keys and continues
+the saved game.
+
+Rejected: a frame after the reset, in `main.c`, before `AgbMain` is entered
+again: `frame_run` would then run on a game whose variables are all zero,
+a state it never meets otherwise. Reading the keys again in
+`frame_power_on` without a frame: the replay's keys change only at a step,
+and SDL's only at a poll, which is most of a frame.

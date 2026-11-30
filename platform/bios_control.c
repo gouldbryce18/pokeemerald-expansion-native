@@ -195,6 +195,11 @@ int bios_soft_reset(uint32_t resetFlags)
         return BIOS_ERR_NO_RESET_TARGET;
     }
     *gba_io_u16(IO_IME) = IME_DISABLED;
+    /* One frame passes before anything is cleared (bios.h, bios_soft_reset): the keys are read
+     * again in it. No handler of the game runs in it, with IME off. */
+    if (frame_hook != NULL) {
+        frame_hook();
+    }
     RegisterRamReset(resetFlags);
     clear_memory(BIOS_RAM_AREA_BASE, BIOS_RAM_AREA_SIZE);
     game_hooks_unwind(reset_target, BIOS_RESET_JUMP_VALUE);

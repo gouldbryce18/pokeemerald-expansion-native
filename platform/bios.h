@@ -87,11 +87,12 @@ enum bios_error {
 
 /* ---- Control surface for the frame loop ------------------------------- */
 
-/* Starts the module. run_frame is what VBlankIntrWait, IntrWait and Halt
- * call to let one frame pass (main passes the frame loop's step, which
- * renders, runs the timers and dispatches VBlank, whose handler ORs the flag
- * into INTR_CHECK). NULL is allowed: then those calls return at once
- * (tests). Forgets any reset target. Always returns BIOS_OK. */
+/* Starts the module. run_frame is what VBlankIntrWait, IntrWait, Halt and
+ * the SoftReset family call to let one frame pass (main passes the frame
+ * loop's step, which renders, runs the timers and dispatches VBlank, whose
+ * handler ORs the flag into INTR_CHECK). NULL is allowed: then those calls
+ * let no frame pass (tests). Forgets any reset target. Always returns
+ * BIOS_OK. */
 int bios_init(void (*run_frame)(void));
 
 /* Forgets the frame hook and the reset target. Safe at any time. */
@@ -106,7 +107,17 @@ void bios_set_reset_target(jmp_buf *target);
 
 /* SoftReset's documented error path: does what SoftReset does and longjmps
  * to the reset target; with no target it prints a message, changes nothing
- * and returns BIOS_ERR_NO_RESET_TARGET. Never returns BIOS_OK. */
+ * and returns BIOS_ERR_NO_RESET_TARGET. Never returns BIOS_OK.
+ *
+ * One frame passes first, after IME is cleared and before anything else is
+ * (the frame hook is called once, as Halt calls it). On the GBA the reset
+ * takes no time, but KEYINPUT follows the buttons all the while; natively it
+ * is written once a frame (frame.h, step 6). Without a frame here the game
+ * that A+B+Start+Select restarted would read the four still held at its
+ * first ReadKeys and reset again, for ever, with no frame in which the
+ * player's release, or a replay's, could be seen. With one, holding the keys
+ * resets once a frame until they are let go, as holding them does on the
+ * GBA. */
 int bios_soft_reset(uint32_t resetFlags);
 
 /* ---- Reset functions (GBATEK "BIOS Reset Functions") ------------------ */
@@ -123,9 +134,10 @@ int bios_soft_reset(uint32_t resetFlags);
 #define BIOS_RESET_REGS UINT32_C(0x80)       /* bit 7: every other register */
 
 /* libagbsyscall's SoftReset: IME = 0, RegisterRamReset(resetFlags), then SWI
- * 00h, which clears 3007E00h-3007FFFh and restarts the game. Natively the
- * restart is a longjmp to the reset target; with no target it prints and
- * returns to its caller (bios_soft_reset is the path that reports it). */
+ * 00h, which clears 3007E00h-3007FFFh and restarts the game. Natively one
+ * frame passes after IME = 0 (bios_soft_reset says why) and the restart is a
+ * longjmp to the reset target; with no target it prints and returns to its
+ * caller (bios_soft_reset is the path that reports it). */
 void SoftReset(uint32_t resetFlags);
 
 /* libagbsyscall's SoftResetRom and SoftResetExram: as SoftReset; on the GBA
