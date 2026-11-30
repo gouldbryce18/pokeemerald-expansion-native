@@ -216,7 +216,7 @@ they are at work:
 
 | Entry | While it is green |
 |---|---|
-| Collision OFF | Nothing stops you: you walk through walls, trees, water and people, and up a ledge. Doors still work, a ledge still jumps you down, and a tile where the story has an event still starts it. It switches collisions off for everyone: people who wander walk through walls too, trainers do not see you, and Surf and fishing rods answer that there is no water. **Stay on the map** (below). |
+| Collision OFF | Nothing stops you: you walk through walls, trees, water and people, and up a ledge. Doors still work, a ledge still jumps you down, and a tile where the story has an event still starts it. It switches collisions off for everyone: people who wander walk through walls too, trainers do not see you, and Surf and fishing rods answer that there is no water. For walking off the map, see the notes after these tables. |
 | Encounter OFF | No wild Pokémon appears as you walk through tall grass or a cave, or surf. |
 | Trainer See OFF | Trainers who see you do not stop you. Talk to one and the battle starts as usual. |
 | Catching OFF | A Poké Ball is refused in battle: "POKé BALLS cannot be used right now!" (The Safari Zone's own balls are still thrown.) |
@@ -243,20 +243,21 @@ How long they last:
 - A whiteout (you lose a battle and wake up at a Pokémon Center) switches
   Catching OFF off and sets No Bag to Inactive; the other three stay.
 
-**Stay on the map with Collision OFF.** It is expansion's own debugging aid
-and lets you walk where the game does not expect you:
+**Off the map with Collision OFF.** It is expansion's own debugging aid and
+lets you walk where the game does not expect you. None of this harms your
+save:
 
-- Inside the map, anything goes: into walls, across water, and you can
-  switch it off while you stand inside a wall and walk out again.
-- Do not walk away past a map's edge. The first seven tiles outside are the
-  map's border, and walking there does no harm. Further out **the game can
-  stop for good**: it no longer answers, you have to close the window, and
-  what you had not saved is lost. It happens on a side where another map
-  joins; elsewhere the border just goes on without end, but you cannot
-  tell which side you are on.
-- Do not save while you stand outside the map's edge, not even one tile
-  out. Walk back onto the map first: a save made out there can load with a
-  damaged map.
+- Past a map's edge, the first seven tiles are the map's border. Further out
+  expansion can stop with its own error screen: blue, with the name of a
+  source file at the top and "PRESS START TO CONTINUE." at the bottom. Press
+  Start and the game goes on. The step that ran into the screen is not
+  counted, so the game's record of where you stand is one tile behind you
+  until you next go through a door or onto another map; if the screen is
+  drawn afresh before that (after the party screen, for example), you stand
+  on that tile.
+- You can save out there, or inside a wall. But Collision OFF is off again
+  the next time the game starts, and you then stand inside something solid
+  and cannot move. Open the menu (F4), switch Collision OFF on and walk out.
 
 On the GBA build of this source the five entries answer "Feature
 unavailable!", as expansion ships them; only this PC build assigns them.

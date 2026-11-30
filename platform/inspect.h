@@ -73,6 +73,9 @@
  *                     holds, SPECIAL_FLAGS_START to SPECIAL_FLAGS_END)
  *   var:ID            VarGet(ID) (ID from VARS_START to VARS_END, or a special variable,
  *                     SPECIAL_VARS_START to SPECIAL_VARS_END; inspect_args.c)
+ *   io:N              the I/O register number N, the halfword at 04000000h + 2 * N, as "0x%04X"
+ *                     (N from 0 to 511; io:0 is DISPCNT): the one fact that reads the hardware's
+ *                     side, for a screen the game puts up behind its own variables' back
  */
 #ifndef PLATFORM_INSPECT_H
 #define PLATFORM_INSPECT_H

@@ -34,6 +34,15 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Seconds since the epoch the replay's clock starts at (--rtc-fixed): 2023-11-14 22:13:20 UTC.
 rtc_epoch=1700000000
 volatile_facts='^frame='
+# A replay run that has not ended after this many seconds is ended and counted as a failure. A
+# game that stops running frames never reaches its script's next command, so no `max N` in the
+# script can end it, and the gate would hang with it: the soft reset's four keys and
+# expansion's assertion screen both did, until 2026-11-29. The slowest run known takes 140
+# seconds (the debug menu on the sanitized 32-bit build, here and on GitHub's runners alike).
+# SMOKE_TIME_LIMIT sets another limit (platform/test_runner/test_smoke_time_limit.sh uses 2).
+time_limit="${SMOKE_TIME_LIMIT:-900}"
+# `timeout`'s own exit status when it ended the command.
+timed_out=124
 
 die() { echo "$SMOKE_NAME: $*" >&2; exit 2; }
 
@@ -104,18 +113,26 @@ new_sanitizer_reports() {
     [ -s "$new_findings" ]
 }
 
+# The failure of run $1, whose outputs are in $2, that the time limit ended.
+fail_for_the_time_limit() {
+    fail "$1: the replay did not end within $time_limit seconds and was stopped: the game no longer runs frames" \
+        "(its last dumps and screenshots are in $2), or this machine needs a longer SMOKE_TIME_LIMIT"
+}
+
 # Runs binary $1 headless in directory $2 with replay $3 and the save and RTC files there, plus
-# arguments $4...; checks the exit status and the sanitizer reports.
+# arguments $4...; checks the exit status and the sanitizer reports. The run is under the time limit.
 play() {
     local binary="$1" dir="$2" script="$3"
     shift 3
     echo "== $(basename "$dir"): $binary, $(basename "$script") $*"
-    "$binary" --headless --silent --unthrottled --replay "$script" --out "$dir" \
+    timeout "$time_limit" "$binary" --headless --silent --unthrottled --replay "$script" --out "$dir" \
         --save "$dir/pokeemerald.sav" --rtc-offset "$dir/pokeemerald.rtc" "$@" \
         > "$dir/stdout.log" 2> "$dir/stderr.log"
     local status=$?
     echo "replay exit status $status; $(grep_or_die -c '^main: ' "$dir/stdout.log") process(es)"
-    if [ "$status" -ne 0 ]; then
+    if [ "$status" -eq "$timed_out" ]; then
+        fail_for_the_time_limit "$(basename "$dir")" "$dir"
+    elif [ "$status" -ne 0 ]; then
         fail "$(basename "$dir"): the replay ended with status $status:"
         grep -E '^(replay|main|restart|symbols|save_file):' "$dir/stderr.log" | head -20
     fi
@@ -146,11 +163,15 @@ session_creates_its_output_directory() {
     local empty="$work/empty.replay"
     : > "$empty" || die "cannot write $empty"
     echo "== $(basename "$made"): $binary, an --out directory that does not exist"
-    "$binary" --headless --silent --unthrottled --replay "$empty" --out "$made" \
+    timeout "$time_limit" "$binary" --headless --silent --unthrottled --replay "$empty" --out "$made" \
         --save "$work/created.sav" --rtc-offset "$work/created.rtc" --rtc-fixed "$rtc_epoch" \
         > "$work/created.stdout" 2> "$work/created.stderr"
     local status=$?
-    [ "$status" -eq 0 ] || fail "the replay into a missing directory ended with status $status (see $work/created.stderr)"
+    if [ "$status" -eq "$timed_out" ]; then
+        fail_for_the_time_limit "$(basename "$made")" "$work"
+    elif [ "$status" -ne 0 ]; then
+        fail "the replay into a missing directory ended with status $status (see $work/created.stderr)"
+    fi
     [ -d "$made" ] || fail "the replay did not create its --out directory $made"
 }
 

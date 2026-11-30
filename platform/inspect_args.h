@@ -27,6 +27,7 @@ enum inspect_arg_fact {
     INSPECT_ARG_PC_BOX_SPECIES,
     INSPECT_ARG_FLAG,
     INSPECT_ARG_VAR,
+    INSPECT_ARG_IO,
     INSPECT_ARG_FACT_COUNT
 };
 

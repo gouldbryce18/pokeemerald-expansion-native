@@ -525,6 +525,17 @@ u32 GetAttributeByMetatileIdAndMapLayout(u16 metatile, u8 attributeType, bool32 
     return ExtractMetatileAttribute(attribute, attributeType, FALSE);
 }
 
+#if PLATFORM_NATIVE
+// The map view is the 15 by 14 blocks from the player's position on. With the player outside the
+// map (OW_FLAG_NO_COLLISION lets one walk there) it reaches past sBackupMapData: north of the top
+// edge its first indices are negative. The GBA reads and writes the memory around the array
+// there. Natively a block outside the array is saved as undefined and is not loaded.
+static bool32 IsInBackupMapData(s32 index)
+{
+    return index >= 0 && index < (s32)ARRAY_COUNT(sBackupMapData);
+}
+#endif
+#line 528
 void SaveMapView(void)
 {
     s32 i, j;
@@ -538,7 +549,13 @@ void SaveMapView(void)
     for (i = y; i < y + MAP_OFFSET_H; i++)
     {
         for (j = x; j < x + MAP_OFFSET_W; j++)
+#if PLATFORM_NATIVE
+            *mapView++ = IsInBackupMapData(width * i + j) ? sBackupMapData[width * i + j] : MAPGRID_UNDEFINED;
+#else
+#line 541
             *mapView++ = sBackupMapData[width * i + j];
+#endif
+#line 542
     }
 }
 
@@ -592,8 +609,19 @@ static void LoadSavedMapView(void)
 
         for (j = x; j < x + MAP_OFFSET_W; j++)
         {
+#if PLATFORM_NATIVE
+            // SkipCopyingMetatileFromSavedMap looks at the block one row up (yMode 0) or down (1).
+            s32 index = j + width * i;
+            s32 looked = (yMode == 0) ? index - width : (yMode == 1) ? index + width : index;
+            if (IsInBackupMapData(index) && IsInBackupMapData(looked)
+             && !SkipCopyingMetatileFromSavedMap(&sBackupMapData[index], width, yMode))
+                sBackupMapData[index] = *mapView;
+#else
+#line 595
             if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode))
                 sBackupMapData[j + width * i] = *mapView;
+#endif
+#line 597
             mapView++;
         }
     }

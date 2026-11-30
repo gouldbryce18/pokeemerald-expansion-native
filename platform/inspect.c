@@ -17,6 +17,7 @@
 
 #include "flash.h"
 #include "frame.h"
+#include "gba_memmap.h"
 #include "inspect_decode.h"
 #include "inspect_internal.h"
 #include "symbols.h"
@@ -344,9 +345,17 @@ static void arg_var(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, 
     (void)snprintf(out, size, "%u", var_value(arguments[0]));
 }
 
+/* The I/O register as the game last wrote it: what the hardware shows, whatever the game's own
+ * variables say (expansion's assertion screen takes DISPCNT over and tells no variable). */
+static void arg_io(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, size_t size)
+{
+    (void)snprintf(out, size, "0x%04X", (unsigned)*gba_io_u16(arguments[0] * 2u));
+}
+
 static const struct inspect_arg_reader state_arg_readers[] = {
     {INSPECT_ARG_FLAG, arg_flag},
     {INSPECT_ARG_VAR, arg_var},
+    {INSPECT_ARG_IO, arg_io},
 };
 
 static const struct inspect_fact facts[] = {

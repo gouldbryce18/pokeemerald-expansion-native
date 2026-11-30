@@ -3061,28 +3061,19 @@ every other check:
   with the player, which never comes). Surf and rods are refused
   (`IsPlayerFacingSurfableFishableWater` needs the elevation mismatch).
 - The player can leave the map, which `GetVanillaCollision` otherwise
-  prevents. Eight tiles past the edge, on a side where the map has a
-  connection, `GetMapBorderIdAt` names that connection, `GetIncomingConnection`
-  finds none there, and `assertf(connection)` fails. On the GBA that is
-  expansion's assertion screen. Natively the game stops: the screen's loop
-  (`src/assertf.c`, `BusyWaitForVBlank`) polls `VCOUNT` and `KEYINPUT` with
-  no `VBlankIntrWait`, so no frame passes, the screen is never shown and
-  Start is never seen. Measured: on Route 103, south at column 26, the step
-  onto y=29 hangs the 64-bit build; north, where the route has no
-  connection, the player was 112 tiles out and came back.
-- A save made while the player stands outside the map (north of the top
-  edge is enough) makes `SaveMapView` read `sBackupMapData` at a negative
-  index, and Continue (`LoadSavedMapView`) write there. Measured on the
-  sanitized 64-bit build, one tile north of Route 102's top edge: Save
-  reports index -40 at `src/fieldmap.c:541`, and Continue the same index
-  at line 595.
+  prevents. Two faults were reached that way, and both are fixed at their
+  cause, not by keeping the player in (the sections on the assertion screen
+  and on the saved map view, below): the assertion screen that stopped the game eight tiles past an
+  edge, and the save made outside the map that read and wrote outside
+  `sBackupMapData`.
 
-None of this is changed here: it is expansion's flag, "mainly intended for
-debugging purposes" in its own words, and the owner asked for it as it is.
-The guide tells the player to stay on the map and never to save outside it.
-The assertion screen that stops the game is a gap of this port whatever
-reaches it (any failed `assertf` in a build that is neither `RELEASE` nor
-`TESTING`); it is left for a task of its own.
+None of the flag's behaviour is changed: it is expansion's, "mainly
+intended for debugging purposes" in its own words, and the owner asked for
+it as it is. What is left of the two faults is in the guide: past the edge
+expansion's assertion screen comes up and Start goes on, with the game's
+record of the player's position one tile behind until the next map is
+loaded; and a game saved inside something solid starts with the player
+unable to move until Collision OFF is on again.
 
 Rejected:
 
@@ -3112,3 +3103,126 @@ is over, and LEFT and UP put the cursor on FIGHT before the script goes on).
 that never roll) pass without a wild Pokémon about once in 3000 tries, so a
 change that shifts the random numbers will almost certainly move the step,
 not remove the battle.
+
+## 2026-11-29: Every replay run has a time limit
+
+A replay fails a `wait-until` or a `mash` after its `max N` frames. A game
+that stops running frames never reaches the count: the script's next step
+never comes, and the gate hung with the game, twice on 2026-11-29 (the soft
+reset's four keys, and expansion's assertion screen, the next section),
+with nothing to say which step.
+
+Chosen: `tests/smoke/lib.sh` starts every replay under `timeout`, 900
+seconds, and a run it had to end is a failure of its own kind: "the replay
+did not end within 900 seconds and was stopped: the game no longer runs
+frames (its last dumps and screenshots are in ...), or this machine needs
+a longer SMOKE_TIME_LIMIT". The last dump written names the step. The
+slowest run known takes 140 seconds, the debug menu on the sanitized
+32-bit build, here and on GitHub's runners alike (165 seconds for both
+replays there before this day's steps); the limit is six times that.
+`SMOKE_TIME_LIMIT` sets another, which the limit's test needs
+(`platform/test_runner/test_smoke_time_limit.sh`, in `make -C platform
+tools-test`: a game that only sleeps, a limit of 2 seconds, the gate fails
+in 4 with the message; without the limit the test fails after 80).
+
+On Windows the replays run in the job's default shell, Git's bash
+(`.github/workflows/windows.yml`), the shell in which
+`platform/test_runner/run_windows_smoke.sh` already calls `timeout` in
+every run of that job: confirmed from the workflow, not assumed. The runs
+by frame count (`--frames N` in `run_cross_width.sh` and `save_steps.sh`)
+have no limit: they are not replays, and they end by the count.
+
+## 2026-11-29: Expansion's assertion screen gets its frames: its wait for V-blank is the BIOS's Halt natively
+
+`assertf` in a build that is neither `RELEASE` nor `TESTING` puts up
+expansion's assertion screen (`src/assertf.c`, `CrashScreen`) and waits for
+Start. The game is such a build, and the screen stopped it: the wait polls
+`KEYINPUT` between calls of `BusyWaitForVBlank`, which spins on `VCOUNT`
+with interrupts off. Natively the LCD stands still while the game's code
+runs. `VCOUNT` rests at 161, so the function returned at once, no frame
+passed, the screen was never shown and the key never seen. Found by the
+review of the on/off entries: Collision OFF lets the player walk to where
+`CameraMove`'s `assertf(connection)` fails.
+
+Chosen: under `#if PLATFORM_NATIVE`, `BusyWaitForVBlank` calls the BIOS's
+`Halt` (`#line 314`, `#line 318`). On the GBA `Halt` sleeps until an
+interrupt is requested, whatever IME says, which with the V-blank request
+enabled is the wait this function is; natively it lets one frame pass
+(`platform/bios.h`). With IME off, as the screen leaves it, no handler of
+the game runs in that frame: the random numbers, the sound and the game's
+V-blank callback stand still as they do on the GBA.
+
+The fatal screen (`fatal_assertf`, `MODE_FATALF`) was thought to share the
+fault, since `CrashScreen` calls `BusyWaitForVBlank` before it looks at
+the mode. It did not: that first call returned at once, and the fatal
+screen's own loop is `VBlankIntrWait`, which passes frames. Measured before
+the fix, in a build of the tree with `assertf(connection)` made a
+`fatal_assertf` for the run: the fatal screen is shown and 120 frames
+later still is. After the fix, by the same run: the same screen, and START
+changes nothing on it, as a fatal screen should. No gate plays it: nothing
+a replay can do raises a `fatal_assertf`.
+
+The proof, in `tests/smoke/debug_menu.replay`: Collision OFF on, east over
+the water of Route 103 to column 26 and south; at the step onto y=29 the
+screen is up. A new fact reads it, `io:N`, the I/O register number N as
+the game last wrote it: `io:0`, DISPCNT, is 0x0100 while the screen shows
+(mode 0, BG0 alone) and the overworld's 0x7F60 before and after. The
+screen is not compared as a picture: it prints two return addresses, which
+differ from build to build. START goes back to the game, and the sanitized
+builds report nothing on the way. With `BusyWaitForVBlank` as upstream has
+it the replay never gets past the step, which the gate reports as a run
+that did not end (the section before this one).
+
+After Start the game is not quite as it was, and that is left as
+expansion has it. `assertf(connection)` has a recovery, `return
+gCamera.active;`, which leaves `CameraMove` before the position is moved
+on. The player has taken the step, `gSaveBlock1Ptr->pos` has not: the
+record is one tile behind the player. Measured: the game plays on, a step
+back north and one south again raise nothing; the next time the map is
+drawn from the record (the party screen and back) the player stands on the
+recorded tile, one behind. The next map load ends it. On the GBA the same
+code does the same.
+
+Not handled: an assertion inside an interrupt handler would call `Halt`
+from within a frame. None of expansion's handlers asserts, and upstream's
+loop would not end there either.
+
+## 2026-11-29: The saved map view stays inside sBackupMapData
+
+`SaveMapView` and `LoadSavedMapView` (`src/fieldmap.c`) copy the 15 by 14
+blocks from the player's position on between `sBackupMapData` and the
+save, with no check of the index. With the player on the map every index
+is inside the array. Outside the map, where Collision OFF lets one walk,
+it is not: one tile north of the top edge the first row's indices are
+negative. The GBA reads the memory before the array into the save, and
+Continue writes it back there; natively the same, over `gMapHeader` and
+its neighbours. `CameraMove` calls `SaveMapView` too.
+
+Chosen: under `#if PLATFORM_NATIVE`, a block whose index is outside the
+array is saved as `MAPGRID_UNDEFINED`, what the array holds where there is
+no map, and is not loaded; a block is also not loaded when the one that
+`SkipCopyingMetatileFromSavedMap` would look at, a row above or below, is
+outside (`#line 528`, `541`, `542`, `595`, `597`). Nothing changes for a
+position on the map, and nothing else is added: the save is not refused
+and the player is not moved.
+
+The test is the replay's second save, now made one tile north of Route
+102's top edge, with Continue after it. The plain builds cannot tell the
+difference. The sanitized ones report the index. In the tree before the
+fix, at column 25: `index -40 out of bounds for type 'u16 [10240]'` at
+`src/fieldmap.c:541` on Save and at line 595 on Continue. In this tree, at
+the replay's column 33, with `SaveMapView`'s check taken out: index -32 in
+`SaveMapView`, and the gate fails on the report. With `LoadSavedMapView`'s
+two taken out: index -32 there, and then a stop in the map's loading,
+since what Continue wrote before the array went over `gMapHeader`'s
+pointer to the map's layout. Nothing smaller shows it: `LoadSavedMapView`
+is static, and only the sanitizer sees a read that lands in mapped memory.
+
+Two mutants survive, and the geometry says why. `LoadSavedMapView`'s two
+conditions, the block's own index and the looked-at block's, cannot be
+told apart one tile north of an edge: in the one row that lies outside,
+both indices do, so either condition alone still passes the replay. The
+first alone matters only fourteen tiles north of a map or on a map that
+fills the array; the second alone three tiles west of a map on its second
+row. Neither position is played. Both conditions are kept: the decision
+was that both functions stay inside the buffer.

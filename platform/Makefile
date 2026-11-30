@@ -461,6 +461,7 @@ else
 	test_runner/test_run_windows_tests.sh
 	test_runner/test_native_rom_test_windows.sh
 	test_runner/test_compare_suite_results.sh
+	test_runner/test_smoke_time_limit.sh
 endif
 
 .PHONY: tools-test
