@@ -209,17 +209,17 @@ leaves R+Start alone to open it).
 
 ### The on/off cheats
 
-The last five entries of **Flags & Vars** each switch one thing in the game
+The last five entries of **Flags & Vars** each switch something in the game
 off until you switch it back. Go down to the entry and press A to change it.
 The first four are written in red while they do nothing and in green while
 they are at work:
 
 | Entry | While it is green |
 |---|---|
-| Collision OFF | Nothing stops you: you walk through walls, trees, water and people, and up a ledge. Doors still work, a ledge still jumps you down, and a tile where the story has an event still starts it. |
+| Collision OFF | Nothing stops you: you walk through walls, trees, water and people, and up a ledge. Doors still work, a ledge still jumps you down, and a tile where the story has an event still starts it. It switches collisions off for everyone: people who wander walk through walls too, trainers do not see you, and Surf and fishing rods answer that there is no water. **Stay on the map** (below). |
 | Encounter OFF | No wild Pokémon appears as you walk through tall grass or a cave, or surf. |
 | Trainer See OFF | Trainers who see you do not stop you. Talk to one and the battle starts as usual. |
-| Catching OFF | A Poké Ball is refused in battle: "POKé BALLS cannot be used right now!" |
+| Catching OFF | A Poké Ball is refused in battle: "POKé BALLS cannot be used right now!" (The Safari Zone's own balls are still thrown.) |
 
 The fifth, **No Bag**, has three settings, and A goes to the next:
 
@@ -240,13 +240,23 @@ How long they last:
 - **No Bag is part of your save**, like everything else the game remembers:
   save with it at VS Trainers and it is at VS Trainers when you continue.
   Set it back to Inactive before you save if you do not want that.
-- Losing a battle with all your Pokémon fainted switches Catching OFF off
-  and sets No Bag to Inactive; the other three stay.
+- A whiteout (you lose a battle and wake up at a Pokémon Center) switches
+  Catching OFF off and sets No Bag to Inactive; the other three stay.
 
-With Collision OFF you can also walk off the edge of a map, where the
-trees or rocks that border it go on without end, or onto water, and you can
-switch it off while you stand inside a wall. Nothing is lost by any of that:
-switch it on again and walk back.
+**Stay on the map with Collision OFF.** It is expansion's own debugging aid
+and lets you walk where the game does not expect you:
+
+- Inside the map, anything goes: into walls, across water, and you can
+  switch it off while you stand inside a wall and walk out again.
+- Do not walk away past a map's edge. The first seven tiles outside are the
+  map's border, and walking there does no harm. Further out **the game can
+  stop for good**: it no longer answers, you have to close the window, and
+  what you had not saved is lost. It happens on a side where another map
+  joins; elsewhere the border just goes on without end, but you cannot
+  tell which side you are on.
+- Do not save while you stand outside the map's edge, not even one tile
+  out. Walk back onto the map first: a save made out there can load with a
+  damaged map.
 
 On the GBA build of this source the five entries answer "Feature
 unavailable!", as expansion ships them; only this PC build assigns them.

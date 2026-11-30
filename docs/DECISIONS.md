@@ -2914,6 +2914,11 @@ refuse; the replay of the on/off entries has a ball refused (Catching OFF)
 and a ball thrown (at a Trainer's Pokémon, where the Trainer blocks it, so
 the result does not depend on a catch).
 
+Still reading the NULL Pokémon: the cases for an HP, status or PP item,
+which a bag-menu item reaches only as the e-Reader's Enigma Berry
+(`ITEM_USE_BAG_MENU`, with whatever effect the berry's data names). This
+build has no way to such a berry, so they are left as they are.
+
 Rejected: passing the battler's party Pokémon instead of NULL in
 `ItemUseInBattle_BagMenu`, what a corrected upstream would probably do: it
 changes which Pokémon the other cases of the function see, where the one
@@ -3045,6 +3050,39 @@ failed assumptions of each native run are the nine `BENCHMARK` tests, which
 need the GBA's cycle timing; none of them, and no other test, was skipped
 because these settings were 0. `test/battle/item_effect/throw_ball.c` has a
 `TO_DO_BATTLE_TEST` for `WE_FLAG_NO_CATCHING`, still to do upstream.
+
+What Collision OFF is in expansion, found by a review of this change and
+written into the guide. `GetCollisionAtCoords` returns `COLLISION_NONE` for
+every object while the flag is set, not for the player only, and before
+every other check:
+
+- Wandering people walk through walls and out of their ranges. No trainer
+  sees the player (`CheckPathBetweenTrainerAndPlayer` ends on a collision
+  with the player, which never comes). Surf and rods are refused
+  (`IsPlayerFacingSurfableFishableWater` needs the elevation mismatch).
+- The player can leave the map, which `GetVanillaCollision` otherwise
+  prevents. Eight tiles past the edge, on a side where the map has a
+  connection, `GetMapBorderIdAt` names that connection, `GetIncomingConnection`
+  finds none there, and `assertf(connection)` fails. On the GBA that is
+  expansion's assertion screen. Natively the game stops: the screen's loop
+  (`src/assertf.c`, `BusyWaitForVBlank`) polls `VCOUNT` and `KEYINPUT` with
+  no `VBlankIntrWait`, so no frame passes, the screen is never shown and
+  Start is never seen. Measured: on Route 103, south at column 26, the step
+  onto y=29 hangs the 64-bit build; north, where the route has no
+  connection, the player was 112 tiles out and came back.
+- A save made while the player stands outside the map (north of the top
+  edge is enough) makes `SaveMapView` read `sBackupMapData` at a negative
+  index, and Continue (`LoadSavedMapView`) write there. Measured on the
+  sanitized 64-bit build, one tile north of Route 102's top edge: Save
+  reports index -40 at `src/fieldmap.c:541`, and Continue the same index
+  at line 595.
+
+None of this is changed here: it is expansion's flag, "mainly intended for
+debugging purposes" in its own words, and the owner asked for it as it is.
+The guide tells the player to stay on the map and never to save outside it.
+The assertion screen that stops the game is a gap of this port whatever
+reaches it (any failed `assertf` in a build that is neither `RELEASE` nor
+`TESTING`); it is left for a task of its own.
 
 Rejected:
 

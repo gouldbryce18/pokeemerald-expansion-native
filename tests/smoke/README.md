@@ -292,7 +292,9 @@ the other way:
 
 Not covered: Bag Use at Active in a battle, Trainer See OFF with a trainer
 who walks or turns, and what a whiteout resets (`test/debug_toggles.c`
-calls the function a whiteout calls).
+calls the function a whiteout calls). Not played on purpose: Collision OFF
+past a map's edge, where the game stops, and a save made outside the map
+(`docs/DECISIONS.md`, 2026-11-29, has both).
 
 # Gate (h): a save carried between the 32-bit and the 64-bit build
 
