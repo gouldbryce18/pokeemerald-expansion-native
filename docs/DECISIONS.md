@@ -3360,3 +3360,23 @@ made directly, without the guard or `#line`, and listed in
 `GAME_CHANGES.md`. The GBA ROM may stop building or change; nothing
 checks it any more.
 
+
+## 2026-12-03: CI checks only the 64-bit native game
+
+The owner's decision, following "The GBA ROM build is not kept": nothing
+checks the GBA ROM or a 32-bit build any more. Upstream's
+`.github/workflows/build.yml` (the Emerald, FireRed and LeafGreen ROMs) is
+deleted. From `.github/workflows/native.yml` the jobs `gba` (the ROM and its
+sha1), `native32`, `native32-san` and `cross-width` (gate h) are removed,
+with the `ROM_SHA1` variable. Kept: the per-push job (64-bit build, the
+platform gate, both 64-bit replays), `native64` and `native64-san`, and
+`windows.yml` and `release.yml`, which build at 64 bits only.
+
+What stays on purpose: the link-time data checks of the 64-bit build
+(`check_data_layout.py`, `check_relocations.py`), which assemble the data a
+second time with 4-byte addresses as the reference the 64-bit data is
+compared with. They check the 64-bit game, not a 32-bit one, and are why
+`gcc-multilib` is still a prerequisite. Also kept, for now: `BITS=32` in the
+makefiles, the platform gate's unit tests at both widths, and the save
+converter. Whether the save keeps a 32-bit layout at all is decided with the
+save redesign for the merged regions (Kanto plan, step G).

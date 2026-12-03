@@ -35,16 +35,16 @@
 # (.github/actions/native-assets says which), since the full conversion is
 # repeated on every run without the cache.
 #
-# Nightly tier (`schedule`, plus `workflow_dispatch`): parallel jobs `gba`
-# (the ROM and its sha1), `native64` (the plain 64-bit build and suite),
-# `native32` (32-bit build, both replays, the suite),
-# `native32-san` and `native64-san` (the sanitized build, both replays and
-# the suite), `cross-width` (gate h, the save made at one width loaded at the
-# other, plain and sanitized, both ways).
+# Nightly tier (`schedule`, plus `workflow_dispatch`): parallel jobs
+# `native64` (the plain 64-bit build and suite) and `native64-san` (the
+# sanitized build, both replays and the suite). The GBA ROM job and the
+# 32-bit jobs (`gba`, `native32`, `native32-san`, `cross-width`) were removed
+# on 2026-12-03 (docs/DECISIONS.md, "CI checks only the 64-bit native game"):
+# this project ships no GBA ROM and no 32-bit build.
 #
-# Upstream's build.yml, docs.yml and labels.yml are not this file's concern:
-# they are filtered to master and upcoming, which this repository does not have
-# (UPSTREAM_MODIFICATIONS.md).
+# Upstream's build.yml (the GBA ROMs) is removed (same decision). docs.yml and
+# labels.yml are not this file's concern: they are filtered to master and
+# upcoming, which this repository does not have (UPSTREAM_MODIFICATIONS.md).
 name: native
 
 on:
@@ -67,8 +67,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 env:
-  # The GBA ROM this repository's main must produce (docs/BUILDING.md, gate (c)).
-  ROM_SHA1: c5eabb9bca66e218063a623e3dcd0d357f4e68d5
   # The replays and the suite run headless.
   SDL_VIDEODRIVER: dummy
   SDL_AUDIODRIVER: dummy
@@ -128,112 +126,6 @@ jobs:
             out/**/*.known-patterns
           if-no-files-found: ignore
 
-  gba:
-    name: GBA ROM (gate c)
-    if: github.event_name != 'push'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Prerequisites (docs/BUILDING.md, the GBA line)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
-
-      - name: Cache the build tools
-        uses: actions/cache@v4
-        with:
-          path: |
-            tools/bin2c/bin2c
-            tools/gbafix/gbafix
-            tools/gbagfx/gbagfx
-            tools/jsonproc/jsonproc
-            tools/mapjson/mapjson
-            tools/mid2agb/mid2agb
-            tools/preproc/preproc
-            tools/ramscrgen/ramscrgen
-            tools/rsfont/rsfont
-            tools/scaninc/scaninc
-            tools/trainerproc/trainerproc
-            tools/compresSmol/compresSmol
-            tools/compresSmol/compresSmolTilemap
-            tools/wav2agb/wav2agb
-          key: tools-gba-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h') }}
-
-      - name: Build the ROM
-        run: make -j"$(nproc)"
-
-      - name: The ROM is byte-identical to the recorded one
-        run: |
-          sha1sum pokeemerald.gba
-          echo "$ROM_SHA1  pokeemerald.gba" | sha1sum -c -
-
-      - name: The GBA suite builds and equals the baseline (docs/research/gba-baseline-1.17.2.md)
-        run: |
-          set -o pipefail
-          make -j"$(nproc)" check 2>&1 | tee gba-check.log
-          sed 's/\x1b\[[0-9;]*m//g' gba-check.log | grep '^- Tests' | tr -s ' ' > gba-totals.txt
-          cat > gba-expected.txt <<'EOF'
-          - Tests KNOWN_FAILING: 19
-          - Tests TO_DO: 419
-          - Tests EXPECT_FAILING: 9
-          - Tests PASSED: 5429
-          - Tests TOTAL: 5876
-          EOF
-          sed -i 's/^ *//' gba-expected.txt
-          diff gba-expected.txt gba-totals.txt
-
-  native32:
-    name: Nightly, 32-bit build, replays, suite
-    if: github.event_name != 'push'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/native-setup
-        with:
-          ccache-name: native32
-          i386: true
-
-      - name: Native build, 32-bit
-        run: |
-          make -f Makefile.native -j"$(nproc)" native BITS=32
-
-      - name: Gates d and e, 32-bit
-        run: |
-          tests/smoke/run.sh build/native32/pokeemerald-native out/open32
-          tests/smoke/run_debug_menu.sh build/native32/pokeemerald-native out/dbg32
-
-      - name: Gate b, the suite at 32 bits
-        run: |
-          make -f Makefile.native -j"$(nproc)" check BITS=32
-
-
-      - name: ccache statistics
-        if: always()
-        run: ccache -s
-
-      - name: Keep the replay outputs of a failed run
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: replay-outputs-native32
-          # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
-          path: |
-            out/**/*.txt
-            out/**/*.log
-            out/**/*.ppm
-            out/**/*.png
-            out/**/*.sav
-            out/**/*.rtc
-            out/**/*.diff
-            out/**/*.replay
-            out/**/*.all
-            out/**/*.known-patterns
-          if-no-files-found: ignore
-
   native64:
     name: Nightly, 64-bit build and suite
     if: github.event_name != 'push'
@@ -279,59 +171,6 @@ jobs:
           if-no-files-found: ignore
 
 
-  native32-san:
-    name: Nightly, 32-bit sanitized build, replays, suite
-    if: github.event_name != 'push'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/native-setup
-        with:
-          ccache-name: native32-san
-          i386: true
-
-      - name: Native build, 32-bit sanitized
-        run: |
-          make -f Makefile.native -j"$(nproc)" native BITS=32 SANITIZE=1
-
-      - name: Gates d and e sanitized, 32-bit
-        env:
-          ASAN_OPTIONS: halt_on_error=0
-          UBSAN_OPTIONS: print_stacktrace=1
-        run: |
-          tests/smoke/run.sh build/native32-san/pokeemerald-native out/open32s
-          tests/smoke/run_debug_menu.sh build/native32-san/pokeemerald-native out/dbg32s
-
-      - name: Gate b sanitized, 32 bits
-        run: |
-          make -f Makefile.native -j"$(nproc)" check BITS=32 SANITIZE=1
-
-
-      - name: ccache statistics
-        if: always()
-        run: ccache -s
-
-      - name: Keep the replay outputs of a failed run
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: replay-outputs-native32-san
-          # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
-          path: |
-            out/**/*.txt
-            out/**/*.log
-            out/**/*.ppm
-            out/**/*.png
-            out/**/*.sav
-            out/**/*.rtc
-            out/**/*.diff
-            out/**/*.replay
-            out/**/*.all
-            out/**/*.known-patterns
-          if-no-files-found: ignore
-
   native64-san:
     name: Nightly, 64-bit sanitized build, replays, suite
     if: github.event_name != 'push'
@@ -370,66 +209,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: replay-outputs-native64-san
-          # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
-          path: |
-            out/**/*.txt
-            out/**/*.log
-            out/**/*.ppm
-            out/**/*.png
-            out/**/*.sav
-            out/**/*.rtc
-            out/**/*.diff
-            out/**/*.replay
-            out/**/*.all
-            out/**/*.known-patterns
-          if-no-files-found: ignore
-
-  cross-width:
-    name: Nightly, cross-width save (gate h), plain and sanitized
-    if: github.event_name != 'push'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/native-setup
-        with:
-          ccache-name: cross-width
-          i386: true
-
-      - name: Native builds, both widths
-        run: |
-          make -f Makefile.native -j"$(nproc)" native BITS=32
-          make -f Makefile.native -j"$(nproc)" native BITS=64
-
-      - name: Gate h, the cross-width save, both ways
-        run: |
-          tests/smoke/run_cross_width.sh build/native32/pokeemerald-native build/native64/pokeemerald-native out/x3264
-          tests/smoke/run_cross_width.sh build/native64/pokeemerald-native build/native32/pokeemerald-native out/x6432
-
-      - name: Native builds, both widths, sanitized
-        run: |
-          make -f Makefile.native -j"$(nproc)" native BITS=32 SANITIZE=1
-          make -f Makefile.native -j"$(nproc)" native BITS=64 SANITIZE=1
-
-      - name: Gate h sanitized, both ways
-        env:
-          ASAN_OPTIONS: halt_on_error=0
-          UBSAN_OPTIONS: print_stacktrace=1
-        run: |
-          tests/smoke/run_cross_width.sh build/native32-san/pokeemerald-native build/native64-san/pokeemerald-native out/x3264s
-          tests/smoke/run_cross_width.sh build/native64-san/pokeemerald-native build/native32-san/pokeemerald-native out/x6432s
-
-
-      - name: ccache statistics
-        if: always()
-        run: ccache -s
-
-      - name: Keep the replay outputs of a failed run
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: replay-outputs-cross-width
           # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
           path: |
             out/**/*.txt

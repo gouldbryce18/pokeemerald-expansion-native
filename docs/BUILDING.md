@@ -283,6 +283,13 @@ in place, which would reach through a link into the GBA build's file.
 
 ## Gates
 
+**This project (2026-12-03, `DECISIONS.md`, "CI checks only the 64-bit native
+game"):** gate (c) is dropped, since no GBA ROM is shipped. The 32-bit builds
+in (a), (b), (d), (e) and (f) and the whole of (h) are not required: run them
+with `BITS=64` only (the 64-bit build itself still checks its data against the
+4-byte reference layout at every link). The table below is the port's, kept
+as it was.
+
 A change merges when the gates that apply to it pass. The letters are the ones
 the rest of the documentation uses. `out/` is a scratch directory for a
 replay's outputs; the sanitized replays are run with
