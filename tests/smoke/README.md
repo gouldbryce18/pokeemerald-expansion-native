@@ -31,7 +31,7 @@ ASAN_OPTIONS=halt_on_error=0 tests/smoke/run.sh build/native64-san/pokeemerald-n
 ASAN_OPTIONS=halt_on_error=0 tests/smoke/run_debug_menu.sh build/native64-san/pokeemerald-native out-san/
 ```
 
-`--update` is run on the 32-bit build only.
+`--update` is run on the 64-bit build (`CLAUDE.md` H1). The 32-bit build differs on `25_saved.ppm` only: a cry 2 frames longer in the first battle (`docs/DECISIONS.md`, 2026-12-02).
 
 `run.sh` builds nothing. It runs the replay with `--headless --silent
 --unthrottled --rtc-fixed 1700000000` and a save file and RTC offset file in
@@ -120,15 +120,13 @@ value. Both `run.sh` and `run_debug_menu.sh` run them, as the first lines of the
 
 ## The key sequence
 
-The player is the boy, `Ab`. The names are `opening.replay`'s dump names.
+The player is the boy JOEY, named by New Game (no speech, no naming screen; `docs/DECISIONS.md`, 2026-12-02). The names are `opening.replay`'s dump names.
 
 | Step | Keys | Waits for |
 |---|---|---|
-| `01_title` | none | the intro, then the title screen's "press start" phase (`Task_TitleScreenPhase3`) |
+| `01_title` | none | the title screen's "press start" phase (`Task_TitleScreenPhase3`); no intro (`SKIP_INTRO`) |
 | `02_main_menu` | START | the main menu (a fresh save has New Game and Options) |
-| `03_gender` | A (New Game); A mashed through Birch's speech | the gender question; then A (Boy) and A mashed to "what is your name" |
-| `04_naming` | A to open the naming screen; on it: A, RIGHT, A, START, A | the screen's fade-in; the keyboard swap after the first letter; the name `Ab` |
-| `05_truck` | A mashed through "So you are Ab?" | `CB2_NewGame`, then the overworld in `MAP_INSIDE_OF_TRUCK` |
+| `05_truck` | A (New Game): no speech (`NEW_GAME_SKIP_BIRCH`, include/config/general.h) | `CB2_Overworld` in `MAP_INSIDE_OF_TRUCK`, the boy JOEY |
 | (truck) | RIGHT | the controls, then `MAP_LITTLEROOT_TOWN` |
 | `06_house` | A mashed through Mom's arrival scene | `MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F` and its scripts |
 | `07_clock_set` | UP to the stairs, LEFT to (5,2), UP, A; on the clock: A, then UP (Yes), A | `CB2_WallClock`, the confirmation, Mom's visit |

@@ -75,6 +75,10 @@
 
 // General settings
 #define EXPANSION_INTRO              TRUE    // If TRUE, a custom RHH intro will play after the vanilla copyright screen.
+#if PLATFORM_NATIVE
+#define SKIP_INTRO                   TRUE    // If TRUE, the copyright screen goes straight to the title screen: no RHH intro, no opening movie.
+#define NEW_GAME_SKIP_BIRCH          TRUE    // If TRUE, New Game skips Professor Birch's speech and starts in the truck as quickstart's player (config/quickstart.h).
+#endif
 #define PHONEMES_SHARED              FALSE   // If TRUE, bard phonemes all reference the same sound (sound/direct_sound_samples/phonemes/shared.bin) to save ROM space.
 
 // Measurement system constants to be used for UNITS

@@ -40,12 +40,71 @@ ifeq (,$(filter Linux windows,$(TARGET_OS)))
 $(error TARGET_OS must be Linux (the default) or windows, not '$(TARGET_OS)')
 endif
 
+# NATIVE_ARCH is the processor the executable runs on: x86_64 (the default,
+# the build machine's, at BITS=32 or 64) or aarch64, a cross build for 64-bit
+# ARM Linux (the RG35XXSP handheld; CLAUDE.md, H9), run here under
+# qemu-aarch64. Not TARGET_ARCH: make has a built-in variable of that name
+# that its implicit rules put on the compiler's command line. What follows
+# from it:
+#   WIDTH_CFLAGS, WIDTH_ASFLAGS  the compiler's and assembler's width options
+#                        (x86's -m32/-m64 and --32/--64; an AArch64 compiler
+#                        has one width and takes neither)
+#   ARCH_DIR_SUFFIX      added to the build directories, so that the two
+#                        architectures' objects never mix
+#   TARGET_RUN           the command that runs a target executable on the
+#                        build machine (empty: run it directly)
+NATIVE_ARCH ?= x86_64
+ifeq (,$(filter x86_64 aarch64,$(NATIVE_ARCH)))
+$(error NATIVE_ARCH must be x86_64 (the default) or aarch64, not '$(NATIVE_ARCH)')
+endif
+ifeq ($(NATIVE_ARCH),aarch64)
+ifneq ($(TARGET_OS),Linux)
+$(error NATIVE_ARCH=aarch64 is for TARGET_OS=Linux only)
+endif
+ifneq ($(BITS),64)
+$(error NATIVE_ARCH=aarch64 is 64-bit only (BITS=64), not '$(BITS)')
+endif
+endif
+
+WIDTH_CFLAGS = -m$(BITS)
+WIDTH_ASFLAGS = --$(BITS)
+ARCH_DIR_SUFFIX :=
+TARGET_RUN :=
+
 ifeq ($(TARGET_OS),Linux)
 
 TARGET_EXE_SUFFIX :=
 TARGET_CFLAGS :=
+ifeq ($(NATIVE_ARCH),aarch64)
+# Debian and Ubuntu's cross toolchain (package gcc-aarch64-linux-gnu) and
+# qemu's user-mode emulator (package qemu-user), which finds the target's
+# C library under the toolchain's sysroot.
+CROSS_PREFIX := aarch64-linux-gnu-
+TARGET_CC ?= $(CROSS_PREFIX)gcc
+TARGET_AS ?= $(CROSS_PREFIX)as
+NM      ?= $(CROSS_PREFIX)nm
+OBJCOPY ?= $(CROSS_PREFIX)objcopy
+OBJDUMP ?= $(CROSS_PREFIX)objdump
+CC := $(TARGET_CC)
+AR := $(CROSS_PREFIX)ar
+WIDTH_CFLAGS :=
+WIDTH_ASFLAGS :=
+ARCH_DIR_SUFFIX := -aarch64
+AARCH64_SYSROOT ?= /usr/aarch64-linux-gnu
+TARGET_RUN := qemu-aarch64 -L $(AARCH64_SYSROOT)
+# SDL2 built for AArch64 from source by Makefile.native (sdl2-aarch64) into
+# build/sdl2-aarch64/aarch64-linux-gnu/. Used directly, not through its
+# sdl2.pc, which is not there until it is built and which would add an
+# absolute rpath. Only the dummy video and audio drivers are built in: enough
+# for --headless under qemu. On the handheld the game is to load the device's
+# own libSDL2-2.0.so.0, which has the device's drivers.
+SDL2_AARCH64_DIR := $(abspath $(TARGET_MK_DIR)../build/sdl2-aarch64)/aarch64-linux-gnu
+SDL_CFLAGS := -isystem $(SDL2_AARCH64_DIR)/include/SDL2 -D_REENTRANT
+SDL_LIBS   := -L$(SDL2_AARCH64_DIR)/lib -lSDL2
+else
 SDL_CFLAGS := $(shell pkg-config --cflags sdl2)
 SDL_LIBS   := $(shell pkg-config --libs sdl2)
+endif
 # Non-PIE, the image at 0x40000000, clear of every region on both bit widths
 # (docs/ARCHITECTURE.md, "The memory model").
 GBA_LAYOUT_LDFLAGS := -no-pie -Wl,-Ttext-segment=0x40000000

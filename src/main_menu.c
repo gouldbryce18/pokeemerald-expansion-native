@@ -40,6 +40,10 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#if PLATFORM_NATIVE
+#include "quickstart.h"
+#endif
+#line 43
 
 /*
  * Main menu state machine
@@ -1088,6 +1092,19 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 StartNewGameSceneFrlg();
                 return;
             }
+#if PLATFORM_NATIVE
+            // NEW_GAME_SKIP_BIRCH (config/general.h): quickstart's new game,
+            // its player's name and gender (src/quickstart.c), as SELECT on
+            // the title screen starts it. The fade is not active here.
+            if (NEW_GAME_SKIP_BIRCH)
+            {
+                DestroyTask(taskId);
+                FreeAllWindowBuffers();
+                Quickstart();
+                return;
+            }
+#endif
+#line 1091
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;

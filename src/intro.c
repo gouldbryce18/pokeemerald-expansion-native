@@ -1112,6 +1112,13 @@ static u8 SetUpCopyrightScreen(void)
         CreateTask(Task_Scene1_Load, 0);
         SetMainCallback2(MainCB2_Intro);
 #endif
+#if PLATFORM_NATIVE
+        // SKIP_INTRO (config/general.h): to the title screen instead; its
+        // CB2_InitTitleScreen resets the tasks, the intro's task with them.
+        if (SKIP_INTRO)
+            SetMainCallback2(CB2_InitTitleScreen);
+#endif
+#line 1115
         if (gMultibootProgramStruct.gcmb_field_2 != 0)
         {
             if (gMultibootProgramStruct.gcmb_field_2 == 2)

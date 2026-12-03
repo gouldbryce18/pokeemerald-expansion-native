@@ -1,5 +1,6 @@
-# The start of the opening, shared: power-on, title, New Game, the speech, the
-# name "Ab", the truck, Mom's house, the clock, the TV, and out the door into
+# The start of the opening, shared: power-on, title, New Game (which skips
+# Birch's speech and names the boy JOEY: NEW_GAME_SKIP_BIRCH,
+# include/config/general.h), the truck, Mom's house, the clock, the TV, and out the door into
 # Littleroot Town with the controls free (dump 09_outside). Included by
 # opening.replay (which goes on to the first battle, the lab and the save) and
 # by debug_menu.replay (which opens the debug menu from here). Same rules as
@@ -14,8 +15,7 @@ expect var:16384=0
 expect player_name=none
 expect map=none
 
-# ---- 1. Boot: copyright screen, intro, title screen ------------------------
-wait-until callback2=MainCB2_Intro max 1000
+# ---- 1. Boot: copyright screen, title screen (SKIP_INTRO: no intro) --------
 wait-until callback2=MainCB2 max 20000
 wait-until task_first=Task_TitleScreenPhase3 max 600
 dump 01_title
@@ -27,36 +27,11 @@ wait-until task_first=Task_HandleMainMenuInput max 600
 dump 02_main_menu
 screenshot 02_main_menu
 
-# ---- 3. New Game: Birch's speech, boy, name ---------------------------------
+# ---- 3. New Game: no speech; the game starts as the boy JOEY ---------------
 press A
-mash A until task_first=Task_NewGameBirchSpeech_ChooseGender max 3000
-dump 03_gender
-screenshot 03_gender
-press A
-mash A until task_first=Task_NewGameBirchSpeech_WaitPressBeforeNameChoice max 600
-press A
-wait-until callback2=CB2_NamingScreen max 300
-wait-until fade_active=1 max 300
-wait-until fade_active=0 max 300
-wait 8  # settle
-# settle; "A" typed on the upper-case page makes the keyboard swap to the lower-case page
-press A
-wait 40  # keyboard swap
-# the swap is over; RIGHT moves the cursor from "a" to "b"
-press RIGHT
-wait 8  # turn on the spot
-press A
-wait 8  # settle
-dump 04_naming
-screenshot 04_naming
-# START moves the cursor to OK, A confirms
-press START
-wait 8  # settle
-press A
-# "So you're Ab?" Yes; then the speech ends and the game starts
-mash A until callback2=CB2_NewGame max 3000
 wait-until callback2=CB2_Overworld max 3000
-expect player_name=Ab
+expect player_name=JOEY
+expect player_gender=MALE
 expect map_name=MAP_INSIDE_OF_TRUCK
 dump 05_truck
 screenshot 05_truck

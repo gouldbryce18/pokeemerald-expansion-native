@@ -178,7 +178,12 @@ ifeq ($(TEST),1)
 else
   OBJ_DIR := $(BUILD_DIR)/native$(BITS)
 endif
+# The AArch64 objects apart from the x86 ones (platform/target.mk, NATIVE_ARCH).
+OBJ_DIR := $(OBJ_DIR)$(ARCH_DIR_SUFFIX)
 ifeq ($(SANITIZE),1)
+  ifeq ($(NATIVE_ARCH),aarch64)
+    $(error NATIVE_ARCH=aarch64 has no sanitized build yet)
+  endif
   OBJ_DIR := $(OBJ_DIR)-san
 endif
 # The Windows objects, kept apart from the Linux ones whose data they are made from.
@@ -220,7 +225,7 @@ endef
 # -funsigned-char: plain char is unsigned on ARM, and the game was written
 # for that ABI. Passed to the preprocessing step too, so <limits.h> agrees.
 include platform/game_flags.mk
-ARCH_FLAGS := -m$(BITS) $(GAME_CHAR_FLAGS) $(TARGET_CFLAGS)
+ARCH_FLAGS := $(WIDTH_CFLAGS) $(GAME_CHAR_FLAGS) $(TARGET_CFLAGS)
 
 CPP := $(TARGET_CC) -E $(ARCH_FLAGS)
 
@@ -284,6 +289,9 @@ C_FILTER_SCRIPT := platform/build_glue/c_filter.sed
 ifeq ($(TARGET_OS),windows)
   C_FILTER_SCRIPT := platform/build_glue/c_filter_coff.sed
 endif
+ifeq ($(NATIVE_ARCH),aarch64)
+  C_FILTER_SCRIPT := platform/build_glue/c_filter_aarch64.sed
+endif
 C_FILTER := sed -f $(C_FILTER_SCRIPT)
 
 GLUE_DIR := platform/build_glue
@@ -300,7 +308,7 @@ ASM_FILTER_CHECKED := $(OBJ_DIR)/asm_filter.checked
 # uses $(AS) pipes into it (expansion's data rules and map_data_rules.mk).
 AS = $(ASM_FILTER) $(ASM_FILTER_POINTERS) | $(TARGET_AS)
 # --noexecstack: the data needs no executable stack (ld warns otherwise).
-ASFLAGS := --$(BITS) --noexecstack --defsym MODERN=1 --defsym $(GAME_VERSION)=1 --defsym PLATFORM_NATIVE=1
+ASFLAGS := $(WIDTH_ASFLAGS) --noexecstack --defsym MODERN=1 --defsym $(GAME_VERSION)=1 --defsym PLATFORM_NATIVE=1
 
 # The size of the pointers the data is laid out for: the C pointer size, 8
 # at BITS=64 (see the 64-bit note at the top). DATA_POINTER_SIZE=4 at
@@ -438,8 +446,40 @@ ifeq ($(TARGET_OS),windows)
   endif
 endif
 
+# Phase 0B size test S1 (CLAUDE.md): SIZE_TEST_PAD_MB=N links N MiB of filler
+# (platform/size_test/padding.S) into the read-only data, first, so the game's
+# real data lands after it. 0, the default, leaves the build unchanged. The
+# size is in the object's name, so changing it rebuilds the object. Linux only
+# for now: gba_game.pe.ld places the Windows build's data by object directory.
+SIZE_TEST_PAD_MB ?= 0
+ifeq (,$(shell echo '$(SIZE_TEST_PAD_MB)' | grep -xE '[0-9]+'))
+  $(error SIZE_TEST_PAD_MB must be a whole number of MiB, not '$(SIZE_TEST_PAD_MB)')
+endif
+ifneq ($(SIZE_TEST_PAD_MB),0)
+  ifeq ($(TARGET_OS),windows)
+    $(error SIZE_TEST_PAD_MB is not supported for TARGET_OS=windows yet)
+  endif
+  SIZE_TEST_PAD_OBJ := $(OBJ_DIR)/size_test/padding_$(SIZE_TEST_PAD_MB)mb.o
+  OBJS := $(SIZE_TEST_PAD_OBJ) $(OBJS)
+endif
+
 ifeq ($(SETUP_PREREQS),1)
   $(shell mkdir -p $(sort $(dir $(OBJS))))
+endif
+
+# The link depends on a stamp holding the last SIZE_TEST_PAD_MB, rewritten only
+# when the value changes: .SECONDARY (above) means a missing object alone
+# would not relink, so without it switching the size, or back to 0, would
+# leave the old executable in place.
+SIZE_TEST_STAMP := $(OBJ_DIR)/size_test/pad_mb.stamp
+ifeq ($(SETUP_PREREQS),1)
+  $(shell mkdir -p $(dir $(SIZE_TEST_STAMP)) && { [ "$$(cat $(SIZE_TEST_STAMP) 2>/dev/null)" = '$(SIZE_TEST_PAD_MB)' ] || echo '$(SIZE_TEST_PAD_MB)' > $(SIZE_TEST_STAMP); })
+endif
+$(SIZE_TEST_STAMP): ;
+
+ifneq ($(SIZE_TEST_PAD_MB),0)
+$(SIZE_TEST_PAD_OBJ): platform/size_test/padding.S
+	$(TARGET_CC) $(ARCH_FLAGS) -DSIZE_TEST_PAD_BYTES='($(SIZE_TEST_PAD_MB)*1024*1024)' -c -o $@ $<
 endif
 
 clean:
@@ -474,17 +514,17 @@ NATIVE_EXE := $(OBJ_DIR)/$(NATIVE_EXE_NAME)$(TARGET_EXE_SUFFIX)
 # platform/build/, not build/: `make -f Makefile.native clean` leaves it, and
 # `make -C platform clean` removes it (and the unit tests).
 ifeq ($(SANITIZE),1)
-  PLATFORM_LIB := platform/build/$(BITS)/libplatform.a
-  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS)
+  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)/libplatform.a
+  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH)
   NATIVE_LINK_SANITIZERS := -fsanitize=address,undefined
 else
-  PLATFORM_LIB := platform/build/$(BITS)-nosan/libplatform.a
+  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)-nosan/libplatform.a
   ifeq ($(TARGET_OS),windows)
     PLATFORM_LIB := platform/build/$(BITS)-windows/libplatform.a
     # The filler between the regions (platform/gba_regions.pe.ld), made with the library.
     PLATFORM_GAPS := platform/build/$(BITS)-windows/gba_gaps.o
   endif
-  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NOSAN=1
+  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH) NOSAN=1
   NATIVE_LINK_SANITIZERS :=
 endif
 
@@ -501,7 +541,7 @@ endif
 NATIVE_VERSION = $(or $(shell git describe --always --dirty --match 'v[0-9]*' 2>/dev/null | tr -cd 'A-Za-z0-9._+-'),unknown)
 
 NATIVE_LINKER_SCRIPTS := platform/$(REGIONS_LD_NAME) platform/$(GAME_LD_NAME)
-NATIVE_LDFLAGS := -m$(BITS) $(GBA_LAYOUT_LDFLAGS) $(GUI_LDFLAGS) \
+NATIVE_LDFLAGS := $(WIDTH_CFLAGS) $(GBA_LAYOUT_LDFLAGS) $(GUI_LDFLAGS) \
                   $(NATIVE_LINKER_SCRIPTS:%=-Wl,-T,%) \
                   -Wl,--defsym,gInitialMainCB2=$(INITIAL_MAIN_CB2) \
                   -Wl,--defsym,gba_game_objects_linked=1 $(NATIVE_LINK_SANITIZERS)
@@ -516,6 +556,13 @@ NATIVE_RUNTIME_FILES :=
 ifeq ($(TARGET_OS),windows)
   NATIVE_EXE_CHECK := $(PYTHON) -I $(GLUE_DIR)/check_pe_layout.py --gui $(NATIVE_EXE)
   NATIVE_RUNTIME_FILES := $(OBJ_DIR)/SDL2.dll
+endif
+# AArch64: libSDL2-2.0.so.0 beside the executable, found through an $ORIGIN
+# run path, as SDL2.dll is on Windows; the dynamic loader tries the
+# system's after it. See sdl2-aarch64, at the end.
+ifeq ($(NATIVE_ARCH),aarch64)
+  NATIVE_RUNTIME_FILES := $(OBJ_DIR)/libSDL2-2.0.so.0
+  NATIVE_LDFLAGS += -Wl,-rpath,'$$ORIGIN'
 endif
 
 # The Windows build runs in two makes (WINDOWS_DATA_CHECKED, "The Windows
@@ -551,7 +598,7 @@ check-palette-padding:
 
 # Always asks platform/Makefile, which knows the library's own prerequisites
 # and leaves it untouched when it is up to date.
-platform-lib: $(if $(filter windows,$(TARGET_OS)),sdl2-mingw)
+platform-lib: $(if $(filter windows,$(TARGET_OS)),sdl2-mingw) $(if $(filter aarch64,$(NATIVE_ARCH)),sdl2-aarch64)
 	$(MAKE) -C platform lib $(PLATFORM_LIB_ARGS) PLATFORM_VERSION=$(NATIVE_VERSION)
 
 $(PLATFORM_LIB) $(PLATFORM_GAPS): platform-lib ;
@@ -561,7 +608,7 @@ $(PLATFORM_LIB) $(PLATFORM_GAPS): platform-lib ;
 # recipe, so that every way of building the executable writes its map, and a
 # map that cannot be written fails the link (.DELETE_ON_ERROR removes the
 # executable).
-$(NATIVE_EXE): $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LINKER_SCRIPTS) | check-palette-padding $(DATA_LAYOUT_CHECKS)
+$(NATIVE_EXE): $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LINKER_SCRIPTS) $(SIZE_TEST_STAMP) | check-palette-padding $(DATA_LAYOUT_CHECKS)
 	@echo "$(TARGET_CC) <link> -o $@"
 	@$(TARGET_CC) $(NATIVE_LDFLAGS) -o $@ $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LDLIBS)
 	@$(call write_symbol_map,$@,$@.symbols)
@@ -755,7 +802,7 @@ $(OVERWORLD_SCRIPT_FLAT): $(OVERWORLD_SCRIPT_MACRO_SRCS) $(DATA_ASM_SUBDIR)/scri
 
 $(OVERWORLD_SCRIPT_MACROS): $(OVERWORLD_SCRIPT_FLAT) $(OVERWORLD_MACROS_SCRIPT)
 	$(PYTHON) -I $(OVERWORLD_MACROS_SCRIPT) --self-test
-	$(PYTHON) -I $(OVERWORLD_MACROS_SCRIPT) --as "$(TARGET_AS) --$(BITS)" $< $@ $(OVERWORLD_SCRIPT_X86_MACROS) $(OVERWORLD_SCRIPT_X86_PURGE)
+	$(PYTHON) -I $(OVERWORLD_MACROS_SCRIPT) --as "$(TARGET_AS) $(WIDTH_ASFLAGS)" $< $@ $(OVERWORLD_SCRIPT_X86_MACROS) $(OVERWORLD_SCRIPT_X86_PURGE)
 
 # overworld_macros.py writes all three files in one run. GNU make before 4.3
 # (which Makefile.native still supports) has no grouped targets, and an empty
@@ -888,10 +935,20 @@ $(OBJ_DIR)/data_relocations.checked: $(DATA_POINTER4_BUILT) $(CHECKER_SELF_TESTS
 DATA_LAYOUT_PROBE := $(GLUE_DIR)/data_layout_probe.c
 DATA_LAYOUTS := $(OBJ_DIR)/data_layout32.txt $(OBJ_DIR)/data_layout64.txt
 
-$(OBJ_DIR)/data_layout%.txt: $(DATA_LAYOUT_PROBE)
+# The 32-bit layout is the reference the 4-byte data is checked against: the
+# build machine's gcc -m32 gives it for every target. The 64-bit layout is the
+# target's own: its compiler, and run through TARGET_RUN (qemu-aarch64 for an
+# AArch64 build; platform/target.mk).
+LAYOUT32_CC ?= gcc
+$(OBJ_DIR)/data_layout32.txt: $(DATA_LAYOUT_PROBE)
 	@mkdir -p $(@D)
-	$(TARGET_CC) -m$* $(GAME_CHAR_FLAGS) $(CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.txt=.d) -o $(@:.txt=.probe) $<
+	$(LAYOUT32_CC) -m32 $(GAME_CHAR_FLAGS) $(CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.txt=.d) -o $(@:.txt=.probe) $<
 	$(@:.txt=.probe) > $@
+
+$(OBJ_DIR)/data_layout64.txt: $(DATA_LAYOUT_PROBE)
+	@mkdir -p $(@D)
+	$(TARGET_CC) $(WIDTH_CFLAGS) $(GAME_CHAR_FLAGS) $(CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.txt=.d) -o $(@:.txt=.probe) $<
+	$(TARGET_RUN) $(@:.txt=.probe) > $@
 
 ifneq ($(NODEP),1)
 -include $(DATA_LAYOUTS:.txt=.d)
@@ -1023,4 +1080,76 @@ $(COFF_DATA_OBJS): $(OBJ_DIR)/coff/%.o: $(WINDOWS_FLAT_DIR)/%.s
 	@mkdir -p $(@D)
 	$(TARGET_AS) -o $@ $<
 
+endif
+
+# --------------------------------------------------------------------------
+# SDL2 for AArch64 (NATIVE_ARCH=aarch64; platform/target.mk)
+#
+# Built from SDL's source release with the cross compiler, since the build
+# machine has no arm64 packages: the same release the Windows build uses, its
+# sha256 recorded when it was first fetched (2026-12-02), configured with
+# only the drivers that need no other arm64 library (video dummy and
+# offscreen, audio dummy, disk and oss, Linux input), into
+# build/sdl2-aarch64/aarch64-linux-gnu/ (SDL2_AARCH64_DIR). That is all
+# --headless under qemu-aarch64 needs. PKG_CONFIG_LIBDIR keeps configure from
+# finding the build machine's x86 libraries. SDL2 is under the zlib licence.
+SDL2_AARCH64_VERSION := 2.30.12
+SDL2_AARCH64_TARBALL := SDL2-$(SDL2_AARCH64_VERSION).tar.gz
+SDL2_AARCH64_URL := https://github.com/libsdl-org/SDL/releases/download/release-$(SDL2_AARCH64_VERSION)/$(SDL2_AARCH64_TARBALL)
+SDL2_AARCH64_SHA256 := ac356ea55e8b9dd0b2d1fa27da40ef7e238267ccf9324704850d5d47375b48ea
+SDL2_AARCH64_ROOT := $(BUILD_DIR)/sdl2-aarch64
+SDL2_AARCH64_STAMP := $(SDL2_AARCH64_ROOT)/$(SDL2_AARCH64_TARBALL).built
+SDL2_AARCH64_CONFIGURE_FLAGS := --host=aarch64-linux-gnu --enable-shared --disable-static \
+    --disable-video-x11 --disable-video-wayland --disable-video-kmsdrm --disable-video-opengl \
+    --disable-video-opengles --disable-video-vulkan --disable-libsamplerate --disable-pulseaudio \
+    --disable-pipewire --disable-jack --disable-sndio --disable-esd --disable-arts --disable-nas \
+    --disable-libudev --disable-dbus --disable-ime --disable-ibus --disable-fcitx
+
+.PHONY: sdl2-aarch64
+sdl2-aarch64: $(SDL2_AARCH64_STAMP)
+
+$(SDL2_AARCH64_STAMP):
+	rm -rf $(SDL2_AARCH64_ROOT)
+	mkdir -p $(SDL2_AARCH64_ROOT)/obj
+	curl --fail --location --silent --show-error --output $(SDL2_AARCH64_ROOT)/$(SDL2_AARCH64_TARBALL) $(SDL2_AARCH64_URL)
+	echo "$(SDL2_AARCH64_SHA256)  $(SDL2_AARCH64_ROOT)/$(SDL2_AARCH64_TARBALL)" | sha256sum --check --status \
+	    || { echo "sdl2-aarch64: $(SDL2_AARCH64_TARBALL) does not match its recorded sha256 $(SDL2_AARCH64_SHA256)" >&2; \
+	         rm -f $(SDL2_AARCH64_ROOT)/$(SDL2_AARCH64_TARBALL); exit 1; }
+	tar -xzf $(SDL2_AARCH64_ROOT)/$(SDL2_AARCH64_TARBALL) -C $(SDL2_AARCH64_ROOT)
+	cd $(SDL2_AARCH64_ROOT)/obj && PKG_CONFIG_LIBDIR=/nonexistent ../SDL2-$(SDL2_AARCH64_VERSION)/configure \
+	    --prefix=$(abspath $(SDL2_AARCH64_ROOT))/aarch64-linux-gnu $(SDL2_AARCH64_CONFIGURE_FLAGS) > configure.log
+	$(MAKE) -C $(SDL2_AARCH64_ROOT)/obj > $(SDL2_AARCH64_ROOT)/obj/make.log
+	$(MAKE) -C $(SDL2_AARCH64_ROOT)/obj install > $(SDL2_AARCH64_ROOT)/obj/install.log
+	touch $@
+
+$(OBJ_DIR)/libSDL2-2.0.so.0: $(SDL2_AARCH64_STAMP)
+	cp -L $(SDL2_AARCH64_ROOT)/aarch64-linux-gnu/lib/libSDL2-2.0.so.0 $@
+
+# --------------------------------------------------------------------------
+# The handheld package (NATIVE_ARCH=aarch64): the folder to copy onto the SD
+# card as it is, in build/handheld/. Roms/PORTS/ is where Anbernic's stock
+# firmware lists ports (platform/handheld/PokemonUniverse.sh). It holds the
+# launcher, the game's folder (the executable and settings.ini; no SDL2, the
+# device's is used) and DeviceProbe.sh, which writes what the firmware offers
+# to device_info.txt. The executable is the one `native` builds, so
+# SIZE_TEST_PAD_MB and the rest apply to it too. Each file is copied over the
+# last package's.
+HANDHELD_DIR := $(BUILD_DIR)/handheld
+HANDHELD_PORTS := $(HANDHELD_DIR)/Roms/PORTS
+HANDHELD_GAME := $(HANDHELD_PORTS)/pokemonuniverse
+HANDHELD_SOURCES := platform/handheld
+
+.PHONY: handheld-package
+ifeq ($(NATIVE_ARCH),aarch64)
+handheld-package: $(NATIVE_EXE)
+	mkdir -p $(HANDHELD_GAME)
+	cp $(HANDHELD_SOURCES)/PokemonUniverse.sh $(HANDHELD_PORTS)/PokemonUniverse.sh
+	cp $(HANDHELD_SOURCES)/device_probe.sh $(HANDHELD_PORTS)/DeviceProbe.sh
+	cp $(NATIVE_EXE) $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
+	cp $(HANDHELD_SOURCES)/settings.ini $(HANDHELD_GAME)/settings.ini
+	chmod +x $(HANDHELD_PORTS)/PokemonUniverse.sh $(HANDHELD_PORTS)/DeviceProbe.sh $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
+	@echo "handheld-package: copy the Roms folder in $(HANDHELD_DIR) onto the SD card"
+else
+handheld-package:
+	@echo "handheld-package is for NATIVE_ARCH=aarch64 BITS=64" >&2; exit 1
 endif

@@ -83,9 +83,9 @@ else ifeq ($(NOSAN),1)
 ifneq ($(filter-out lib clean,$(or $(MAKECMDGOALS),all)),)
 $(error NOSAN=1 is for the lib goal only; the unit tests always run under the sanitizers)
 endif
-BUILD_DIR := build/$(BITS)-nosan
+BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)-nosan
 else ifeq ($(NOSAN),0)
-BUILD_DIR := build/$(BITS)
+BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)
 else
 $(error NOSAN must be 0 or 1, not '$(NOSAN)')
 endif
@@ -153,6 +153,11 @@ INCLUDES := -I. -Itest -iquote .. -idirafter ../include
 ifeq ($(SDL_LIBS),)
 $(error pkg-config cannot find sdl2; install libsdl2-dev (and libsdl2-dev:i386 for BITS=32))
 endif
+ifeq ($(NATIVE_ARCH),aarch64)
+ifeq ($(wildcard $(SDL2_AARCH64_DIR)/include/SDL2/SDL.h),)
+$(error SDL2 for AArch64 is not in $(SDL2_AARCH64_DIR): make -f Makefile.native sdl2-aarch64 NATIVE_ARCH=aarch64 BITS=64)
+endif
+endif
 ifeq ($(TARGET_OS),windows)
 ifeq ($(wildcard $(SDL2_MINGW_DIR)/include/SDL2/SDL.h),)
 $(error SDL2 for MinGW is not in $(SDL2_MINGW_DIR): make -f Makefile.native sdl2-mingw TARGET_OS=windows BITS=64)
@@ -164,7 +169,7 @@ endif
 # host_posix.c assert it). _TIME_BITS=64 needs _FILE_OFFSET_BITS=64.
 LARGE_TYPES := -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 
-CFLAGS_ALL := -m$(BITS) -std=gnu17 $(WARNINGS) $(OPTIMISATION) $(SANITIZERS) $(INCLUDES) $(LARGE_TYPES) \
+CFLAGS_ALL := $(WIDTH_CFLAGS) -std=gnu17 $(WARNINGS) $(OPTIMISATION) $(SANITIZERS) $(INCLUDES) $(LARGE_TYPES) \
               $(SDL_CFLAGS) $(TARGET_CFLAGS) -MMD -MP
 
 # The GBA memory regions exist because the ELF loader maps them: gba_regions.ld
@@ -178,7 +183,7 @@ REGIONS_LD := $(REGIONS_LD_NAME)
 # its sections are empty, but its symbols exist, as crt0.c needs.
 GAME_LD := $(GAME_LD_NAME)
 GBA_LDFLAGS := $(GBA_LAYOUT_LDFLAGS) -Wl,-T,$(REGIONS_LD) -Wl,-T,$(GAME_LD)
-LDFLAGS_ALL := -m$(BITS) $(SANITIZERS) $(GBA_LDFLAGS) $(CONSOLE_LDFLAGS)
+LDFLAGS_ALL := $(WIDTH_CFLAGS) $(SANITIZERS) $(GBA_LDFLAGS) $(CONSOLE_LDFLAGS)
 
 # The sanitizer options every test runs under, set here so the environment
 # cannot weaken them: leaks detected, no suppressions file, UBSan backtraces.

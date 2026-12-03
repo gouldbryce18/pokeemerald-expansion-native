@@ -54,10 +54,57 @@ static const int general_slots[] = {REG_RAX, REG_RCX, REG_RDX, REG_RBX, REG_RSP,
 static const int named_slots[] = {
     [HOST_FAULT_PC] = REG_RIP, [HOST_FAULT_ACCUMULATOR] = REG_RAX, [HOST_FAULT_DATA] = REG_RDX};
 
+#elif defined(__aarch64__)
+
+/* AArch64 keeps no gregs: the kernel saves x0 to x30 in regs[], then sp and
+ * pc (<sys/ucontext.h>, struct mcontext_t). host_fault.h's names are the
+ * x86 roles; here the program counter, x0 and x1. Only arm_division reads
+ * the accumulator and data registers, and it installs nothing on AArch64. */
+#define AARCH64_GENERAL_COUNT 32u /* x0 to x30, then sp as number 31 */
+
+static uintptr_t *aarch64_slot(const struct host_fault *fault, unsigned number)
+{
+    mcontext_t *const saved = &fault->context->uc_mcontext;
+    number %= AARCH64_GENERAL_COUNT;
+    return number == 31u ? (uintptr_t *)&saved->sp : (uintptr_t *)&saved->regs[number];
+}
+
+static uintptr_t *aarch64_named_slot(const struct host_fault *fault, enum host_fault_register name)
+{
+    switch (name) {
+    case HOST_FAULT_PC:
+        return (uintptr_t *)&fault->context->uc_mcontext.pc;
+    case HOST_FAULT_ACCUMULATOR:
+        return aarch64_slot(fault, 0u);
+    case HOST_FAULT_DATA:
+        return aarch64_slot(fault, 1u);
+    }
+    return NULL;
+}
+
+uintptr_t host_fault_register(const struct host_fault *fault, enum host_fault_register name)
+{
+    const uintptr_t *const slot = aarch64_named_slot(fault, name);
+    return slot != NULL ? *slot : 0u;
+}
+
+void host_fault_set_register(struct host_fault *fault, enum host_fault_register name, uintptr_t value)
+{
+    uintptr_t *const slot = aarch64_named_slot(fault, name);
+    if (slot != NULL)
+        *slot = value;
+}
+
+uintptr_t host_fault_general_register(const struct host_fault *fault, unsigned number)
+{
+    return *aarch64_slot(fault, number);
+}
+
 #else
-#error "host_linux.c knows where the kernel saves the registers of i386 and x86-64 only"
+#error "host_linux.c knows where the kernel saves the registers of i386, x86-64 and AArch64 only"
 #endif
 
+#if defined(__i386__) || defined(__x86_64__)
 #define GENERAL_SLOT_COUNT (sizeof general_slots / sizeof general_slots[0])
 #define NAMED_SLOT_COUNT (sizeof named_slots / sizeof named_slots[0])
 
@@ -80,6 +127,7 @@ uintptr_t host_fault_general_register(const struct host_fault *fault, unsigned n
 {
     return (uintptr_t)fault->context->uc_mcontext.gregs[general_slots[number % GENERAL_SLOT_COUNT]];
 }
+#endif /* i386 or x86-64 */
 
 /* --- host_process: the executable's path ------------------------------------------ */
 
