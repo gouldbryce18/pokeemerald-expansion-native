@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -133,9 +134,11 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
+u8 gNewGameRegion = NEW_GAME_IN_KANTO ? REGION_KANTO : REGION_HOENN;
+
 static void WarpToTruck(void)
 {
-    if (IS_FRLG)
+    if (IsKantoPlayer())
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else if (NEW_GAME_START_ROOM)
         SetWarpDestination(MAP_GROUP(MAP_START_ROOM), MAP_NUM(MAP_START_ROOM), WARP_ID_NONE, 4, 6);
@@ -162,15 +165,13 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
-#if IS_FRLG
+    // Oak's speech names the rival before this clears the save blocks. Copied whole, not by
+    // StringCopy: in a Hoenn game it was never set and holds no EOS to stop at.
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
-#endif
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
 
-#if IS_FRLG
-    StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
-#endif
+    memcpy(rivalName, GetRivalNamePtr(), sizeof(rivalName));
     gDifferentSaveFile = TRUE;
     gSaveBlock2Ptr->encryptionKey = 0;
     ZeroPlayerPartyMons();
@@ -179,6 +180,9 @@ void NewGameInitData(void)
     ClearFrontierRecord();
     ClearSav1();
     ClearSav3();
+#if !IS_FRLG
+    gSaveBlock3Ptr->playerRegion = gNewGameRegion;
+#endif
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
     gSaveBlock2Ptr->gcnLinkFlags = 0;
@@ -214,13 +218,13 @@ void NewGameInitData(void)
     ResetLotteryCorner();
     UpdateDailySeed();
     WarpToTruck();
-    if (IS_FRLG)
-        RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
-    else
+    // Pokémon Universe: Hoenn's map flags in every game but FRLG's; Kanto's too in one
+    // begun there (both regions are in the game)
+    if (!IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlags);
-#if IS_FRLG
-        StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
-#endif
+    if (IsKantoPlayer())
+        RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
+    memcpy(GetRivalNamePtr(), rivalName, sizeof(rivalName));
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
     InitLilycoveLady();

@@ -79,7 +79,8 @@
 #define SKIP_INTRO                   TRUE    // If TRUE, the copyright screen goes straight to the title screen: no RHH intro, no opening movie.
 #define NEW_GAME_SKIP_BIRCH          TRUE    // If TRUE, New Game skips Professor Birch's speech and starts the game as quickstart's player (config/quickstart.h).
 #endif
-#define NEW_GAME_START_ROOM          TRUE    // New Game starts in MAP_START_ROOM; its door leads into the moving truck (docs/GAME_CHANGES.md)
+#define NEW_GAME_START_ROOM          TRUE    // A Hoenn new game (quickstart's, or New Game without NEW_GAME_IN_KANTO) starts in MAP_START_ROOM; its door leads into the moving truck (docs/GAME_CHANGES.md)
+#define NEW_GAME_IN_KANTO            TRUE    // New Game opens as FireRed does: Oak's speech, then Red's bedroom in Pallet Town. Quickstart (SELECT on the title screen) still starts in Hoenn.
 #define PHONEMES_SHARED              FALSE   // If TRUE, bard phonemes all reference the same sound (sound/direct_sound_samples/phonemes/shared.bin) to save ROM space.
 
 // Measurement system constants to be used for UNITS

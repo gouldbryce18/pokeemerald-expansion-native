@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe.h"
 #include "config/general.h"
 #include "constants/global.h"
 #include "constants/rgb.h"
@@ -100,6 +101,9 @@ static void CB2_SkipToNewGame(void)
         SeedRngAndSetTrainerId();
 #endif
 #line 88
+#if !IS_FRLG
+        gNewGameRegion = REGION_HOENN; // Pokémon Universe: quickstart begins in Hoenn
+#endif
         gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);

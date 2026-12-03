@@ -146,8 +146,14 @@ The player is the boy JOEY, named by New Game (no speech, no naming screen; `doc
 
 `src/quickstart.c` starts a new game from the title screen with SELECT,
 skipping the speech, the naming screen and the truck, with a random gender and
-a default name. The gate goes through the normal menu path instead, so that
+a default name. The gate went through the normal menu path instead, so that
 those screens run, which is where the platform's bugs were.
+
+Since 2026-12-03 it does use it: New Game opens in Kanto as FireRed does
+(`NEW_GAME_IN_KANTO`, `include/config/general.h`), and quickstart's new game is
+the one that begins in Hoenn. The main menu is still opened (`02_main_menu`);
+B goes back to the title and SELECT starts the game. Hoenn's speech and naming
+screen had been skipped since 2026-12-02 (`NEW_GAME_SKIP_BIRCH`) anyway.
 
 # Gate (e): the debug menu, driven natively
 
