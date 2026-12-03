@@ -169,6 +169,8 @@ enum
     MULTI_HOF_VICTORIES_QUIT,
     MULTI_EGGS_VICTORIES_QUIT,
     MULTI_HOF_EGGS_VICTORIES_QUIT,
+    // Pokémon Universe: Johto's (from the Gen 2 port)
+    MULTI_DAYS_OF_WEEK,
 };
 
 #define MULTI_NONE 255

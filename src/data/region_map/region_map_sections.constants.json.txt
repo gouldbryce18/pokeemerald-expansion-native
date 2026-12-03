@@ -19,4 +19,8 @@ enum {
 #define KANTO_MAPSEC_END    MAPSEC_SPECIAL_AREA
 #define KANTO_MAPSEC_COUNT (KANTO_MAPSEC_END - KANTO_MAPSEC_START + 1)
 
+// Pokémon Universe: Johto's sections, the last before MAPSEC_NONE (tools/universe/import_gs.py)
+#define JOHTO_MAPSEC_START  MAPSEC_NEW_BARK_TOWN
+#define JOHTO_MAPSEC_END    (MAPSEC_NONE - 1)
+
 #endif // GUARD_CONSTANTS_REGION_MAP_SECTIONS_H

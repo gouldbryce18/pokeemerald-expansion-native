@@ -726,7 +726,8 @@ void clean_heal_locations(vector<string> &valid_map_ids)
 // Output paths are directories with trailing path separators
 
 // Pokémon Universe: an Emerald build holds Hoenn and Kanto (with the Sevii Islands),
-// following Super Emerald (credited in docs/DECISIONS.md). FRLG's copies of maps the two
+// following Super Emerald (credited in docs/DECISIONS.md), and Johto (REGION_JOHTO), from
+// Heart & Soul through smithk200's port (tools/universe/import_gs.py). FRLG's copies of maps the two
 // games share (the link rooms, Birth Island, Navel Rock) are left out: Emerald's are used.
 static const vector<string> kantoExcludedMaps = {
     "BattleColosseum_2P_Frlg", "BattleColosseum_4P_Frlg", "RecordCorner_Frlg", "TradeCenter_Frlg", "UnionRoom_Frlg",
@@ -736,7 +737,7 @@ static const vector<string> kantoExcludedMaps = {
 
 static bool is_region_included(const string &region, const string &map_name) {
     if (version == "emerald")
-        return (region == "REGION_HOENN" || region == "REGION_KANTO")
+        return (region == "REGION_HOENN" || region == "REGION_KANTO" || region == "REGION_JOHTO")
             && find(kantoExcludedMaps.begin(), kantoExcludedMaps.end(), map_name) == kantoExcludedMaps.end();
     if (version == "firered")
         return region == "REGION_KANTO";

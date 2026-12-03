@@ -2441,6 +2441,8 @@
 #if KANTO_FLAGS_START != DAILY_FLAGS_END + 1
 #error "Emerald's flags changed: run tools/universe/gen_kanto_ids.py"
 #endif
+// Pokémon Universe: Johto's flags, from the Gen 2 port (tools/universe/gen_johto_ids.py).
+#include "constants/flags_johto.h"
 #endif // KANTO_GEN
 
 #endif

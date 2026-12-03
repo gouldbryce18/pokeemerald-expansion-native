@@ -28,12 +28,22 @@ struct KantoSaveData
     u8 flags[ROUND_BITS_TO_BYTES(KANTO_FLAGS_END - KANTO_FLAGS_START + 1)];
     u16 vars[KANTO_VARS_COUNT];
 };
+
+// Johto: the Gen 2 port's own flags and vars (constants/flags_johto.h, vars_johto.h),
+// for Johto and the Kanto of the Gen 2 story
+struct JohtoSaveData
+{
+    u8 flags[ROUND_BITS_TO_BYTES(JOHTO_FLAGS_END - JOHTO_FLAGS_START + 1)];
+    u16 vars[JOHTO_VARS_COUNT];
+    u8 rivalName[PLAYER_NAME_LENGTH + 1];
+};
 #endif
 
 union RegionSaveData
 {
 #if !IS_FRLG
     struct KantoSaveData kanto;
+    struct JohtoSaveData johto;
 #endif
     u8 space[REGION_SAVE_SIZE];
 };
@@ -49,6 +59,7 @@ extern struct SaveRegions gSaveRegions;
 
 #if !IS_FRLG
 #define gKantoSave (gSaveRegions.region[REGION_SAVE_INDEX(REGION_KANTO)].kanto)
+#define gJohtoSave (gSaveRegions.region[REGION_SAVE_INDEX(REGION_JOHTO)].johto)
 #endif
 
 // New game: every region's space is zero.

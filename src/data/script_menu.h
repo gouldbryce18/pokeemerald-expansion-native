@@ -1122,6 +1122,19 @@ static const struct MenuAction sMultichoiceList_HOF_Eggs_Victories_Quit[] = {
     {gText_ShopQuit}
 };
 
+// Pokémon Universe: Johto's (from the Gen 2 port): Route 29's Tuscany asks the day
+static const struct MenuAction sMultichoiceList_DaysOfWeek[] =
+{
+    {COMPOUND_STRING("SUNDAY")},
+    {COMPOUND_STRING("MONDAY")},
+    {COMPOUND_STRING("TUESDAY")},
+    {COMPOUND_STRING("WEDNESDAY")},
+    {COMPOUND_STRING("THURSDAY")},
+    {COMPOUND_STRING("FRIDAY")},
+    {COMPOUND_STRING("SATURDAY")},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
@@ -1294,6 +1307,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_DAYS_OF_WEEK]                               = MULTICHOICE(sMultichoiceList_DaysOfWeek),
 };
 
 const u8 *const gStdStrings[] =

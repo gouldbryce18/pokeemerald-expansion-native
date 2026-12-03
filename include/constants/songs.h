@@ -557,4 +557,7 @@
 #define PHONEME_ID(song)            ((song) - FIRST_PHONEME_SONG)
 #define PHONEME_ID_NONE             0xFF
 
+// Pokémon Universe: Johto's songs (stand-ins for now)
+#include "constants/songs_gs.h"
+
 #endif  // GUARD_CONSTANTS_SONGS_H

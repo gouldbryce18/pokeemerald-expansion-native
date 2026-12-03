@@ -1,0 +1,65 @@
+{
+  "groups": {
+    "gMapGroup_Gs_TownsAndRoutes": [
+      "NewBarkTown",
+      "Route29",
+      "CherrygroveCity"
+    ],
+    "gMapGroup_Gs_IndoorNewBark": [
+      "NewBarkTown_Lab",
+      "NewBarkTown_House1",
+      "NewBarkTown_House2",
+      "NewBarkTown_PlayersHouse_1F",
+      "NewBarkTown_PlayersHouse_2F"
+    ],
+    "gMapGroup_Gs_IndoorCherrygrove": [
+      "CherrygroveCity_PokemonCenter",
+      "CherrygroveCity_Mart",
+      "CherrygroveCity_House1",
+      "CherrygroveCity_House2",
+      "CherrygroveCity_House3"
+    ],
+    "gMapGroup_Gs_IndoorJohtoRoutes": [
+      "Gate_Route29_Route46"
+    ]
+  },
+  "_imported_layouts": [
+    "LAYOUT_NEW_BARK_TOWN",
+    "LAYOUT_ROUTE29",
+    "LAYOUT_CHERRYGROVE_CITY",
+    "LAYOUT_NEW_BARK_TOWN_LAB",
+    "LAYOUT_NEW_BARK_TOWN_HOUSE1",
+    "LAYOUT_NEW_BARK_TOWN_HOUSE2",
+    "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+    "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
+    "LAYOUT_CHERRYGROVE_CITY_POKEMON_CENTER",
+    "LAYOUT_CHERRYGROVE_CITY_MART",
+    "LAYOUT_CHERRYGROVE_CITY_HOUSE1",
+    "LAYOUT_CHERRYGROVE_CITY_HOUSE2",
+    "LAYOUT_CHERRYGROVE_CITY_HOUSE3",
+    "LAYOUT_GATE_ROUTE29_ROUTE46"
+  ],
+  "_imported_groups": [
+    "gMapGroup_Gs_TownsAndRoutes",
+    "gMapGroup_Gs_IndoorNewBark",
+    "gMapGroup_Gs_IndoorCherrygrove",
+    "gMapGroup_Gs_IndoorJohtoRoutes"
+  ],
+  "_imported_mapsecs": [
+    "MAPSEC_NEW_BARK_TOWN",
+    "MAPSEC_ROUTE_29",
+    "MAPSEC_CHERRYGROVE_CITY"
+  ],
+  "_imported_heal_locations": [
+    "HEAL_LOCATION_NEW_BARK_TOWN",
+    "HEAL_LOCATION_CHERRYGROVE_CITY",
+    "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
+    "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+    "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER"
+  ],
+  "_imported_wild": [
+    "gRoute29",
+    "gNewBarkTown",
+    "gCherrygroveCity"
+  ]
+}
