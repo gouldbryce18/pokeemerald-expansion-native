@@ -438,8 +438,40 @@ ifeq ($(TARGET_OS),windows)
   endif
 endif
 
+# Phase 0B size test S1 (CLAUDE.md): SIZE_TEST_PAD_MB=N links N MiB of filler
+# (platform/size_test/padding.S) into the read-only data, first, so the game's
+# real data lands after it. 0, the default, leaves the build unchanged. The
+# size is in the object's name, so changing it rebuilds the object. Linux only
+# for now: gba_game.pe.ld places the Windows build's data by object directory.
+SIZE_TEST_PAD_MB ?= 0
+ifeq (,$(shell echo '$(SIZE_TEST_PAD_MB)' | grep -xE '[0-9]+'))
+  $(error SIZE_TEST_PAD_MB must be a whole number of MiB, not '$(SIZE_TEST_PAD_MB)')
+endif
+ifneq ($(SIZE_TEST_PAD_MB),0)
+  ifeq ($(TARGET_OS),windows)
+    $(error SIZE_TEST_PAD_MB is not supported for TARGET_OS=windows yet)
+  endif
+  SIZE_TEST_PAD_OBJ := $(OBJ_DIR)/size_test/padding_$(SIZE_TEST_PAD_MB)mb.o
+  OBJS := $(SIZE_TEST_PAD_OBJ) $(OBJS)
+endif
+
 ifeq ($(SETUP_PREREQS),1)
   $(shell mkdir -p $(sort $(dir $(OBJS))))
+endif
+
+# The link depends on a stamp holding the last SIZE_TEST_PAD_MB, rewritten only
+# when the value changes: .SECONDARY (above) means a missing object alone
+# would not relink, so without it switching the size, or back to 0, would
+# leave the old executable in place.
+SIZE_TEST_STAMP := $(OBJ_DIR)/size_test/pad_mb.stamp
+ifeq ($(SETUP_PREREQS),1)
+  $(shell mkdir -p $(dir $(SIZE_TEST_STAMP)) && { [ "$$(cat $(SIZE_TEST_STAMP) 2>/dev/null)" = '$(SIZE_TEST_PAD_MB)' ] || echo '$(SIZE_TEST_PAD_MB)' > $(SIZE_TEST_STAMP); })
+endif
+$(SIZE_TEST_STAMP): ;
+
+ifneq ($(SIZE_TEST_PAD_MB),0)
+$(SIZE_TEST_PAD_OBJ): platform/size_test/padding.S
+	$(TARGET_CC) $(ARCH_FLAGS) -DSIZE_TEST_PAD_BYTES='($(SIZE_TEST_PAD_MB)*1024*1024)' -c -o $@ $<
 endif
 
 clean:
@@ -561,7 +593,7 @@ $(PLATFORM_LIB) $(PLATFORM_GAPS): platform-lib ;
 # recipe, so that every way of building the executable writes its map, and a
 # map that cannot be written fails the link (.DELETE_ON_ERROR removes the
 # executable).
-$(NATIVE_EXE): $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LINKER_SCRIPTS) | check-palette-padding $(DATA_LAYOUT_CHECKS)
+$(NATIVE_EXE): $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LINKER_SCRIPTS) $(SIZE_TEST_STAMP) | check-palette-padding $(DATA_LAYOUT_CHECKS)
 	@echo "$(TARGET_CC) <link> -o $@"
 	@$(TARGET_CC) $(NATIVE_LDFLAGS) -o $@ $(OBJS) $(PLATFORM_GAPS) $(NATIVE_RESOURCES) $(PLATFORM_LIB) $(NATIVE_LDLIBS)
 	@$(call write_symbol_map,$@,$@.symbols)
