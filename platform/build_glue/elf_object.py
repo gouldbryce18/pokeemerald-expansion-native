@@ -8,6 +8,18 @@ Object File Format, version 1.5, and the System V x86-64 psABI, "Relocation
 Types"). Only little-endian ELF64 is accepted: that is what the host
 assembler writes for the 64-bit build.
 
+An AArch64 object (NATIVE_ARCH=aarch64, platform/target.mk) is read too.
+Its data-word relocations (ELF for the Arm 64-bit Architecture, "Static
+Data relocations") are given the x86-64 type numbers with the same meaning,
+AARCH64_AS_X86_64 below, so that every checker keeps one vocabulary: a
+word's size and kind is what they check, not the processor. Any other
+AArch64 type is kept apart (AARCH64_UNMAPPED + its number) and named as
+itself, so that it fails a check rather than passing for an x86 one. Its
+mapping symbols ($x before code, $d before data, either with a '.' and
+anything after: "Mapping symbols" in the same document) mark where code and
+data begin for disassemblers; they label nothing, so they are left out, as
+if the object were x86-64's.
+
 An ElfObject holds
   sections     {key: Section(name, size, alignment, contents, type, flags)};
                the key is the section header index (any hashable in a
@@ -41,6 +53,7 @@ host assembler and checks each of the above and each refusal.
 import bisect
 import collections
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -79,6 +92,20 @@ R_X86_64_PC32 = 2
 R_X86_64_32 = 10
 R_X86_64_32S = 11
 R_X86_64_16 = 12
+# e_machine (a u16 at 0x12): ELF-64 Object File Format; ELF for the Arm 64-bit Architecture.
+MACHINE_AT = 0x12
+EM_X86_64 = 62
+EM_AARCH64 = 183
+# AArch64 static data relocations -> the x86-64 type of the same word.
+R_AARCH64_ABS64, R_AARCH64_ABS32, R_AARCH64_ABS16, R_AARCH64_PREL32 = 257, 258, 259, 261
+AARCH64_AS_X86_64 = {
+    R_AARCH64_ABS64: R_X86_64_64,
+    R_AARCH64_ABS32: R_X86_64_32,
+    R_AARCH64_ABS16: R_X86_64_16,
+    R_AARCH64_PREL32: R_X86_64_PC32,
+}
+AARCH64_UNMAPPED = 0x100000000
+AARCH64_MAPPING_SYMBOL = re.compile(r"\$[xd](\..*)?\Z")   # past every real type number (r_info's type is 32 bits)
 RELOCATION_NAMES = {
     R_X86_64_64: "R_X86_64_64",
     R_X86_64_PC32: "R_X86_64_PC32",
@@ -97,6 +124,8 @@ Relocation = collections.namedtuple("Relocation", "offset type name section adde
 
 
 def relocation_name(number):
+    if number >= AARCH64_UNMAPPED:
+        return "R_AARCH64_%d" % (number - AARCH64_UNMAPPED)
     return RELOCATION_NAMES.get(number, "R_X86_64_%d" % number)
 
 
@@ -146,6 +175,13 @@ def read_elf64(path):
 def parse_elf64(path, data):
     if data[:4] != ELF_MAGIC or data[4:6] != bytes((ELFCLASS64, ELFDATA2LSB)):
         raise CheckError("%s: expected a little-endian ELF64 object" % path)
+    machine, = struct.unpack_from("<H", data, MACHINE_AT)
+    if machine == EM_AARCH64:
+        def relocation_type(number):
+            return AARCH64_AS_X86_64.get(number, AARCH64_UNMAPPED + number)
+    else:
+        def relocation_type(number):
+            return number
     section_headers_at, = struct.unpack_from("<Q", data, SECTION_HEADERS_AT_FIELD)
     entry_size, count, names_index = struct.unpack_from(SECTION_TABLE_FIELDS, data, SECTION_TABLE_AT)
     headers = [struct.unpack_from(SECTION_HEADER_FIELDS, data, section_headers_at + index * entry_size)
@@ -172,6 +208,8 @@ def parse_elf64(path, data):
     for name, kind, binding, section, value in table:
         if kind in (STT_SECTION, STT_FILE):
             continue
+        if machine == EM_AARCH64 and binding == STB_LOCAL and AARCH64_MAPPING_SYMBOL.match(name):
+            continue
         if 0 < section < SHN_LORESERVE:
             obj.symbols.append(Symbol(name, section, value, binding))
         elif section == SHN_ABS:
@@ -191,8 +229,9 @@ def parse_elf64(path, data):
                 if symbol >= len(table):
                     raise CheckError("%s: %s: the relocation at offset 0x%x names symbol %d, past the symbol "
                                      "table's %d entries" % (path, sections[index].name, offset, symbol, len(table)))
-                types[offset] = info & RELA_TYPE_MASK
-                entries.append(relocation_entry(table[symbol], offset, info & RELA_TYPE_MASK, addend))
+                kind = relocation_type(info & RELA_TYPE_MASK)
+                types[offset] = kind
+                entries.append(relocation_entry(table[symbol], offset, kind, addend))
     return obj
 
 
@@ -327,6 +366,38 @@ def self_test_kinds(failures, directory):
            Relocation(8, R_X86_64_32, "", 4, 2))
 
 
+def self_test_aarch64(failures, directory):
+    """The same source through the AArch64 assembler reads as the x86-64 one
+    (its data relocations under their x86-64 numbers), and a relocation
+    with no x86-64 counterpart keeps its own. Skipped without the cross
+    assembler (package binutils-aarch64-linux-gnu)."""
+    assembler = "aarch64-linux-gnu-as"
+    try:
+        subprocess.run([assembler, "--version"], stdout=subprocess.DEVNULL, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return
+    x86_path, arm_path = os.path.join(directory, "kinds.o"), os.path.join(directory, "kinds_aarch64.o")
+    subprocess.run([assembler, "-o", arm_path], input=SELF_TEST_KINDS_SOURCE, universal_newlines=True, check=True)
+    x86, arm = read_elf64(x86_path), read_elf64(arm_path)
+
+    def by_section_name(obj, table):
+        return {obj.sections[key].name: value for key, value in table.items()}
+
+    def entries(obj):
+        names = {key: section.name for key, section in obj.sections.items()}
+        return {names[key]: [entry._replace(section=names.get(entry.section, entry.section)) for entry in value]
+                for key, value in obj.relocation_entries.items()}
+
+    expect(failures, "AArch64 symbols, mapping symbols left out, read as x86-64's",
+           [(arm.sections[s.section].name, s.name, s.value, s.binding) for s in arm.symbols],
+           [(x86.sections[s.section].name, s.name, s.value, s.binding) for s in x86.symbols])
+    expect(failures, "AArch64 relocations read as x86-64's",
+           by_section_name(arm, arm.relocations), by_section_name(x86, x86.relocations))
+    expect(failures, "AArch64 relocation entries read as x86-64's", entries(arm), entries(x86))
+    expect(failures, "an AArch64 relocation with no x86-64 counterpart",
+           relocation_name(AARCH64_UNMAPPED + 275), "R_AARCH64_275")
+
+
 def with_bad_symbol_index(good):
     """good with its first relocation naming symbol 0xffff."""
     headers_at, = struct.unpack_from("<Q", good, SECTION_HEADERS_AT_FIELD)
@@ -370,6 +441,7 @@ def self_test():
     with tempfile.TemporaryDirectory() as directory:
         good_path = self_test_parse(failures, directory)
         self_test_kinds(failures, directory)
+        self_test_aarch64(failures, directory)
         self_test_refusals(failures, directory, good_path)
     for failure in failures:
         sys.stderr.write("elf_object self-test: %s\n" % failure)

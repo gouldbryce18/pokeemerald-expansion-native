@@ -304,6 +304,54 @@ replay's outputs; the sanitized replays are run with
 and `platform/test_runner/SUITE-LOG.md` the suite's. `CONTRIBUTING.md` says
 which gates a given change must pass.
 
+## Linux on 64-bit ARM (cross-build, run under qemu)
+
+For the handheld target (an Allwinner H700, AArch64 Linux), the game is
+cross-compiled on an x86-64 Linux machine and tested there under
+`qemu-aarch64`. Added on this fork; not run on the device yet.
+
+Prerequisites (Ubuntu 24.04), besides the native ones:
+
+```
+sudo apt install gcc-aarch64-linux-gnu qemu-user
+```
+
+Build (SDL2 for AArch64 is fetched, checked against its recorded sha256 and
+built from source into `build/sdl2-aarch64/` on the first build, about a
+minute):
+
+```
+make -f Makefile.native native BITS=64 NATIVE_ARCH=aarch64 -j"$(nproc)"
+# build/native64-aarch64/pokeemerald-native, with libSDL2-2.0.so.0 beside it
+```
+
+Run, and the smoke replays, under qemu (the qemu-user package registers
+qemu for ARM executables, so they run directly; `QEMU_LD_PREFIX` says where
+the ARM C library is):
+
+```
+export QEMU_LD_PREFIX=/usr/aarch64-linux-gnu
+build/native64-aarch64/pokeemerald-native --headless --silent --frames 4500 --screenshot title.ppm
+tests/smoke/run.sh build/native64-aarch64/pokeemerald-native out-arm/
+tests/smoke/run_debug_menu.sh build/native64-aarch64/pokeemerald-native out-arm/
+```
+
+Both replays pass with the same expectations as x86-64 (2026-12-02), so the
+AArch64 build plays the same frames. What differs and what is missing:
+
+- Division by zero: AArch64 does not trap, so `arm_division` installs
+  nothing and `n / 0` is 0 and `n % 0` is n where the GBA's libgcc gives
+  all ones, INT32_MAX or INT32_MIN (`platform/arm_division.c`). Expansion
+  divides by zero at three places (`platform/arm_division.h`).
+- The SDL2 built here has only the dummy and offscreen video and the dummy,
+  disk and oss audio drivers: enough for `--headless`. On the device the
+  game is to use the device's own SDL2.
+- Not yet for AArch64: the sanitized build (`SANITIZE=1`), the test runner
+  build (`TEST=1`, `make check`) and the platform unit tests.
+- The data checks run as on x86-64: `elf_object.py` reads AArch64 objects,
+  naming their data relocations as x86-64's and leaving out the `$d`
+  mapping symbols, and the 64-bit layout probe runs under qemu.
+
 ## Windows (cross-build from Linux)
 
 The Windows executable is x86-64 only and is built on Linux with MinGW-w64

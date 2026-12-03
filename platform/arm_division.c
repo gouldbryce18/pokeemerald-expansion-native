@@ -26,6 +26,26 @@
 #include "host_fault.h"
 #include "host_file.h"
 
+#if defined(__aarch64__)
+
+/* AArch64's SDIV and UDIV do not trap: a division by zero gives 0 and
+ * INT_MIN / -1 gives INT_MIN (Arm ARM, "SDIV", "UDIV"), so there is no fault
+ * to complete and nothing to install. The by-zero results are not libgcc's
+ * (arm_division.h): n / 0 is 0 and n % 0 is n (the compiler's n - (n / 0) * 0),
+ * where the GBA gives all ones, INT32_MAX or INT32_MIN. A known difference of
+ * the AArch64 build, at the three places expansion divides by zero
+ * (arm_division.h names them). INT_MIN / -1 is INT_MIN, as on the GBA. */
+int arm_division_init(void)
+{
+    return ARM_DIVISION_OK;
+}
+
+void arm_division_shutdown(void)
+{
+}
+
+#else /* i386 or x86-64: complete the divide error */
+
 /* The width section: what 64-bit mode adds to the encoding. */
 #if defined(__i386__)
 
@@ -421,3 +441,5 @@ void arm_division_shutdown(void)
 {
     host_fault_uninstall_divide_error();
 }
+
+#endif /* i386 or x86-64 */
