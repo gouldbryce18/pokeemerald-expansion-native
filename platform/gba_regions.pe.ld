@@ -145,11 +145,11 @@ SECTIONS
     .gap6 gba_linked_oam_end : { *(.gap6) }
     ASSERT(ADDR(.gap6) + SIZEOF(.gap6) == 0x0E000000, "gba_regions.pe.ld: .gap6 (gba_gaps.pe.s) does not reach the SRAM window")
 
-    /* SRAM window: GBATEK "GBA Cart Backup Flash ROM", 128 KBytes (1 Mbit), both banks. */
+    /* SRAM window: the save chip, 1 MiB (platform/flash.h; the GBA's was 128 KBytes). */
     .gbasram 0x0E000000 :
     {
         gba_linked_sram_start = .;
-        . += 0x20000;
+        . += 0x100000;
         gba_linked_sram_end = .;
     }
     .gap7 gba_linked_sram_end : { *(.gap7) }

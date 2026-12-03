@@ -42,11 +42,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* GBATEK "GBA Cart Backup Flash ROM": "128 KBytes - 1Mbit Flash ROM", in 4 KiB
- * sectors ("Erase 4Kbyte Sector"); 32 sectors, the count in expansion's
- * MX29L010 and LE26FV10N1TS entries. */
+/* GBATEK "GBA Cart Backup Flash ROM": 4 KiB sectors ("Erase 4Kbyte Sector").
+ * The GBA's chip had 32 ("128 KBytes - 1Mbit Flash ROM", the count in
+ * expansion's MX29L010 and LE26FV10N1TS entries); Pokémon Universe's save is
+ * sized for the whole game, 256 sectors, 1 MiB (include/save.h;
+ * docs/DECISIONS.md, "A save sized for the whole game"). No real chip is that
+ * size: the native chip has no banks and no GBA counterpart to match. */
 #define FLASH_SECTOR_SIZE 0x1000u
-#define FLASH_SECTOR_COUNT 32u
+#define FLASH_SECTOR_COUNT 256u
 #define FLASH_CHIP_SIZE ((size_t)FLASH_SECTOR_SIZE * FLASH_SECTOR_COUNT)
 
 /* GBATEK "GBA Cart Backup Flash ROM": "erased memory is FFh-filled". */

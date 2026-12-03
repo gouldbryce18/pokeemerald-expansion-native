@@ -142,7 +142,7 @@ static void CB2_FadeAndReturnToTitleScreen(void);
 static void CB2_ReturnToTitleScreen(void);
 static void VBlankCB_UpdateClockGraphics(void);
 static bool8 VerifySectorWipe(u16 sector);
-static bool8 WipeSectors(u32);
+static bool8 WipeSectors(u32 *);
 
 // Although this is a general text printer, it's only used in this file.
 static void SaveFailedScreenTextPrint(const u8 *text, u8 x, u8 y)
@@ -259,7 +259,7 @@ static void CB2_WipeSave(void)
 
     sClockInfo[CLOCK_RUNNING] = TRUE;
 
-    while (gDamagedSaveSectors != 0 && wipeTries < 3)
+    while (AnySaveSectorDamaged() && wipeTries < 3)
     {
         if (WipeSectors(gDamagedSaveSectors))
         {
@@ -273,7 +273,7 @@ static void CB2_WipeSave(void)
         SaveFailedScreenTextPrint(gText_CheckCompleted, 1, 0);
         HandleSavingData(sSaveFailedType);
 
-        if (gDamagedSaveSectors != 0)
+        if (AnySaveSectorDamaged())
         {
             FillWindowPixelBuffer(sWindowIds[TEXT_WIN_ID], PIXEL_FILL(1));
             SaveFailedScreenTextPrint(gText_SaveFailedCheckingBackup, 1, 0);
@@ -398,18 +398,24 @@ static bool8 WipeSector(u16 sector)
     return failed;
 }
 
-static bool8 WipeSectors(u32 sectorBits)
+// Pokémon Universe: damagedSectors is the whole chip's bitmap (gDamagedSaveSectors,
+// DAMAGED_SECTOR_WORDS words), not one u32. As the GBA passed a copy, the bits are cleared
+// in a copy: gDamagedSaveSectors itself is unchanged.
+static bool8 WipeSectors(u32 *damagedSectors)
 {
     u16 i;
+    u32 sectorBits[DAMAGED_SECTOR_WORDS];
+
+    memcpy(sectorBits, damagedSectors, sizeof(sectorBits));
 
     for (i = 0; i < SECTORS_COUNT; i++)
-        if ((sectorBits & (1 << i)) && !WipeSector(i))
-            sectorBits &= ~(1 << i);
+        if ((sectorBits[i / 32] & (1u << (i % 32))) && !WipeSector(i))
+            sectorBits[i / 32] &= ~(1u << (i % 32));
 
-    if (sectorBits == 0)
-        return FALSE;
-    else
-        return TRUE;
+    for (i = 0; i < DAMAGED_SECTOR_WORDS; i++)
+        if (sectorBits[i] != 0)
+            return TRUE;
+    return FALSE;
 }
 
 void CB2_FlashNotDetectedScreen(void)

@@ -69,10 +69,12 @@
  * (max 64 KBytes)", the window the cartridge's backup chip answers in.
  * Emerald's chip is a 1 Mbit flash, GBATEK "GBA Cart Backup Flash ROM":
  * "128 KBytes - 1Mbit Flash ROM", seen through that window one 64K bank at a
- * time. The native region backs the whole chip, both banks contiguous, so the
- * save container can persist it as one image. */
+ * time. The native region backs the whole chip in one piece, so the save
+ * container can persist it as one image. Pokémon Universe's chip is 1 MiB
+ * (flash.h), past the GBA's window: nothing else is mapped above 0E000000h
+ * below the code. */
 #define GBA_SRAM_BASE UINT32_C(0x0E000000)
-#define GBA_SRAM_SIZE UINT32_C(0x00020000)
+#define GBA_SRAM_SIZE UINT32_C(0x00100000)
 
 /* I/O registers more than one module reads, as offsets from GBA_IO_BASE.
  * GBATEK "GBA Sound Control Registers": 4000082h SOUNDCNT_H (DMA sound

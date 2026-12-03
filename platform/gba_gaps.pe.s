@@ -22,4 +22,4 @@
         gap .gap4, 0xFFF000        # 0x05001000 - 0x06000000, after palette RAM
         gap .gap5, 0xFE8000        # 0x06018000 - 0x07000000, after VRAM
         gap .gap6, 0x6FFF000       # 0x07001000 - 0x0E000000, after OAM (the ROM's 32 MiB window is not mapped)
-        gap .gap7, 0x31FE1000      # 0x0E020000 - 0x40001000, after SRAM, up to the code
+        gap .gap7, 0x31F01000      # 0x0E100000 - 0x40001000, after SRAM (1 MiB), up to the code

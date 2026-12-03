@@ -273,10 +273,8 @@ struct SaveBlock3
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
 #if !IS_FRLG
-    // Pokémon Universe: Kanto's own flags and vars (constants/flags_kanto.h, vars_kanto.h).
-    // Here, not in SaveBlock1, which has 104 bytes left at 64 bits: Emerald's layout is kept.
-    u8 kantoFlags[ROUND_BITS_TO_BYTES(KANTO_FLAGS_END - KANTO_FLAGS_START + 1)];
-    u16 kantoVars[KANTO_VARS_COUNT];
+    // Pokémon Universe: Kanto's own flags and vars are in its region's space
+    // (include/region_save.h), not here.
     u8 playerRegion; // the region the game began in (include/universe.h)
     u8 rivalName[PLAYER_NAME_LENGTH + 1]; // FRLG keeps it in SaveBlock1
 #endif

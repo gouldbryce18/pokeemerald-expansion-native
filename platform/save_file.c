@@ -240,8 +240,14 @@ static int read_versioned(FILE *file, intmax_t file_size, const struct header_by
     if (version != SAVE_FILE_FORMAT_VERSION)
         return corrupt("format version %" PRIu32 ", but this build reads version %u", version,
                        SAVE_FILE_FORMAT_VERSION);
+    /* An older version of the game's save (layout 1: the GBA's 128 KiB chip), which this
+     * one does not read (save_file.h, SAVE_FILE_LAYOUT_ID). */
+    if (layout.layout_id < SAVE_FILE_LAYOUT_ID)
+        return corrupt("it was written by an older version of the game (save layout %" PRIu32
+                       "), which this version (layout %u) cannot read; start a new game",
+                       layout.layout_id, SAVE_FILE_LAYOUT_ID);
     if (image_size != FLASH_CHIP_SIZE)
-        return corrupt("the header gives an image of %" PRIu32 " bytes, but the 1 Mbit chip is "
+        return corrupt("the header gives an image of %" PRIu32 " bytes, but the chip is "
                        "%llu bytes",
                        image_size, (unsigned long long)FLASH_CHIP_SIZE);
     if (file_size != (intmax_t)SAVE_FILE_HEADER_SIZE + (intmax_t)FLASH_CHIP_SIZE)

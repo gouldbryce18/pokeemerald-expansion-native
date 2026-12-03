@@ -1,5 +1,6 @@
 #include "global.h"
 #include "universe.h"
+#include "region_save.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -180,6 +181,7 @@ void NewGameInitData(void)
     ClearFrontierRecord();
     ClearSav1();
     ClearSav3();
+    ClearSaveRegions(); // Pokémon Universe: every region's space (include/region_save.h)
 #if !IS_FRLG
     gSaveBlock3Ptr->playerRegion = gNewGameRegion;
 #endif

@@ -5,6 +5,7 @@
 #include "follower_npc.h"
 #include "item.h"
 #include "load_save.h"
+#include "region_save.h"
 #include "main.h"
 #include "overworld.h"
 #include "pokemon.h"
@@ -41,6 +42,10 @@ EWRAM_DATA struct SaveBlock1ASLR gSaveblock1 = {0};
 EWRAM_DATA struct PokemonStorageASLR gPokemonStorage = {0};
 
 EWRAM_DATA struct LoadedSaveData gLoadedSaveData = {0};
+
+// Pokémon Universe: each region's saved data (include/region_save.h). Not EWRAM_DATA:
+// EWRAM has no room for it.
+struct SaveRegions gSaveRegions = {0};
 EWRAM_DATA u32 gLastEncryptionKey = 0;
 
 // IWRAM common
@@ -62,6 +67,12 @@ void CheckForFlashMemory(void)
     {
         gFlashMemoryPresent = FALSE;
     }
+}
+
+// Pokémon Universe
+void ClearSaveRegions(void)
+{
+    memset(&gSaveRegions, 0, sizeof(gSaveRegions));
 }
 
 void ClearSav3(void)
