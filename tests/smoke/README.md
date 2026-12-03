@@ -146,8 +146,14 @@ The player is the boy JOEY, named by New Game (no speech, no naming screen; `doc
 
 `src/quickstart.c` starts a new game from the title screen with SELECT,
 skipping the speech, the naming screen and the truck, with a random gender and
-a default name. The gate goes through the normal menu path instead, so that
+a default name. The gate went through the normal menu path instead, so that
 those screens run, which is where the platform's bugs were.
+
+Since 2026-12-03 it does use it: New Game opens in Kanto as FireRed does
+(`NEW_GAME_IN_KANTO`, `include/config/general.h`), and quickstart's new game is
+the one that begins in Hoenn. The main menu is still opened (`02_main_menu`);
+B goes back to the title and SELECT starts the game. Hoenn's speech and naming
+screen had been skipped since 2026-12-02 (`NEW_GAME_SKIP_BIRCH`) anyway.
 
 # Gate (e): the debug menu, driven natively
 
@@ -383,3 +389,10 @@ tests/smoke/run_cross_os.sh back build/native64/pokeemerald-native out/save/work
 | `load`, `other/` | Windows, as `other/` | the same |
 | `load`, `again/` | Windows, `cross_width_save.replay` | as `again/`, with the layout tag still {64,1} and nothing said about the save |
 | `back`, `back/` | Linux, `cross_os_back.replay`: Continue on the save `again/` wrote | the replay's `expect`s (two saves); `player_name`, `map`, `party0_species`, `party_count` and `save_counter` of `30_continued_back` equal to Windows' `28_saved_again`; the scene of `27_continued`; nothing said about the save; the file unchanged |
+
+# Kanto's replays
+
+Two replays play Kanto. They are run on their own (the command is in each file's header; exit 0 when every `expect` held), plain and sanitized; no expected dumps are kept for them yet.
+
+- `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end.
+- `kanto_to_hoenn.replay`: New Game, downstairs, Mom's talk of the move to Hoenn (`KANTO_MOM_MOVES_TO_HOENN`), YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.

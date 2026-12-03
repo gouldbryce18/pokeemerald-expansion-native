@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -1081,14 +1082,22 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
-            if (IS_FRLG)
+            if (IS_FRLG || NEW_GAME_IN_KANTO)
             {
+                gNewGameRegion = REGION_KANTO;
                 DestroyTask(taskId);
                 FreeAllWindowBuffers();
                 if (action != ACTION_OPTION)
                     sCurrItemAndOptionMenuCheck = 0;
                 else
                     sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;  // entering the options menu
+                // Pokémon Universe: NEW_GAME_SKIP_OAK (config/general.h) starts quickstart's
+                // player in Kanto, without Oak's speech and naming
+                if (NEW_GAME_SKIP_OAK && !IS_FRLG)
+                {
+                    QuickstartKanto();
+                    return;
+                }
                 StartNewGameSceneFrlg();
                 return;
             }

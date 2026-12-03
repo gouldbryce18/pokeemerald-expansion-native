@@ -3413,3 +3413,35 @@ It is not a release target.
   to x86-64's. Emerald's two replays pass plain and sanitized on x86-64.
   On AArch64 they match up to the replay's restart, which re-executes the
   binary: that needs qemu's binfmt registration, absent on the owner's WSL.
+
+## 2026-12-03: Kanto in the Emerald build
+
+Kanto (expansion's FRLG maps and story) is built into the Emerald game, so one
+program holds both regions (the plan's M1 and M2). Done the way Super Emerald
+does it (expansion 1.17.2, as here): the map tool's Emerald mode keeps Kanto's
+maps, and both games' tilesets and character sprites are in every build.
+Crossroads (Hoenn and Kanto, both stories) and Super Emerald were studied
+first; **the owner has permission to use both projects' code** (2026-12-03),
+and parts of Super Emerald's map tool change and flag generator are adapted
+here, credited where they are used.
+
+Two choices differ from Super Emerald's:
+
+- **Kanto's flags and vars are in SaveBlock3**, not after Emerald's in
+  SaveBlock1: at 64 bits SaveBlock1 has 104 bytes left, and Kanto needs about
+  800. Emerald's save layout is unchanged, so the save converter, its pinned
+  layout tables and existing saves are not affected.
+- **Kanto's numbers are a fixed offset from FRLG's** (flag `0x960 + n - 0x20`,
+  var `0x4100 + n - 0x4000`), not the next free number, so a name keeps its
+  number when the list changes, and saves stay valid.
+
+Checked: Emerald's two replays pass, plain and sanitized, with every screen
+as before; the debug menu warps to Pallet Town (group 37), whose map,
+characters and doors work, with no sanitizer report, and the same frames on
+AArch64 under qemu; the standalone FireRed build plays as before.
+
+Not done yet (the plan's M3 to M5): names both games define are shared, so
+Kanto's badges are Hoenn's, and Kanto's starter is `VAR_STARTER_MON`; the player
+is Brendan or May in Kanto; Kanto's trainers, wild Pokémon, music, region map
+and the C code's ~200 `IS_FRLG` choices are not switched by region; there is
+no way into Kanto but the debug menu.

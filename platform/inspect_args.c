@@ -28,6 +28,17 @@
 /* Slots of a party; moves of a Pokemon; PC boxes; items; flags (GetFlagPointer indexes
  * gSaveBlock1Ptr->flags below SPECIAL_FLAGS_START, and FLAGS_COUNT bits are stored; from
  * SPECIAL_FLAGS_START it indexes sSpecialFlags, which holds the flags up to SPECIAL_FLAGS_END). */
+/* Pokémon Universe: an Emerald build also keeps Kanto's flags and vars, in blocks right after
+ * Emerald's (constants/flags_kanto.h, vars_kanto.h; src/event_data.c). */
+#if IS_FRLG
+#define LAST_SAVED_FLAG (FLAGS_COUNT - 1)
+#define LAST_SAVED_VAR VARS_END
+#else
+_Static_assert(KANTO_FLAGS_START == FLAGS_COUNT && KANTO_VARS_START == VARS_END + 1, "Kanto's blocks follow Emerald's");
+#define LAST_SAVED_FLAG KANTO_FLAGS_END
+#define LAST_SAVED_VAR KANTO_VARS_END
+#endif
+
 static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
     [INSPECT_ARG_PARTY_SPECIES] = {"party_species", 1, {LIMITS(0, PARTY_SIZE - 1), NO_LIMITS}},
     [INSPECT_ARG_PARTY_NAME] = {"party_name", 1, {LIMITS(0, PARTY_SIZE - 1), NO_LIMITS}},
@@ -37,10 +48,10 @@ static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
     [INSPECT_ARG_BAG_ITEM_COUNT] = {"bag_item_count", 1, {LIMITS(0, ITEMS_COUNT - 1), NO_LIMITS}},
     [INSPECT_ARG_PC_BOX_COUNT] = {"pc_box_count", 1, {LIMITS(0, TOTAL_BOXES_COUNT - 1), NO_LIMITS}},
     [INSPECT_ARG_PC_BOX_SPECIES] = {"pc_box_species", 1, {LIMITS(0, TOTAL_BOXES_COUNT - 1), NO_LIMITS}},
-    [INSPECT_ARG_FLAG] = {"flag", 1, {{0, FLAGS_COUNT - 1, true, SPECIAL_FLAGS_START, SPECIAL_FLAGS_END}, NO_LIMITS}},
+    [INSPECT_ARG_FLAG] = {"flag", 1, {{0, LAST_SAVED_FLAG, true, SPECIAL_FLAGS_START, SPECIAL_FLAGS_END}, NO_LIMITS}},
     /* VarGet: ids below VARS_START return the id, so they are not variables; between
-     * VARS_END and SPECIAL_VARS_START and above SPECIAL_VARS_END there is no storage. */
-    [INSPECT_ARG_VAR] = {"var", 1, {{VARS_START, VARS_END, true, SPECIAL_VARS_START, SPECIAL_VARS_END}, NO_LIMITS}},
+     * the last saved var and SPECIAL_VARS_START and above SPECIAL_VARS_END there is no storage. */
+    [INSPECT_ARG_VAR] = {"var", 1, {{VARS_START, LAST_SAVED_VAR, true, SPECIAL_VARS_START, SPECIAL_VARS_END}, NO_LIMITS}},
     /* An I/O register by its number: the halfword at GBA_IO_BASE + 2 * N, so none is misaligned. */
     [INSPECT_ARG_IO] = {"io", 1, {LIMITS(0, GBA_IO_SIZE / 2 - 1), NO_LIMITS}},
 };

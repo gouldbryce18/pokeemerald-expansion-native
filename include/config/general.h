@@ -79,7 +79,11 @@
 #define SKIP_INTRO                   TRUE    // If TRUE, the copyright screen goes straight to the title screen: no RHH intro, no opening movie.
 #define NEW_GAME_SKIP_BIRCH          TRUE    // If TRUE, New Game skips Professor Birch's speech and starts the game as quickstart's player (config/quickstart.h).
 #endif
-#define NEW_GAME_START_ROOM          TRUE    // New Game starts in MAP_START_ROOM; its door leads into the moving truck (docs/GAME_CHANGES.md)
+#define NEW_GAME_START_ROOM          TRUE    // A Hoenn new game (quickstart's, or New Game without NEW_GAME_IN_KANTO) starts in MAP_START_ROOM; its door leads into the moving truck (docs/GAME_CHANGES.md)
+#define NEW_GAME_IN_KANTO            TRUE    // New Game opens as FireRed does: Oak's speech, then Red's bedroom in Pallet Town. Quickstart (SELECT on the title screen) still starts in Hoenn.
+#define NEW_GAME_SKIP_OAK            TRUE    // A Kanto New Game skips Oak's speech and naming: quickstart's player (JOEY, config/quickstart.h) and rival BLUE wake in Red's bedroom (NEW_GAME_SKIP_FRLG_GUIDE then has nothing to skip).
+#define KANTO_MOM_MOVES_TO_HOENN     TRUE    // Test of the region change: Mom in Red's house tells of the move to Hoenn and, on YES, sends the player into Emerald's moving truck. For now any time; later only at the end of Kanto's story.
+#define NEW_GAME_SKIP_FRLG_GUIDE     TRUE    // A Kanto New Game goes straight to Oak: no controls guide, no Pikachu introduction before him (the FRLG reference build keeps them).
 #define PHONEMES_SHARED              FALSE   // If TRUE, bard phonemes all reference the same sound (sound/direct_sound_samples/phonemes/shared.bin) to save ROM space.
 
 // Measurement system constants to be used for UNITS

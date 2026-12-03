@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe.h"
 #include "config/general.h"
 #include "constants/global.h"
 #include "constants/rgb.h"
@@ -17,6 +18,10 @@
 
 
 #define TAG_SKIP_INTRO 2000
+
+// Pokémon Universe: TRUE when the new game begins in Kanto (QuickstartKanto,
+// the main menu's New Game with NEW_GAME_SKIP_OAK), not Hoenn
+static bool8 sQuickstartInKanto = FALSE;
 
 static const u32 gQuickstartHudGfx[] = INCGFX_U32("graphics/quickstart/quickstart_hud.png", ".4bpp.smol");
 #if FIRERED
@@ -100,8 +105,22 @@ static void CB2_SkipToNewGame(void)
         SeedRngAndSetTrainerId();
 #endif
 #line 88
+#if !IS_FRLG
+        // Pokémon Universe: quickstart begins in Hoenn, New Game (QuickstartKanto) in Kanto,
+        // with Kanto's names for a girl player and the rival
+        static const u8 sText_KantoPlayerFemale[] = _("LEAF");
+        static const u8 sText_KantoRival[] = _("BLUE");
+        gNewGameRegion = sQuickstartInKanto ? REGION_KANTO : REGION_HOENN;
+#endif
         gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
+#if !IS_FRLG
+        if (sQuickstartInKanto && gSaveBlock2Ptr->playerGender == FEMALE)
+            textPtr = sText_KantoPlayerFemale;
+        if (sQuickstartInKanto)
+            StringCopy_PlayerName(GetRivalNamePtr(), sText_KantoRival);
+        sQuickstartInKanto = FALSE;
+#endif
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);
 
 #if IS_FRLG
@@ -128,6 +147,13 @@ void CreateQuickstartHud(void)
 
     LoadQuickstartSpritsheetAndPal();
     CreateSprite(&sQuickstartHudTemplate, x, y, 0);
+}
+
+// Pokémon Universe: quickstart's new game, begun in Kanto (Red's bedroom) instead of Hoenn
+void QuickstartKanto(void)
+{
+    sQuickstartInKanto = TRUE;
+    Quickstart();
 }
 
 void Quickstart(void)

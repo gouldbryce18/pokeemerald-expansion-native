@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -22,7 +23,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-#if IS_FRLG
+#if IS_FRLG || NEW_GAME_IN_KANTO // Pokémon Universe: New Game opens with Oak's speech (was #if IS_FRLG)
 
 #define INTRO_SPECIES SPECIES_NIDORAN_F
 
@@ -774,6 +775,14 @@ static void Task_NewGameScene(u8 taskId)
         CopyBgTilemapBufferToVram(1);
         break;
     case 7:
+        if (NEW_GAME_SKIP_FRLG_GUIDE && !IS_FRLG) // the FireRed reference build keeps them
+        {
+            // Pokémon Universe: no controls guide or Pikachu introduction; the screen stays
+            // black until Oak's speech fades in (Task_OakSpeech_Init)
+            gPaletteFade.bufferTransferDisabled = FALSE;
+            BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+            break;
+        }
         HofPCTopBar_AddWindow(0, 30, 0, 13, 0x1C4);
         FillBgTilemapBufferRect_Palette0(1, 0xD00F, 0,  0, 30, 2);
         FillBgTilemapBufferRect_Palette0(1, 0xD002, 0,  2, 30, 1);
@@ -784,6 +793,19 @@ static void Task_NewGameScene(u8 taskId)
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
         break;
     case 10:
+        if (NEW_GAME_SKIP_FRLG_GUIDE && !IS_FRLG) // the FireRed reference build keeps them
+        {
+            static const u16 sBackdropBlack = RGB_BLACK; // as Task_ControlsGuide_Clear leaves it
+            SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+            ShowBg(0);
+            ShowBg(1);
+            SetVBlankCallback(VBlankCB_NewGameScene);
+            LoadPalette(&sBackdropBlack, BG_PLTT_ID(0), PLTT_SIZEOF(1));
+            gTasks[taskId].tTimer = 30;
+            gTasks[taskId].func = Task_OakSpeech_Init;
+            gMain.state = 0;
+            return;
+        }
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(0);
@@ -1455,7 +1477,7 @@ static void Task_OakSpeech_DoNamingScreen(u8 taskId)
         {
             ClearStdWindowAndFrameToTransparent(gTasks[taskId].tMenuWindowId, TRUE);
             RemoveWindow(gTasks[taskId].tMenuWindowId);
-            DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, CB2_ReturnFromNamingScreen);
+            DoNamingScreen(NAMING_SCREEN_RIVAL, GetRivalNamePtr(), 0, 0, 0, CB2_ReturnFromNamingScreen);
         }
         DestroyPikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
         FreeAllWindowBuffers();
@@ -2156,7 +2178,7 @@ static void GetDefaultName(u8 hasPlayerBeenNamed, u8 nameChoice)
     else
     {
         src = sRivalNameChoices[nameChoice];
-        dest = gSaveBlock1Ptr->rivalName;
+        dest = GetRivalNamePtr();
     }
     for (i = 0; i < PLAYER_NAME_LENGTH && src[i] != EOS; i++)
         dest[i] = src[i];
@@ -2190,4 +2212,4 @@ static void GetDefaultName(u8 hasPlayerBeenNamed, u8 nameChoice)
 #undef tUnusedState
 #undef tFadeTimer
 
-#endif // IS_FRLG
+#endif // IS_FRLG || NEW_GAME_IN_KANTO

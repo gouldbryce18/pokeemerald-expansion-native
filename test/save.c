@@ -22,7 +22,9 @@
 #endif
 #line 8
 #define T_SAVEBLOCK2_SIZE 3848
-#define T_SAVEBLOCK3_SIZE 1
+// Pokémon Universe: SaveBlock3 holds Kanto's flags and vars, the starting region and the
+// rival's name (include/global.h; docs/GAME_CHANGES.md)
+#define T_SAVEBLOCK3_SIZE 808
 #define T_POKEMONSTORAGE_SIZE 34144
 #else
 #line 7

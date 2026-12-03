@@ -27,8 +27,13 @@ wait-until task_first=Task_HandleMainMenuInput max 600
 dump 02_main_menu
 screenshot 02_main_menu
 
-# ---- 3. New Game: no speech; the boy JOEY starts in the start room ---------
-press A
+# ---- 3. A Hoenn new game: New Game opens in Kanto (NEW_GAME_IN_KANTO,
+# include/config/general.h), so this goes back to the title screen (B) and starts
+# quickstart's new game (SELECT, src/quickstart.c), which begins in Hoenn: no speech;
+# the boy JOEY starts in the start room
+press B
+wait-until task_first=Task_TitleScreenPhase3 max 600
+press SELECT
 wait-until callback2=CB2_Overworld max 3000
 expect player_name=JOEY
 expect player_gender=MALE
