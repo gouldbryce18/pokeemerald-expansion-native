@@ -389,3 +389,10 @@ tests/smoke/run_cross_os.sh back build/native64/pokeemerald-native out/save/work
 | `load`, `other/` | Windows, as `other/` | the same |
 | `load`, `again/` | Windows, `cross_width_save.replay` | as `again/`, with the layout tag still {64,1} and nothing said about the save |
 | `back`, `back/` | Linux, `cross_os_back.replay`: Continue on the save `again/` wrote | the replay's `expect`s (two saves); `player_name`, `map`, `party0_species`, `party_count` and `save_counter` of `30_continued_back` equal to Windows' `28_saved_again`; the scene of `27_continued`; nothing said about the save; the file unchanged |
+
+# Kanto's replays
+
+Two replays play Kanto. They are run on their own (the command is in each file's header; exit 0 when every `expect` held), plain and sanitized; no expected dumps are kept for them yet.
+
+- `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end.
+- `kanto_to_hoenn.replay`: New Game, downstairs, Mom's talk of the move to Hoenn (`KANTO_MOM_MOVES_TO_HOENN`), YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.
