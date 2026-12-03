@@ -110,7 +110,14 @@ void LoadStdWindowGfx(u8 windowId, u16 destOffset, u8 palOffset)
 
 void LoadSignBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
+#if PLATFORM_NATIVE
+    // gSignpostWindow_Gfx is 5 tiles (160 bytes) and WindowFunc_DrawSignFrame uses tiles 0-4;
+    // 0x1C0 (the message box's 14 tiles) read 288 bytes past its end, the next object in ROM.
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gSignpostWindow_Gfx, 5 * TILE_SIZE_4BPP, destOffset);
+#else
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gSignpostWindow_Gfx, 0x1C0, destOffset);
+#endif
+#line 114
     LoadPalette(GetTextWindowPalette(1), palOffset, PLTT_SIZE_4BPP);
 }
 

@@ -1216,6 +1216,13 @@ static u16 GetNightMusicFromTrack(u16 track)
 {
     if (GetTimeOfDay() != TIME_NIGHT)
         return track;
+#if PLATFORM_NATIVE
+    // A track outside the table, such as the moving truck's MUS_NONE (0xFFFF), made
+    // track - START_MUS index far past it (65185 of 208), on the GBA too.
+    if (track < START_MUS || track >= END_MUS)
+        return track;
+#endif
+#line 1219
     if (sNightMusicTable[track - START_MUS] >= START_MUS && sNightMusicTable[track - START_MUS] <= END_MUS)
         return sNightMusicTable[track - START_MUS];
     return track;
@@ -1547,6 +1554,15 @@ enum MapType GetLastUsedWarpMapType(void)
 
 mapsec_u8_t GetLastUsedWarpMapSectionId(void)
 {
+#if PLATFORM_NATIVE
+    // On a new game the last warp is still map 0.0, which a build of another game leaves
+    // out: in FireRed gMapGroups[0] is NULL. The GBA read through the null pointer into
+    // the BIOS and went on with a junk section; natively it faults (ShouldRunMapPreview).
+    if (gMapGroups[gLastUsedWarp.mapGroup] == NULL
+     || gMapGroups[gLastUsedWarp.mapGroup][gLastUsedWarp.mapNum] == NULL)
+        return MAPSEC_NONE;
+#endif
+#line 1550
     return Overworld_GetMapHeaderByGroupAndId(gLastUsedWarp.mapGroup, gLastUsedWarp.mapNum)->regionMapSectionId;
 }
 
