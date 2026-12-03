@@ -10,7 +10,10 @@ it as `#elif`), is as small as it can
 be, and has a row in the table below with the file, the reason, a summary
 of the diff, and the stage that added it (the "Since" column: M1 the research and the first documents, M2 the 32-bit boot, M3 the input replay and the save, M4 the test runner, M5 the debug-menu gate, M6 the audit of every row and the contribution rules, M7 the 64-bit build, M8 the Windows build; "Review 2026-10-14" is the code review of that date, "Review 2026-10-15" the review of the tree before the repository was published; "Fix <date>" a fix after the stages, of a bug found in play; "Config <date>" a setting of expansion's configuration that the owner switched on for the native build on that date, which is not a hardware assumption: it follows the same guard and the same rule for the ROM, and its reason is in `DECISIONS.md`; a row can name several). The GBA build must produce
 the same ROM before and after (check with `make compare` where
-applicable, and `make check` always). A modification that changes GBA
+applicable, and `make check` always). Since 2026-12-03 this no longer
+binds: the owner dropped the GBA ROM build (`DECISIONS.md`); the guard
+rule stays for port fixes, and game changes are listed in
+`GAME_CHANGES.md` instead. A modification that changes GBA
 behaviour is a bug.
 
 When upgrading expansion (see `UPGRADING.md`), every row is re-verified:
