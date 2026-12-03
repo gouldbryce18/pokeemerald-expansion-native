@@ -8,7 +8,7 @@
  * platform/save_layout32.h and 64.h, the Enigma Berry checksum from
  * src/berry.c GetEnigmaBerryChecksum.
  *
- * The synthetic saves are what the game writes: two slots of 14 sectors,
+ * The synthetic saves are what the game writes: two slots of 64 sectors,
  * the sector ids rotated within each slot, every sector with its id, the
  * signature, the save counter and a checksum over its chunk. Each byte of
  * a SaveBlock1 is a function of its offset and its slot (never 0), so a byte
@@ -32,18 +32,22 @@
 #define SIGNATURE_AT 4088u
 #define COUNTER_AT 4092u
 #define SIGNATURE 0x08012025u
-#define SECTORS_PER_SLOT 14u
+#define SECTORS_PER_SLOT 64u
 #define SLOTS 2u
-#define CHIP_BYTES (32u * SECTOR_BYTES)
+#define CHIP_BYTES (256u * SECTOR_BYTES)
 #define SB1_FIRST_ID 1u
-#define SB1_CHUNKS 4u
+#define SB1_CHUNKS 8u /* 4 hold SaveBlock1; the rest are room to grow, empty */
 #define SB1_CAPACITY (SB1_CHUNKS * SECTOR_DATA)
 
 /* sizeof(struct SaveBlock2) and sizeof(struct PokemonStorage), the same at
  * both widths, for the other sectors' checksums. */
 #define SB2_BYTES 3848u
 #define STORAGE_BYTES 34144u
-#define STORAGE_FIRST_ID 5u
+#define STORAGE_FIRST_ID 9u
+/* sizeof(struct SaveRegions): 20 sectors' data, each region's space. */
+#define REGIONS_BYTES (20u * SECTOR_DATA)
+#define REGIONS_FIRST_ID 41u
+#define SPARE_FIRST_ID 61u
 
 /* SaveBlock1 at 32 and 64 bits. */
 #define SB1_32 15496u
@@ -133,7 +137,11 @@ static uint32_t size_of_id(uint32_t id, uint32_t sb1_size)
         return SB2_BYTES;
     if (id < STORAGE_FIRST_ID)
         return chunk_size(sb1_size, id - SB1_FIRST_ID);
-    return chunk_size(STORAGE_BYTES, id - STORAGE_FIRST_ID);
+    if (id < REGIONS_FIRST_ID)
+        return chunk_size(STORAGE_BYTES, id - STORAGE_FIRST_ID);
+    if (id < SPARE_FIRST_ID)
+        return chunk_size(REGIONS_BYTES, id - REGIONS_FIRST_ID);
+    return 0;
 }
 
 /* One slot as the game writes it, with SaveBlock1's sb1_size bytes from
@@ -176,10 +184,10 @@ static void make_saveblock1_32(uint8_t block[SB1_CAPACITY], uint32_t salt, bool 
     put_u32(block + ENIGMA_32 + ENIGMA_SUMMED_32, enigma_valid ? sum : sum + 1);
 }
 
-/* The rotations: slot 1's SaveBlock1 wraps past the end of the slot (ids 1-4
- * at positions 12, 13, 0, 1). */
+/* The rotations: slot 1's SaveBlock1 wraps past the end of the slot (ids 1-8
+ * at positions 61, 62, 63, 0, ..., 4). */
 #define ROTATION_0 5u
-#define ROTATION_1 11u
+#define ROTATION_1 60u
 #define COUNTER_0 2u
 #define COUNTER_1 1u
 
@@ -187,7 +195,7 @@ static uint8_t block0[SB1_CAPACITY];
 static uint8_t block1[SB1_CAPACITY];
 
 /* Both slots intact; slot 0's Enigma Berry valid, slot 1's not. The
- * special sectors (28-31) hold a pattern. */
+ * special sectors (128-255) hold a pattern. */
 static void make_image_32(void)
 {
     memset(image, 0xFF, sizeof image);
@@ -415,12 +423,12 @@ PTEST(a_damaged_sector_outside_saveblock1_does_not_stop_the_slot)
     static uint8_t expected0[SB1_CAPACITY];
     make_image_32();
     expected_64(block0, expected0);
-    sector_of_id(0, ROTATION_0, 7)[5] ^= 0x80;
+    sector_of_id(0, ROTATION_0, 12)[5] ^= 0x80; /* a PC storage sector */
     memcpy(original, image, sizeof image);
 
     PT_ASSERT_EQ_INT(save_convert_image(image, 32, 64), 2);
     check_slot(0, ROTATION_0, expected0, SB1_64);
-    const uint8_t *damaged = sector_of_id(0, ROTATION_0, 7);
+    const uint8_t *damaged = sector_of_id(0, ROTATION_0, 12);
     PT_ASSERT(get_u16(damaged + CHECKSUM_AT) != calculate_checksum(damaged, SECTOR_DATA));
 }
 
@@ -473,21 +481,21 @@ PTEST(the_save_counter_does_not_decide_which_slot_is_converted)
 
 PTEST(saveblock1_in_the_last_sector_of_the_slot_and_of_the_save_area_is_converted)
 {
-    /* Slot 1 rotated so that id 4 is at position 13, flash sector 27, the
-     * last one the game's slots use; slot 0 so that id 1 is at its position
-     * 13 (sector 13) and the others wrap to the start. The sectors after
-     * (28 to 31) are the special ones and stay. */
+    /* Slot 1 rotated so that id 8, SaveBlock1's last, is at position 63,
+     * flash sector 127, the last one the game's slots use; slot 0 so that
+     * id 1 is at its position 63 (sector 63) and the others wrap to the
+     * start. The sectors after (128 on) are the special ones and stay. */
     static uint8_t expected0[SB1_CAPACITY];
     static uint8_t expected1[SB1_CAPACITY];
-    const uint32_t rotation_0 = 12;
-    const uint32_t rotation_1 = 9;
+    const uint32_t rotation_0 = 62;
+    const uint32_t rotation_1 = 55;
     make_image_32();
     write_slot(0, rotation_0, COUNTER_0, block0, SB1_32);
     write_slot(1, rotation_1, COUNTER_1, block1, SB1_32);
     memcpy(original, image, sizeof image);
     expected_64(block0, expected0);
     expected_64(block1, expected1);
-    PT_ASSERT(sector_of_id(1, rotation_1, 4) == image + 27 * SECTOR_BYTES);
+    PT_ASSERT(sector_of_id(1, rotation_1, SB1_FIRST_ID + SB1_CHUNKS - 1) == image + 127 * SECTOR_BYTES);
 
     PT_ASSERT_EQ_INT(save_convert_image(image, 32, 64), 2);
     check_slot(0, rotation_0, expected0, SB1_64);
@@ -497,7 +505,7 @@ PTEST(saveblock1_in_the_last_sector_of_the_slot_and_of_the_save_area_is_converte
 
 PTEST(valid_saveblock1_sectors_beyond_the_two_slots_are_not_read_or_changed)
 {
-    /* Sectors 28 to 31 hold a valid-looking id 1 to 4 each (as a Hall of
+    /* Sectors 128 to 135 hold a valid-looking id 1 to 8 each (as a Hall of
      * Fame or a recorded battle never would): the converter reads the two
      * slots only, so these neither count as a second copy nor change. */
     make_image_32();

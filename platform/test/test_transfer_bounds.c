@@ -90,7 +90,7 @@ static const struct {
     {0x05000000u, 0x050003FFu}, /* palette RAM */
     {0x06000000u, 0x06017FFFu}, /* VRAM */
     {0x07000000u, 0x070003FFu}, /* OAM */
-    {0x0E000000u, 0x0E01FFFFu}, /* SRAM / flash, 128 KiB chip */
+    {0x0E000000u, 0x0E0FFFFFu}, /* SRAM / flash, the 1 MiB save chip */
 };
 
 PTEST(every_gba_region_edges_by_literal_address)

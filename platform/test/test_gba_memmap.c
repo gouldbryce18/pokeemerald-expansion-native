@@ -43,7 +43,7 @@ static const struct expected_region expected_regions[] = {
     {GBA_REGION_PALETTE_RAM, 0x05000000u, 1 * KIB, "palette RAM"},
     {GBA_REGION_VRAM, 0x06000000u, 96 * KIB, "VRAM"},
     {GBA_REGION_OAM, 0x07000000u, 1 * KIB, "OAM"},
-    {GBA_REGION_SRAM, 0x0E000000u, 128 * KIB, "SRAM"},
+    {GBA_REGION_SRAM, 0x0E000000u, 1024 * KIB, "SRAM"}, /* the 1 MiB save chip (flash.h) */
 };
 #define EXPECTED_REGION_COUNT (sizeof expected_regions / sizeof expected_regions[0])
 _Static_assert(EXPECTED_REGION_COUNT == GBA_REGION_COUNT - 1, "a region has no expected entry");

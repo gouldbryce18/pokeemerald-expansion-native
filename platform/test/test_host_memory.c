@@ -28,7 +28,7 @@ static const struct {
     {GBA_REGION_EWRAM, 0x02000000u, 256 * KIB},  {GBA_REGION_IWRAM, 0x03000000u, 32 * KIB},
     {GBA_REGION_IO, 0x04000000u, PAGE},          {GBA_REGION_MGBA_DEBUG, 0x04FFF000u, PAGE},
     {GBA_REGION_PALETTE_RAM, 0x05000000u, PAGE}, {GBA_REGION_VRAM, 0x06000000u, 96 * KIB},
-    {GBA_REGION_OAM, 0x07000000u, PAGE},         {GBA_REGION_SRAM, 0x0E000000u, 128 * KIB},
+    {GBA_REGION_OAM, 0x07000000u, PAGE},         {GBA_REGION_SRAM, 0x0E000000u, 1024 * KIB},
 };
 #define EXPECTED_REGION_COUNT (sizeof expected_regions / sizeof expected_regions[0])
 _Static_assert(EXPECTED_REGION_COUNT == GBA_REGION_COUNT - 1, "a region has no expected place");
