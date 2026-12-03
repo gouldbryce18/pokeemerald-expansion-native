@@ -63,6 +63,27 @@ _Static_assert(FLASH_SECTOR_COUNT >= NUM_SAVE_SLOTS * NUM_SECTORS_PER_SLOT, "bot
 /* The Enigma Berry checksum and the sector words are u32. */
 #define U32_SIZE ((uint32_t)sizeof(uint32_t))
 
+#if defined(FIRERED) || defined(LEAFGREEN)
+
+/* ---- FireRed and LeafGreen: no conversion ----
+ * save_layout32.h and save_layout64.h are Emerald's SaveBlock1. FRLG's differs
+ * (members after waldaPhrase: the Trainer Tower, the rival's name, the Route 5
+ * day care) and, unlike Emerald's, not only in the templates and the Enigma
+ * Berry: at 64 bits its flags-to-Enigma-Berry span is 4 bytes longer. No
+ * 32-bit FRLG build is shipped (docs/DECISIONS.md, "CI checks only the 64-bit
+ * native game"), so an FRLG build refuses a save of the other width rather
+ * than convert it with Emerald's tables; main.c then does not start, and the
+ * file is left as it is. */
+int save_convert_image(uint8_t *image, uint32_t from_bits, uint32_t to_bits)
+{
+    (void)image;
+    (void)from_bits;
+    (void)to_bits;
+    return SAVE_CONVERT_ERR_UNSUPPORTED;
+}
+
+#else
+
 /* ---- the layout tables, pinned in the build of their own width ---- */
 
 #if UINTPTR_MAX > UINT32_MAX
@@ -424,3 +445,5 @@ int save_convert_image(uint8_t *image, uint32_t from_bits, uint32_t to_bits)
     }
     return converted;
 }
+
+#endif /* FIRERED || LEAFGREEN */

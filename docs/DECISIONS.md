@@ -3380,3 +3380,36 @@ compared with. They check the 64-bit game, not a 32-bit one, and are why
 makefiles, the platform gate's unit tests at both widths, and the save
 converter. Whether the save keeps a 32-bit layout at all is decided with the
 save redesign for the merged regions (Kanto plan, step G).
+
+## 2026-12-03: FireRed builds natively as a reference
+
+Kanto comes from expansion's own FireRed data (the owner's choice: its maps,
+events and dialogue were compared with pret/pokefirered and match, but for
+FireRed's Quest Log and a few shared texts). Before that data joins the
+Emerald build (the Kanto plan), FireRed is built natively on its own, as a
+reference to compare Kanto against: `tools/build-native.sh --os linux --game
+firered`, or `make -f Makefile.native native BITS=64 GAME_VERSION=FIRERED`.
+It is not a release target.
+
+- Each game builds into its own directories (`build/native64-firered/`,
+  `platform/build/64-firered-nosan/`, ...): the same sources compile
+  differently under `IS_FRLG`, and make would not notice a switch.
+  `MAP_VERSION` follows `GAME_VERSION`, as in expansion's Makefile, and the
+  platform library is compiled with the game's version (it had `-DEMERALD`).
+- The save: FRLG's SaveBlock1 is 88 bytes too large at 64 bits, so a native
+  FRLG build frees the Union Room chat (`include/config/save.h`); Emerald's
+  save is unchanged. The save converter's tables are Emerald's, and FRLG's
+  layout differs in more places, so an FRLG build refuses a save of the
+  other width (`SAVE_CONVERT_ERR_UNSUPPORTED`) instead of converting it.
+- What playing it found, each fixed under the guard
+  (`UPSTREAM_MODIFICATIONS.md`, "Kanto 2026-12-03"): a NULL map group read on
+  a new game, two reads past graphics (the sign box, 1x1 doors), a write past
+  `gObjectEvents` in `applymovement`, five Game Corner lines the x86
+  assembler split; and, in Emerald, a read past the night music table when
+  warping into the truck at night, reachable since the start room.
+- Checked: from power-on to the first rival battle (intro, Oak's speech,
+  Pallet Town, Oak's scene, Bulbasaur, the battle) on x86-64 plain and
+  sanitized with no report, and on AArch64 under qemu with all 397 dumps equal
+  to x86-64's. Emerald's two replays pass plain and sanitized on x86-64.
+  On AArch64 they match up to the replay's restart, which re-executes the
+  binary: that needs qemu's binfmt registration, absent on the owner's WSL.
