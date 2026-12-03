@@ -1,0 +1,57 @@
+#ifndef GUARD_REGION_SAVE_H
+#define GUARD_REGION_SAVE_H
+
+// Pokémon Universe: each region's own saved data (its story flags and vars, and later
+// whatever else belongs to it), in sectors of their own in every save slot
+// (SECTOR_ID_REGIONS_START..END, include/save.h; docs/DECISIONS.md, "A save sized for
+// the whole game").
+//
+// Every region of enum Region has a fixed space of REGION_SAVE_SIZE bytes, whether or
+// not it is in the game yet, so adding a region moves nothing and a save stays valid.
+// Hoenn's story is still Emerald's, in SaveBlock1; its space is kept for later use.
+
+#include "global.h"
+#include "save.h"
+#include "constants/regions.h"
+
+#define REGION_SAVE_SECTORS 2
+#define REGION_SAVE_SIZE    (REGION_SAVE_SECTORS * SECTOR_DATA_SIZE)
+#define NUM_SAVE_REGIONS    (REGIONS_COUNT - 1) // every enum Region but REGION_NONE
+
+// A region's space: index (region - 1).
+#define REGION_SAVE_INDEX(region) ((region) - 1)
+
+#if !IS_FRLG
+// Kanto: its own flags and vars (constants/flags_kanto.h, vars_kanto.h)
+struct KantoSaveData
+{
+    u8 flags[ROUND_BITS_TO_BYTES(KANTO_FLAGS_END - KANTO_FLAGS_START + 1)];
+    u16 vars[KANTO_VARS_COUNT];
+};
+#endif
+
+union RegionSaveData
+{
+#if !IS_FRLG
+    struct KantoSaveData kanto;
+#endif
+    u8 space[REGION_SAVE_SIZE];
+};
+
+struct SaveRegions
+{
+    union RegionSaveData region[NUM_SAVE_REGIONS];
+};
+
+// Not in EWRAM, which has no room for it: an ordinary variable, which the native build
+// keeps below 4 GiB like the rest of the game's memory (CLAUDE.md H12).
+extern struct SaveRegions gSaveRegions;
+
+#if !IS_FRLG
+#define gKantoSave (gSaveRegions.region[REGION_SAVE_INDEX(REGION_KANTO)].kanto)
+#endif
+
+// New game: every region's space is zero.
+void ClearSaveRegions(void);
+
+#endif // GUARD_REGION_SAVE_H

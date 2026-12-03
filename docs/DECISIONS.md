@@ -3445,3 +3445,41 @@ Kanto's badges are Hoenn's, and Kanto's starter is `VAR_STARTER_MON`; the player
 is Brendan or May in Kanto; Kanto's trainers, wild Pokémon, music, region map
 and the C code's ~200 `IS_FRLG` choices are not switched by region; there is
 no way into Kanto but the debug menu.
+
+## 2026-12-03: A save sized for the whole game
+
+The GBA's save chip was 128 KiB: two save slots of 14 sectors and four special
+sectors. Kanto's progress had to be squeezed into SaveBlock3's 116-byte gaps
+(1,624 bytes in all, half of it used by Kanto), which leaves no room for Johto
+or the regions after it. The game is native, so the save need not fit the
+GBA's chip. Asked to plan for the finished game (all nine regions, every
+Pokémon, the side quests), the owner chose a layout that never has to move:
+
+| Part | Sectors per slot | Today | Room for |
+|---|---|---|---|
+| SaveBlock2 | 1 | 1 | |
+| SaveBlock1 | 8 | 4 | a bag with every generation's items, more |
+| PC storage | 32 | 9 | about 52 boxes (one of every Pokémon and more) |
+| Regions | 20 | 1 used (Kanto) | 2 sectors (7,936 bytes) for each region of `enum Region`, about five times Kanto's story |
+| Spare | 3 | | |
+
+Two slots of 64 sectors (sectors 0-127), the Hall of Fame and the other
+special sectors at 128-131 (room to 191), and 64 spare sectors: 256 sectors,
+1 MiB, about twice the estimate for a finished game (~420 KB). The emulated
+chip (`platform/flash.h`) and its window at 0E000000h (`gba_memmap.h`, both
+linker scripts) grow to match; nothing else is mapped there below the code.
+
+- Each region's space is in the save slot, so it is saved and loaded with the
+  rest of the slot and can never disagree with it.
+- `gSaveRegions` is an ordinary variable, not `EWRAM_DATA`: EWRAM has about
+  30 KiB left. The native build keeps it below 4 GiB (CLAUDE.md H12).
+- The save file's layout id is 2. A layout 1 file (every save before this) is
+  refused with a message saying it is from an older version: the owner does
+  not keep old saves, so there is no converter for it.
+- Not done here: more PC boxes and a Hall of Fame per region are game features
+  for later; their space is reserved.
+- To check on the handheld: the save file is stored whole on every frame that
+  writes flash, now 1 MiB instead of 128 KiB. If a save stutters on the
+  RG35XXSP's SD card, store only the sectors that changed. Link and Battle
+  Frontier saves write a slot one sector every few frames, so they take about
+  four times longer than before (64 sectors instead of 14).

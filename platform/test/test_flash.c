@@ -24,8 +24,8 @@
 
 #define KIB 1024u
 #define SECTOR_BYTES (4 * KIB) /* GBATEK: "Erase 4Kbyte Sector" */
-#define SECTORS 32u            /* 128 KiB in 4 KiB sectors */
-#define CHIP_BYTES (128 * KIB) /* GBATEK: "128 KBytes - 1Mbit Flash ROM" */
+#define SECTORS 256u            /* 1 MiB in 4 KiB sectors: Pokémon Universe's save (flash.h) */
+#define CHIP_BYTES (1024 * KIB) /* the GBA's was 128 KBytes, GBATEK "1Mbit Flash ROM" */
 #define CHIP_ADDRESS 0x0E000000u
 #define ERASED 0xFFu /* GBATEK: "erased memory is FFh-filled" */
 #define LAST_SECTOR (SECTORS - 1)
@@ -44,8 +44,8 @@ _Static_assert(FLASH_STATUS_BAD_SECTOR == BAD_SECTOR, "bad sector code");
 _Static_assert(FLASH_STATUS_BAD_ARGUMENT == BAD_OFFSET, "bad offset code");
 _Static_assert((FLASH_STATUS_TIME_LIMIT | FLASH_PHASE_PROGRAM_BYTE) == TIME_LIMIT_PROGRAM_BYTE, "time limit code");
 /* Agreement with expansion and with the memory map. */
-_Static_assert(FLASH_CHIP_SIZE == FLASH_ROM_SIZE_1M, "not expansion's 1 Mbit size");
-_Static_assert(FLASH_SECTOR_COUNT == 2 * SECTORS_PER_BANK, "not two banks of expansion's size");
+/* Not expansion's 1 Mbit size, for which its driver would switch banks (flash.h). */
+_Static_assert(FLASH_CHIP_SIZE != FLASH_ROM_SIZE_1M, "a 1 Mbit size would make expansion's driver switch banks");
 _Static_assert(FLASH_CHIP_SIZE == GBA_SRAM_SIZE, "the mapped region is not the whole chip");
 _Static_assert(GBA_SRAM_BASE == CHIP_ADDRESS, "the chip is not at 0x0E000000");
 
@@ -144,7 +144,7 @@ PTEST(native_id_is_no_real_chip)
     PT_ASSERT(ReadFlashId() != 0); /* DefaultFlash's ID */
 }
 
-PTEST(entry_describes_a_1_mbit_chip_of_32_4k_sectors)
+PTEST(entry_describes_a_1_mib_chip_of_256_4k_sectors)
 {
     PT_ASSERT_EQ_U32(NativeFlash.type.romSize, CHIP_BYTES);
     PT_ASSERT_EQ_U32(NativeFlash.type.sector.size, SECTOR_BYTES);
@@ -477,7 +477,7 @@ PTEST(rejected_reads_are_reported_on_stderr)
     check_read_report((struct read_call){1, 1, dest, SECTOR_BYTES},
                       "flash: ReadFlash(sector 1, offset 1, dest, size 4096): rejected");
     check_read_report((struct read_call){SECTORS, 0, dest, 1},
-                      "flash: ReadFlash(sector 32, offset 0, dest, size 1): rejected");
+                      "flash: ReadFlash(sector 256, offset 0, dest, size 1): rejected");
     check_read_report((struct read_call){1, 0, NULL, 1},
                       "flash: ReadFlash(sector 1, offset 0, NULL, size 1): rejected");
     check_read_report((struct read_call){1, 0, sector_at(2), 1},

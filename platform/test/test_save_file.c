@@ -254,6 +254,61 @@ PTEST(a_wrong_crc_field_is_rejected)
     check_rejected_file(FILE_BYTES);
 }
 
+/* A save written before Pokémon Universe's 1 MiB layout (layout id 2): layout
+ * 1, the GBA's 128 KiB chip, a valid file of its day. It is refused as
+ * unusable, left as it is, and the message says it is from an older version
+ * (save_file.h, SAVE_FILE_LAYOUT_ID). */
+#define OLD_CHIP_BYTES (128 * KIB)
+#define OLD_FILE_BYTES (HEADER_BYTES + OLD_CHIP_BYTES)
+_Static_assert(OLD_FILE_BYTES <= FILE_BYTES, "file_bytes holds an old save");
+
+static void build_layout_1_file(void)
+{
+    memset(file_bytes, 0, HEADER_BYTES);
+    memcpy(file_bytes, MAGIC, MAGIC_BYTES);
+    put_u32le(file_bytes + VERSION_OFFSET, 1);
+    put_u32le(file_bytes + POINTER_BITS_OFFSET, native_pointer_bits());
+    put_u32le(file_bytes + LAYOUT_ID_OFFSET, 1);
+    put_u32le(file_bytes + IMAGE_SIZE_OFFSET, OLD_CHIP_BYTES);
+    memset(file_bytes + HEADER_BYTES, ERASED, OLD_CHIP_BYTES);
+    put_u32le(file_bytes + CRC_OFFSET, save_file_crc32(file_bytes + HEADER_BYTES, OLD_CHIP_BYTES));
+}
+
+struct old_load {
+    const char *path;
+    int status;
+};
+
+static void load_old(void *context)
+{
+    struct old_load *load = context;
+    flash_init();
+    if (save_file_init(load->path) == SAVE_FILE_OK)
+        load->status = save_file_load();
+    save_file_shutdown();
+}
+
+PTEST(a_layout_1_save_is_refused_as_from_an_older_version)
+{
+    build_layout_1_file();
+    check_rejected_file(OLD_FILE_BYTES);
+
+    build_layout_1_file();
+    struct scratch scratch;
+    if (!scratch_create(&scratch))
+        PT_FAIL("cannot create a scratch directory");
+    const bool written = write_file(scratch.path, file_bytes, OLD_FILE_BYTES);
+    struct old_load load = {scratch.path, SAVE_FILE_OK};
+    char text[512] = {0};
+    const bool captured = tsup_capture_stderr(load_old, &load, text, sizeof text);
+    const bool removed = scratch_remove(&scratch);
+    PT_ASSERT(written);
+    PT_ASSERT(captured);
+    PT_ASSERT(removed);
+    PT_ASSERT_EQ_INT(load.status, SAVE_FILE_CORRUPT);
+    PT_ASSERT(strstr(text, "older version of the game (save layout 1)") != NULL);
+}
+
 static void check_rejected_header_field(size_t offset, uint32_t value)
 {
     fill_pattern(expected_image, CHIP_BYTES, 0x23);

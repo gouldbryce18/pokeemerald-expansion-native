@@ -8,9 +8,10 @@
  * taken from the module: a 28-byte version-1 header (magic "PENSAVE\0", then
  * version, pointer width, layout id, image size and the image's CRC-32, each
  * a little-endian u32), then the chip image byte for byte (sector s at
- * 28 + s * 4096), 131072 bytes for Emerald's 1 Mbit chip (GBATEK "GBA Cart
- * Backup Flash ROM"). A file without the header, such as the bare 131072-byte
- * image GBA emulators write, is refused.
+ * 28 + s * 4096), 1048576 bytes for Pokémon Universe's 1 MiB chip (flash.h;
+ * the GBA's was 131072, GBATEK "GBA Cart Backup Flash ROM"). A file without
+ * the header, such as the bare 131072-byte image GBA emulators write, is
+ * refused.
  *
  * Each test works in a fresh directory under the temporary directory that it
  * creates and removes. It gathers what it checks into locals, cleans up, and
@@ -36,7 +37,7 @@
 
 #define KIB 1024u
 #define SECTOR_BYTES (4 * KIB)
-#define CHIP_BYTES (128 * KIB)     /* a 1 Mbit save */
+#define CHIP_BYTES (1024 * KIB)    /* the 1 MiB save (flash.h) */
 #define HALF_CHIP_BYTES (64 * KIB) /* a 512 Kbit save */
 #define ERASED 0xFFu
 #define TMP_SUFFIX ".tmp"

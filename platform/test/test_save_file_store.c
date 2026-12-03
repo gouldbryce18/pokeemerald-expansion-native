@@ -74,16 +74,16 @@ PTEST(the_store_works_after_a_refused_file_is_replaced_by_a_save)
 
 /* The format is the same bytes at either pointer width: the header of an
  * erased chip is pinned here as literal bytes (the CRC is zlib's crc32 of
- * 131072 bytes of 0xFF), so a 32-bit build's file and a 64-bit build's
+ * 1048576 bytes of 0xFF), so a 32-bit build's file and a 64-bit build's
  * differ only in the pointer-width word, and each can read the other's. */
 PTEST(the_header_of_an_erased_chip_is_pinned_byte_for_byte)
 {
     static const uint8_t expected_header[HEADER_BYTES] = {
         'P',  'E',  'N',  'S',  'A', 'V', 'E', 0, 1, 0, 0, 0, /* version 1 */
         0,    0,    0,    0,                                  /* pointer width, filled in below */
-        1,    0,    0,    0,                                  /* layout id 1 */
-        0x00, 0x00, 0x02, 0x00,                               /* image size 131072 */
-        0xCC, 0x03, 0x48, 0x15,                               /* CRC-32 0x154803CC */
+        2,    0,    0,    0,                                  /* layout id 2 */
+        0x00, 0x00, 0x10, 0x00,                               /* image size 1048576 */
+        0x74, 0xAC, 0x6B, 0x95,                               /* CRC-32 0x956BAC74 */
     };
     uint8_t want[HEADER_BYTES];
     memcpy(want, expected_header, sizeof want);

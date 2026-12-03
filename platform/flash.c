@@ -19,9 +19,9 @@
  *    writes, no polling and no timer.
  *  - Banks. The GBA sees the 128 KiB chip through a 64 KiB window, so the
  *    driver selects bank 0 or 1 before touching sectors 0-15 or 16-31. The
- *    native region is 128 KiB (gba_memmap.h, GBA_SRAM_SIZE) and holds both
- *    banks back to back, so bank switching is a no-op: sector n is at
- *    0x0E000000 + n * 4096 for every n, which is also its offset in a .sav.
+ *    native chip is 1 MiB (flash.h; gba_memmap.h, GBA_SRAM_SIZE) in one piece,
+ *    with no banks: sector n is at 0x0E000000 + n * 4096 for every n, which is
+ *    also its offset in the save file's image.
  *  - Reads from WRAM. GBATEK: flash can be read "only by opcodes executed in
  *    WRAM", which is why agb_flash.c copies its read and verify loops onto
  *    the stack and calls the copy. Native code cannot run from a data buffer
@@ -43,8 +43,8 @@
  *    and rejected with the driver's status codes (flash.h); the GBA driver
  *    trusts its caller.
  *
- * Dirty flags. Each successful program or erase marks its sector in a 32-bit
- * mask; flash_take_dirty() reports and clears it for the frame loop, which
+ * Dirty flag. Each successful program or erase sets it; flash_take_dirty()
+ * reports and clears it for the frame loop, which
  * then calls save_file_store(). Endianness: FlashType.ids is a union of the
  * maker and device bytes with a u16; like the ARM7TDMI, x86 is
  * little-endian, so the maker is the low byte of joined, as on the GBA.
@@ -76,14 +76,14 @@
 
 _Static_assert(FLASH_SECTOR_SIZE == 1u << FLASH_SECTOR_SHIFT, "sector shift");
 _Static_assert(FLASH_CHIP_SIZE == GBA_SRAM_SIZE, "the mapped region must hold the whole chip");
-_Static_assert(FLASH_CHIP_SIZE == FLASH_ROM_SIZE_1M, "not expansion's 1 Mbit size");
-_Static_assert(FLASH_SECTOR_COUNT <= 32, "the dirty mask has one bit per sector");
+/* Not FLASH_ROM_SIZE_1M: the chip is larger than the GBA's (flash.h), so
+ * nothing in expansion's driver switches banks for it. */
+_Static_assert(FLASH_CHIP_SIZE != FLASH_ROM_SIZE_1M, "a 1 Mbit size would make expansion's driver switch banks");
 _Static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__,
                "FlashType.ids.joined must have the maker in its low byte, as on the GBA");
 
-/* Sectors programmed or erased since the last flash_take_dirty(), bit n for
- * sector n. */
-static uint32_t dirty_sectors;
+/* A sector was programmed or erased since the last flash_take_dirty(). */
+static bool dirty;
 
 /* Programs and erases the game has done since power-on (flash_write_count). */
 static uint32_t write_count;
@@ -124,7 +124,8 @@ static uint8_t *sector_bytes(uint32_t sector)
 
 static void mark_dirty(uint32_t sector)
 {
-    dirty_sectors |= UINT32_C(1) << sector;
+    (void)sector;
+    dirty = true;
     write_count++;
 }
 
@@ -255,7 +256,7 @@ u32 VerifyFlashSector(u16 sectorNum, u8 *src)
 void flash_init(void)
 {
     flash_erase_image();
-    dirty_sectors = 0;
+    dirty = false;
     write_count = 0;
 }
 
@@ -267,9 +268,9 @@ void flash_shutdown(void)
 
 bool flash_take_dirty(void)
 {
-    const bool dirty = dirty_sectors != 0;
-    dirty_sectors = 0;
-    return dirty;
+    const bool was_dirty = dirty;
+    dirty = false;
+    return was_dirty;
 }
 
 uint32_t flash_write_count(void)

@@ -35,7 +35,7 @@ static const struct expected_section expected_sections[] = {
     {GBA_REGION_PALETTE_RAM, 0x05000000u, PAGE, "palette RAM"},
     {GBA_REGION_VRAM, 0x06000000u, 96 * KIB, "VRAM"},
     {GBA_REGION_OAM, 0x07000000u, PAGE, "OAM"},
-    {GBA_REGION_SRAM, 0x0E000000u, 128 * KIB, "SRAM"},
+    {GBA_REGION_SRAM, 0x0E000000u, 1024 * KIB, "SRAM"}, /* the 1 MiB save chip (flash.h) */
 };
 #define EXPECTED_SECTION_COUNT (sizeof expected_sections / sizeof expected_sections[0])
 _Static_assert(EXPECTED_SECTION_COUNT == GBA_REGION_COUNT - 1, "a region has no expected section");

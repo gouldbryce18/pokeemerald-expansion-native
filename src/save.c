@@ -12,12 +12,13 @@
 #include "trainer_hill.h"
 #include "link.h"
 #include "constants/game_stat.h"
+#include "region_save.h"
 
 static u16 CalculateChecksum(void *, u16);
-static bool8 ReadFlashSector(u8, struct SaveSector *);
+static bool8 ReadFlashSector(u16, struct SaveSector *);
 static u8 GetSaveValidStatus(const struct SaveSectorLocation *);
 static u8 CopySaveSlotData(u16, struct SaveSectorLocation *);
-static u8 TryWriteSector(u8, u8 *);
+static u8 TryWriteSector(u16, u8 *);
 static u8 HandleWriteSector(u16, const struct SaveSectorLocation *);
 static u8 HandleReplaceSector(u16, const struct SaveSectorLocation *);
 static void CopyToSaveBlock3(u32, struct SaveSector *);
@@ -28,11 +29,15 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
 /*
  * Sector Layout:
  *
- * Sectors 0 - 13:      Save Slot 1
- * Sectors 14 - 27:     Save Slot 2
- * Sectors 28 - 29:     Hall of Fame
- * Sector 30:           Trainer Hill
- * Sector 31:           Recorded Battle
+ * Sectors 0 - 63:      Save Slot 1
+ * Sectors 64 - 127:    Save Slot 2
+ * Sectors 128 - 129:   Hall of Fame
+ * Sector 130:          Trainer Hill
+ * Sector 131:          Recorded Battle
+ * Sectors 132 - 255:   spare
+ *
+ * Pokémon Universe: the GBA's chip had 32 sectors (14 per slot); this layout is sized
+ * for the whole game (include/save.h; docs/DECISIONS.md, "A save sized for the whole game").
  *
  * There are two save slots for saving the player's game data. We alternate between
  * them each time the game is saved, so that if the current save slot is corrupt,
@@ -53,7 +58,7 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
 
 struct
 {
-    u16 offset;
+    u32 offset; // Pokémon Universe: was u16, which cannot reach past 64 KiB of a struct
     u16 size;
 } static const sSaveSlotLayout[NUM_SECTORS_PER_SLOT] =
 {
@@ -62,7 +67,11 @@ struct
     SAVEBLOCK_CHUNK(struct SaveBlock1, 0), // SECTOR_ID_SAVEBLOCK1_START
     SAVEBLOCK_CHUNK(struct SaveBlock1, 1),
     SAVEBLOCK_CHUNK(struct SaveBlock1, 2),
-    SAVEBLOCK_CHUNK(struct SaveBlock1, 3), // SECTOR_ID_SAVEBLOCK1_END
+    SAVEBLOCK_CHUNK(struct SaveBlock1, 3),
+    SAVEBLOCK_CHUNK(struct SaveBlock1, 4),
+    SAVEBLOCK_CHUNK(struct SaveBlock1, 5),
+    SAVEBLOCK_CHUNK(struct SaveBlock1, 6),
+    SAVEBLOCK_CHUNK(struct SaveBlock1, 7), // SECTOR_ID_SAVEBLOCK1_END
 
     SAVEBLOCK_CHUNK(struct PokemonStorage, 0), // SECTOR_ID_PKMN_STORAGE_START
     SAVEBLOCK_CHUNK(struct PokemonStorage, 1),
@@ -72,7 +81,55 @@ struct
     SAVEBLOCK_CHUNK(struct PokemonStorage, 5),
     SAVEBLOCK_CHUNK(struct PokemonStorage, 6),
     SAVEBLOCK_CHUNK(struct PokemonStorage, 7),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 8), // SECTOR_ID_PKMN_STORAGE_END
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 8),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 9),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 10),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 11),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 12),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 13),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 14),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 15),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 16),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 17),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 18),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 19),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 20),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 21),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 22),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 23),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 24),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 25),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 26),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 27),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 28),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 29),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 30),
+    SAVEBLOCK_CHUNK(struct PokemonStorage, 31), // SECTOR_ID_PKMN_STORAGE_END
+
+    SAVEBLOCK_CHUNK(struct SaveRegions, 0), // SECTOR_ID_REGIONS_START
+    SAVEBLOCK_CHUNK(struct SaveRegions, 1),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 2),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 3),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 4),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 5),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 6),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 7),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 8),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 9),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 10),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 11),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 12),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 13),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 14),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 15),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 16),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 17),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 18),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 19), // SECTOR_ID_REGIONS_END
+
+    {0, 0}, // spare
+    {0, 0},
+    {0, 0},
 };
 
 // These will produce an error if a save struct is larger than the space
@@ -81,11 +138,18 @@ STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+STATIC_ASSERT(sizeof(struct SaveRegions) == SECTOR_DATA_SIZE * (SECTOR_ID_REGIONS_END - SECTOR_ID_REGIONS_START + 1), SaveRegionsFillTheirSectors);
+#if !IS_FRLG
+STATIC_ASSERT(sizeof(struct KantoSaveData) <= REGION_SAVE_SIZE, KantoSaveDataFreeSpace);
+#endif
+STATIC_ASSERT(NUM_SECTORS_PER_SLOT <= 64, ValidSectorFlagsHoldEverySectorOfASlot);
+STATIC_ASSERT(SECTOR_ID_RECORDED_BATTLE <= SECTOR_ID_SPECIAL_END && SECTOR_ID_SPECIAL_END < SECTORS_COUNT, SpecialSectorsOnTheChip);
+STATIC_ASSERT(NUM_SAVE_SLOTS * NUM_SECTORS_PER_SLOT <= SECTOR_ID_HOF_1, SaveSlotsBelowTheSpecialSectors);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
 COMMON_DATA u16 gLastKnownGoodSector = 0;
-COMMON_DATA u32 gDamagedSaveSectors = 0;
+COMMON_DATA u32 gDamagedSaveSectors[DAMAGED_SECTOR_WORDS] = {0};
 COMMON_DATA u32 gSaveCounter = 0;
 COMMON_DATA struct SaveSector *gReadWriteSector = NULL; // Pointer to a buffer for reading/writing a sector
 COMMON_DATA u16 gIncrementalSectorId = 0;
@@ -112,23 +176,35 @@ void Save_ResetSaveCounters(void)
 {
     gSaveCounter = 0;
     gLastWrittenSector = 0;
-    gDamagedSaveSectors = 0;
+    memset(gDamagedSaveSectors, 0, sizeof(gDamagedSaveSectors));
 }
 
-static bool32 SetDamagedSectorBits(u8 op, u8 sectorId)
+bool32 AnySaveSectorDamaged(void)
+{
+    u32 i;
+
+    for (i = 0; i < DAMAGED_SECTOR_WORDS; i++)
+        if (gDamagedSaveSectors[i] != 0)
+            return TRUE;
+    return FALSE;
+}
+
+static bool32 SetDamagedSectorBits(u8 op, u16 sectorId)
 {
     bool32 retVal = FALSE;
+    u32 *word = &gDamagedSaveSectors[sectorId / 32];
+    u32 bit = 1u << (sectorId % 32);
 
     switch (op)
     {
     case ENABLE:
-        gDamagedSaveSectors |= (1 << sectorId);
+        *word |= bit;
         break;
     case DISABLE:
-        gDamagedSaveSectors &= ~(1 << sectorId);
+        *word &= ~bit;
         break;
     case CHECK: // unused
-        if (gDamagedSaveSectors & (1 << sectorId))
+        if (*word & bit)
             retVal = TRUE;
         break;
     }
@@ -162,7 +238,7 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
         for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
             HandleWriteSector(i, locations);
 
-        if (gDamagedSaveSectors)
+        if (AnySaveSectorDamaged())
         {
             // At least one sector save failed
             status = SAVE_STATUS_ERROR;
@@ -210,7 +286,7 @@ static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locat
     return TryWriteSector(sector, gReadWriteSector->data);
 }
 
-static u8 HandleWriteSectorNBytes(u8 sectorId, u8 *data, u16 size)
+static u8 HandleWriteSectorNBytes(u16 sectorId, u8 *data, u16 size)
 {
     u16 i;
     struct SaveSector *sector = &gSaveDataBuffer;
@@ -229,7 +305,7 @@ static u8 HandleWriteSectorNBytes(u8 sectorId, u8 *data, u16 size)
     return TryWriteSector(sectorId, sector->data);
 }
 
-static u8 TryWriteSector(u8 sector, u8 *data)
+static u8 TryWriteSector(u16 sector, u8 *data)
 {
     if (ProgramFlashSectorAndVerify(sector, data)) // is damaged?
     {
@@ -254,7 +330,7 @@ static u32 RestoreSaveBackupVarsAndIncrement(const struct SaveSectorLocation *lo
     gLastWrittenSector %= NUM_SECTORS_PER_SLOT;
     gSaveCounter++;
     gIncrementalSectorId = 0;
-    gDamagedSaveSectors = 0;
+    memset(gDamagedSaveSectors, 0, sizeof(gDamagedSaveSectors));
     return 0;
 }
 
@@ -264,7 +340,7 @@ static u32 RestoreSaveBackupVars(const struct SaveSectorLocation *locations)
     gLastKnownGoodSector = gLastWrittenSector;
     gLastSaveCounter = gSaveCounter;
     gIncrementalSectorId = 0;
-    gDamagedSaveSectors = 0;
+    memset(gDamagedSaveSectors, 0, sizeof(gDamagedSaveSectors));
     return 0;
 }
 
@@ -277,7 +353,7 @@ static u8 HandleWriteIncrementalSector(u16 numSectors, const struct SaveSectorLo
         status = SAVE_STATUS_OK;
         HandleWriteSector(gIncrementalSectorId, locations);
         gIncrementalSectorId++;
-        if (gDamagedSaveSectors)
+        if (AnySaveSectorDamaged())
         {
             status = SAVE_STATUS_ERROR;
             gLastWrittenSector = gLastKnownGoodSector;
@@ -299,7 +375,7 @@ static u8 HandleReplaceSectorAndVerify(u16 sectorId, const struct SaveSectorLoca
 
     HandleReplaceSector(sectorId - 1, locations);
 
-    if (gDamagedSaveSectors)
+    if (AnySaveSectorDamaged())
     {
         status = SAVE_STATUS_ERROR;
         gLastWrittenSector = gLastKnownGoodSector;
@@ -525,13 +601,16 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
     return SAVE_STATUS_OK;
 }
 
+// Pokémon Universe: every bit of a slot's sectors (1 << 64 would overflow a u64)
+#define ALL_SECTORS_OF_A_SLOT (NUM_SECTORS_PER_SLOT == 64 ? ~(u64)0 : ((u64)1 << NUM_SECTORS_PER_SLOT) - 1)
+
 static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
 {
     u16 i;
     u16 checksum;
     u32 saveSlot1Counter = 0;
     u32 saveSlot2Counter = 0;
-    u32 validSectorFlags = 0;
+    u64 validSectorFlags = 0; // Pokémon Universe: was u32, one bit per sector of a slot (64 now)
     bool8 signatureValid = FALSE;
     u8 saveSlot1Status;
     u8 saveSlot2Status;
@@ -543,18 +622,21 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
         if (gReadWriteSector->signature == SECTOR_SIGNATURE)
         {
             signatureValid = TRUE;
+            // Pokémon Universe: an id outside the slot (a corrupt sector) is not a valid sector
+            if (gReadWriteSector->id >= NUM_SECTORS_PER_SLOT)
+                continue;
             checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
             {
                 saveSlot1Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
+                validSectorFlags |= (u64)1 << gReadWriteSector->id;
             }
         }
     }
 
     if (signatureValid)
     {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
+        if (validSectorFlags == ALL_SECTORS_OF_A_SLOT)
             saveSlot1Status = SAVE_STATUS_OK;
         else
             saveSlot1Status = SAVE_STATUS_ERROR;
@@ -575,18 +657,20 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
         if (gReadWriteSector->signature == SECTOR_SIGNATURE)
         {
             signatureValid = TRUE;
+            if (gReadWriteSector->id >= NUM_SECTORS_PER_SLOT)
+                continue;
             checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
             if (gReadWriteSector->checksum == checksum)
             {
                 saveSlot2Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
+                validSectorFlags |= (u64)1 << gReadWriteSector->id;
             }
         }
     }
 
     if (signatureValid)
     {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
+        if (validSectorFlags == ALL_SECTORS_OF_A_SLOT)
             saveSlot2Status = SAVE_STATUS_OK;
         else
             saveSlot2Status = SAVE_STATUS_ERROR;
@@ -650,7 +734,7 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
     return SAVE_STATUS_CORRUPT;
 }
 
-static u8 TryLoadSaveSector(u8 sectorId, u8 *data, u16 size)
+static u8 TryLoadSaveSector(u16 sectorId, u8 *data, u16 size)
 {
     u16 i;
     struct SaveSector *sector = &gSaveDataBuffer;
@@ -679,7 +763,7 @@ static u8 TryLoadSaveSector(u8 sectorId, u8 *data, u16 size)
 }
 
 // Return value always ignored
-static bool8 ReadFlashSector(u8 sectorId, struct SaveSector *sector)
+static bool8 ReadFlashSector(u16 sectorId, struct SaveSector *sector)
 {
     ReadFlash(sectorId, 0, sector->data, SECTOR_SIZE);
     return TRUE;
@@ -716,11 +800,25 @@ static void UpdateSaveAddresses(void)
         gRamSaveSectorLocations[i].data = (void *)(gPokemonStoragePtr) + sSaveSlotLayout[i].offset;
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
+
+    // Pokémon Universe: each region's space (include/region_save.h)
+    for (; i <= SECTOR_ID_REGIONS_END; i++)
+    {
+        gRamSaveSectorLocations[i].data = (void *)(&gSaveRegions) + sSaveSlotLayout[i].offset;
+        gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
+    }
+
+    // Pokémon Universe: sectors with nothing in them yet (room to grow) point at no data
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        if (gRamSaveSectorLocations[i].size == 0)
+            gRamSaveSectorLocations[i].data = NULL;
+    }
 }
 
 u8 HandleSavingData(u8 saveType)
 {
-    u8 i;
+    u16 i; // Pokémon Universe: was u8, which never reaches SECTORS_COUNT (256)
     u32 *backupVar = gTrainerHillVBlankCounter;
 
     gTrainerHillVBlankCounter = NULL;
@@ -787,7 +885,7 @@ u8 TrySavingData(u8 saveType)
     }
 
     HandleSavingData(saveType);
-    if (!gDamagedSaveSectors)
+    if (!AnySaveSectorDamaged())
     {
         gSaveAttemptStatus = SAVE_STATUS_OK;
         return SAVE_STATUS_OK;
@@ -813,7 +911,7 @@ bool8 LinkFullSave_Init(void)
 bool8 LinkFullSave_WriteSector(void)
 {
     u8 status = HandleWriteIncrementalSector(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
-    if (gDamagedSaveSectors)
+    if (AnySaveSectorDamaged())
         DoSaveFailedScreen(SAVE_NORMAL);
 
     // In this case "error" either means that an actual error was encountered
@@ -828,7 +926,7 @@ bool8 LinkFullSave_WriteSector(void)
 bool8 LinkFullSave_ReplaceLastSector(void)
 {
     HandleReplaceSectorAndVerify(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
-    if (gDamagedSaveSectors)
+    if (AnySaveSectorDamaged())
         DoSaveFailedScreen(SAVE_NORMAL);
     return FALSE;
 }
@@ -836,7 +934,7 @@ bool8 LinkFullSave_ReplaceLastSector(void)
 bool8 LinkFullSave_SetLastSectorSignature(void)
 {
     CopySectorSignatureByte(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
-    if (gDamagedSaveSectors)
+    if (AnySaveSectorDamaged())
         DoSaveFailedScreen(SAVE_NORMAL);
     return FALSE;
 }
@@ -878,7 +976,7 @@ bool8 WriteSaveBlock1Sector(void)
         finished = TRUE;
     }
 
-    if (gDamagedSaveSectors)
+    if (AnySaveSectorDamaged())
         DoSaveFailedScreen(SAVE_LINK);
 
     return finished;
@@ -947,7 +1045,7 @@ u16 GetSaveBlocksPointersBaseOffset(void)
     return 0;
 }
 
-u32 TryReadSpecialSaveSector(u8 sector, u8 *dst)
+u32 TryReadSpecialSaveSector(u16 sector, u8 *dst)
 {
     s32 i;
     s32 size;
@@ -969,7 +1067,7 @@ u32 TryReadSpecialSaveSector(u8 sector, u8 *dst)
     return SAVE_STATUS_OK;
 }
 
-u32 TryWriteSpecialSaveSector(u8 sector, u8 *src)
+u32 TryWriteSpecialSaveSector(u16 sector, u8 *src)
 {
     s32 i;
     s32 size;

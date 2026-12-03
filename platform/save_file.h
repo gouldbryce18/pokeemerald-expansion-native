@@ -25,7 +25,7 @@
  *     offset 12  layout tag: pointer width in bits of the build that wrote
  *                the image (32 or 64)
  *     offset 16  layout tag: that build's SAVE_FILE_LAYOUT_ID
- *     offset 20  image size, FLASH_CHIP_SIZE (131072)
+ *     offset 20  image size, FLASH_CHIP_SIZE (1048576; 131072 in layout 1)
  *     offset 24  CRC-32/ISO-HDLC of the image (save_file_crc32)
  *     offset 28  the image: byte n is byte n of the chip, sector s at
  *                28 + s * 4096, bank 1 from 28 + 0x10000
@@ -34,8 +34,8 @@
  * cartridge dump, or an early native test save. The game's checksum is a sum
  * over raw bytes, so nothing in the file tells a GBA-layout image from a
  * native one and no probe can be written; the file is left untouched.
- * The image in a file this build wrote is its last 131072 bytes
- * (tail -c 131072).
+ * The image in a file this build wrote is its last 1048576 bytes
+ * (tail -c 1048576).
  * The layout tag says which ABI's struct layout the game data in the image
  * has, so a 64-bit build can recognise a 32-bit build's save and refuse or
  * convert it rather than misread it. No checks of the game's sector footers:
@@ -90,8 +90,12 @@
  * host ABI"), so an emulator's .sav is not interchangeable. The 32- and
  * 64-bit layouts share the id; the pointer width tells them apart, and main
  * moves a save from one to the other with save_convert.h. A build that
- * changes the layout any other way uses a new value. */
-#define SAVE_FILE_LAYOUT_ID 1u
+ * changes the layout any other way uses a new value.
+ * 1: the GBA's 128 KiB chip, 14 sectors per save slot.
+ * 2: Pokémon Universe's 1 MiB chip, 64 sectors per save slot, with each
+ *    region's space (include/save.h, include/region_save.h). A layout 1 save
+ *    is not read or converted (the owner's decision, 2026-12-03). */
+#define SAVE_FILE_LAYOUT_ID 2u
 
 /* The ABI an image was written with. */
 struct save_file_layout {

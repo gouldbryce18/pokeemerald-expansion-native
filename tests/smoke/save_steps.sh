@@ -13,7 +13,7 @@ save_header_size=28
 save_header_layout_id_at=16
 # main.c's exit status when a module cannot start, a refused save among them.
 main_exit_failure=1
-save_image_size=131072
+save_image_size=1048576  # the 1 MiB save chip (platform/flash.h)
 # platform/fixed_clock.h: the clock advances one second every 60 frames; restart.c advances
 # --rtc-fixed by the seconds the run took.
 fixed_clock_frames_per_second=60

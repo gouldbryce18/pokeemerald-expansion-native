@@ -394,5 +394,5 @@ tests/smoke/run_cross_os.sh back build/native64/pokeemerald-native out/save/work
 
 Two replays play Kanto. They are run on their own (the command is in each file's header; exit 0 when every `expect` held), plain and sanitized; no expected dumps are kept for them yet.
 
-- `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end.
+- `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end, then a save, a cold restart and Continue: Kanto's story flag and var (kept in Kanto's region space, `include/region_save.h`) come back from the save file.
 - `kanto_to_hoenn.replay`: New Game, downstairs, Mom's talk of the move to Hoenn (`KANTO_MOM_MOVES_TO_HOENN`), YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.

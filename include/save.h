@@ -16,18 +16,26 @@
 
 #define SPECIAL_SECTOR_SENTINEL 0xB39D
 
+// Pokémon Universe: the save is sized for the whole game (all regions, every Pokémon), not
+// the GBA's 128 KiB chip: 256 sectors, 1 MiB (docs/DECISIONS.md, "A save sized for the
+// whole game"). Each part has room to grow, so nothing moves when a region is added.
+// Each save slot has 64 sectors:
 #define SECTOR_ID_SAVEBLOCK2          0
 #define SECTOR_ID_SAVEBLOCK1_START    1
-#define SECTOR_ID_SAVEBLOCK1_END      4
-#define SECTOR_ID_PKMN_STORAGE_START  5
-#define SECTOR_ID_PKMN_STORAGE_END   13
-#define NUM_SECTORS_PER_SLOT         14
-// Save Slot 1: 0-13;  Save Slot 2: 14-27
-#define SECTOR_ID_HOF_1              28
-#define SECTOR_ID_HOF_2              29
-#define SECTOR_ID_TRAINER_HILL       30
-#define SECTOR_ID_RECORDED_BATTLE    31
-#define SECTORS_COUNT                32
+#define SECTOR_ID_SAVEBLOCK1_END      8     // 8 sectors (Emerald's SaveBlock1 needs 4)
+#define SECTOR_ID_PKMN_STORAGE_START  9
+#define SECTOR_ID_PKMN_STORAGE_END   40     // 32 sectors (14 boxes need 9)
+#define SECTOR_ID_REGIONS_START      41     // 2 sectors per region (struct SaveRegions, include/region_save.h)
+#define SECTOR_ID_REGIONS_END        60
+#define NUM_SECTORS_PER_SLOT         64     // 61-63 spare
+// Save Slot 1: 0-63;  Save Slot 2: 64-127
+// 128-191: Hall of Fame and the other special sectors; 192-255 spare
+#define SECTOR_ID_HOF_1              128
+#define SECTOR_ID_HOF_2              129
+#define SECTOR_ID_TRAINER_HILL       130
+#define SECTOR_ID_RECORDED_BATTLE    131
+#define SECTOR_ID_SPECIAL_END        191
+#define SECTORS_COUNT                256
 
 #define NUM_HOF_SECTORS 2
 
@@ -84,7 +92,10 @@ struct SaveSector
 extern u16 gLastWrittenSector;
 extern u32 gLastSaveCounter;
 extern u16 gLastKnownGoodSector;
-extern u32 gDamagedSaveSectors;
+// Pokémon Universe: one bit per sector of the whole chip (was a u32, which held 32 sectors)
+#define DAMAGED_SECTOR_WORDS ((SECTORS_COUNT + 31) / 32)
+extern u32 gDamagedSaveSectors[DAMAGED_SECTOR_WORDS];
+bool32 AnySaveSectorDamaged(void);
 extern u32 gSaveCounter;
 extern struct SaveSector *gFastSaveSector;
 extern u16 gIncrementalSectorId;
@@ -106,8 +117,8 @@ bool8 WriteSaveBlock2(void);
 bool8 WriteSaveBlock1Sector(void);
 u8 LoadGameSave(u8 saveType);
 u16 GetSaveBlocksPointersBaseOffset(void);
-u32 TryReadSpecialSaveSector(u8 sector, u8 *dst);
-u32 TryWriteSpecialSaveSector(u8 sector, u8 *src);
+u32 TryReadSpecialSaveSector(u16 sector, u8 *dst);
+u32 TryWriteSpecialSaveSector(u16 sector, u8 *src);
 void Task_LinkFullSave(u8 taskId);
 
 // save_failed_screen.c
