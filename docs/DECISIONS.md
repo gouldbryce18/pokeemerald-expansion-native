@@ -3350,3 +3350,13 @@ to stand still. Now the 32-bit opening replay fails on `25_saved.ppm` only.
 Not yet known: why (x87's excess precision in the 32-bit sound code is a
 guess, unchecked) and which width matches the GBA.
 
+## 2026-12-03: The GBA ROM build is not kept
+
+The owner's decision: this is a native game for the handheld, and the GBA
+ROM is not needed. `CLAUDE.md` H10 now says so. Port fixes keep the
+`PLATFORM_NATIVE` guard (it marks what the port changed, which an upgrade
+of expansion needs to know); game changes (maps, scripts, gameplay) are
+made directly, without the guard or `#line`, and listed in
+`GAME_CHANGES.md`. The GBA ROM may stop building or change; nothing
+checks it any more.
+

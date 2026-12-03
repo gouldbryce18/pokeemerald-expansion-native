@@ -126,7 +126,8 @@ The player is the boy JOEY, named by New Game (no speech, no naming screen; `doc
 |---|---|---|
 | `01_title` | none | the title screen's "press start" phase (`Task_TitleScreenPhase3`); no intro (`SKIP_INTRO`) |
 | `02_main_menu` | START | the main menu (a fresh save has New Game and Options) |
-| `05_truck` | A (New Game): no speech (`NEW_GAME_SKIP_BIRCH`, include/config/general.h) | `CB2_Overworld` in `MAP_INSIDE_OF_TRUCK`, the boy JOEY |
+| `03_start_room` | A (New Game): no speech (`NEW_GAME_SKIP_BIRCH`) | `CB2_Overworld` in `MAP_START_ROOM` at 4,6, the boy JOEY (`NEW_GAME_START_ROOM`, docs/GAME_CHANGES.md) |
+| `05_truck` | hold DOWN onto the door mat | `CB2_Overworld` in `MAP_INSIDE_OF_TRUCK`, its scene running (`WarpIntoMovingTruck`) |
 | (truck) | RIGHT | the controls, then `MAP_LITTLEROOT_TOWN` |
 | `06_house` | A mashed through Mom's arrival scene | `MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F` and its scripts |
 | `07_clock_set` | UP to the stairs, LEFT to (5,2), UP, A; on the clock: A, then UP (Yes), A | `CB2_WallClock`, the confirmation, Mom's visit |

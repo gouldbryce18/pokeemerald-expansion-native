@@ -34,12 +34,15 @@ Report results as a short table (check, result, evidence). Keep padding/test cod
 - H7: No fixed paths: data relative to the executable; saves/settings in one configurable folder.
 - H8: Memory well under 512 MB; watch frame time.
 - H9: Everything must also cross-compile for AArch64 and pass tests under `qemu-aarch64`.
-- H10: Keep the GBA ROM build working where it still fits.
+- H10: The GBA ROM build is not kept (owner decision, 2026-12-03): only the native build matters. Game changes need not keep the GBA ROM building or identical.
 - H11: Use AddressSanitizer/UBSan in debug builds.
 - H12: Keep all memory the game addresses below 4 GB (the port's 64-bit build relies on low-memory placement), including any loaded region files.
 
 ## How to work in this repo
-- Follow the port's own conventions: change upstream game code only under `PLATFORM_NATIVE` guards, and log every upstream-file change in `docs/UPSTREAM_MODIFICATIONS.md`. Read `docs/` (FAQ, RUNNING, UPGRADING) before large changes.
+- Two kinds of change to expansion's files:
+  - Port fixes (hardware, pointer width, platform): as the port does them, under `PLATFORM_NATIVE` guards, each logged in `docs/UPSTREAM_MODIFICATIONS.md`.
+  - Game changes (maps, scripts, story, gameplay, settings): no guard and no `#line` needed; log each in `docs/GAME_CHANGES.md` (file, what, why), so an expansion upgrade knows what is ours.
+- Read `docs/` (FAQ, RUNNING, UPGRADING) before large changes.
 - Explain your plan before editing; keep changes small and on a branch; commit with clear messages.
 - Don't delete or rewrite large parts of upstream code without asking.
 - Ask before installing system packages with `sudo`.
