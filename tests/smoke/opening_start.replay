@@ -27,12 +27,21 @@ wait-until task_first=Task_HandleMainMenuInput max 600
 dump 02_main_menu
 screenshot 02_main_menu
 
-# ---- 3. New Game: no speech; the game starts as the boy JOEY ---------------
+# ---- 3. New Game: no speech; the boy JOEY starts in the start room ---------
 press A
 wait-until callback2=CB2_Overworld max 3000
 expect player_name=JOEY
 expect player_gender=MALE
-expect map_name=MAP_INSIDE_OF_TRUCK
+expect map_name=MAP_START_ROOM
+expect pos=4,6
+wait-until controls_locked=0 max 600
+dump 03_start_room
+screenshot 03_start_room
+# The door: two steps down onto the mat, whose trigger warps into the truck
+hold DOWN
+wait-until map_name=MAP_INSIDE_OF_TRUCK max 600
+release DOWN
+wait-until callback2=CB2_Overworld max 600
 dump 05_truck
 screenshot 05_truck
 

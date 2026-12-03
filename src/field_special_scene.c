@@ -268,6 +268,18 @@ void ExecuteTruckSequence(void)
     CreateTask(Task_HandleTruckSequence, 0xA);
 }
 
+// The start room's door (data/maps/StartRoom/scripts.inc): into the truck where
+// a new game starts (WarpToTruck, src/new_game.c), with its scene: dark, moving,
+// then the door opens (ExecuteTruckSequence, which a new game otherwise runs).
+void WarpIntoMovingTruck(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
+    SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+    gFieldCallback = ExecuteTruckSequence;
+}
+
 void EndTruckSequence(u8 taskId)
 {
     if (!FuncIsActiveTask(Task_HandleTruckSequence))
