@@ -51,12 +51,16 @@
 /* save_convert_image's error: a NULL image, or a pair of widths that is not
  * 32 and 64 in either order. */
 #define SAVE_CONVERT_ERR_ARGUMENT (-1)
+/* save_convert_image's error in a FireRed or LeafGreen build, which has no
+ * layout tables for its SaveBlock1 and converts nothing (save_convert.c). */
+#define SAVE_CONVERT_ERR_UNSUPPORTED (-2)
 
 /* Converts the FLASH_CHIP_SIZE-byte flash image (flash.h) in place from the
  * SaveBlock1 layout of a build with from_bits-bit pointers to that of a
  * build with to_bits-bit pointers, as described at the top of this file.
  * Returns how many save slots were converted (0 to 2; an empty or damaged
- * slot is not), or SAVE_CONVERT_ERR_ARGUMENT, changing nothing. Does not
+ * slot is not), or SAVE_CONVERT_ERR_ARGUMENT or SAVE_CONVERT_ERR_UNSUPPORTED,
+ * changing nothing. Does not
  * mark the image dirty: flash_image() writes are not game writes. */
 int save_convert_image(uint8_t *image, uint32_t from_bits, uint32_t to_bits);
 

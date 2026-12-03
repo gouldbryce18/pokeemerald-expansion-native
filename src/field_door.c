@@ -1054,6 +1054,13 @@ static void CopyDoorTilesToVram(const struct DoorGraphics *gfx, const struct Doo
 {
     if (gfx->size == DOOR_SIZE_2x2_LEFT || gfx->size == DOOR_SIZE_2x2_RIGHT)
         CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE2)), 16 * TILE_SIZE_4BPP);
+#if PLATFORM_NATIVE
+    // A 1x1 door (FRLG's) draws 4 tiles (DrawCurrentDoorAnimFrame) and its frames are 4 tiles
+    // apart; copying 8 read 4 tiles past the last frame, the next object in ROM on the GBA.
+    else if (gfx->size == DOOR_SIZE_1x1)
+        CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE1)), 4 * TILE_SIZE_4BPP);
+#endif
+#line 1057
     else
         CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE1)), 8 * TILE_SIZE_4BPP);
 }

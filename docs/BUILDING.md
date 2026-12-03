@@ -281,6 +281,21 @@ need padding, so that only about 150 conversions remain: the same build then tak
 about 15 s. The copy is not a hard link on purpose: `gbagfx` rewrites a stale output
 in place, which would reach through a link into the GBA build's file.
 
+## FireRed and LeafGreen (reference builds)
+
+Expansion's FireRed and LeafGreen build natively too, as a reference for the
+Kanto work (`DECISIONS.md`, "FireRed builds natively as a reference"):
+
+```
+tools/build-native.sh --os linux --game firered          # build/native64-firered/pokeemerald-native
+make -f Makefile.native -j"$(nproc)" native BITS=64 GAME_VERSION=FIRERED SANITIZE=1
+make -f Makefile.native -j"$(nproc)" native BITS=64 GAME_VERSION=FIRERED NATIVE_ARCH=aarch64
+```
+
+Each game has its own build directories, so Emerald's are untouched. Give a
+FireRed run its own save (`--save`, `--rtc-offset`): its save is not
+Emerald's, and a save of the other pointer width is refused, not converted.
+
 ## Gates
 
 **This project (2026-12-03, `DECISIONS.md`, "CI checks only the 64-bit native

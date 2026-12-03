@@ -10,7 +10,18 @@
 #define FREE_TRAINER_TOWER                  FALSE   // Frees up Trainer Tower data (x bytes).
 #define FREE_MYSTERY_EVENT_BUFFERS          FALSE   // Frees up ramScript (1104 bytes).
 #define FREE_MATCH_CALL                     FALSE   // Frees up match call and rematch / VS Seeker data. (104 bytes).
+#if PLATFORM_NATIVE
+#if IS_FRLG
+// 64-bit pointers make SaveBlock1 larger natively; FRLG's is otherwise 88 bytes past its four
+// sectors. The Union Room needs the wireless adapter, which a native build has no use for.
+#define FREE_UNION_ROOM_CHAT                TRUE
+#else
 #define FREE_UNION_ROOM_CHAT                FALSE   // Frees up union room chat (212 bytes).
+#endif
+#else
+#define FREE_UNION_ROOM_CHAT                FALSE   // Frees up union room chat (212 bytes).
+#endif
+#line 14
 #define FREE_ENIGMA_BERRY                   FALSE   // Frees up E-Reader Enigma Berry data (52 bytes).
 #define FREE_LINK_BATTLE_RECORDS            FALSE   // Frees up link battle record data (88 bytes).
 #define FREE_MYSTERY_GIFT                   FALSE   // Frees up Mystery Gift data (876 bytes).

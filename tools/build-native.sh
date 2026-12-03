@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # One-command build of the native game, 64-bit, for Linux or Windows.
 #
-#   tools/build-native.sh --os linux|windows [--jobs N]
+#   tools/build-native.sh --os linux|windows [--game emerald|firered|leafgreen] [--jobs N]
+#
+# --game picks the game expansion builds (default emerald). FireRed and
+# LeafGreen build into their own directories (build/native64-firered/, ...),
+# so they never mix with Emerald's objects.
 #
 # Runs the steps docs/BUILDING.md lists, from a fresh checkout: it checks
 # the prerequisites and names what is missing, then makes the game
@@ -15,17 +19,23 @@
 set -euo pipefail
 
 usage() {
-    echo "usage: tools/build-native.sh --os linux|windows [--jobs N]" >&2
+    echo "usage: tools/build-native.sh --os linux|windows [--game emerald|firered|leafgreen] [--jobs N]" >&2
     exit 2
 }
 
 target_os=
+game=emerald
 jobs=$(nproc)
 while [ $# -gt 0 ]; do
     case "$1" in
         --os)
             [ $# -ge 2 ] || usage
             target_os=$2
+            shift 2
+            ;;
+        --game)
+            [ $# -ge 2 ] || usage
+            game=$2
             shift 2
             ;;
         --jobs)
@@ -37,14 +47,21 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+case "$game" in
+    emerald) game_suffix= ;;
+    firered | leafgreen) game_suffix=-$game ;;
+    *) usage ;;
+esac
+game_version=$(echo "$game" | tr a-z A-Z)
+
 case "$target_os" in
     linux)
-        make_args=(native BITS=64)
-        exe=build/native64/pokeemerald-native
+        make_args=(native BITS=64 GAME_VERSION="$game_version")
+        exe=build/native64$game_suffix/pokeemerald-native
         ;;
     windows)
-        make_args=(native BITS=64 TARGET_OS=windows)
-        exe=build/native64-windows/pokeemerald-native.exe
+        make_args=(native BITS=64 TARGET_OS=windows GAME_VERSION="$game_version")
+        exe=build/native64$game_suffix-windows/pokeemerald-native.exe
         ;;
     *) usage ;;
 esac

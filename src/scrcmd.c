@@ -1303,14 +1303,31 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
     // When applying script movements to follower, it may have frozen animation that must be cleared
+#if PLATFORM_NATIVE
+    // An object that is not on the map (GetObjectEventIdByLocalId's OBJECT_EVENTS_COUNT, as in
+    // FireRed's scene where Oak stops the player) indexed gObjectEvents one past its end: the
+    // condition read that entry and the line below wrote a byte into whatever follows the array,
+    // on the GBA too. Both now skip it; ScriptMovement_StartObjectMovementScript reports it as before.
+    u32 objectEventId = GetObjectEventIdByLocalId(localId);
+    if ((localId == OBJ_EVENT_ID_FOLLOWER && (objEvent = GetFollowerObject()) && objEvent->frozen)
+            || (objectEventId < OBJECT_EVENTS_COUNT && (objEvent = &gObjectEvents[objectEventId]) && IS_OW_MON_OBJ(objEvent)))
+#else
     if ((localId == OBJ_EVENT_ID_FOLLOWER && (objEvent = GetFollowerObject()) && objEvent->frozen)
             || ((objEvent = &gObjectEvents[GetObjectEventIdByLocalId(localId)]) && IS_OW_MON_OBJ(objEvent)))
+#endif
+#line 1288
     {
         ClearObjectEventMovement(objEvent, &gSprites[objEvent->spriteId]);
         gSprites[objEvent->spriteId].animCmdIndex = 0; // Reset start frame of animation
     }
 
+#if PLATFORM_NATIVE
+    if (objectEventId < OBJECT_EVENTS_COUNT)
+        gObjectEvents[objectEventId].directionOverwrite = DIR_NONE;
+#else
     gObjectEvents[GetObjectEventIdByLocalId(localId)].directionOverwrite = DIR_NONE;
+#endif
+#line 1294
     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
     sMovingNpcId = localId;
     if (localId != OBJ_EVENT_ID_FOLLOWER

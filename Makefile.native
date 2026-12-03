@@ -137,7 +137,19 @@ ifeq (check,$(MAKECMDGOALS))
   TEST := 1
 endif
 GAME_VERSION ?= EMERALD
-MAP_VERSION ?= emerald
+ifeq (,$(filter EMERALD FIRERED LEAFGREEN,$(GAME_VERSION)))
+  $(error GAME_VERSION must be EMERALD, FIRERED or LEAFGREEN, not '$(GAME_VERSION)')
+endif
+# As expansion's Makefile: FireRed and LeafGreen use the FRLG maps.
+ifeq (EMERALD,$(GAME_VERSION))
+  MAP_VERSION ?= emerald
+  GAME_DIR_SUFFIX :=
+else
+  MAP_VERSION ?= firered
+  # Each game's objects and platform library apart from Emerald's: the same
+  # sources compile differently (IS_FRLG), and make would not notice the switch.
+  GAME_DIR_SUFFIX := -$(shell echo $(GAME_VERSION) | tr A-Z a-z)
+endif
 
 ifeq (,$(filter 32 64,$(BITS)))
   $(error BITS must be 32 or 64, not '$(BITS)')
@@ -179,7 +191,7 @@ else
   OBJ_DIR := $(BUILD_DIR)/native$(BITS)
 endif
 # The AArch64 objects apart from the x86 ones (platform/target.mk, NATIVE_ARCH).
-OBJ_DIR := $(OBJ_DIR)$(ARCH_DIR_SUFFIX)
+OBJ_DIR := $(OBJ_DIR)$(ARCH_DIR_SUFFIX)$(GAME_DIR_SUFFIX)
 ifeq ($(SANITIZE),1)
   ifeq ($(NATIVE_ARCH),aarch64)
     $(error NATIVE_ARCH=aarch64 has no sanitized build yet)
@@ -514,17 +526,17 @@ NATIVE_EXE := $(OBJ_DIR)/$(NATIVE_EXE_NAME)$(TARGET_EXE_SUFFIX)
 # platform/build/, not build/: `make -f Makefile.native clean` leaves it, and
 # `make -C platform clean` removes it (and the unit tests).
 ifeq ($(SANITIZE),1)
-  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)/libplatform.a
-  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH)
+  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)$(GAME_DIR_SUFFIX)/libplatform.a
+  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH) GAME_VERSION=$(GAME_VERSION)
   NATIVE_LINK_SANITIZERS := -fsanitize=address,undefined
 else
-  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)-nosan/libplatform.a
+  PLATFORM_LIB := platform/build/$(BITS)$(ARCH_DIR_SUFFIX)$(GAME_DIR_SUFFIX)-nosan/libplatform.a
   ifeq ($(TARGET_OS),windows)
-    PLATFORM_LIB := platform/build/$(BITS)-windows/libplatform.a
+    PLATFORM_LIB := platform/build/$(BITS)$(GAME_DIR_SUFFIX)-windows/libplatform.a
     # The filler between the regions (platform/gba_regions.pe.ld), made with the library.
-    PLATFORM_GAPS := platform/build/$(BITS)-windows/gba_gaps.o
+    PLATFORM_GAPS := platform/build/$(BITS)$(GAME_DIR_SUFFIX)-windows/gba_gaps.o
   endif
-  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH) NOSAN=1
+  PLATFORM_LIB_ARGS := BITS=$(BITS) HOST_OS=$(HOST_OS) TARGET_OS=$(TARGET_OS) NATIVE_ARCH=$(NATIVE_ARCH) GAME_VERSION=$(GAME_VERSION) NOSAN=1
   NATIVE_LINK_SANITIZERS :=
 endif
 

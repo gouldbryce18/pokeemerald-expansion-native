@@ -74,18 +74,26 @@ $(error TSAN=1 is for BITS=64 only)
 endif
 endif
 
+# The game the library is built for (Makefile.native passes it): the six
+# GAME_FLAG_OBJS below compile with it, so each game has its own directory.
+GAME_VERSION ?= EMERALD
+ifeq (,$(filter EMERALD FIRERED LEAFGREEN,$(GAME_VERSION)))
+$(error GAME_VERSION must be EMERALD, FIRERED or LEAFGREEN, not '$(GAME_VERSION)')
+endif
+GAME_DIR_SUFFIX := $(if $(filter EMERALD,$(GAME_VERSION)),,-$(shell echo $(GAME_VERSION) | tr A-Z a-z))
+
 NOSAN ?= 0
 ifeq ($(TARGET_OS),windows)
-BUILD_DIR := build/$(BITS)-windows
+BUILD_DIR := build/$(BITS)$(GAME_DIR_SUFFIX)-windows
 else ifeq ($(TSAN),1)
-BUILD_DIR := build/64-tsan
+BUILD_DIR := build/64-tsan$(GAME_DIR_SUFFIX)
 else ifeq ($(NOSAN),1)
 ifneq ($(filter-out lib clean,$(or $(MAKECMDGOALS),all)),)
 $(error NOSAN=1 is for the lib goal only; the unit tests always run under the sanitizers)
 endif
-BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)-nosan
+BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)$(GAME_DIR_SUFFIX)-nosan
 else ifeq ($(NOSAN),0)
-BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)
+BUILD_DIR := build/$(BITS)$(ARCH_DIR_SUFFIX)$(GAME_DIR_SUFFIX)
 else
 $(error NOSAN must be 0 or 1, not '$(NOSAN)')
 endif
@@ -286,7 +294,7 @@ $(OBJ_DIR)/version.o: $(VERSION_FILE)
 # fills the game's struct SiiRtcInfo and reads its BUGFIX setting.
 GAME_FLAG_OBJS := $(OBJ_DIR)/inspect.o $(OBJ_DIR)/inspect_menu.o $(OBJ_DIR)/inspect_args.o \
                   $(OBJ_DIR)/test/test_inspect_args.o $(OBJ_DIR)/save_convert.o $(OBJ_DIR)/rtc_siirtc.o
-$(GAME_FLAG_OBJS): CFLAGS_ALL += $(GAME_DEFINES) -DTESTING=0 -DEMERALD $(GAME_CHAR_FLAGS)
+$(GAME_FLAG_OBJS): CFLAGS_ALL += $(GAME_DEFINES) -DTESTING=0 -D$(GAME_VERSION) $(GAME_CHAR_FLAGS)
 # -MD, not -MMD: expansion's headers come by -idirafter, which makes them system
 # headers, and -MMD leaves those out of the dependency file, so a change to a game
 # header (include/task.h, ...) would leave these objects compiled against the old
@@ -407,7 +415,7 @@ LINT_GAME_FILES := inspect.c inspect_menu.c inspect_args.c test/test_inspect_arg
 ifeq ($(TARGET_OS),windows)
 LINT_TARGET_FLAGS := --target=x86_64-w64-mingw32 $(TARGET_CFLAGS)
 endif
-lint_flags = -m$(BITS) -std=gnu17 $(LINT_TARGET_FLAGS) $(INCLUDES) $(LARGE_TYPES) $(SDL_CFLAGS) $(if $(filter m4a/difftest/%,$(1)),-Im4a -Im4a/difftest) $(if $(filter $(1),$(LINT_GAME_FILES)),$(GAME_DEFINES) -DTESTING=0 -DEMERALD $(GAME_CHAR_FLAGS))
+lint_flags = -m$(BITS) -std=gnu17 $(LINT_TARGET_FLAGS) $(INCLUDES) $(LARGE_TYPES) $(SDL_CFLAGS) $(if $(filter m4a/difftest/%,$(1)),-Im4a -Im4a/difftest) $(if $(filter $(1),$(LINT_GAME_FILES)),$(GAME_DEFINES) -DTESTING=0 -D$(GAME_VERSION) $(GAME_CHAR_FLAGS))
 LINT_JOBS ?= $(shell nproc)
 
 $(LINT_DIR)/compile_commands.json: Makefile game_flags.mk $(LINT_SRCS)
