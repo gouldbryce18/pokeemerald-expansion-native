@@ -1124,3 +1124,32 @@ $(SDL2_AARCH64_STAMP):
 
 $(OBJ_DIR)/libSDL2-2.0.so.0: $(SDL2_AARCH64_STAMP)
 	cp -L $(SDL2_AARCH64_ROOT)/aarch64-linux-gnu/lib/libSDL2-2.0.so.0 $@
+
+# --------------------------------------------------------------------------
+# The handheld package (NATIVE_ARCH=aarch64): the folder to copy onto the SD
+# card as it is, in build/handheld/. Roms/PORTS/ is where Anbernic's stock
+# firmware lists ports (platform/handheld/PokemonUniverse.sh). It holds the
+# launcher, the game's folder (the executable and settings.ini; no SDL2, the
+# device's is used) and DeviceProbe.sh, which writes what the firmware offers
+# to device_info.txt. The executable is the one `native` builds, so
+# SIZE_TEST_PAD_MB and the rest apply to it too. Each file is copied over the
+# last package's.
+HANDHELD_DIR := $(BUILD_DIR)/handheld
+HANDHELD_PORTS := $(HANDHELD_DIR)/Roms/PORTS
+HANDHELD_GAME := $(HANDHELD_PORTS)/pokemonuniverse
+HANDHELD_SOURCES := platform/handheld
+
+.PHONY: handheld-package
+ifeq ($(NATIVE_ARCH),aarch64)
+handheld-package: $(NATIVE_EXE)
+	mkdir -p $(HANDHELD_GAME)
+	cp $(HANDHELD_SOURCES)/PokemonUniverse.sh $(HANDHELD_PORTS)/PokemonUniverse.sh
+	cp $(HANDHELD_SOURCES)/device_probe.sh $(HANDHELD_PORTS)/DeviceProbe.sh
+	cp $(NATIVE_EXE) $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
+	cp $(HANDHELD_SOURCES)/settings.ini $(HANDHELD_GAME)/settings.ini
+	chmod +x $(HANDHELD_PORTS)/PokemonUniverse.sh $(HANDHELD_PORTS)/DeviceProbe.sh $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
+	@echo "handheld-package: copy the Roms folder in $(HANDHELD_DIR) onto the SD card"
+else
+handheld-package:
+	@echo "handheld-package is for NATIVE_ARCH=aarch64 BITS=64" >&2; exit 1
+endif

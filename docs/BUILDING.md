@@ -352,6 +352,45 @@ AArch64 build plays the same frames. What differs and what is missing:
   naming their data relocations as x86-64's and leaving out the `$d`
   mapping symbols, and the 64-bit layout probe runs under qemu.
 
+### The handheld package
+
+```
+make -f Makefile.native handheld-package BITS=64 NATIVE_ARCH=aarch64 -j"$(nproc)"
+```
+
+builds the game and puts what goes on the SD card in `build/handheld/`:
+
+```
+Roms/PORTS/PokemonUniverse.sh            the launcher (platform/handheld/)
+Roms/PORTS/DeviceProbe.sh                writes Roms/PORTS/device_info.txt: the firmware's
+                                         Linux, glibc, SDL2, screen, sound and input devices
+Roms/PORTS/pokemonuniverse/pokeemerald-native
+Roms/PORTS/pokemonuniverse/settings.ini  fullscreen = yes
+```
+
+Copy `Roms` onto the card's games partition, merging with the `Roms` folder
+there, and start Pokemon Universe from the Ports menu (Anbernic stock
+firmware; not tried on a device yet). The launcher writes everything the
+game prints to `pokemonuniverse/log.txt`, and the save, the clock file and
+settings live in that folder. No SDL2 is shipped: the device's is used. If
+the device has none, `log.txt` says `libSDL2-2.0.so.0: cannot open shared
+object file`. The game reads game controllers and the keyboard; if SDL does
+not take the built-in buttons for a game controller, a mapping line for
+them goes into `pokemonuniverse/gamecontrollerdb.txt`, which the launcher
+passes to SDL.
+
+The same launcher runs under qemu, from a copy of the folder, with this
+build's SDL2 standing in for the device's and its dummy screen and sound:
+
+```
+cp -r build/handheld /tmp/handheld-check && cd /tmp/handheld-check/Roms/PORTS
+QEMU_LD_PREFIX=/usr/aarch64-linux-gnu \
+LD_LIBRARY_PATH=$OLDPWD/build/sdl2-aarch64/aarch64-linux-gnu/lib \
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+    sh ./PokemonUniverse.sh --frames 4500 --screenshot title.ppm
+cat pokemonuniverse/log.txt      # ends "=== exit status 0"
+```
+
 ## Windows (cross-build from Linux)
 
 The Windows executable is x86-64 only and is built on Linux with MinGW-w64
