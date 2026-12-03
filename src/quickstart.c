@@ -79,12 +79,27 @@ static void CB2_SkipToNewGame(void)
     static const u8 sText_PlayerFemale[] = _("LEAF");
     static const u8 sText_Rival[] = _("BLUE");
 #else
+#if PLATFORM_NATIVE
+#line 82
+    static const u8 sText_PlayerMale[] = _("JOEY");
+#else
+#line 82
     static const u8 sText_PlayerMale[] = _("BRENDAN");
+#endif
+#line 83
     static const u8 sText_PlayerFemale[] = _("MAY");
 #endif  // IS_FRLG
 
     if (!UpdatePaletteFade())
     {
+#if PLATFORM_NATIVE
+        // What the naming screen does when it closes (src/naming_screen.c), which
+        // this skips: seed the random number generator from the timers and draw
+        // the trainer ID's lower half. Without it every quickstart game had
+        // trainer ID 00000 and the same random numbers.
+        SeedRngAndSetTrainerId();
+#endif
+#line 88
         gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);

@@ -3319,3 +3319,34 @@ in either replay.
 
 Not done: anything about upstream's other fixes. They are upstream's, the
 suite that tests them passes, and none of them is at a guarded site.
+
+## 2026-12-02: No intro and no Birch speech: the game starts at the title screen and New Game is the boy JOEY
+
+The owner's first change to the game itself (Pokemon Universe, `CLAUDE.md`).
+Two settings in `include/config/general.h`, under the guard and on for the
+native build: `SKIP_INTRO` sends the copyright screen to the title screen
+(no RHH intro, no opening movie; the title is ready at frame 599, not 3864),
+and `NEW_GAME_SKIP_BIRCH` makes New Game expansion's quickstart new game,
+whose player is now the boy JOEY (`config/quickstart.h`, `src/quickstart.c`).
+Reusing quickstart rather than writing a second path. The naming screen,
+which the skip leaves out, is where the game seeds its random number
+generator and draws the trainer ID (`SeedRngAndSetTrainerId`); quickstart
+now calls it, or every game had trainer ID 00000 and the same randomness.
+
+The replays lose dumps 03_gender and 04_naming and expect JOEY. Their other
+changes are the randomness and timing that follow: the trainer ID, the
+starter's nature and gender, which wild Pokemon the debug-menu replay meets
+and where, a wandering NPC's step. The expectations were regenerated on the
+64-bit build, not the 32-bit one (`CLAUDE.md` H1: always 64-bit); the
+AArch64 build agrees with them exactly.
+
+Found on the way, not fixed: the 32-bit build plays one Pokemon cry in the
+first battle 2 frames longer than the 64-bit and AArch64 builds
+(`Task_DuckBGMForPokemonCry` ends a snapshot later); with the replay's
+mashing that grows to 56 frames by the battle's end. It was there before
+(the frame counts of 20_battle_end, 18449 against 18393), hidden because
+the frame fact is not compared and the save screen's wandering aide happened
+to stand still. Now the 32-bit opening replay fails on `25_saved.ppm` only.
+Not yet known: why (x87's excess precision in the 32-bit sound code is a
+guess, unchecked) and which width matches the GBA.
+

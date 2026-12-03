@@ -963,7 +963,6 @@ dump 14_saved
 screenshot 14_saved
 restart
 
-wait-until callback2=MainCB2_Intro max 1000
 wait-until callback2=MainCB2 max 20000
 wait-until task_first=Task_TitleScreenPhase3 max 600
 press START
@@ -1682,7 +1681,6 @@ dump 25_saved_again
 screenshot 25_saved_again
 restart
 
-wait-until callback2=MainCB2_Intro max 1000
 wait 30  # the intro has begun
 press A # to the title screen
 wait-until task_first=Task_TitleScreenPhase3 max 600
@@ -1731,7 +1729,6 @@ wait 10  # settle
 expect save_counter=2
 press A,B,START,SELECT
 wait-until callback2=CB2_InitCopyrightScreenAfterBootup max 60 # the game starts again
-wait-until callback2=MainCB2_Intro max 1000
 wait 30  # the intro has begun
 press A # to the title screen
 wait-until task_first=Task_TitleScreenPhase3 max 600
