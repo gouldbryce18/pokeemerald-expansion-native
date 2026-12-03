@@ -724,6 +724,33 @@ void clean_heal_locations(vector<string> &valid_map_ids)
 }
 
 // Output paths are directories with trailing path separators
+
+// Pokémon Universe: an Emerald build holds Hoenn and Kanto (with the Sevii Islands),
+// following Super Emerald (credited in docs/DECISIONS.md). FRLG's copies of maps the two
+// games share (the link rooms, Birth Island, Navel Rock) are left out: Emerald's are used.
+static const vector<string> kantoExcludedMaps = {
+    "BattleColosseum_2P_Frlg", "BattleColosseum_4P_Frlg", "RecordCorner_Frlg", "TradeCenter_Frlg", "UnionRoom_Frlg",
+    "BirthIsland_Exterior_Frlg", "BirthIsland_Harbor_Frlg",
+    "NavelRock_B1F_Frlg", "NavelRock_Exterior_Frlg", "NavelRock_Fork_Frlg", "NavelRock_Harbor_Frlg",
+};
+
+static bool is_region_included(const string &region, const string &map_name) {
+    if (version == "emerald")
+        return (region == "REGION_HOENN" || region == "REGION_KANTO")
+            && find(kantoExcludedMaps.begin(), kantoExcludedMaps.end(), map_name) == kantoExcludedMaps.end();
+    if (version == "firered")
+        return region == "REGION_KANTO";
+    return true;
+}
+
+static bool is_layout_version_included(const string &layout_version) {
+    if (version == "emerald")
+        return layout_version == "emerald" || layout_version == "frlg";
+    if (version == "firered")
+        return layout_version == "frlg";
+    return true;
+}
+
 void process_groups(string groups_filepath, vector<string> &map_filepaths, string output_asm, string output_c) {
     output_asm = strip_trailing_separator(output_asm); // Remove separator if existing.
     output_c = strip_trailing_separator(output_c);
@@ -750,8 +777,7 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
         }
         string map_name = json_to_string(map_data, "name");
 
-        if ((version == "emerald" && region != "REGION_HOENN")
-         || (version == "firered" && region != "REGION_KANTO")) {
+        if (!is_region_included(region, map_name)) {
             invalid_maps.push_back(map_name);
         }
     }
@@ -790,8 +816,7 @@ string generate_layout_headers_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald")
-         || (version == "firered" && layout_version != "frlg"))
+        if (!is_layout_version_included(layout_version))
             continue;
         string layoutName = json_to_string(layout, "name");
         string border_label = layoutName + "_Border";
@@ -848,7 +873,7 @@ string generate_layouts_table_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg")) {
+        if (!is_layout_version_included(layout_version)) {
             text << "\t.4byte NULL\n";
         } else {
             string layout_name = json_to_string(layout, "name", true);

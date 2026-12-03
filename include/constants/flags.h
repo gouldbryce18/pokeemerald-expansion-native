@@ -1661,6 +1661,7 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 
+#ifdef KANTO_GEN // defined only by tools/universe/gen_kanto_ids.py, which reads the stubs below
 // FRLG flags
 
 #define FLAG_HIDE_BULBASAUR_BALL                           0
@@ -2433,6 +2434,14 @@
 #define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                0
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       0
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        0
+#else
+// Pokémon Universe: the stubs above are replaced by flags_kanto.h, generated from them by
+// tools/universe/gen_kanto_ids.py, which gives each FRLG-only flag a number in a Kanto block.
+#include "constants/flags_kanto.h"
+#if KANTO_FLAGS_START != DAILY_FLAGS_END + 1
+#error "Emerald's flags changed: run tools/universe/gen_kanto_ids.py"
+#endif
+#endif // KANTO_GEN
 
 #endif
 

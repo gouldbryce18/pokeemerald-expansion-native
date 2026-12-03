@@ -48,11 +48,21 @@ const u16 gBadgeFlags[NUM_BADGES] =
     FLAG_BADGE08_GET,
 };
 
+#if !IS_FRLG
+STATIC_ASSERT(KANTO_FLAGS_START % 8 == 0, KantoFlagsStartOnAByte);
+STATIC_ASSERT(KANTO_FLAGS_END < SPECIAL_FLAGS_START, KantoFlagsBelowSpecialFlags);
+STATIC_ASSERT(KANTO_VARS_START > VARS_END && KANTO_VARS_END < SPECIAL_VARS_START, KantoVarsBetweenSaveAndSpecialVars);
+#endif
+
 void InitEventData(void)
 {
     memset(gSaveBlock1Ptr->flags, 0, sizeof(gSaveBlock1Ptr->flags));
     memset(gSaveBlock1Ptr->vars, 0, sizeof(gSaveBlock1Ptr->vars));
     memset(sSpecialFlags, 0, sizeof(sSpecialFlags));
+#if !IS_FRLG
+    memset(gSaveBlock3Ptr->kantoFlags, 0, sizeof(gSaveBlock3Ptr->kantoFlags));
+    memset(gSaveBlock3Ptr->kantoVars, 0, sizeof(gSaveBlock3Ptr->kantoVars));
+#endif
 }
 
 void ClearTempFieldEventData(void)
@@ -164,6 +174,10 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+#if !IS_FRLG
+    else if (id >= KANTO_VARS_START && id <= KANTO_VARS_END)
+        return &gSaveBlock3Ptr->kantoVars[id - KANTO_VARS_START];
+#endif
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
 #if TESTING
@@ -208,6 +222,11 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+#if !IS_FRLG
+    // Kanto's block starts on a byte (asserted below), so FlagSet's id & 7 picks the right bit.
+    else if (id >= KANTO_FLAGS_START && id <= KANTO_FLAGS_END)
+        return &gSaveBlock3Ptr->kantoFlags[(id - KANTO_FLAGS_START) / 8];
+#endif
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

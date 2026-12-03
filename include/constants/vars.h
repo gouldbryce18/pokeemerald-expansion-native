@@ -1,7 +1,13 @@
 #ifndef GUARD_CONSTANTS_VARS_H
 #define GUARD_CONSTANTS_VARS_H
 
+#if IS_FRLG || defined(KANTO_GEN)
 #include "constants/vars_frlg.h"
+#else
+// Pokémon Universe: FRLG-only vars numbered in a Kanto block (tools/universe/gen_kanto_ids.py),
+// not FRLG's own numbers, which are Emerald vars.
+#include "constants/vars_kanto.h"
+#endif
 
 #define VARS_START 0x4000
 
