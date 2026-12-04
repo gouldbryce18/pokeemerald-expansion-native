@@ -650,3 +650,5 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	@ Pokémon Universe: Johto (src/johto.c)
+	def_special NameRival

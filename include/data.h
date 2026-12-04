@@ -218,6 +218,10 @@ extern const union AnimCmd *const gAnims_Trainer[];
 extern const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT];
 
 extern const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT];
+#if !IS_FRLG
+// Pokémon Universe: Johto's own trainers, ids JOHTO_TRAINERS_START.. (constants/opponents_johto.h)
+extern const struct Trainer gJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT];
+#endif
 extern const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT];
 
 extern const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT];
@@ -257,14 +261,35 @@ static inline bool32 IsSpecialTrainer(u16 trainerId)
     return FALSE;
 }
 
+// Pokémon Universe: a trainer of a region's own table (Johto's), not Emerald's gTrainers.
+static inline bool32 IsJohtoTrainerId(u16 trainerId)
+{
+#if !IS_FRLG
+    return trainerId >= JOHTO_TRAINERS_START && trainerId < JOHTO_TRAINERS_START + JOHTO_TRAINERS_COUNT;
+#else
+    return FALSE;
+#endif
+}
+
 static inline u16 SanitizeTrainerId(u16 trainerId)
 {
-    assertf(trainerId < TRAINERS_COUNT, "invalid trainer: %d", trainerId)
+    assertf(trainerId < TRAINERS_COUNT || IsJohtoTrainerId(trainerId), "invalid trainer: %d", trainerId)
     {
         return TRAINER_NONE;
     }
 
     return trainerId;
+}
+
+// Pokémon Universe: the table entry of a trainer id that is already valid (sanitized),
+// in whichever region's table it belongs to.
+static inline const struct Trainer *GetTrainerTableEntry(enum DifficultyLevel difficulty, u16 trainerId)
+{
+#if !IS_FRLG
+    if (IsJohtoTrainerId(trainerId))
+        return &gJohtoTrainers[difficulty][trainerId - JOHTO_TRAINERS_START];
+#endif
+    return &gTrainers[difficulty][trainerId];
 }
 
 //sanitizes but also converts partner trainer ids into gBattlePartners indexes
@@ -291,7 +316,7 @@ static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
     else
     {
         difficulty = GetTrainerDifficultyLevel(trainerId);
-        return &gTrainers[difficulty][SanitizeTrainerId(trainerId)];
+        return GetTrainerTableEntry(difficulty, SanitizeTrainerId(trainerId));
     }
 }
 

@@ -876,4 +876,7 @@
 #endif
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
 
+// Pokémon Universe: Johto's own trainers, in a table of their own (gJohtoTrainers).
+#include "constants/opponents_johto.h"
+
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

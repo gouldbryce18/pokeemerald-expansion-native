@@ -29,14 +29,18 @@
  * gSaveBlock1Ptr->flags below SPECIAL_FLAGS_START, and FLAGS_COUNT bits are stored; from
  * SPECIAL_FLAGS_START it indexes sSpecialFlags, which holds the flags up to SPECIAL_FLAGS_END). */
 /* Pokémon Universe: an Emerald build also keeps Kanto's flags and vars, in blocks right after
- * Emerald's (constants/flags_kanto.h, vars_kanto.h; src/event_data.c). */
+ * Emerald's (constants/flags_kanto.h, vars_kanto.h; src/event_data.c), and Johto's after them. */
 #if IS_FRLG
 #define LAST_SAVED_FLAG (FLAGS_COUNT - 1)
 #define LAST_SAVED_VAR VARS_END
 #else
 _Static_assert(KANTO_FLAGS_START == FLAGS_COUNT && KANTO_VARS_START == VARS_END + 1, "Kanto's blocks follow Emerald's");
-#define LAST_SAVED_FLAG KANTO_FLAGS_END
-#define LAST_SAVED_VAR KANTO_VARS_END
+/* and Johto's right after Kanto's (constants/flags_johto.h, vars_johto.h) */
+_Static_assert(JOHTO_FLAGS_START == KANTO_FLAGS_END + 1 && JOHTO_VARS_START == KANTO_VARS_END + 1, "Johto's blocks follow Kanto's");
+/* and Johto's trainer flags right after Johto's (constants/opponents_johto.h) */
+_Static_assert(JOHTO_TRAINER_FLAGS_START == JOHTO_FLAGS_END + 1, "Johto's trainer flags follow Johto's flags");
+#define LAST_SAVED_FLAG JOHTO_TRAINER_FLAGS_END
+#define LAST_SAVED_VAR JOHTO_VARS_END
 #endif
 
 static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {

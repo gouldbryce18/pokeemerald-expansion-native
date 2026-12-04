@@ -7,6 +7,8 @@
 // Pokémon Universe: FRLG-only vars numbered in a Kanto block (tools/universe/gen_kanto_ids.py),
 // not FRLG's own numbers, which are Emerald vars.
 #include "constants/vars_kanto.h"
+// Pokémon Universe: Johto's vars, from the Gen 2 port (tools/universe/gen_johto_ids.py).
+#include "constants/vars_johto.h"
 #endif
 
 #define VARS_START 0x4000

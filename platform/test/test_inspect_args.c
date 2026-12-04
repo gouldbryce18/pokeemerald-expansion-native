@@ -19,6 +19,7 @@
 #include "constants/vars.h"
 
 _Static_assert(KANTO_FLAGS_START == 2400 && KANTO_FLAGS_END + 1 == 4672, "the parse cases' Kanto flag numbers");
+_Static_assert(JOHTO_FLAGS_START == 4672 && JOHTO_TRAINER_FLAGS_END + 1 == 7903, "the parse cases' Johto flag numbers");
 #include "pokemon_storage_system.h"
 
 struct bound_case {
@@ -47,13 +48,18 @@ static const struct bound_case bound_cases[] = {
     {"pc_box_count", 0, TOTAL_BOXES_COUNT, false},
     {"pc_box_species", 0, TOTAL_BOXES_COUNT - 1, true},
     {"pc_box_species", 0, TOTAL_BOXES_COUNT, false},
-    /* flags: the save block's, Kanto's right after them (Pokémon Universe,
-     * constants/flags_kanto.h), then the unsaved special ones, nothing between or after */
+    /* flags: the save block's, Kanto's right after them, then Johto's and Johto's trainer
+     * flags (Pokémon Universe, constants/flags_kanto.h, flags_johto.h, opponents_johto.h),
+     * then the unsaved special ones, nothing between or after */
     {"flag", 0, 0, true},
     {"flag", 0, FLAGS_COUNT - 1, true},
     {"flag", 0, KANTO_FLAGS_START, true},
     {"flag", 0, KANTO_FLAGS_END, true},
-    {"flag", 0, KANTO_FLAGS_END + 1, false},
+    {"flag", 0, JOHTO_FLAGS_START, true},
+    {"flag", 0, JOHTO_FLAGS_END, true},
+    {"flag", 0, JOHTO_TRAINER_FLAGS_START, true},
+    {"flag", 0, JOHTO_TRAINER_FLAGS_END, true},
+    {"flag", 0, JOHTO_TRAINER_FLAGS_END + 1, false},
     {"flag", 0, SPECIAL_FLAGS_START - 1, false},
     {"flag", 0, SPECIAL_FLAGS_START, true},
     {"flag", 0, SPECIAL_FLAGS_END, true},
@@ -66,7 +72,9 @@ static const struct bound_case bound_cases[] = {
     {"var", 0, VARS_END, true},
     {"var", 0, KANTO_VARS_START, true}, /* Kanto's, right after (constants/vars_kanto.h) */
     {"var", 0, KANTO_VARS_END, true},
-    {"var", 0, KANTO_VARS_END + 1, false},
+    {"var", 0, JOHTO_VARS_START, true}, /* Johto's, right after Kanto's (constants/vars_johto.h) */
+    {"var", 0, JOHTO_VARS_END, true},
+    {"var", 0, JOHTO_VARS_END + 1, false},
     {"var", 0, 20000, false},
     {"var", 0, SPECIAL_VARS_START - 1, false},
     {"var", 0, SPECIAL_VARS_START, true},
@@ -118,7 +126,9 @@ struct parse_case {
 static const struct parse_case parse_cases[] = {
     {"flag", "2144", 0, 2144, 0},
     {"flag", "2400", 0, 2400, 0},  /* KANTO_FLAGS_START */
-    {"flag", "4672", -1, 0, 0},    /* KANTO_FLAGS_END + 1 */
+    {"flag", "4672", 0, 4672, 0},  /* JOHTO_FLAGS_START */
+    {"flag", "7902", 0, 7902, 0},  /* JOHTO_TRAINER_FLAGS_END */
+    {"flag", "7903", -1, 0, 0},    /* JOHTO_TRAINER_FLAGS_END + 1 */
     {"flag", "", -1, 0, 0},
     {"flag", "16383", -1, 0, 0},
     {"flag", "16511", 0, 16511, 0},

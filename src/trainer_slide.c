@@ -64,6 +64,18 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
     },
 };
 
+#if !IS_FRLG && !TESTING
+// Pokémon Universe: Johto's trainers' lines (gJohtoTrainers), indexed from 0 as their table is:
+// [TRAINER_GS_JOEY - JOHTO_TRAINERS_START] = { [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("...") },
+// None yet: Heart & Soul gives its trainers none.
+static const u8* const sJohtoTrainerSlides[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
+{
+    [DIFFICULTY_NORMAL] =
+    {
+    },
+};
+#endif
+
 static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
@@ -120,6 +132,10 @@ static u32 GetPartyMonCount(u32 lastId, struct Pokemon *party, bool32 onlyAlive)
     return count;
 }
 
+#if !TESTING
+static const u8* const sNoTrainerSlides[TRAINER_SLIDE_COUNT] = {0};
+#endif
+
 static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
 #if TESTING
@@ -127,6 +143,14 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #else
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
+#if !IS_FRLG
+    // Pokémon Universe: Johto's trainers have their own lines.
+    else if (IsJohtoTrainerId(trainerId))
+        return sJohtoTrainerSlides[difficulty][trainerId - JOHTO_TRAINERS_START];
+#endif
+    // Pokémon Universe: any other id past the end of sTrainerSlides has none.
+    else if (trainerId >= ARRAY_COUNT(sTrainerSlides[0]))
+        return sNoTrainerSlides;
     else
         return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING

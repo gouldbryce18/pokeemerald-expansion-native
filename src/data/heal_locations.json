@@ -349,6 +349,60 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_NEW_BARK_TOWN",
+      "map": "MAP_NEW_BARK_TOWN",
+      "x": 20,
+      "y": 12,
+      "respawn_map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_npc": "0",
+      "respawn_x": 2,
+      "respawn_y": 3
+    },
+    {
+      "id": "HEAL_LOCATION_VIOLET_CITY",
+      "map": "MAP_VIOLET_CITY",
+      "x": 39,
+      "y": 46,
+      "respawn_map": "MAP_VIOLET_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
+      "map": "MAP_CHERRYGROVE_CITY",
+      "x": 47,
+      "y": 8,
+      "respawn_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
+      "map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
+      "x": 1,
+      "y": 6,
+      "respawn_map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "x": 2,
+      "y": 3,
+      "respawn_map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
+      "map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER",
+      "map": "MAP_VIOLET_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
     }
   ]
 }

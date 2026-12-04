@@ -633,3 +633,16 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 // End of FRLG's object event graphics (was #endif // IS_FRLG).
+
+// Pokémon Universe: Johto's object event graphics, from smithk200's Gen 2 port.
+const u32 gObjectEventPic_ProfElm[] = INCGFX_U32("graphics/object_events/pics/people/special/elm.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Silver[] = INCGFX_U32("graphics/object_events/pics/people/special/silver.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_ScientistF[] = INCGFX_U32("graphics/object_events/pics/people/scientist_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_ScientistM[] = INCGFX_U32("graphics/object_events/pics/people/scientist_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_BattleGirl[] = INCGFX_U32("graphics/object_events/pics/people/battle_girl.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_FR_Lass[] = INCGFX_U32("graphics/object_events/pics/people/fr_lass.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_NurseChansey[] = INCGFX_U32("graphics/object_events/pics/pokemon/nurse_chansey.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Silver[] = INCGFX_U16("graphics/object_events/palettes/silver.pal", ".gbapal");
+const u16 gObjectEventPal_Elm[] = INCGFX_U16("graphics/object_events/palettes/elm.pal", ".gbapal");
+const u16 gObjectEventPal_ScientistF[] = INCGFX_U16("graphics/object_events/palettes/scientist_f.pal", ".gbapal");
+#include "object_event_graphics_gs.h"

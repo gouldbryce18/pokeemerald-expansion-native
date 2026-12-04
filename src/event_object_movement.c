@@ -548,6 +548,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,             OBJ_EVENT_PAL_TAG_SEAGALLOP},
 // End of FRLG's palettes (was #endif // IS_FRLG).
+// Pokémon Universe: Johto's object event graphics, from smithk200's Gen 2 port.
+    {gObjectEventPal_Silver,                OBJ_EVENT_PAL_TAG_SILVER},
+    {gObjectEventPal_Elm,                   OBJ_EVENT_PAL_TAG_ELM},
+    {gObjectEventPal_ScientistF,            OBJ_EVENT_PAL_TAG_SCIENTIST_F},
+#include "data/object_events/object_event_palettes_gs.h"
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},
     {gObjectEventPal_UltraBall,             OBJ_EVENT_PAL_TAG_BALL_ULTRA},

@@ -2838,7 +2838,7 @@ static const struct DebugSelectionStep sFlagSelectionStep = {
     .stepUpdate = DebugSelectionStep_UpdateFlag,
     .stepConfirm = DebugSelectionStep_GenericInputConfirm,
     .minValue = FLAG_TEMP_1,
-    .maxValue = FLAGS_COUNT - 1,
+    .maxValue = JOHTO_FLAGS_END, // Pokémon Universe: Kanto's and Johto's flags follow Emerald's
     .digits = 4
 };
 
@@ -2890,7 +2890,7 @@ static const struct DebugSelectionStep sVarIdSelectionStep = {
     .stepUpdate = DebugSelectionStep_UpdateVarId,
     .stepConfirm = DebugSelectionStep_GenericInputConfirm,
     .minValue = VARS_START,
-    .maxValue = VARS_END,
+    .maxValue = JOHTO_VARS_END, // Pokémon Universe: Kanto's and Johto's vars follow Emerald's
     .digits = 4
 };
 

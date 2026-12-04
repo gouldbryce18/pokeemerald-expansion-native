@@ -2112,3 +2112,27 @@ const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_TwiceSpicedRadish[] = INCGFX_U32("graphics/items/icons/twice_spiced_radish.png", ".4bpp.smol");
 const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon_palettes/twice_spiced_radish.pal", ".gbapal");
+
+// Pokémon Universe: Johto's items (from the Gen 2 port)
+const u32 gItemIcon_MysteryEgg[] = INCGFX_U32("graphics/items/icons/mystery_egg.png", ".4bpp.smol");
+const u16 gItemIconPalette_MysteryEgg[] = INCGFX_U16("graphics/items/icon_palettes/mystery_egg.pal", ".gbapal");
+const u32 gItemIcon_LostItem[] = INCGFX_U32("graphics/items/icons/lost_item.png", ".4bpp.smol");
+const u16 gItemIconPalette_LostItem[] = INCGFX_U16("graphics/items/icon_palettes/lost_item.pal", ".gbapal");
+const u32 gItemIcon_MachinePart[] = INCGFX_U32("graphics/items/icons/machine_part.png", ".4bpp.smol");
+const u16 gItemIconPalette_MachinePart[] = INCGFX_U16("graphics/items/icon_palettes/machine_part.pal", ".gbapal");
+const u32 gItemIcon_Pass[] = INCGFX_U32("graphics/items/icons/pass.png", ".4bpp.smol");
+const u16 gItemIconPalette_Pass[] = INCGFX_U16("graphics/items/icon_palettes/pass.pal", ".gbapal");
+const u32 gItemIcon_RainbowWing[] = INCGFX_U32("graphics/items/icons/rainbow_wing.png", ".4bpp.smol");
+const u16 gItemIconPalette_RainbowWing[] = INCGFX_U16("graphics/items/icon_palettes/rainbow_wing.pal", ".gbapal");
+const u32 gItemIcon_RedScale[] = INCGFX_U32("graphics/items/icons/red_scale.png", ".4bpp.smol");
+const u16 gItemIconPalette_RedScale[] = INCGFX_U16("graphics/items/icon_palettes/red_scale.pal", ".gbapal");
+const u32 gItemIcon_SecretPotion[] = INCGFX_U32("graphics/items/icons/secret_potion.png", ".4bpp.smol");
+const u16 gItemIconPalette_SecretPotion[] = INCGFX_U16("graphics/items/icon_palettes/secret_potion.pal", ".gbapal");
+const u32 gItemIcon_SilverWing[] = INCGFX_U32("graphics/items/icons/silver_wing.png", ".4bpp.smol");
+const u16 gItemIconPalette_SilverWing[] = INCGFX_U16("graphics/items/icon_palettes/silver_wing.pal", ".gbapal");
+const u32 gItemIcon_ClearBell[] = INCGFX_U32("graphics/items/icons/clear_bell.png", ".4bpp.smol");
+const u16 gItemIconPalette_ClearBell[] = INCGFX_U16("graphics/items/icon_palettes/clear_bell.pal", ".gbapal");
+const u32 gItemIcon_TidalBell[] = INCGFX_U32("graphics/items/icons/tidal_bell.png", ".4bpp.smol");
+const u16 gItemIconPalette_TidalBell[] = INCGFX_U16("graphics/items/icon_palettes/tidal_bell.pal", ".gbapal");
+const u32 gItemIcon_Radio[] = INCGFX_U32("graphics/items/icons/radio.png", ".4bpp.smol");
+const u16 gItemIconPalette_Radio[] = INCGFX_U16("graphics/items/icon_palettes/radio.pal", ".gbapal");

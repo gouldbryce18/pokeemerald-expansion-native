@@ -308,6 +308,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMaleR
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clerk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MGDeliveryman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TrainerTowerDude;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfElm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ScientistF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ScientistM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BattleGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FR_Lass;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NurseChansey;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfOak;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blue;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bill;
@@ -790,6 +797,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_A]                 = &gObjectEventGraphicsInfo_DeoxysA,
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
+// Pokémon Universe: Johto's object event graphics, from smithk200's Gen 2 port.
+    [OBJ_EVENT_GFX_PROF_ELM] = &gObjectEventGraphicsInfo_ProfElm,
+    [OBJ_EVENT_GFX_SILVER] = &gObjectEventGraphicsInfo_Silver,
+    [OBJ_EVENT_GFX_SCIENTIST_F] = &gObjectEventGraphicsInfo_ScientistF,
+    [OBJ_EVENT_GFX_SCIENTIST_M] = &gObjectEventGraphicsInfo_ScientistM,
+    [OBJ_EVENT_GFX_BATTLE_GIRL] = &gObjectEventGraphicsInfo_BattleGirl,
+    [OBJ_EVENT_GFX_FR_LASS] = &gObjectEventGraphicsInfo_FR_Lass,
+    [OBJ_EVENT_GFX_NURSE_CHANSEY] = &gObjectEventGraphicsInfo_NurseChansey,
+#include "object_event_graphics_info_pointers_gs.h"
 // End of FRLG's object event graphics (was #endif // IS_FRLG).
 };
 

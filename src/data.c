@@ -238,6 +238,15 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 };
 #endif
 
+#if !IS_FRLG
+// Pokémon Universe: Johto's own trainers (tools/universe/gen_johto_trainers.py); index
+// = id - JOHTO_TRAINERS_START (trainer_rules.mk). Numbers Johto does not use stay empty.
+const struct Trainer gJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT] =
+{
+#include "data/trainers_johto.h"
+};
+#endif
+
 #include "data/trainer_approach_music.h"
 
 #include "data/text/follower_messages.h"

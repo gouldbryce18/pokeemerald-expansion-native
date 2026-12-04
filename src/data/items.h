@@ -16099,6 +16099,171 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    // Pokémon Universe: Johto's key items (from the Gen 2 port)
+    [ITEM_MYSTERY_EGG] =
+    {
+        .name = ITEM_NAME("Mystery Egg"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Obtained from MR.\n"
+            "Pokémon. Who knows\n"
+            "what's inside?"),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MysteryEgg,
+        .iconPalette = gItemIconPalette_MysteryEgg,
+    },
+    [ITEM_LOST_ITEM] =
+    {
+        .name = ITEM_NAME("Lost Item"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The POKéDOLL lost\n"
+            "by the copycat."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_LostItem,
+        .iconPalette = gItemIconPalette_LostItem,
+    },
+    [ITEM_MACHINE_PART] =
+    {
+        .name = ITEM_NAME("Machine Part"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Important machine\n"
+            "part stolen from\n"
+            "the POWER PLANT."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MachinePart,
+        .iconPalette = gItemIconPalette_MachinePart,
+    },
+    [ITEM_PASS] =
+    {
+        .name = ITEM_NAME("Pass"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A ticket for\n"
+            "riding the Magnet\n"
+            "Train."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Pass,
+        .iconPalette = gItemIconPalette_Pass,
+    },
+    [ITEM_RAINBOW_WING] =
+    {
+        .name = ITEM_NAME("Rainbow Wing"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A mystical\n"
+            "rainbow feather\n"
+            "that sparkles."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RainbowWing,
+        .iconPalette = gItemIconPalette_RainbowWing,
+    },
+    [ITEM_RED_SCALE] =
+    {
+        .name = ITEM_NAME("Red Scale"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A scale from the\n"
+            "red GYARADOS.\n"
+            "It glows red."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RedScale,
+        .iconPalette = gItemIconPalette_RedScale,
+    },
+    [ITEM_SECRET_POTION] =
+    {
+        .name = ITEM_NAME("Secret Potion"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A fantastic herb\n"
+            "blend from the\n"
+            "Cianwood pharmacy."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SecretPotion,
+        .iconPalette = gItemIconPalette_SecretPotion,
+    },
+    [ITEM_SILVER_WING] =
+    {
+        .name = ITEM_NAME("Silver Wing"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A strange silvery\n"
+            "feather that\n"
+            "sparkles."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SilverWing,
+        .iconPalette = gItemIconPalette_SilverWing,
+    },
+    [ITEM_CLEAR_BELL] =
+    {
+        .name = ITEM_NAME("Clear Bell"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Old fashioned bell\n"
+            "that makes a\n"
+            "gentle ringing."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_ClearBell,
+        .iconPalette = gItemIconPalette_ClearBell,
+    },
+    [ITEM_TIDAL_BELL] =
+    {
+        .name = ITEM_NAME("Tidal Bell"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Old-fashioned bell\n"
+            "with a gentle,\n"
+            "soothing sound."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_TidalBell,
+        .iconPalette = gItemIconPalette_TidalBell,
+    },
+    [ITEM_RADIO] =
+    {
+        .name = ITEM_NAME("Radio"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A shiny new radio\n"
+            "that plays music."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Radio,
+        .iconPalette = gItemIconPalette_Radio,
+    },
 };
 
 #undef ITEM_NAME

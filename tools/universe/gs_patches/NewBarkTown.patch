@@ -1,0 +1,32 @@
+diff --git a/data/maps/NewBarkTown/scripts.inc b/data/maps/NewBarkTown/scripts.inc
+index 045e822354..505b673375 100644
+--- a/data/maps/NewBarkTown/scripts.inc
++++ b/data/maps/NewBarkTown/scripts.inc
+@@ -191,26 +191,7 @@ NewBarkTown_EventScript_Door::
+ 	msgbox NewBarkTown_Text_Door, MSGBOX_SIGN
+ 	end
+ 
+-NewBarkTown_EventScript_TestMan1::
+-	givebp 4
+-	msgbox BattleFrontier_Text_ObtainedXBattlePoints, MSGBOX_GETPOINTS
+-	end
+-
+-NewBarkTown_EventScript_TestMan2::
+-	setvar VAR_NEWBARK_TOWN_STATE, 4
+-	setflag FLAG_HIDE_MOMS_FRIEND
+-	setflag FLAG_ADVENTURE_STARTED
+-	setflag FLAG_HIDE_SILVER_NEWBARKTOWN
+-	end
+-
+-NewBarkTown_EventScript_TestMan3::
+-	setvar VAR_NEWBARK_TOWN_STATE, 5
+-	
+-	clearflag FLAG_COMPLETED_AERODACTYL_PUZZLE
+-	clearflag FLAG_COMPLETED_HOOH_PUZZLE
+-	clearflag FLAG_COMPLETED_KABUTO_PUZZLE
+-	clearflag FLAG_COMPLETED_OMANYTE_PUZZLE
+-	end
++@ Pokémon Universe: smithk200's three unused test scripts (TestMan1-3) left out.
+ 
+ NewBarkTown_Movement_SilverPushesPlayer:
+ 	walk_fast_left

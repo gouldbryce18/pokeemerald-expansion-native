@@ -3,6 +3,11 @@
 This page is for people who want to play. To build it, see
 [BUILDING.md](BUILDING.md).
 
+**The short way (Linux/WSL):** from the project folder, type `./pokemoninfinite`.
+It builds whatever changed (a couple of seconds when nothing did), then starts
+the game. `./pokemoninfinite --no-build` starts the last build as it is; any
+other options are passed on to the game.
+
 ## Getting a build
 
 There is no public release: an executable contains the game's complete
