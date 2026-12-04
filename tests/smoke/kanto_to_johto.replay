@@ -1,4 +1,4 @@
-# From Kanto to Johto (KANTO_MOM_MOVES_TO_HOENN, include/config/general.h): power-on,
+# From Kanto to Johto (MOM_MOVES_TO_NEXT_REGION, include/config/general.h): power-on,
 # New Game (no Oak's speech: NEW_GAME_SKIP_OAK; the boy JOEY in Red's bedroom), downstairs,
 # talk to Mom, JOHTO as where to move, the bedroom in New Bark Town (Heart & Soul's start,
 # 1,6), and Johto's story starting there: the clock trigger by the stairs. Same rules as opening.replay: every step waits for a fact,

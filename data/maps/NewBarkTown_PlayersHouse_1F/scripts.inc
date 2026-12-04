@@ -22,11 +22,35 @@ NewBarkTown_PlayersHouse_1F_SetMomStandingAtTable::
 NewBarkTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
+.if MOM_MOVES_TO_NEXT_REGION
+	@ Pokémon Universe: the move to Hoenn (for now at any time; later at the end of Johto)
+	goto NewBarkTown_PlayersHouse_1F_EventScript_MomMoveToHoenn
+.endif
 	goto_if_set FLAG_MOM_VISITED, NewBarkTown_PlayersHouse_1F_EventScript_Mom_Regular
 	goto_if_set FLAG_ADVENTURE_STARTED, NewBarkTown_PlayersHouse_1F_MomEventScript_GoodLuck
 	msgbox NewBarkTown_PlayersHouse_1F_Text_MomHurryUpElmIsWaiting, MSGBOX_DEFAULT
 	applymovement LOCALID_MOM, NewBarkTown_PlayersHouse_1F_MovementFaceLeft
 	waitmovement 0
+	release
+	end
+
+@ Pokémon Universe: Mom tells of the move to Hoenn. YES: Emerald's moving truck,
+@ its scene as on a new game (WarpIntoMovingTruck, as Kanto's Mom used to);
+@ Littleroot's intro follows, as VAR_LITTLEROOT_INTRO_STATE is still 0. NO: the
+@ player stays.
+NewBarkTown_PlayersHouse_1F_EventScript_MomMoveToHoenn::
+	msgbox NewBarkTown_PlayersHouse_1F_Text_DadFoundHouseInHoenn
+	msgbox NewBarkTown_PlayersHouse_1F_Text_ReadyToGo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NewBarkTown_PlayersHouse_1F_EventScript_MomNotReady
+	msgbox NewBarkTown_PlayersHouse_1F_Text_SeeYouInLittleroot
+	closemessage
+	callnative WarpIntoMovingTruck, requests_effects=1
+	waitstate
+	release
+	end
+
+NewBarkTown_PlayersHouse_1F_EventScript_MomNotReady::
+	msgbox NewBarkTown_PlayersHouse_1F_Text_TalkToMeWhenReady
 	release
 	end
 
@@ -207,3 +231,25 @@ NewBarkTown_PlayersHouse_1F_Text_MomLeaving:
 	.string "You need to work as a team.\p"
 	.string "Now, go on!\n"
 	.string "I'm behind you all the way!$"
+
+NewBarkTown_PlayersHouse_1F_Text_DadFoundHouseInHoenn:
+	.string "MOM: Oh, {PLAYER}! I have more\n"
+	.string "big news.\p"
+	.string "Your DAD called. His company is\n"
+	.string "moving him again, this time to a\l"
+	.string "faraway region called HOENN.\p"
+	.string "He found us a house in a little\n"
+	.string "town called LITTLEROOT.$"
+
+NewBarkTown_PlayersHouse_1F_Text_ReadyToGo:
+	.string "The movers are loading the truck\n"
+	.string "right now. Are you ready to go?$"
+
+NewBarkTown_PlayersHouse_1F_Text_SeeYouInLittleroot:
+	.string "MOM: Wonderful! Climb in the back\n"
+	.string "of the truck. I'll meet you there.\p"
+	.string "See you in LITTLEROOT, {PLAYER}!$"
+
+NewBarkTown_PlayersHouse_1F_Text_TalkToMeWhenReady:
+	.string "MOM: That's all right.\n"
+	.string "Come talk to me when you're ready.$"

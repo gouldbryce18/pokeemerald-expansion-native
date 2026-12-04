@@ -1,4 +1,4 @@
-# From Kanto to Hoenn (KANTO_MOM_MOVES_TO_HOENN, include/config/general.h): power-on,
+# From Kanto to Hoenn (MOM_MOVES_TO_NEXT_REGION, include/config/general.h): power-on,
 # New Game (no Oak's speech: NEW_GAME_SKIP_OAK; the boy JOEY in Red's bedroom), downstairs,
 # talk to Mom, HOENN as where to move, Emerald's moving truck and its scene, Littleroot's arrival
 # and Mom's house in Hoenn. Same rules as opening.replay: every step waits for a fact,

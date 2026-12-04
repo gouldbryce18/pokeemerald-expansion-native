@@ -14,10 +14,10 @@ What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto 
 - 7 sprites, Silver's battle picture, 3 rival trainers in Emerald's spare trainer slots 855-857 (stopgap), 38 berry tree ids (90-127).
 - The debug menu's Set Flag / Set Var now reach Kanto's and Johto's flags and vars.
 
-**A real way into Johto (2026-12-03):** in a game begun in Kanto, Mom in Red's house offers HOENN, JOHTO or NOT YET. JOHTO puts the player in bed in New Bark Town, where Heart & Soul starts (`tests/smoke/kanto_to_johto.replay`; `kanto_to_hoenn.replay` updated). Both pass.
+**The journey's order, Kanto → Johto → Hoenn (2026-12-03, `MOM_MOVES_TO_NEXT_REGION`):** in a game begun in Kanto, Mom in Red's house offers the move to Johto (YES: in bed in New Bark Town, where Heart & Soul starts). In New Bark Town, Mom offers the move to Hoenn (YES: Emerald's moving truck). For now both happen at any point of the story. **Built, not tested:** `kanto_to_johto.replay` (the Kanto menu is now YES/NO) and `kanto_to_hoenn.replay` (which must now go through Johto) are out of date and need re-recording before merge.
 
 Next, the owner's call:
-- Try it: build, New Game (Kanto, as JOEY), go downstairs, talk to Mom, pick JOHTO. (Or from a quickstart Hoenn game: R+START, Utilities > Warp to map warp, group 77, map 4, warp 0.)
+- Try it: build, New Game (Kanto, as JOEY), go downstairs, talk to Mom, YES (to Johto). In New Bark Town, go downstairs (Mom gives the PokéGear first), talk to Mom again, YES (to Hoenn). (Or from a quickstart Hoenn game: R+START, Utilities > Warp to map warp, group 77, map 4, warp 0.)
 - Before merging: the full test set (smoke + sanitized + `make check`), as for every merge.
 - Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...).
 
@@ -48,7 +48,7 @@ Still for the owner to decide:
 
 - **Start room** (PR #2): a room before the moving truck, one-way into the truck.
 - **Kanto K0** (in main): FireRed builds natively with `tools/build-native.sh --os linux --game firered`; six port problems fixed.
-- **Kanto in Emerald** (PR #4): New Game starts in Kanto as JOEY (rival BLUE) in Red's bedroom, skipping Oak. Mom offers the move to Hoenn (moving truck). Settings: NEW_GAME_IN_KANTO, NEW_GAME_SKIP_FRLG_GUIDE, NEW_GAME_SKIP_OAK, KANTO_MOM_MOVES_TO_HOENN. Pallet Town is also reachable from the debug menu (Utilities > Warp, group 37, map 0). Quickstart (SELECT on the title screen) still starts in Hoenn.
+- **Kanto in Emerald** (PR #4): New Game starts in Kanto as JOEY (rival BLUE) in Red's bedroom, skipping Oak. Mom offered the move to Hoenn (moving truck; now Johto, see above). Settings: NEW_GAME_IN_KANTO, NEW_GAME_SKIP_FRLG_GUIDE, NEW_GAME_SKIP_OAK, MOM_MOVES_TO_NEXT_REGION (was KANTO_MOM_MOVES_TO_HOENN). Pallet Town is also reachable from the debug menu (Utilities > Warp, group 37, map 0). Quickstart (SELECT on the title screen) still starts in Hoenn.
 - **Region save** (PR #5): a 1 MiB save, 256 sectors. Each slot is 64 sectors: SaveBlock2 1, SaveBlock1 8, PC 32, regions 20 (2 per region), spare 3. Special sectors at 128–131. `gSaveRegions`, `gKantoSave` in `include/region_save.h`. Save layout id 2; old saves are refused (fine with the owner).
 
 ## Not done yet, outside Johto
