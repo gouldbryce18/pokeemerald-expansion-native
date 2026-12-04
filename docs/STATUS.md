@@ -29,7 +29,7 @@ What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto 
 
 Known gaps:
 - Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
-- Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers have no slides, rematches or Match Call yet.
+- Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`, none written yet); no rematches or Match Call yet.
 - Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 - Tileset animations are off (water, flowers do not move).
 - Map sections: only 44 free before 0xFD, and Johto needs about 54 (a J2 problem).
