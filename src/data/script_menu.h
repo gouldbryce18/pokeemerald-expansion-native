@@ -1135,6 +1135,51 @@ static const struct MenuAction sMultichoiceList_DaysOfWeek[] =
     {gText_Exit},
 };
 
+// Pokémon Universe: Johto's (from the Gen 2 port): Kurt, Goldenrod's Game Corner and Department Store
+static const struct MenuAction sMultichoiceList_KurtBalls[] =
+{
+    {COMPOUND_STRING("LOVE    / PECHA  / (FRY/PSY)")},
+    {COMPOUND_STRING("LURE    / RAWST  / (WTR/DRG)")},
+    {COMPOUND_STRING("FRIEND / CHERI  / (BUG/GRS)")},
+    {COMPOUND_STRING("HEAVY   / ORAN   / (RCK/GND/STL)")},
+    {COMPOUND_STRING("MOON    / CHESTO / (DRK/GST/PSN)")},
+    {COMPOUND_STRING("FAST    / ASPEAR / (ELC/FIG/FIR)")},
+    {COMPOUND_STRING("LEVEL  / PERSIM / (NRM/FLY/ICE)")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_PrizeMons[] =
+{
+    {COMPOUND_STRING("ABRA{CLEAR_TO 0x40}120 COINS")},
+    {COMPOUND_STRING("CLEFAIRY{CLEAR_TO 0x40}500 COINS")},
+    {COMPOUND_STRING("MUNCHLAX{CLEAR_TO 0x40}2,800 COINS")},
+    {COMPOUND_STRING("DRATINI{CLEAR_TO 0x40}5,500 COINS")},
+    {COMPOUND_STRING("PORYGON{CLEAR_TO 0x40}6,500 COINS")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_7Floors[] =
+{
+    {gText_Floor6},
+    {gText_Floor5},
+    {gText_Floor4},
+    {gText_Floor3},
+    {gText_Floor2},
+    {gText_Floor1},
+    {gText_B1F},   // the port's "Floor 0": the store's basement
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_5Floors[] =
+{
+    {gText_Floor5},
+    {gText_Floor4},
+    {gText_Floor3},
+    {gText_Floor2},
+    {gText_Floor1},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
@@ -1308,6 +1353,10 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
     [MULTI_DAYS_OF_WEEK]                               = MULTICHOICE(sMultichoiceList_DaysOfWeek),
+    [MULTI_KURT_BALLS]                                 = MULTICHOICE(sMultichoiceList_KurtBalls),
+    [MULTI_PRIZE_MONS]                                 = MULTICHOICE(sMultichoiceList_PrizeMons),
+    [MULTI_7FLOORS]                                    = MULTICHOICE(sMultichoiceList_7Floors),
+    [MULTI_5FLOORS]                                    = MULTICHOICE(sMultichoiceList_5Floors),
 };
 
 const u8 *const gStdStrings[] =

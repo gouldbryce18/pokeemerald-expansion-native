@@ -3,5 +3,12 @@
 
     {gObjectEventPal_Sage, OBJ_EVENT_PAL_TAG_SAGE},
     {gObjectEventPal_Falkner, OBJ_EVENT_PAL_TAG_FALKNER},
+    {gObjectEventPal_Bugsy, OBJ_EVENT_PAL_TAG_BUGSY},
+    {gObjectEventPal_Whitney, OBJ_EVENT_PAL_TAG_WHITNEY},
+    {gObjectEventPal_Proton, OBJ_EVENT_PAL_TAG_PROTON},
+    {gObjectEventPal_Archer, OBJ_EVENT_PAL_TAG_ARCHER},
     {gObjectEventPal_Kimono, OBJ_EVENT_PAL_TAG_KIMONO},
+    {gObjectEventPal_Rocket4, OBJ_EVENT_PAL_TAG_ROCKET_4},
+    {gObjectEventPal_Rocket3, OBJ_EVENT_PAL_TAG_ROCKET_3},
+    {gObjectEventPal_Slowpoke, OBJ_EVENT_PAL_TAG_SLOWPOKE},
     {gObjectEventPal_TowerBeam, OBJ_EVENT_PAL_TAG_TOWER_BEAM},

@@ -2690,6 +2690,20 @@
 	.2byte \giftId
 	.endm
 
+	@ Pokémon Universe (Johto): gives a gift Pokémon with its own nickname or trainer: 1 KENYA,
+	@ 2 SHUCKIE, 3 Bill's Eevee, 4 Dratini, 5 Voltorb. VAR_RESULT as givemon (GiveNamedMon, src/johto.c).
+	.macro givenamedmon giftId:req
+	callnative GiveNamedMon
+	.2byte \giftId
+	.endm
+
+	@ Pokémon Universe (Johto): the Day-Care's Odd Egg; number (a value or a VAR) 1-7 picks the
+	@ baby Pokémon. VAR_RESULT as givemon (GiveOddEgg, src/johto.c).
+	.macro giveoddegg number:req
+	callnative GiveOddEgg
+	.2byte \number
+	.endm
+
 	.macro ingame_trade tradeId:req wantTradeMsg:req, declineTradeJump:req, wrongMonJump:req, tradeCompleteMsg:req
 	setvar VAR_0x8005, \tradeId
 	specialvar VAR_0x8009, GetInGameTradeSpeciesInfo

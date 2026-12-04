@@ -81,7 +81,9 @@
     "gMapGroup_Gs_IndoorCherrygrove",
     "gMapGroup_Gs_IndoorJohtoRoutes",
     "gMapGroup_Gs_IndoorViolet",
-    "gMapGroup_Gs_Dungeons"
+    "gMapGroup_Gs_Dungeons",
+    "gMapGroup_Gs_IndoorAzalea",
+    "gMapGroup_Gs_IndoorGoldenrod"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1179,7 +1181,11 @@
     "Route31",
     "VioletCity",
     "Route32",
-    "Route46"
+    "Route46",
+    "Route33",
+    "AzaleaTown",
+    "Route34",
+    "GoldenrodCity"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1203,7 +1209,10 @@
     "Route32_PokemonCenter",
     "Gate_RuinsOfAlph_Route32",
     "Gate_RuinsOfAlph_Route36",
-    "RuinsOfAlph_Lab"
+    "RuinsOfAlph_Lab",
+    "Gate_AzaleaTown_IlexForest",
+    "Gate_IlexForest_Route34",
+    "Route34_DayCare"
   ],
   "gMapGroup_Gs_IndoorViolet": [
     "VioletCity_PokemonCenter",
@@ -1228,6 +1237,47 @@
     "UnionCave_B1F",
     "UnionCave_B2F",
     "DarkCave_SouthSide",
-    "DarkCave_NorthSide"
+    "DarkCave_NorthSide",
+    "SlowpokeWell_B1F",
+    "SlowpokeWell_B2F",
+    "IlexForest"
+  ],
+  "gMapGroup_Gs_IndoorAzalea": [
+    "AzaleaTown_PokemonCenter",
+    "AzaleaTown_Mart",
+    "AzaleaTown_KurtsHouse",
+    "AzaleaTown_House1",
+    "AzaleaTown_Gym"
+  ],
+  "gMapGroup_Gs_IndoorGoldenrod": [
+    "GoldenrodCity_PokemonCenter",
+    "GoldenrodCity_UndergroundEntrance",
+    "GoldenrodCity_UndergroundTunnel",
+    "GoldenrodCity_UndergroundSwitches",
+    "GoldenrodCity_UndergroundStorage",
+    "GoldenrodCity_DepartmentStoreBasement",
+    "GoldenrodCity_Gym",
+    "GoldenrodCity_FlowerShop",
+    "GoldenrodCity_House1",
+    "GoldenrodCity_House2",
+    "GoldenrodCity_House3",
+    "GoldenrodCity_BillsHouse",
+    "GoldenrodCity_BikeShop",
+    "GoldenrodCity_GameCorner",
+    "GoldenrodCity_TrainStation",
+    "GoldenrodCity_RadioTower_1F",
+    "GoldenrodCity_RadioTower_2F",
+    "GoldenrodCity_RadioTower_3F",
+    "GoldenrodCity_RadioTower_4F",
+    "GoldenrodCity_RadioTower_5F",
+    "GoldenrodCity_DepartmentStore_1F",
+    "GoldenrodCity_DepartmentStore_2F",
+    "GoldenrodCity_DepartmentStore_3F",
+    "GoldenrodCity_DepartmentStore_4F",
+    "GoldenrodCity_DepartmentStore_5F",
+    "GoldenrodCity_DepartmentStore_6F",
+    "GoldenrodCity_DepartmentStore_7F",
+    "GoldenrodCity_DepartmentStore_7FNight",
+    "GoldenrodCity_DepartmentStoreElevator"
   ]
 }

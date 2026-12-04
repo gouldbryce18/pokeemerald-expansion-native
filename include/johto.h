@@ -19,5 +19,7 @@ const u8 *GetJohtoRivalName(void);
 
 struct ScriptContext;
 void RemoveNamedMon(struct ScriptContext *ctx); // callnative of removenamedmon
+void GiveNamedMon(struct ScriptContext *ctx);   // callnative of givenamedmon
+void GiveOddEgg(struct ScriptContext *ctx);     // callnative of giveoddegg
 
 #endif // GUARD_JOHTO_H

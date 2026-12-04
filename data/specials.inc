@@ -657,3 +657,5 @@ gSpecials::
 	def_special CheckAerodactyl
 	def_special CheckKabuto
 	def_special CheckOmanyte
+	def_special HaircutBrother1       @ Goldenrod Underground's haircut
+	def_special HaircutBrother2

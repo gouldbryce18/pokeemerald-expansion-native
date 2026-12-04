@@ -19,6 +19,11 @@
       "direction": "up"
     },
     {
+      "map": "MAP_ROUTE33",
+      "offset": -1,
+      "direction": "down"
+    },
+    {
       "map": "MAP_RUINS_OF_ALPH_OUTSIDE",
       "offset": -24,
       "direction": "left"
