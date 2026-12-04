@@ -21,5 +21,6 @@ struct ScriptContext;
 void RemoveNamedMon(struct ScriptContext *ctx); // callnative of removenamedmon
 void GiveNamedMon(struct ScriptContext *ctx);   // callnative of givenamedmon
 void GiveOddEgg(struct ScriptContext *ctx);     // callnative of giveoddegg
+void RemoveGenericMon(struct ScriptContext *ctx); // callnative of removegenericmon
 
 #endif // GUARD_JOHTO_H

@@ -50,6 +50,7 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_EUSINE` | `MUS_ENCOUNTER_MALE` | CianwoodCity (in a scene) | |
 | `MUS_HG_KIMONO_GIRL_DANCE` | `MUS_SOOTOPOLIS` | WhirlIslands_LugiaChamber (in a scene) | |
 | `MUS_HG_VS_LUGIA` | `MUS_RG_VS_LEGEND` | WhirlIslands_LugiaChamber (in a scene) | |
+| `MUS_HG_TEAM_ROCKET_HQ` | `MUS_RG_ROCKET_HIDEOUT` | MahoganyTown_Shop (in a scene), RocketHideout_B1F-B3F | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

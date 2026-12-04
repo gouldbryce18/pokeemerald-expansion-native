@@ -258,3 +258,33 @@ static void Haircut(u32 amount)
 
 void HaircutBrother1(void) { Haircut(3); }
 void HaircutBrother2(void) { Haircut(5); }
+
+// removegenericmon SPECIES: takes the party Pokémon the player chose (VAR_0x8004) if it is that
+// species. VAR_RESULT: FALSE (none chosen, or another species; nothing taken), else
+// MON_SATISFACTORY (a level 100 Magikarp, the port's rule) or MON_UNSATISFACTORY. Ours: the port's
+// took party slot 1 whichever Pokémon was chosen.
+void RemoveGenericMon(struct ScriptContext *ctx)
+{
+    u16 targetSpecies = ScriptReadHalfword(ctx);
+    u32 monIndex = VarGet(VAR_0x8004);
+    struct Pokemon *mon;
+
+    if (monIndex >= PARTY_SIZE)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    mon = &gPlayerParty[monIndex];
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != targetSpecies)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    if (targetSpecies == SPECIES_MAGIKARP && GetMonData(mon, MON_DATA_LEVEL) == MAX_LEVEL)
+        gSpecialVar_Result = MON_SATISFACTORY;
+    else
+        gSpecialVar_Result = MON_UNSATISFACTORY;
+    ZeroMonData(mon);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+}

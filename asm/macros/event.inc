@@ -2705,6 +2705,12 @@
 	callnative BugContestHoldParty
 	.endm
 
+	@ Pokémon Universe: takes the chosen party Pokémon (VAR_0x8004) if it is that species (src/johto.c).
+	.macro removegenericmon species:req
+	callnative RemoveGenericMon
+	.2byte \species
+	.endm
+
 	.macro giveoddegg number:req
 	callnative GiveOddEgg
 	.2byte \number

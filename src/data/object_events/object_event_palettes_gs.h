@@ -2,12 +2,14 @@
 // Johto's overworld sprites: entries of sObjectEventSpritePalettes.
 
     {gObjectEventPal_Sage, OBJ_EVENT_PAL_TAG_SAGE},
+    {gObjectEventPal_ShinyGyarados, OBJ_EVENT_PAL_TAG_SHINY_GYARADOS},
     {gObjectEventPal_Falkner, OBJ_EVENT_PAL_TAG_FALKNER},
     {gObjectEventPal_Bugsy, OBJ_EVENT_PAL_TAG_BUGSY},
     {gObjectEventPal_Whitney, OBJ_EVENT_PAL_TAG_WHITNEY},
     {gObjectEventPal_Morty, OBJ_EVENT_PAL_TAG_MORTY},
     {gObjectEventPal_Jasmine, OBJ_EVENT_PAL_TAG_JASMINE},
     {gObjectEventPal_Chuck, OBJ_EVENT_PAL_TAG_CHUCK},
+    {gObjectEventPal_Pryce, OBJ_EVENT_PAL_TAG_PRYCE},
     {gObjectEventPal_Proton, OBJ_EVENT_PAL_TAG_PROTON},
     {gObjectEventPal_Archer, OBJ_EVENT_PAL_TAG_ARCHER},
     {gObjectEventPal_Whirlpool, OBJ_EVENT_PAL_TAG_WHIRLPOOL},

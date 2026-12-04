@@ -38,5 +38,6 @@
 #define MUS_HG_EUSINE           MUS_ENCOUNTER_MALE
 #define MUS_HG_KIMONO_GIRL_DANCE MUS_SOOTOPOLIS    // the Kimono Girls' dance before Lugia
 #define MUS_HG_VS_LUGIA         MUS_RG_VS_LEGEND
+#define MUS_HG_TEAM_ROCKET_HQ   MUS_RG_ROCKET_HIDEOUT // Mahogany's hideout
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

@@ -2,7 +2,7 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
+Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) and J7 (Mahogany, Lake of Rage) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
 
 ## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
@@ -22,6 +22,11 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J2b, J3, J4 and the map-section change).** Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Testing found and fixed two bugs: every boot crashed once the game's data passed 0x42000000 (the wireless library's EWRAM test; port fix in `src/librfu_rfu.c`), and Goldenrod's Day-Care, flower shop, Game Corner and Department Store used the port's changed versions of four Emerald tilesets (now imported as `gTileset_Gs_*`).
 
+**J7 done (2026-12-04): Route 42, Mt. Mortar, Mahogany, Route 43, Lake of Rage, the Rocket hideout. Builds; NOT TESTED (owner's rule: test at merge).** 20 maps:
+- Route 42, Mahogany Town, Route 43, Lake of Rage, Lake of Rage at low tide (debug warp: group 76 maps 22-26); the Mahogany-Route 43 gate, the Route 43 gate, Lake of Rage's two houses (group 79 maps 17-20); Mt. Mortar 1F south, 1F north, 2F, B1F and the Rocket hideout B1F-B3F (group 81 maps 29-35); Mahogany's Pokémon Center, shop, house, Pryce's Gym (new group 87, maps 0-3).
+- **The Rocket hideout is renamed**: its map names were FRLG Kanto's hideout's (`MAP_ROCKET_HIDEOUT_B1F`...), so it is `MAP_GS_ROCKET_HIDEOUT_B1F`-`B3F`, with `LAYOUT_GS_*` and its own map section `MAPSEC_GS_ROCKET_HIDEOUT` (Johto's, not Kanto's). The importer now does this for any clashing map.
+- Ours: `removegenericmon` (Lake of Rage's Magikarp fisherman; the port's took party slot 1 whichever Pokémon you chose). Lance doesn't give HM Whirlpool (we have none; a patch). Music stand-in for the hideout.
+
 **J6 done (2026-12-04): Routes 38-41, Olivine, Cianwood, Whirl Islands. Builds; NOT TESTED (owner's rule: test at merge).** 32 maps:
 - Routes 38, 39, 40, 41, Olivine City, Cianwood City (debug warp: group 76 maps 16-21); Moomoo Farm's barn and house (group 79 maps 15-16); Whirl Islands 1F, B1F, B1F inner, B2F, B3F, the descent and Lugia's chamber (group 81 maps 22-28); Olivine's Pokémon Center, Mart, café, 3 houses, Jasmine's Gym, the lighthouse, the port inside and outside (new group 85, maps 0-9); Cianwood's Pokémon Center, shop, 3 houses, Chuck's Gym (new group 86, maps 0-5).
 - Left out: the gate from Route 40 to the Battle Frontier / Trainer Hill (a man by it says it is closed).
@@ -39,7 +44,7 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
 - Known gaps: in `docs/FIXES.md`.
 
-Next (owner, 2026-12-04: keep importing; fixes later): J7, Route 42, Mt. Mortar, Mahogany Town, Route 43, Lake of Rage, the Rocket hideout. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
+Next (owner, 2026-12-04: keep importing; fixes later): J8, Route 44, Ice Path, Blackthorn City (Clair), Dragon's Den, Route 45-46's rest; then Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 

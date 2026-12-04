@@ -1720,16 +1720,28 @@
       "name": "CIANWOOD CITY"
     },
     {
+      "id": "MAPSEC_ROUTE_42",
+      "name": "ROUTE 42"
+    },
+    {
+      "id": "MAPSEC_MAHOGANY_TOWN",
+      "name": "MAHOGANY TOWN"
+    },
+    {
+      "id": "MAPSEC_ROUTE_43",
+      "name": "ROUTE 43"
+    },
+    {
+      "id": "MAPSEC_LAKE_OF_RAGE",
+      "name": "LAKE OF RAGE"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
     {
       "id": "MAPSEC_NATIONAL_PARK",
       "name": "NATIONAL PARK"
-    },
-    {
-      "id": "MAPSEC_ROUTE_42",
-      "name": "ROUTE 42"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1758,6 +1770,14 @@
     {
       "id": "MAPSEC_WHIRL_ISLANDS",
       "name": "WHIRL ISLANDS"
+    },
+    {
+      "id": "MAPSEC_MT_MORTAR",
+      "name": "MT MORTAR"
+    },
+    {
+      "id": "MAPSEC_GS_ROCKET_HIDEOUT",
+      "name": "ROCKET HIDEOUT"
     },
     {
       "id": "MAPSEC_OLIVINE_LIGHTHOUSE",

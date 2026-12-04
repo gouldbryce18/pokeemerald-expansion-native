@@ -168,6 +168,18 @@ const struct Tileset gTileset_CianwoodCity =
 };
 
 
+const struct Tileset gTileset_MahoganyTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MahoganyTown,
+    .palettes = gTilesetPalettes_MahoganyTown,
+    .metatiles = gMetatiles_MahoganyTown,
+    .metatileAttributes = gMetatileAttributes_MahoganyTown,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_Johto_Building =
 {
     .isCompressed = TRUE,
@@ -420,6 +432,18 @@ const struct Tileset gTileset_WhirlIslands =
 };
 
 
+const struct Tileset gTileset_GoldenrodUndergroundRocket =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GoldenrodUndergroundRocket,
+    .palettes = gTilesetPalettes_GoldenrodUndergroundRocket,
+    .metatiles = gMetatiles_GoldenrodUndergroundRocket,
+    .metatileAttributes = gMetatileAttributes_GoldenrodUndergroundRocket,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_KurtsHouse =
 {
     .isCompressed = TRUE,
@@ -452,18 +476,6 @@ const struct Tileset gTileset_GoldenrodUndergroundTunnel =
     .palettes = gTilesetPalettes_GoldenrodUndergroundTunnel,
     .metatiles = gMetatiles_GoldenrodUndergroundTunnel,
     .metatileAttributes = gMetatileAttributes_GoldenrodUndergroundTunnel,
-    .callback = NULL,
-};
-
-
-const struct Tileset gTileset_GoldenrodUndergroundRocket =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_GoldenrodUndergroundRocket,
-    .palettes = gTilesetPalettes_GoldenrodUndergroundRocket,
-    .metatiles = gMetatiles_GoldenrodUndergroundRocket,
-    .metatileAttributes = gMetatileAttributes_GoldenrodUndergroundRocket,
     .callback = NULL,
 };
 
@@ -596,6 +608,30 @@ const struct Tileset gTileset_CianwoodCity_Gym =
     .palettes = gTilesetPalettes_CianwoodCity_Gym,
     .metatiles = gMetatiles_CianwoodCity_Gym,
     .metatileAttributes = gMetatileAttributes_CianwoodCity_Gym,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_House_2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_House_2,
+    .palettes = gTilesetPalettes_House_2,
+    .metatiles = gMetatiles_House_2,
+    .metatileAttributes = gMetatileAttributes_House_2,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_SootopolisGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_SootopolisGym,
+    .palettes = gTilesetPalettes_Gs_SootopolisGym,
+    .metatiles = gMetatiles_Gs_SootopolisGym,
+    .metatileAttributes = gMetatileAttributes_Gs_SootopolisGym,
     .callback = NULL,
 };
 
