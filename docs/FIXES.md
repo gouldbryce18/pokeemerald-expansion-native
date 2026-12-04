@@ -80,8 +80,8 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 - Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`); none are written yet.
 
 - **Johto's Elite Four battle backgrounds are Hoenn's** (`include/constants/map_types.h`): Will
-  fights on Phoebe's, Koga and Karen on Sidney's, Bruno and Lance on the plain one. The port drew
-  its own; they would need copying in (graphics and the battle-background table).
+  fights on Phoebe's, Koga and Karen on Sidney's, Bruno and Lance on the plain one. Copy in the
+  port's (graphics and the battle-background table): owner, 2026-12-04, use the port's, reuse nothing.
 
 ## 4. Comes with maps not imported yet
 
@@ -96,19 +96,11 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
     comes with HnS's HGSS Kanto.
 
-13b. **Links from Johto into our other regions are cut (owner to decide; found 2026-12-04).** The
-    port joins Johto to its own Kanto: Route 26 North's east edge and the reception gate's door go
-    to Route 22, and Ecruteak's Battle Frontier door to the Battle Tower lobby. Our game has those
-    ids too, as FRLG's Route 22 and Hoenn's Battle Frontier, and the importer kept the links until
-    J9; now it keeps only links between Johto's own maps. Kept, they would have joined two regions
-    one way (FRLG's Route 22 does not link back, and its map is not the port's). How Johto meets
-    Kanto (and whether Johto gets its own Battle Frontier) is a region-transition design question.
-13c. **Two Indigo Plateaus, two Victory Roads, two Routes 23.** J9 brings HG/SS's (Johto's League,
-    reached from Route 26/27) beside FRLG Kanto's own; the clashing ones came in as
-    `MAP_GS_ROUTE23`, `MAP_GS_POKEMON_LEAGUE_BRUNOS_ROOM`, `..._CHAMPIONS_ROOM`, `..._HALL_OF_FAME`,
-    with `MAPSEC_GS_INDIGO_PLATEAU`, `MAPSEC_GS_VICTORY_ROAD` and `HEAL_LOCATION_GS_INDIGO_PLATEAU`.
-    Whether the finished game keeps both Leagues (one per generation's story) or merges them is the
-    owner's call.
+13b. **Johto's links into Gen 2 Kanto are cut until it is imported** (decided 2026-12-04,
+    `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 26 North and the
+    reception gate → the port's Route 22; Ecruteak's door → the port's Battle Frontier. They come
+    back by themselves when those maps are imported (the importer renames them `MAP_GS_*`).
+13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
 ## 5. Big separate jobs
 

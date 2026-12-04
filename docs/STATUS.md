@@ -94,6 +94,8 @@ Known gaps and fixes: **all in `docs/FIXES.md`**, the one prioritized list.
 
 Decided: Johto goes between Kanto and Hoenn (Kanto → Johto → Hoenn, owner's choice, 2026-12-03).
 
+Decided (owner, 2026-12-04): **Gen 2 Kanto is completely separate; every Gen 2 place is the port's, none of ours is reused** (both Leagues stay; Johto's links to Route 22 and the Battle Frontier return when the port's are imported). `docs/DECISIONS.md`, 2026-12-04.
+
 ## Finished and merged to main
 
 - **Start room** (PR #2): a room before the moving truck, one-way into the truck.
