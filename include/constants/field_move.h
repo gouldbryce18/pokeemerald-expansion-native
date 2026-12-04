@@ -20,6 +20,7 @@ enum FieldMove
     FIELD_MOVE_SWEET_SCENT,
     FIELD_MOVE_ROCK_CLIMB,
     FIELD_MOVE_DEFOG,
+    FIELD_MOVE_WHIRLPOOL, // Pokémon Universe: Johto's HM09 (src/fldeff_whirlpool.c)
     FIELD_MOVES_COUNT
 };
 

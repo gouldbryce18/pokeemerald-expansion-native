@@ -131,6 +131,42 @@ def port_script(src, m, renames, context, report=None):
     return text
 
 
+def id_renames(src, maps, manifest):
+    """A port map whose id we already have (Mahogany's Rocket hideout and FRLG Kanto's are both
+    MAP_ROCKET_HIDEOUT_B1F...) comes in as MAP_GS_<name>, with its layout as LAYOUT_GS_<name>
+    (layout name Gs_<name>) and, if we have its map section too, MAPSEC_GS_<name>.
+    Returns the three renamings and a function applying them all to a text."""
+    previously = set(manifest.get('_imported_layouts', []))
+    imported_ids = {load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id']: m for m in maps}
+    our_map_ids = set()
+    for d in os.listdir(os.path.join(ROOT, 'data/maps')):
+        p = os.path.join(ROOT, 'data/maps', d, 'map.json')
+        if os.path.exists(p) and d not in maps:
+            our_map_ids.add(load_json(p)['id'])
+    clash = sorted(set(imported_ids) & our_map_ids)
+    map_renames = {i: 'MAP_GS_' + i[len('MAP_'):] for i in clash}
+    our_layout_ids = {l.get('id') for l in load_json(os.path.join(ROOT, 'data/layouts/layouts.json'))['layouts']
+                      if l.get('id') not in previously}
+    layout_renames, sec_renames = {}, {}
+    prev_secs = set(manifest.get('_imported_mapsecs', []))
+    our_secs = {s['id'] for s in load_json(os.path.join(ROOT, 'src/data/region_map/region_map_sections.json'))['map_sections']
+                if s['id'] not in prev_secs}
+    for i in clash:
+        j = load_json(os.path.join(src, 'data/maps', imported_ids[i], 'map.json'))
+        if j['layout'] in our_layout_ids:
+            layout_renames[j['layout']] = 'LAYOUT_GS_' + j['layout'][len('LAYOUT_'):]
+        if j['region_map_section'] in our_secs:
+            sec_renames[j['region_map_section']] = 'MAPSEC_GS_' + j['region_map_section'][len('MAPSEC_'):]
+    all_renames = {**map_renames, **layout_renames, **sec_renames}
+
+    def rename_ids(text):
+        if not all_renames:
+            return text
+        return re.sub(r'\b(' + '|'.join(map(re.escape, all_renames)) + r')\b', lambda mo: all_renames[mo.group(1)], text)
+
+    return map_renames, layout_renames, sec_renames, rename_ids
+
+
 def main(src):
     manifest = load_json(MANIFEST)
     renames = gs_trainer_renames()
@@ -149,14 +185,14 @@ def main(src):
         p = os.path.join(ROOT, 'data/maps', d, 'map.json')
         if os.path.exists(p) and d not in maps:
             our_map_ids.add(load_json(p)['id'])
-    clash = sorted(set(imported_ids) & our_map_ids)
-    if clash:
-        sys.exit(f'map ids already in our game: {clash}; give them a suffix in gs_maps.json')
+    map_renames, layout_renames, sec_renames, rename_ids = id_renames(src, maps, manifest)
+    for i, new in map_renames.items():
+        print(f'  {imported_ids[i]}: {i} is ours too: imported as {new}')
     known = our_map_ids | set(imported_ids) | {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
     context = script_context(src, maps)
     report = []
 
-    texts = {m: port_script(src, m, renames, context, report) for m in maps}
+    texts = {m: rename_ids(port_script(src, m, renames, context, report)) for m in maps}
     defined = set(context[1])
     for text in texts.values():
         defined.update(re.findall(r'^(\w+):', text, re.M))
@@ -180,6 +216,12 @@ def main(src):
             if c not in kept:
                 print(f'  {m}: connection {c["direction"]} to {c["map"]} (not imported) left out')
         j['connections'] = kept or None
+        if map_renames or layout_renames or sec_renames:
+            j = json.loads(rename_ids(json.dumps(j)))
+            if j['id'] in map_renames.values() and not j['name'].startswith('Gs_'):
+                # its scripts' labels (<name>_MapScripts ...) got the Gs_ prefix if ours has them
+                if j['name'] + '_MapScripts' not in texts[m] and 'Gs_' + j['name'] + '_MapScripts' in texts[m]:
+                    j['name'] = 'Gs_' + j['name']
         # An event whose script neither game defines (the port's points some at maps it never
         # finished, or at Kanto's or another city's) gets none: it does nothing when used.
         for kind in ('object_events', 'bg_events', 'coord_events'):
@@ -193,6 +235,8 @@ def main(src):
             f.write(texts[m])
         if j['layout'] not in layouts_needed:
             layouts_needed.append(j['layout'])
+    src_layouts.update({new: dict(src_layouts[old], id=new, name='Gs_' + src_layouts[old]['name'])
+                        for old, new in layout_renames.items()})
 
     # Layouts: drop our earlier copies, append the current ones (same order every run).
     our_ids = {l.get('id') for l in our_layouts['layouts'] if l.get('id') not in previously}
@@ -225,9 +269,9 @@ def main(src):
                 for key in ('primary_tileset', 'secondary_tileset'):
                     l[key] = renamed.get(l[key], l[key])
         save_json(our_layouts_path, our_layouts)
-    copy_mapsecs(src, maps, manifest)
-    copy_heal_locations(src, set(imported_ids), manifest)
-    copy_wild_encounters(src, set(imported_ids), manifest)
+    copy_mapsecs(src, maps, manifest, sec_renames)
+    copy_heal_locations(src, set(imported_ids), manifest, rename_ids)
+    copy_wild_encounters(src, set(imported_ids), manifest, map_renames)
 
     # Map groups: ours first, then the Gen 2 groups in the manifest's order.
     mg_path = os.path.join(ROOT, 'data/maps/map_groups.json')
@@ -393,15 +437,18 @@ def replace_imported(entries, key, previously, new_entries, label):
     return kept + new_entries
 
 
-def copy_mapsecs(src, maps, manifest):
+def copy_mapsecs(src, maps, manifest, sec_renames):
     path = os.path.join(ROOT, 'src/data/region_map/region_map_sections.json')
     data = load_json(path)
     src_secs = {s['id']: s for s in load_json(os.path.join(src, 'src/data/region_map/region_map_sections.json'))['map_sections']}
     previously = set(manifest.get('_imported_mapsecs', []))
     ours = {s['id'] for s in data['map_sections'] if s['id'] not in previously}
     wanted = []
+    for old, new in sec_renames.items():
+        src_secs[new] = src_secs[old]
     for m in maps:
         sec = load_json(os.path.join(src, 'data/maps', m, 'map.json'))['region_map_section']
+        sec = sec_renames.get(sec, sec)
         if sec not in ours and sec not in wanted:
             wanted.append(sec)
     # JOHTO_MAPSEC_START (region_map_sections.constants.json.txt) is the first of the block
@@ -409,18 +456,19 @@ def copy_mapsecs(src, maps, manifest):
     wanted.sort(key=lambda sec: sec != first)
     new = [{'id': sec, 'name': src_secs[sec]['name']} for sec in wanted]
     data['map_sections'] = replace_imported(data['map_sections'], 'id', previously, new, 'map section')
-    if len(data['map_sections']) >= 0xFD:      # METLOC_SPECIAL_EGG: met locations are a u8
-        sys.exit(f'{len(data["map_sections"])} map sections: more than a u8 met location can hold')
+    if len(data['map_sections']) > 8189:       # METLOC_SPECIAL_EGG: met locations are 13 bits
+        sys.exit(f'{len(data["map_sections"])} map sections: more than a met location can hold')
     save_json(path, data)
     manifest['_imported_mapsecs'] = wanted
 
 
-def copy_heal_locations(src, map_ids, manifest):
+def copy_heal_locations(src, map_ids, manifest, rename_ids):
     path = os.path.join(ROOT, 'src/data/heal_locations.json')
     data = load_json(path)
     previously = set(manifest.get('_imported_heal_locations', []))
     new = [h for h in load_json(os.path.join(src, 'src/data/heal_locations.json'))['heal_locations']
            if h['map'] in map_ids and h.get('respawn_map', h['map']) in map_ids]
+    new = [json.loads(rename_ids(json.dumps(h))) for h in new]
     data['heal_locations'] = replace_imported(data['heal_locations'], 'id', previously, new, 'heal location')
     save_json(path, data)
     manifest['_imported_heal_locations'] = [h['id'] for h in new]
@@ -429,7 +477,7 @@ def copy_heal_locations(src, map_ids, manifest):
 TIME_SUFFIXES = ('_Morning', '_Day', '_Evening', '_Night')
 
 
-def copy_wild_encounters(src, map_ids, manifest):
+def copy_wild_encounters(src, map_ids, manifest, map_renames):
     path = os.path.join(ROOT, 'src/data/wild_encounters.json')
     data = load_json(path)
     previously = set(manifest.get('_imported_wild', []))
@@ -437,6 +485,9 @@ def copy_wild_encounters(src, map_ids, manifest):
                      if g['label'] == 'gWildMonHeaders')
     new = [e for e in src_group['encounters']
            if e.get('map') in map_ids and not e['base_label'].endswith(TIME_SUFFIXES)]
+    for i, e in enumerate(new):
+        if e['map'] in map_renames:
+            new[i] = dict(e, map=map_renames[e['map']], base_label='gGs_' + e['base_label'][1:])
     group = next(g for g in data['wild_encounter_groups'] if g['label'] == 'gWildMonHeaders')
     group['encounters'] = replace_imported(group['encounters'], 'base_label', previously, new, 'wild encounter table')
     save_json(path, data)
@@ -475,13 +526,14 @@ def save_patches(src):
     maps = [m for g in load_json(MANIFEST)['groups'].values() for m in g]
     renames = gs_trainer_renames()
     context = script_context(src, maps)
+    rename_ids = id_renames(src, maps, load_json(MANIFEST))[3]
     for m in maps:
         rel = f'data/maps/{m}/scripts.inc'
         # Against the port's script as main() copies it (trainers renamed), not its file.
         with tempfile.TemporaryDirectory() as tmp:
             port = os.path.join(tmp, 'scripts.inc')
             with open(port, 'w', encoding='utf-8') as f:
-                f.write(port_script(src, m, renames, context))
+                f.write(rename_ids(port_script(src, m, renames, context)))
             r = subprocess.run(['git', 'diff', '--no-index', '--no-prefix', '-U3',
                                 port, os.path.join(ROOT, rel)], capture_output=True, text=True)
         p = os.path.join(PATCHES, f'{m}.patch')

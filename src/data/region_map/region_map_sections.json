@@ -1680,12 +1680,80 @@
       "name": "GOLDENROD CITY"
     },
     {
+      "id": "MAPSEC_ROUTE_35",
+      "name": "ROUTE 35"
+    },
+    {
       "id": "MAPSEC_ROUTE_36",
       "name": "ROUTE 36"
     },
     {
+      "id": "MAPSEC_ROUTE_37",
+      "name": "ROUTE 37"
+    },
+    {
+      "id": "MAPSEC_ECRUTEAK_CITY",
+      "name": "ECRUTEAK CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_38",
+      "name": "ROUTE 38"
+    },
+    {
+      "id": "MAPSEC_ROUTE_39",
+      "name": "ROUTE 39"
+    },
+    {
+      "id": "MAPSEC_OLIVINE_CITY",
+      "name": "OLIVINE CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_40",
+      "name": "ROUTE 40"
+    },
+    {
+      "id": "MAPSEC_ROUTE_41",
+      "name": "ROUTE 41"
+    },
+    {
+      "id": "MAPSEC_CIANWOOD_CITY",
+      "name": "CIANWOOD CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_42",
+      "name": "ROUTE 42"
+    },
+    {
+      "id": "MAPSEC_MAHOGANY_TOWN",
+      "name": "MAHOGANY TOWN"
+    },
+    {
+      "id": "MAPSEC_ROUTE_43",
+      "name": "ROUTE 43"
+    },
+    {
+      "id": "MAPSEC_LAKE_OF_RAGE",
+      "name": "LAKE OF RAGE"
+    },
+    {
+      "id": "MAPSEC_ROUTE_44",
+      "name": "ROUTE 44"
+    },
+    {
+      "id": "MAPSEC_BLACKTHORN_CITY",
+      "name": "BLACKTHORN CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_45",
+      "name": "ROUTE 45"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
+    },
+    {
+      "id": "MAPSEC_NATIONAL_PARK",
+      "name": "NATIONAL PARK"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1706,6 +1774,34 @@
     {
       "id": "MAPSEC_ILEX_FOREST",
       "name": "ILEX FOREST"
+    },
+    {
+      "id": "MAPSEC_BURNED_TOWER",
+      "name": "BURNED TOWER"
+    },
+    {
+      "id": "MAPSEC_WHIRL_ISLANDS",
+      "name": "WHIRL ISLANDS"
+    },
+    {
+      "id": "MAPSEC_MT_MORTAR",
+      "name": "MT MORTAR"
+    },
+    {
+      "id": "MAPSEC_GS_ROCKET_HIDEOUT",
+      "name": "ROCKET HIDEOUT"
+    },
+    {
+      "id": "MAPSEC_ICE_PATH",
+      "name": "ICE PATH"
+    },
+    {
+      "id": "MAPSEC_DRAGONS_DEN",
+      "name": "Dragon's Den"
+    },
+    {
+      "id": "MAPSEC_OLIVINE_LIGHTHOUSE",
+      "name": "LIGHTHOUSE"
     }
   ]
 }

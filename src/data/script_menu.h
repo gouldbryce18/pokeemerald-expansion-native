@@ -1180,6 +1180,73 @@ static const struct MenuAction sMultichoiceList_5Floors[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sMultichoiceList_GoldSilver[] =
+{
+    {gText_Gold},
+    {gText_Silver},
+};
+
+static const struct MenuAction sMultichoiceList_OlivineHarbor[] =
+{
+    {COMPOUND_STRING("Vermilion")},
+    {gText_SouthernIsland},
+    {gText_BirthIsland},
+    {gText_FarawayIsland},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_OlivineHarborRed[] =
+{
+    {COMPOUND_STRING("Vermilion")},
+    {COMPOUND_STRING("Slateport")},
+    {gText_BattleFrontier},
+    {COMPOUND_STRING("Next")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_Islands[] =
+{
+    {gText_SouthernIsland},
+    {gText_BirthIsland},
+    {gText_FarawayIsland},
+    {COMPOUND_STRING("Return")},
+};
+
+static const struct MenuAction sMultichoiceList_ElderQuiz1[] =
+{
+    {COMPOUND_STRING("Pal")},
+    {COMPOUND_STRING("Underling")},
+    {COMPOUND_STRING("Friend")},
+};
+
+static const struct MenuAction sMultichoiceList_ElderQuiz2[] =
+{
+    {COMPOUND_STRING("Strategy")},
+    {COMPOUND_STRING("Training")},
+    {COMPOUND_STRING("Cheating")},
+};
+
+static const struct MenuAction sMultichoiceList_ElderQuiz3[] =
+{
+    {COMPOUND_STRING("Weak person")},
+    {COMPOUND_STRING("Tough person")},
+    {COMPOUND_STRING("Anybody")},
+};
+
+static const struct MenuAction sMultichoiceList_ElderQuiz4[] =
+{
+    {COMPOUND_STRING("Love")},
+    {COMPOUND_STRING("Violence")},
+    {COMPOUND_STRING("Knowledge")},
+};
+
+static const struct MenuAction sMultichoiceList_ElderQuiz5[] =
+{
+    {COMPOUND_STRING("Tough")},
+    {COMPOUND_STRING("Weak")},
+    {COMPOUND_STRING("Both")},
+};
+
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
@@ -1357,6 +1424,15 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_PRIZE_MONS]                                 = MULTICHOICE(sMultichoiceList_PrizeMons),
     [MULTI_7FLOORS]                                    = MULTICHOICE(sMultichoiceList_7Floors),
     [MULTI_5FLOORS]                                    = MULTICHOICE(sMultichoiceList_5Floors),
+    [MULTI_GOLDSILVER]                                 = MULTICHOICE(sMultichoiceList_GoldSilver),
+    [MULTI_OLIVINE_HARBOR]                             = MULTICHOICE(sMultichoiceList_OlivineHarbor),
+    [MULTI_OLIVINE_HARBOR_RED]                         = MULTICHOICE(sMultichoiceList_OlivineHarborRed),
+    [MULTI_ISLANDS]                                    = MULTICHOICE(sMultichoiceList_Islands),
+    [MULTI_ELDERQUIIZ1]                                = MULTICHOICE(sMultichoiceList_ElderQuiz1),
+    [MULTI_ELDERQUIIZ2]                                = MULTICHOICE(sMultichoiceList_ElderQuiz2),
+    [MULTI_ELDERQUIIZ3]                                = MULTICHOICE(sMultichoiceList_ElderQuiz3),
+    [MULTI_ELDERQUIIZ4]                                = MULTICHOICE(sMultichoiceList_ElderQuiz4),
+    [MULTI_ELDERQUIIZ5]                                = MULTICHOICE(sMultichoiceList_ElderQuiz5),
 };
 
 const u8 *const gStdStrings[] =

@@ -175,6 +175,15 @@ enum
     MULTI_PRIZE_MONS,      // Goldenrod Game Corner's prize Pokémon
     MULTI_7FLOORS,         // Goldenrod Department Store's elevator
     MULTI_5FLOORS,
+    MULTI_GOLDSILVER,          // Route 39: Baoba's choice of legend
+    MULTI_OLIVINE_HARBOR,      // Olivine's S.S. Aqua
+    MULTI_OLIVINE_HARBOR_RED,  // the same, after Red
+    MULTI_ISLANDS,
+    MULTI_ELDERQUIIZ1,         // Dragon's Shrine: the elder's quiz (the port's spelling)
+    MULTI_ELDERQUIIZ2,
+    MULTI_ELDERQUIIZ3,
+    MULTI_ELDERQUIIZ4,
+    MULTI_ELDERQUIIZ5,
 };
 
 #define MULTI_NONE 255

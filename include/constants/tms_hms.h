@@ -51,7 +51,8 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(AVALANCHE) /* Pokémon Universe: TM51, Johto's (the Ice Path), as in the Gen 2 port */
 
 #define FOREACH_HM(F) \
     F(CUT) \
@@ -61,7 +62,8 @@
     F(FLASH) \
     F(ROCK_SMASH) \
     F(WATERFALL) \
-    F(DIVE)
+    F(DIVE) \
+    F(WHIRLPOOL) /* Pokémon Universe: Johto's HM, HM09 (last, so HM01-08 keep their numbers) */
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

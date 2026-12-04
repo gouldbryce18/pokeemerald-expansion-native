@@ -150,7 +150,7 @@
       "x": 45,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_DARK_CAVE_NORTH_SIDE",
+      "dest_map": "MAP_ROUTE45",
       "dest_warp_id": "0"
     },
     {
