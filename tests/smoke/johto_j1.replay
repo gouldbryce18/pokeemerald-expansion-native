@@ -280,7 +280,7 @@ wait 20  # settle
 screenshot j13_cherrygrove
 dump j13
 # Debug menu: the return from Mr. Pokemon (Route 30, not imported yet): Silver shown in Cherrygrove
-# (FLAG_HIDE_SILVER_CHERRYGROVE 0x1593 = 5523 cleared) and VAR_CHERRYGROVE_CITY_STATE (0x4253 =
+# (FLAG_HIDE_SILVER_CHERRYGROVE 0x7353 = 29523 cleared) and VAR_CHERRYGROVE_CITY_STATE (0x4253 =
 # 16979) to 3, his battle's trigger
 hold R
 press START
@@ -289,7 +289,7 @@ wait-until debug_menu_open=1 max 60
 press DOWN times 8 # Flags & Vars
 press A
 wait-until task_last=DebugTask_HandleMenuInput_General max 60
-expect flag:5523=1
+expect flag:29523=1
 press A # Set Flag XYZ
 wait-until debug_step=0.0 max 60
 press UP times 2
@@ -298,10 +298,12 @@ press UP times 2
 press RIGHT
 press UP times 5
 press RIGHT
-press UP times 5
-expect debug_input=5523
+press UP times 9
+press RIGHT
+press UP times 2
+expect debug_input=29523
 press A
-wait-until flag:5523=0 max 10 # toggled; the entry stays open
+wait-until flag:29523=0 max 10 # toggled; the entry stays open
 press B
 wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
 press DOWN # Set Var XYZ
@@ -365,5 +367,5 @@ wait 20  # settle
 screenshot j15_after_rival
 dump j15
 expect var:16979=4  # VAR_CHERRYGROVE_CITY_STATE: Silver has left
-expect flag:5523=1  # FLAG_HIDE_SILVER_CHERRYGROVE
-expect flag:7598=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (Johto id 0x122e: JOHTO_TRAINER_FLAGS_START 0x1b80 + 558): Chikorita's rival
+expect flag:29523=1  # FLAG_HIDE_SILVER_CHERRYGROVE
+expect flag:32302=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (Johto id 0x222e: JOHTO_TRAINER_FLAGS_START 0x7c00 + 558): Chikorita's rival

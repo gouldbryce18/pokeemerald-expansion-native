@@ -30,6 +30,7 @@
 #include "intro.h"
 #include "item.h"
 #include "load_save.h"
+#include "regions.h"
 #include "item_menu.h"
 #include "event_data.h"
 #include "constants/vars.h"
@@ -668,6 +669,13 @@ static void fact_map_name(char *out, size_t size)
     (void)snprintf(out, size, "unknown");
 }
 
+/* Pokémon Universe: the region of the map the player is in (GetCurrentRegion, from the map
+ * header: docs/REGION_TEMPLATE.md), as its enum Region number. */
+static void fact_region(char *out, size_t size)
+{
+    (void)snprintf(out, size, "%u", (unsigned)GetCurrentRegion());
+}
+
 static void fact_pos(char *out, size_t size)
 {
     (void)snprintf(out, size, "%d,%d", gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
@@ -785,6 +793,7 @@ static const struct inspect_fact facts[] = {
     {"player_gender", fact_player_gender, inspect_none_text},
     {"map", fact_map, inspect_none_text},
     {"map_name", fact_map_name, inspect_none_text},
+    {"region", fact_region, NULL},
     {"pos", fact_pos, inspect_none_text},
     {"party_count", fact_party_count, NULL},
     {"party0_species", fact_party0_species, NULL},

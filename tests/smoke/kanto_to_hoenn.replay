@@ -20,6 +20,7 @@ wait-until callback2=CB2_Overworld max 3000
 expect player_name=JOEY
 expect player_gender=MALE
 expect map_name=MAP_PALLET_TOWN_PLAYERS_HOUSE_2F
+expect region=1  # Kanto (docs/REGION_TEMPLATE.md)
 expect pos=6,6
 wait-until controls_locked=0 max 600
 dump t01_bedroom
@@ -104,6 +105,7 @@ expect var:16976=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
 # ---- 6. Downstairs (as johto_j1.replay): Mom's intro trigger at (10,3) ------
 hold LEFT
 wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
+expect region=2  # Johto
 release LEFT
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
@@ -143,6 +145,7 @@ screenshot t07_truck
 wait-until controls_locked=0 max 3000
 hold RIGHT
 wait-until map_name=MAP_LITTLEROOT_TOWN max 600
+expect region=3  # Hoenn
 release RIGHT
 wait-until script_running=1 max 600
 mash A until map_name=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F max 3000

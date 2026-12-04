@@ -121,9 +121,21 @@
 	.endm
 
 	@ Defines a background hidden item event for map data
+	@ Pokémon Universe: a flag in a region's block (0x6000 and up, docs/REGION_TEMPLATE.md) is
+	@ stored as its place in the block with bit 12 set, and read back as a flag of the current
+	@ map's region (GetHiddenItemFlag, include/regions.h); Emerald's as before, below bit 12.
 	.macro bg_hidden_item_event x:req, y:req, elevation:req, item:req, flag:req, quantity=1, underfoot=FALSE
+	.if \flag >= 0x6000
+	.if ((\flag) - 0x6000) % 0x1000 >= 0xC00
+	.error "Hidden Item flag \flag is not among its region's story flags."
+	.endif
+	bg_event \x, \y, \elevation, BG_EVENT_HIDDEN_ITEM, \item | (((((\flag) - 0x6000) % 0x1000) | 0x1000) << 11) | (\quantity << 24) | (\underfoot << 31)
+	.else
 	.if \flag < FLAG_HIDDEN_ITEMS_START
 	.error "Hidden Item flag \flag is too small. Must be >= FLAG_HIDDEN_ITEMS_START."
+	.endif
+	.if (\flag) - FLAG_HIDDEN_ITEMS_START >= 0x1000
+	.error "Hidden Item flag \flag is too big."
 	.endif
 	.if \item >= (1 << 12)
 	.error "quantity \quantity too large"
@@ -132,6 +144,7 @@
 	.error "quantity \quantity too large"
 	.endif
 	bg_event \x, \y, \elevation, BG_EVENT_HIDDEN_ITEM, \item | (((\flag) - FLAG_HIDDEN_ITEMS_START) << 11)| (\quantity << 24) | (\underfoot << 31)
+	.endif
 	.endm
 
 	@ Defines a background secret base event for map data

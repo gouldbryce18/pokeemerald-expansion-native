@@ -3636,3 +3636,28 @@ what HG/SS has comes in from the port; smithk200's own additions are left out.
   the port's leads to its own Trainer Hill, so it stays cut until then).
 - Smaller swaps inside HG/SS events (Bill's grandfather's Pokémon, wild Pokémon lists) are listed
   in `docs/FIXES.md` to put back one by one.
+
+## 2026-12-04: The region template
+
+After the architecture review (`docs/reviews/2026-12-04-architecture.md`), the owner chose "a
+clean region template: keep each one separate and matching in setup", to be met by Kanto first
+and then tested by adding Sinnoh. The template is `docs/REGION_TEMPLATE.md`. The owner's answers
+to its open questions:
+
+- **Gen 2 Kanto is a sub-region of Johto** (the Gen 2 story is one region with two
+  sub-regions, as Kanto has the Sevii Islands): it keeps Johto's save space and flags, but the
+  region map, Pokédex and name signs can say Kanto.
+- **Every region we add prefixes all its names** (maps, layouts, map sections, heal
+  locations): all of the Gen 2 maps become `MAP_GS_*`, not just the clashing ones. Hoenn and Gen
+  1 Kanto keep expansion's own names.
+- **Badges: 8 per region, obedience by region.** Each region has its own badges in its save
+  space; obedience, HM use and the trainer card go by the region the player is in.
+- **Kanto, core first:** the numbering scheme, Kanto's own trainer table, badges, starter and
+  "got a Pokémon" now; the ~212 build-time FRLG/Emerald choices (`IS_FRLG`: wild Pokémon, music,
+  region map, ...) in a second pass, sorted by what a player would notice.
+
+Numbering (Claude's design, from two limits found while checking): flags go in a 4096-flag block
+per region at `0x6000 + (R-1)*0x1000` (special flags are at 0x4000 and the test build's at
+0x5000); a hidden item stores its flag in 13 bits counted from Hoenn's hidden-item flags, which
+cannot reach that far, so a hidden item on a region's map counts its flag from the region's
+block instead. Each block's storage in the save is unchanged, so saves made before stay valid.

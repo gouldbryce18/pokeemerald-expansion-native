@@ -2838,8 +2838,8 @@ static const struct DebugSelectionStep sFlagSelectionStep = {
     .stepUpdate = DebugSelectionStep_UpdateFlag,
     .stepConfirm = DebugSelectionStep_GenericInputConfirm,
     .minValue = FLAG_TEMP_1,
-    .maxValue = JOHTO_FLAGS_END, // Pokémon Universe: Kanto's and Johto's flags follow Emerald's
-    .digits = 4
+    .maxValue = REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1, // Pokémon Universe: the regions' blocks (docs/REGION_TEMPLATE.md)
+    .digits = 5
 };
 
 static const struct DebugSelection sToggleFlagSelection = {

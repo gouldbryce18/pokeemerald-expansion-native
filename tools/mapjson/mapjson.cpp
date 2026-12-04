@@ -123,6 +123,23 @@ string get_include_guard_end(const string &name) {
     return guard.str();
 }
 
+// Pokémon Universe: a map's region as its number in enum Region (include/constants/regions.h),
+// written into the map header (docs/REGION_TEMPLATE.md). A map with no "region" is Hoenn's in
+// the Emerald build and Kanto's in the FireRed build.
+static int region_number(Json map_data) {
+    static const vector<string> regions = {
+        "REGION_NONE", "REGION_KANTO", "REGION_JOHTO", "REGION_HOENN", "REGION_SINNOH", "REGION_UNOVA",
+        "REGION_KALOS", "REGION_ALOLA", "REGION_GALAR", "REGION_HISUI", "REGION_PALDEA",
+    };
+    string region = json_to_string(map_data, "region", true);
+    if (region.empty())
+        region = version == "firered" ? "REGION_KANTO" : "REGION_HOENN";
+    auto it = find(regions.begin(), regions.end(), region);
+    if (it == regions.end())
+        FATAL_ERROR("map %s: unknown region %s\n", json_to_string(map_data, "name").c_str(), region.c_str());
+    return (int)(it - regions.begin());
+}
+
 string generate_map_header_text(Json map_data, Json layouts_data) {
     string map_layout_id = json_to_string(map_data, "layout");
 
@@ -174,7 +191,7 @@ string generate_map_header_text(Json map_data, Json layouts_data) {
         text << "\t.byte 0\n";
     else
         text << "\t.byte " << floor_number << "\n";
-    text << "\t.byte 0 @ padding (Pokémon Universe: the map section is 2 bytes)\n";
+    text << "\t.byte " << region_number(map_data) << " @ Pokémon Universe: the map's region (was padding)\n";
 
     if (!map_data["night_music"].is_null())
         text << "\t.2byte " << json_to_string(map_data, "night_music") << "\n";

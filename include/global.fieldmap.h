@@ -237,7 +237,7 @@ struct MapHeader
     /* 0x16 */ u8 weather;
     /* 0x17 */ u8 mapType;
     /* 0x18 */ s8 floorNumber;
-    /* 0x19 */ // one byte of padding (mapjson writes it)
+    /* 0x19 */ u8 region; // Pokémon Universe: enum Region, from map.json (mapjson; was padding)
     /* 0x1A */ u16 nightMusic;
                // fields correspond to the arguments in the map_header_flags macro
     /* 0x1C */ bool8 allowCycling:1;

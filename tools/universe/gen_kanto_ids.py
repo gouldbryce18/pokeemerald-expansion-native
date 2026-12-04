@@ -4,8 +4,8 @@
 Pokémon Universe builds Kanto into the Emerald game. Expansion's Emerald build
 stubs every FRLG-only flag to 0 and gives FRLG-only vars FRLG's own numbers,
 which are Emerald vars. Here each FRLG-only flag and var gets its own number in
-a Kanto block, kept in SaveBlock3 (src/event_data.c), so Emerald's SaveBlock1
-is unchanged.
+Kanto's block of the region template (docs/REGION_TEMPLATE.md), kept in Kanto's
+save space (include/region_save.h), so Emerald's SaveBlock1 is unchanged.
 
 The numbers are a fixed offset from FRLG's (not the next free one), so a name
 keeps its number when others are added or removed, and saves stay valid:
@@ -80,6 +80,9 @@ def evaluate(names, game, header):
     return {l.split()[0]: int(l.split()[1]) for l in out.splitlines()}
 
 
+# Kanto is region 1: its slot of the region template (docs/REGION_TEMPLATE.md).
+REGION_FLAGS_START = 0x6000 + (1 - 1) * 0x1000
+
 HEADER = '''#ifndef GUARD_CONSTANTS_{guard}_KANTO_H
 #define GUARD_CONSTANTS_{guard}_KANTO_H
 
@@ -90,13 +93,12 @@ HEADER = '''#ifndef GUARD_CONSTANTS_{guard}_KANTO_H
 
 def gen_flags():
     names = stub_names()
-    em = evaluate(['DAILY_FLAGS_END'], 'EMERALD', 'constants/flags.h')
     fr = evaluate(names, 'FIRERED', 'constants/flags.h')
-    start = em['DAILY_FLAGS_END'] + 1
-    out = [HEADER.format(guard='FLAGS', what='FRLG-only flags in their own block after Emerald\'s, kept in SaveBlock3.\n'
+    start = REGION_FLAGS_START  # Kanto's block (docs/REGION_TEMPLATE.md)
+    out = [HEADER.format(guard='FLAGS', what='FRLG-only flags in Kanto\'s block (region 1, docs/REGION_TEMPLATE.md), kept in Kanto\'s save space.\n'
                          '// A name FRLG does not use stays 0, as expansion stubbed it.'),
            '// Plain numbers: FRLG scripts pass flags to macros without commas.',
-           f'#define KANTO_FLAGS_START {start:#06x} // DAILY_FLAGS_END + 1',
+           f'#define KANTO_FLAGS_START {start:#06x} // REGION_FLAGS_START(REGION_KANTO)',
            f'#define KANTO_FLAGS_END   {start + FRLG_FLAGS_LAST - FRLG_FLAGS_FIRST:#06x}',
            f'#define KANTO_FLAG(frlgFlag) (KANTO_FLAGS_START + (frlgFlag) - {FRLG_FLAGS_FIRST:#x})', '']
     real = 0
@@ -122,7 +124,7 @@ def gen_vars():
     emerald = set(defined_names(VARS_H))
     names = [n for n in frlg if not NOT_A_VAR.match(n) and n not in emerald]
     fr = evaluate(names, 'FIRERED', 'constants/vars.h')
-    out = [HEADER.format(guard='VARS', what='FRLG-only vars in their own block after Emerald\'s, kept in SaveBlock3.\n'
+    out = [HEADER.format(guard='VARS', what='FRLG-only vars in Kanto\'s block (region 1), kept in Kanto\'s save space.\n'
                          '// Vars Emerald also defines are Emerald\'s, shared by both regions.'),
            f'#define KANTO_VARS_START {KANTO_VARS_START:#06x}',
            f'#define KANTO_VARS_END   {KANTO_VARS_START + FRLG_VARS_LAST - 0x4000:#06x}',

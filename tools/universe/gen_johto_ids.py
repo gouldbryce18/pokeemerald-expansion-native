@@ -79,9 +79,7 @@ def write(path, guard, what, src, lines):
 
 def gen_flags(src):
     # After Kanto's block (constants/flags_kanto.h), on a byte boundary.
-    kanto_end = int(re.search(r'#define KANTO_FLAGS_END\s+(0x[0-9a-fA-F]+)',
-                              open('include/constants/flags_kanto.h').read()).group(1), 16)
-    start = (kanto_end + 8) & ~7
+    start = 0x6000 + (2 - 1) * 0x1000  # Johto is region 2 (docs/REGION_TEMPLATE.md)
     shared = ours('FLAG_')
     port = [n for n in names(os.path.join(src, 'include/constants/flags.h'))
             if n not in shared and not n.startswith('FLAG_UNUSED')]
@@ -95,7 +93,7 @@ def gen_flags(src):
         port.append(n)
         values[n] = v
     lines = ['// Plain numbers: scripts pass flags to macros without commas.',
-             f'#define JOHTO_FLAGS_START {start:#06x} // after KANTO_FLAGS_END, on a byte',
+             f'#define JOHTO_FLAGS_START {start:#06x} // REGION_FLAGS_START(REGION_JOHTO)',
              f'#define JOHTO_FLAGS_END   {start + PORT_FLAGS_LAST - PORT_FLAGS_FIRST:#06x}', '']
     real = 0
     for n in port:
@@ -112,14 +110,12 @@ def gen_flags(src):
 
 
 def gen_vars(src):
-    kanto_end = int(re.search(r'#define KANTO_VARS_END\s+(0x[0-9a-fA-F]+)',
-                              open('include/constants/vars_kanto.h').read()).group(1), 16)
-    start = kanto_end + 1
+    start = 0x4100 + (2 - 1) * 0x100  # REGION_VARS_START(REGION_JOHTO) (docs/REGION_TEMPLATE.md)
     shared = ours('VAR_')
     port = [n for n in names(os.path.join(src, 'include/constants/vars.h'))
             if n not in shared and not n.startswith('VAR_UNUSED')]
     values = evaluate(src, port, 'constants/vars.h')
-    lines = [f'#define JOHTO_VARS_START {start:#06x} // after KANTO_VARS_END',
+    lines = [f'#define JOHTO_VARS_START {start:#06x} // REGION_VARS_START(REGION_JOHTO)',
              f'#define JOHTO_VARS_END   {start + PORT_VARS_LAST - 0x4000:#06x}',
              '#define JOHTO_VARS_COUNT (JOHTO_VARS_END - JOHTO_VARS_START + 1)', '']
     real = 0

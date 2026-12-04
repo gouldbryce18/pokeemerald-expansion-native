@@ -18,8 +18,8 @@
 #include "constants/items.h"
 #include "constants/vars.h"
 
-_Static_assert(KANTO_FLAGS_START == 2400 && KANTO_FLAGS_END + 1 == 4672, "the parse cases' Kanto flag numbers");
-_Static_assert(JOHTO_FLAGS_START == 4672 && JOHTO_TRAINER_FLAGS_END + 1 == 7903, "the parse cases' Johto flag numbers");
+#include "constants/regions.h"
+_Static_assert(FLAGS_COUNT == 2400 && KANTO_FLAGS_START == 24576 && JOHTO_FLAGS_START == 28672, "the parse cases' flag numbers");
 #include "pokemon_storage_system.h"
 
 struct bound_case {
@@ -59,7 +59,10 @@ static const struct bound_case bound_cases[] = {
     {"flag", 0, JOHTO_FLAGS_END, true},
     {"flag", 0, JOHTO_TRAINER_FLAGS_START, true},
     {"flag", 0, JOHTO_TRAINER_FLAGS_END, true},
-    {"flag", 0, JOHTO_TRAINER_FLAGS_END + 1, false},
+    {"flag", 0, FLAGS_COUNT, false},
+    {"flag", 0, REGION_FLAGS_BASE - 1, false},
+    {"flag", 0, REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1, true}, /* a block's numbers read 0 where unused */
+    {"flag", 0, REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE, false},
     {"flag", 0, SPECIAL_FLAGS_START - 1, false},
     {"flag", 0, SPECIAL_FLAGS_START, true},
     {"flag", 0, SPECIAL_FLAGS_END, true},
@@ -125,10 +128,13 @@ struct parse_case {
 
 static const struct parse_case parse_cases[] = {
     {"flag", "2144", 0, 2144, 0},
-    {"flag", "2400", 0, 2400, 0},  /* KANTO_FLAGS_START */
-    {"flag", "4672", 0, 4672, 0},  /* JOHTO_FLAGS_START */
-    {"flag", "7902", 0, 7902, 0},  /* JOHTO_TRAINER_FLAGS_END */
-    {"flag", "7903", -1, 0, 0},    /* JOHTO_TRAINER_FLAGS_END + 1 */
+    {"flag", "2399", 0, 2399, 0},  /* FLAGS_COUNT - 1 */
+    {"flag", "2400", -1, 0, 0},    /* FLAGS_COUNT */
+    {"flag", "24575", -1, 0, 0},   /* REGION_FLAGS_BASE - 1 */
+    {"flag", "24576", 0, 24576, 0},  /* KANTO_FLAGS_START */
+    {"flag", "28672", 0, 28672, 0},  /* JOHTO_FLAGS_START */
+    {"flag", "32767", 0, 32767, 0},  /* the end of Johto's block */
+    {"flag", "32768", -1, 0, 0},   /* past it */
     {"flag", "", -1, 0, 0},
     {"flag", "16383", -1, 0, 0},
     {"flag", "16511", 0, 16511, 0},
