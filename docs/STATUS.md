@@ -14,7 +14,9 @@ Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none wri
 
 **J2a done (2026-12-03): 15 more maps build and load**: Route 30 (its house, Mr. Pokémon's house), Route 31, the Route 31–Violet gate, Violet City (Pokémon Center, Mart, Trainer School, two houses, Falkner's Gym), Sprout Tower 1F–3F (debug warp: group 76 maps 3-5, group 79 maps 1-3, group 80 maps 0-5, group 81 maps 0-2). New: the sprite tool `tools/universe/gs_sprites.py` (5 sprites; Sprout Tower's pillar sways by an animation of ours, as the port wrote none), Johto's 10 other key items, Heart & Soul's 9 in-game trades, `removenamedmon` (Kenya). Tested: `johto_j2_maps.replay` (warps into each and screenshots it), `johto_j1.replay` and `kanto_to_johto.replay` pass. **Not yet played through**: the Mr. Pokémon errand, Route 30/31 and Sprout Tower trainers, Falkner.
 
-Next in J2: play the story from Elm's errand through Falkner (a replay like `johto_j1`, now without the debug-menu shortcut for Silver) and fix what breaks; then the next batch (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections will run out on the way (see Known gaps).
+**Shelved (owner's decision, 2026-12-03):** a replay that plays the story through these maps (Elm's errand to Falkner). Come back to it later; until then the story through J2a is untested past each map loading.
+
+Next in J2: the next batch of maps (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections will run out on the way (see Known gaps).
 
 ## J1, done and tested (branch `feature/add-johto`)
 
