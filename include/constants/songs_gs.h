@@ -3,6 +3,7 @@
 
 // Pokémon Universe: the HeartGold songs Johto's imported maps and scripts name. Until their
 // music is imported (it needs the HeartGold instrument samples), each plays a stand-in of ours.
+// Every stand-in is listed in docs/MUSIC_PLACEHOLDERS.md: add a row there with each new one.
 #define MUS_HG_NEW_BARK         MUS_LITTLEROOT
 #define MUS_HG_ROUTE29          MUS_ROUTE101
 #define MUS_HG_CHERRYGROVE      MUS_OLDALE

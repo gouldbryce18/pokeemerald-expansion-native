@@ -26,7 +26,7 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - Azalea: Route 33, Azalea Town (Pokémon Center, Mart, Kurt's house, a house, Bugsy's Gym), Slowpoke Well B1F-B2F, Ilex Forest, its two gates (debug warp: group 76 maps 8-9, group 79 maps 8-9, group 81 maps 15-17, group 82 maps 0-4).
 - Goldenrod: Route 34 and its Day-Care, Goldenrod City and its 29 buildings (Department Store B1F-7F and elevator, Radio Tower 1F-5F, Underground, Game Corner, train station, Bill's house, bike and flower shops, Whitney's Gym, houses) (group 76 maps 10-11, group 79 map 10, group 83 maps 0-28).
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
-- Known gaps: the Route 34 Day-Care uses the same Day-Care data as Hoenn's (Route 117); the Magnet Train goes nowhere (Saffron's station is not in our Kanto); the Game Corner's coin clerk, the Day-Care's Eevee and a Route 34 door had scripts the port never wrote (they do nothing).
+- Known gaps: in "Johto: to fix later" below.
 
 Next: Route 35, National Park (Bug-Catching Contest), Routes 36-37, Ecruteak City (Morty, Burned Tower, the theater). Still shelved: the story replay (Elm's errand through Whitney).
 
@@ -50,9 +50,34 @@ What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto 
 Known gaps:
 - Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
 - Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`, none written yet); no rematches or Match Call yet.
-- Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
-- Tileset animations are off (water, flowers do not move).
-- Warps to maps not imported yet lead back to themselves; connections to them are left out (now: Route 29 → Route 46, New Bark → Route 27, Violet → Routes 32 and 36, Route 31 → Dark Cave).
+- Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken. **Every stand-in is listed in `docs/MUSIC_PLACEHOLDERS.md`** (23 map/scene songs, 10 trainer encounter tunes, and the battle music); add a row there with each new one.
+- Tileset animations are off for every Johto tileset (water, flowers, Ilex Forest, Slowpoke Well do not move).
+- Warps to maps not imported yet lead back to themselves; connections to them are left out. Now (2026-12-04): New Bark → Route 27; Violet and the Ruins of Alph (and its gate) → Route 36; Goldenrod → Route 35 (the city's north edge and both gate doors); Route 46 and Dark Cave's north side → Route 45. The importer lists them each run.
+
+### Johto: to fix later (owner asked these be kept, 2026-12-04)
+
+Things not done, replaced or guessed while importing Johto; each needs a decision or work later.
+
+Doesn't work yet:
+- **Goldenrod Game Corner has no coin seller**: its clerk's script was never written in the port, so talking to the clerk does nothing. Coins can't be bought, so the prize Pokémon are out of reach. (The worst one; fix early.)
+- **The Route 34 Day-Care's Eevee does nothing**: its script is Ecruteak City's (`EcruteakCity_EventScript_Eevee`), not imported yet. Should come back with Ecruteak.
+- **A Route 34 door does nothing**: the port pointed it at Kanto's `Route7_EventScript_Door`.
+- **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself (Saffron's station is not in our FRLG Kanto; it is in HnS's HGSS Kanto, imported later).
+- **The Route 34 Day-Care shares Hoenn's Day-Care data** (Route 117's): a Pokémon left in one is in the other. Johto needs its own Day-Care in `gJohtoSave`.
+- **The port's Nuzlocke mode is not in our game**: its checks are off (the Ruins lab's nickname prompts work normally).
+
+Ours where the port's was missing or broken (check against Heart & Soul):
+- **Haircut friendship** (Goldenrod Underground): +3 (older brother) and +5 (younger) are our guesses; the port's values did not exist.
+- **Department Store elevator**: the port's "Floor 0" button shows as "B1F".
+- **Odd Egg**: 14% shiny for everyone; the port's list of testers' names that forced a shiny is left out.
+- **Kenya** (Route 31 errand) is given only when the party has room (her errand needs her carried); the other gift Pokémon go to the PC when the party is full (the port had no PC case).
+- **Sprout Tower's pillar sway** pace is ours (about 1.3 s a sway).
+
+Built but never tried in the game:
+- A Ruins of Alph puzzle solved to the end (only opening one, moving and rotating pieces was tried): the wall opening and the reward are unconfirmed.
+- `givenamedmon` (Bill's Eevee; Kenya, Shuckie, Dratini, Voltorb later) and `giveoddegg` (the Day-Care's Odd Egg): only "it builds and the map loads" is confirmed.
+- The story through J2a-J4 (trainers, Gyms, Team Rocket in Slowpoke Well and Goldenrod): the story replay is shelved.
+- Wild Pokémon use the all-day tables only (the time-of-day ones wait for `OW_TIME_OF_DAY_ENCOUNTERS`).
 - `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).
 
 ## Johto decisions
