@@ -177,6 +177,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CRUSH_GIRL_FRLG,
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
+    // Pokémon Universe: Johto, from smithk200's Gen 2 port.
+    TRAINER_PIC_SILVER,
     TRAINER_PIC_COUNT,
 };
 

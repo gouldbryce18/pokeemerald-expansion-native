@@ -1,0 +1,369 @@
+# Johto's first slice (J1, imported from smithk200's Gen 2 port, tools/universe/import_gs.py):
+# Emerald's opening to Littleroot (quickstart), then the debug menu's warp to New Bark Town's
+# player's bedroom (group 77, map 4); the clock, Mom, the VS Seeker man, Elm's lab and Chikorita,
+# the aide's Potion, Route 29 (a Repel set through the debug menu), the guide gent's tour of
+# Cherrygrove, and Silver's first battle (VAR_CHERRYGROVE_CITY_STATE set to 3 and his flag cleared
+# through the debug menu, as Route 30 and Mr. Pokemon are not imported yet) to its end.
+# Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
+#   --replay tests/smoke/johto_j1.replay --out OUT --save OUT/s.sav \
+#   --rtc-offset OUT/s.rtc --rtc-fixed 1700000000      (exit 0: every expect held)
+# Not yet part of run.sh: no expected dumps are kept for it.
+include opening_start.replay
+wait-until controls_locked=0 max 600
+wait 10  # settle
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10  # the window is drawn
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 7
+press RIGHT
+press UP times 7
+expect debug_input=77
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 600
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+screenshot j01_bedroom
+expect pos=9,2
+# Step off the stairs: the clock trigger (9,3) at VAR_NEWBARK_TOWN_STATE 0
+hold DOWN
+wait-until script_running=1 max 120
+release DOWN
+mash A until callback2=CB2_WallClock max 900
+wait-until task_first=Task_SetClock_HandleInput max 300
+wait 20  # settle
+press A
+wait-until task_first=Task_SetClock_HandleConfirmInput max 300
+wait 20  # settle
+press UP
+wait 6  # turn on the spot
+press A
+wait-until callback2=CB2_Overworld max 600
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+screenshot j02_clock_set
+expect var:16976=1  # VAR_NEWBARK_TOWN_STATE (0x4250)
+# Downstairs: the stairs at (9,2), then Mom's intro trigger at (10,3)
+hold LEFT
+wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
+release LEFT
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+screenshot j03_downstairs
+hold DOWN
+wait-until script_running=1 max 120
+release DOWN
+mash A until controls_locked=0 max 6000
+wait 20  # settle
+screenshot j04_mom_done
+dump j04
+expect pos=10,4
+expect var:16976=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
+# Out of the house: down, left to the door mat's column, down through the door (9,8)
+hold DOWN
+wait-until pos=10,7 max 200
+release DOWN
+wait 20  # step finishes
+hold LEFT
+wait-until pos=9,7 max 200
+release LEFT
+wait 20  # step finishes
+hold DOWN
+wait-until map_name=MAP_NEW_BARK_TOWN max 300
+release DOWN
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+screenshot j05_new_bark
+dump j05
+# West along the road to the lab's column, north into its door (10,9)
+hold LEFT
+wait-until pos=10,12 max 400
+release LEFT
+wait 20  # step finishes
+screenshot j06_road
+# (10,10): the man who gives the VS Seeker (NewBarkTown_EventScript_VsSeekerMan)
+hold UP
+wait-until script_running=1 max 200
+release UP
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+screenshot j06b_vs_seeker
+hold UP
+wait-until map_name=MAP_NEW_BARK_TOWN_LAB max 300
+release UP
+wait-until callback2=CB2_Overworld max 600
+wait 30  # settle
+screenshot j07_lab
+dump j07
+# North to Elm: the trigger row y=7 (VAR_NEWBARKTOWN_LABSTATE 0) starts his scene
+hold UP
+wait-until script_running=1 max 300
+release UP
+mash A until controls_locked=0 max 9000
+wait 20  # settle
+screenshot j08_elm_done
+dump j08
+expect pos=6,4
+expect var:16978=1  # VAR_NEWBARKTOWN_LABSTATE: choose a starter
+# The balls are on the table at (8,4) Chikorita, (9,4), (10,4): step east, face the first
+hold RIGHT
+wait-until pos=7,4 max 100
+release RIGHT
+wait 20  # step finishes
+press RIGHT
+wait 6  # turn on the spot (the table is in the way)
+press A
+mash A until task_last=Task_HandleYesNoInput max 600
+wait 10  # settle
+press A # Yes, Chikorita
+mash A until task_last=Task_HandleYesNoInput max 1200
+wait 10  # settle
+press B # No nickname
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+expect party_count=1
+expect party0_species=152
+screenshot j09_starter
+dump j09
+# Elm (6,3): back west below him, face him, his directions to Mr. Pokemon
+hold LEFT
+wait-until pos=6,4 max 100
+release LEFT
+wait 20  # step finishes
+press UP
+wait 6  # turn on the spot
+press A
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+expect var:16978=2  # VAR_NEWBARKTOWN_LABSTATE: sent to Mr. Pokemon
+# South to the door; the aide's Potion trigger is on the door mat (6,12)
+hold DOWN
+wait-until script_running=1 max 400
+release DOWN
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+screenshot j10_potion
+dump j10
+hold DOWN
+wait-until map_name=MAP_NEW_BARK_TOWN max 300
+release DOWN
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+screenshot j11_outside_lab
+dump j11
+# Debug menu: a Repel's 250 steps (VAR_REPEL_STEP_COUNT) for Route 29's tall grass; Chikorita is level 5
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Set Var XYZ
+press A
+wait-until debug_step=0.0 max 60
+press UP times 3
+press RIGHT
+press UP times 3
+expect debug_input=16417
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 5
+press RIGHT
+press UP times 2
+expect debug_input=250
+press A
+wait-until var:16417=250 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+
+press B
+wait-until debug_menu_open=0 max 60
+wait 10  # settle
+# West out of town: south to the road (y=13), west onto Route 29
+hold DOWN
+wait-until pos=10,13 max 200
+release DOWN
+wait 20  # step finishes
+hold LEFT
+wait-until map_name=MAP_ROUTE29 max 600
+release LEFT
+wait 20  # step finishes
+wait-until controls_locked=0 max 600
+screenshot j12_route29
+dump j12
+# Route 29, west to Cherrygrove (the path from a breadth-first search over the layout)
+hold LEFT
+wait-until pos=58,18 max 400
+release LEFT
+wait 20  # step finishes
+hold DOWN
+wait-until pos=58,24 max 400
+release DOWN
+wait 20  # step finishes
+hold LEFT
+wait-until pos=51,24 max 400
+release LEFT
+wait 20  # step finishes
+hold DOWN
+wait-until pos=51,26 max 400
+release DOWN
+wait 20  # step finishes
+hold LEFT
+wait-until pos=43,26 max 400
+release LEFT
+wait 20  # step finishes
+hold UP
+wait-until pos=43,22 max 400
+release UP
+wait 20  # step finishes
+hold LEFT
+wait-until pos=40,22 max 400
+release LEFT
+wait 20  # step finishes
+hold UP
+wait-until pos=40,17 max 400
+release UP
+wait 20  # step finishes
+hold LEFT
+wait-until pos=34,17 max 400
+release LEFT
+wait 20  # step finishes
+hold UP
+wait-until pos=34,16 max 400
+release UP
+wait 20  # step finishes
+hold LEFT
+wait-until pos=28,16 max 400
+release LEFT
+wait 20  # step finishes
+hold UP
+wait-until pos=28,14 max 400
+release UP
+wait 20  # step finishes
+hold LEFT
+wait-until pos=20,14 max 400
+release LEFT
+wait 20  # step finishes
+hold DOWN
+wait-until pos=20,15 max 400
+release DOWN
+wait 20  # step finishes
+hold LEFT
+wait-until map_name=MAP_CHERRYGROVE_CITY max 400
+release LEFT
+wait 20  # step finishes
+hold LEFT
+wait-until script_running=1 max 300  # the guide gent's trigger (x=57, VAR_CHERRYGROVE_CITY_STATE 0)
+release LEFT
+mash A until controls_locked=0 max 9000
+wait 20  # settle
+screenshot j13_cherrygrove
+dump j13
+# Debug menu: the return from Mr. Pokemon (Route 30, not imported yet): Silver shown in Cherrygrove
+# (FLAG_HIDE_SILVER_CHERRYGROVE 0x1593 = 5523 cleared) and VAR_CHERRYGROVE_CITY_STATE (0x4253 =
+# 16979) to 3, his battle's trigger
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+expect flag:5523=1
+press A # Set Flag XYZ
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 2
+press RIGHT
+press UP times 5
+press RIGHT
+press UP times 5
+expect debug_input=5523
+press A
+wait-until flag:5523=0 max 10 # toggled; the entry stays open
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
+press DOWN # Set Var XYZ
+press A
+wait-until debug_step=0.0 max 60
+press UP times 5
+press RIGHT
+press UP times 9
+press RIGHT
+press UP times 5
+expect debug_input=16979
+press A
+wait-until debug_step=1.0 max 60
+expect debug_input=1  # the entry starts at the var's value: 1 after the gent's tour
+press UP times 2
+expect debug_input=3
+press A
+wait-until var:16979=3 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait 10  # settle
+# East to the trigger column (x=56), where Silver steps in
+hold RIGHT
+wait-until pos=47,16 max 400
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until pos=47,14 max 400
+release UP
+wait 20  # step finishes
+hold RIGHT
+wait-until pos=50,14 max 400
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until pos=50,11 max 400
+release UP
+wait 20  # step finishes
+hold RIGHT
+wait-until pos=55,11 max 400
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until pos=55,10 max 400
+release UP
+wait 20  # step finishes
+hold RIGHT
+wait-until script_running=1 max 200
+release RIGHT
+mash A until in_battle=1 max 3000
+wait 400  # the transition and the send-outs
+screenshot j14_battle
+# The battle: A mashed (FIGHT, the first move) until it ends
+mash A until in_battle=0 max 20000
+mash A until controls_locked=0 max 6000
+wait 20  # settle
+screenshot j15_after_rival
+dump j15
+expect var:16979=4  # VAR_CHERRYGROVE_CITY_STATE: Silver has left
+expect flag:5523=1  # FLAG_HIDE_SILVER_CHERRYGROVE
+expect flag:2137=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (857): Chikorita's rival

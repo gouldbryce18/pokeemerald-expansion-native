@@ -119,7 +119,9 @@ struct MapLayout
     bool8 isFrlg;
     u8 borderWidth;
     u8 borderHeight;
-    u8 padding;
+    // Pokémon Universe: FRLG's tileset split (640 tiles and metatiles, 7 palettes in the primary
+    // tileset) without FRLG's other formats. Johto's imported layouts (layout_version "gs").
+    bool8 frlgTilesetSplit;
 };
 
 struct BackupMapLayout

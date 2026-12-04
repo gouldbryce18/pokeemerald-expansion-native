@@ -19,3 +19,8 @@ BlackthornCity_Text_ElmCall:
 	.string "Could you swing by my LAB?\p"
 	.string "See you later!$"
 .endif
+
+@ The port's map_script MAP_SCRIPT_ON_RESUME target (its data/scripts/field_move_scripts.inc).
+SetTimeEncounters::
+	callnative SetTimeBasedEncounters
+	end

@@ -9344,7 +9344,7 @@
       "secondary_tileset": "gTileset_NewBarkTown",
       "border_filepath": "data/layouts/NewBarkTown/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_ROUTE29",
@@ -9355,7 +9355,7 @@
       "secondary_tileset": "gTileset_NewBarkTown",
       "border_filepath": "data/layouts/Route29/border.bin",
       "blockdata_filepath": "data/layouts/Route29/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY",
@@ -9366,7 +9366,7 @@
       "secondary_tileset": "gTileset_CherrygroveCity",
       "border_filepath": "data/layouts/CherrygroveCity/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_NEW_BARK_TOWN_LAB",
@@ -9377,7 +9377,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/NewBarkTown_Lab/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown_Lab/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_NEW_BARK_TOWN_HOUSE1",
@@ -9388,7 +9388,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/NewBarkTown_House1/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown_House1/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -9399,7 +9399,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/NewBarkTown_House2/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown_House2/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
@@ -9410,7 +9410,7 @@
       "secondary_tileset": "gTileset_PlayersHouse",
       "border_filepath": "data/layouts/NewBarkTown_PlayersHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown_PlayersHouse_1F/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
@@ -9421,7 +9421,7 @@
       "secondary_tileset": "gTileset_PlayersHouse",
       "border_filepath": "data/layouts/NewBarkTown_PlayersHouse_2F/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown_PlayersHouse_2F/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY_POKEMON_CENTER",
@@ -9432,7 +9432,7 @@
       "secondary_tileset": "gTileset_Kanto_PokemonCenter",
       "border_filepath": "data/layouts/CherrygroveCity_PokemonCenter/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_PokemonCenter/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY_MART",
@@ -9443,7 +9443,7 @@
       "secondary_tileset": "gTileset_JohtoMart",
       "border_filepath": "data/layouts/CherrygroveCity_Mart/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_Mart/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE1",
@@ -9454,7 +9454,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/CherrygroveCity_House1/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_House1/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE2",
@@ -9465,7 +9465,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/CherrygroveCity_House2/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_House2/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE3",
@@ -9476,7 +9476,7 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/CherrygroveCity_House3/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity_House3/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     },
     {
       "id": "LAYOUT_GATE_ROUTE29_ROUTE46",
@@ -9487,7 +9487,7 @@
       "secondary_tileset": "gTileset_Gate_Standard",
       "border_filepath": "data/layouts/Gate_Route29_Route46/border.bin",
       "blockdata_filepath": "data/layouts/Gate_Route29_Route46/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "gs"
     }
   ]
 }

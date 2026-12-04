@@ -108,7 +108,9 @@ def main(src):
         if lid in our_ids:
             sys.exit(f'layout id {lid} already in our game')
         l = dict(src_layouts[lid])
-        l['layout_version'] = 'emerald'   # smithk200's layouts are Emerald's format
+        # Emerald's format with FRLG's tileset split (640/384), as smithk200 has for every
+        # tileset that is not Hoenn's (MapLayout.frlgTilesetSplit)
+        l['layout_version'] = 'gs'
         for key in ('border_filepath', 'blockdata_filepath'):
             s = os.path.join(src, l[key])
             d = os.path.join(ROOT, l[key])
@@ -189,10 +191,58 @@ def copy_tilesets(src, tilesets):
                 if os.path.isdir(os.path.join(src, d)):
                     shutil.copytree(os.path.join(src, d), os.path.join(ROOT, d), dirs_exist_ok=True,
                                     ignore=shutil.ignore_patterns('anim'))
+    for t in new:
+        fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', s_headers[t]))
+        paths = {}
+        for sym in (fields['metatiles'], fields['metatileAttributes']):
+            paths[sym] = re.search(r'"(data/tilesets/[^"]+)"', s_metatiles[sym]).group(1)
+        to_two_layers(os.path.join(ROOT, paths[fields['metatiles']]),
+                      os.path.join(ROOT, paths[fields['metatileAttributes']]))
     for kind, blocks in out.items():
         with open(os.path.join(ROOT, f'src/data/tilesets/{kind}_gs.h'), 'w', encoding='utf-8') as f:
             f.write(GENERATED + '\n' + '\n\n'.join(blocks) + '\n')
     print(f'tilesets imported: {" ".join(new)}')
+
+
+# Metatile layer types (include/global.fieldmap.h) and where each draws its two layers:
+# NORMAL bg2+bg1 (bg3 gets a filler tile), COVERED bg3+bg2, SPLIT bg3+bg1.
+LAYER_NORMAL, LAYER_COVERED, LAYER_SPLIT = 0, 1, 2
+
+
+def to_two_layers(metatiles_path, attributes_path):
+    """smithk200's tilesets have three layers per metatile (12 tiles: bottom bg3, middle bg2, top
+    bg1, its layer type unused); ours have two (8 tiles) and a layer type in bits 12-15 of the
+    attributes saying which backgrounds they go to. Keep the two layers that are used, with the
+    layer type that puts them on the same backgrounds. Of 47969 metatiles in the port, 7 use all
+    three; for those the middle layer is dropped (reported). A file already in our format is left."""
+    import struct
+    mt = open(metatiles_path, 'rb').read()
+    at = open(attributes_path, 'rb').read()
+    count = len(at) // 2
+    if len(mt) != count * 24:
+        return
+    tiles = struct.unpack(f'<{len(mt) // 2}H', mt)
+    attrs = list(struct.unpack(f'<{count}H', at))
+    out = []
+    empty = (0, 0, 0, 0)
+    for i in range(count):
+        bottom, middle, top = (tuple(tiles[i * 12 + k * 4:i * 12 + k * 4 + 4]) for k in range(3))
+        used = [any(x & 0x3FF for x in layer) for layer in (bottom, middle, top)]
+        if not used[2]:
+            layer, pair = LAYER_COVERED, bottom + middle
+        elif not used[0]:
+            layer, pair = LAYER_NORMAL, middle + top
+        else:
+            if used[1]:
+                print(f'  {os.path.relpath(metatiles_path, ROOT)}: metatile {i} uses three layers; '
+                      'its middle layer is dropped')
+            layer, pair = LAYER_SPLIT, bottom + top
+        out.extend(pair)
+        attrs[i] = (attrs[i] & 0x0FFF) | (layer << 12)
+    with open(metatiles_path, 'wb') as f:
+        f.write(struct.pack(f'<{len(out)}H', *out))
+    with open(attributes_path, 'wb') as f:
+        f.write(struct.pack(f'<{count}H', *attrs))
 
 
 def replace_imported(entries, key, previously, new_entries, label):

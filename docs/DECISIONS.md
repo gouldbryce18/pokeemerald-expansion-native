@@ -3483,3 +3483,50 @@ linker scripts) grow to match; nothing else is mapped there below the code.
   RG35XXSP's SD card, store only the sectors that changed. Link and Battle
   Frontier saves write a slot one sector every few frames, so they take about
   four times longer than before (64 sectors instead of 14).
+
+## 2026-12-03: Johto from Heart & Soul
+
+Johto (and, later, the Kanto of the Gen 2 story) comes from **Pokémon Heart &
+Soul** (HnS, PokemonHnS-Development/pokemonHnS), a complete, playtested Johto on
+pokeemerald, through **smithk200's port of it onto expansion 1.16.3**
+(smithk200/Gold-And-Silver-Gen-3-Decomp), which is close to our 1.17. Neither
+repository has a license file; the owner has permission to use both (said
+2026-12-03). Their maps, scripts, tilesets, sprites, trainers and the C code in
+`src/johto.c` are theirs, adapted: credit both whenever Johto is mentioned.
+HnS is the reference for what is correct; the port is what we copy from.
+
+How it is imported, as Kanto was (`tools/universe/import_gs.py`, a list of maps
+in `tools/universe/gs_maps.json`, our script changes kept as patches in
+`tools/universe/gs_patches/`):
+
+- **Flags and vars of its own.** The port reuses Emerald's numbers (its
+  `FLAG_HIDE_KURT_1` is 0x382), which would clash with Hoenn. Its own flags and
+  vars are renumbered after Kanto's (`tools/universe/gen_johto_ids.py`:
+  `flags_johto.h` from 0x1240, `vars_johto.h` from 0x4200) and stored in
+  Johto's region save space (`gJohtoSave`). Names both games share (badges,
+  `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) stay shared for now: the same open
+  question as Kanto's M3.
+- **Its tilesets are converted.** The port draws three layers per metatile (12
+  tiles; a "triple layer" engine change) and splits tiles 640/384 between the
+  primary and secondary tilesets, as FRLG does, for every tileset that is not
+  Hoenn's. Of its 47,969 three-layer metatiles 7 use all three layers, so the
+  importer keeps the two that are used, with the layer type that draws them on
+  the same backgrounds, and our engine stays two-layer. The split cannot be
+  converted (the primary tilesets have 640 tiles), so a layout can now ask for
+  FRLG's split without FRLG's other formats (`MapLayout.frlgTilesetSplit`,
+  `layout_version` `"gs"`).
+- **Trainers, for now, in Emerald's spare slots.** Emerald's trainer table has
+  9 free slots below `MAX_TRAINERS_COUNT`, each with its flag; the three
+  Cherrygrove rival battles use 855-857. Each region's own trainer table is
+  Kanto's M4 problem, and Johto's 287 trainers need it.
+- **Not taken:** smithk200's music engine (HQ-Mixer, GPLv3). Johto's songs are
+  stand-ins until its music is imported another way.
+
+Its Kanto (HGSS's) will be imported as well, as a Kanto of its own: the Gen 2
+story is replayed in full, including exploring its Kanto; FRLG's Kanto stays
+the Gen 1 Kanto (the owner's decision, 2026-12-03).
+
+J1, the first slice (New Bark Town, Elm's lab, Route 29, Cherrygrove City and
+their houses, 14 maps), is reached through the debug menu's warp (group 77,
+map 4: the player's bedroom) and plays through to Silver's first battle
+(`tests/smoke/johto_j1.replay`).

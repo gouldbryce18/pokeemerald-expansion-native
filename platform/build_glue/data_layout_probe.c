@@ -98,7 +98,7 @@ static void map_structs(void)
     FIELD(MapLayout, isFrlg, KIND_VALUE);
     FIELD(MapLayout, borderWidth, KIND_VALUE);
     FIELD(MapLayout, borderHeight, KIND_VALUE);
-    FIELD(MapLayout, padding, KIND_VALUE);
+    FIELD(MapLayout, frlgTilesetSplit, KIND_VALUE);
     STRUCT(MapConnections);
     FIELD(MapConnections, count, KIND_VALUE);
     FIELD(MapConnections, connections, KIND_POINTER);

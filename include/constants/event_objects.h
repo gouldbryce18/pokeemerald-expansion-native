@@ -413,6 +413,14 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    // Pokémon Universe: Johto's object event graphics, from smithk200's Gen 2 port.
+    OBJ_EVENT_GFX_PROF_ELM,
+    OBJ_EVENT_GFX_SILVER,
+    OBJ_EVENT_GFX_SCIENTIST_F,
+    OBJ_EVENT_GFX_SCIENTIST_M,
+    OBJ_EVENT_GFX_BATTLE_GIRL,
+    OBJ_EVENT_GFX_FR_LASS,
+    OBJ_EVENT_GFX_NURSE_CHANSEY,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -571,6 +579,10 @@ enum
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
+// Pokémon Universe: Johto's object event graphics, from smithk200's Gen 2 port.
+#define OBJ_EVENT_PAL_TAG_SILVER                  0x1134
+#define OBJ_EVENT_PAL_TAG_ELM                     0x1136
+#define OBJ_EVENT_PAL_TAG_SCIENTIST_F             0x113D
 #define OBJ_EVENT_PAL_TAG_BALL_MASTER             0x1150
 #define OBJ_EVENT_PAL_TAG_BALL_ULTRA              0x1151
 #define OBJ_EVENT_PAL_TAG_BALL_GREAT              0x1152

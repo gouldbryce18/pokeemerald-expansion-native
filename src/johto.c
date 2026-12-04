@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "region_save.h"
 #include "string_util.h"
+#include "constants/characters.h"
 
 static const u8 sText_DefaultJohtoRival[] = _("SILVER");
 

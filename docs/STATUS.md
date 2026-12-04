@@ -2,27 +2,31 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-03, on branch `feature/add-johto`.
+Last updated: 2026-12-03, on branch `feature/add-johto` (J1 done).
 
-## Right now: Johto, step J1 (branch `feature/add-johto`, does not build yet)
+## Right now: Johto, step J1 done (branch `feature/add-johto`, not merged)
 
-J1 is the first small slice of Johto: New Bark Town → Elm's lab → Route 29 → Cherrygrove, reached through the debug warp. The work so far is saved in commit cc2b65b ("Mid-add of johto stopped due to usage limits").
+J1, the first slice of Johto, **builds and plays**: New Bark Town → Elm's lab → Route 29 → Cherrygrove City, reached with the debug menu (Utilities > Warp, group 77, map 4, warp 0: the player's bedroom). `tests/smoke/johto_j1.replay` plays it from the bedroom to the end of Silver's first battle (it passes; it is not part of run.sh).
 
-Done:
-- `tools/universe/import_gs.py` with `gs_maps.json`: imports 14 maps plus their layouts, tilesets (`*_gs.h`, animations off), map sections, heal locations, wild Pokémon, `metatile_labels_gs.h`, and `gs_patches/` (`--save-patches`).
-- `tools/universe/gen_johto_ids.py` → `flags_johto.h` / `vars_johto.h`, stored in Johto's part of the save (`gJohtoSave`; see `event_data.c`, `inspect_args.c`).
-- `src/johto.c`: NameRival, SetTimeBasedEncounters (does nothing for now), the Johto rival name; MULTI_DAYS_OF_WEEK; ITEM_MYSTERY_EGG; `data/scripts/gs_common.inc`; stand-in songs in `songs_gs.h`.
+What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto from Heart & Soul"):
+- The importer (`tools/universe/import_gs.py`) brings 14 maps and 9 tilesets. The port's tilesets have three layers per metatile; the importer converts them to our two (only 7 of 47,969 metatiles in the whole port use three). Johto's layouts use FRLG's 640/384 tileset split, now possible for an Emerald-format layout (`layout_version` "gs", `MapLayout.frlgTilesetSplit`).
+- Johto's flags and vars in `gJohtoSave`; a start-of-game flag script for Johto (`EventScript_ResetAllMapFlagsJohto`).
+- 7 sprites, Silver's battle picture, 3 rival trainers in Emerald's spare trainer slots 855-857 (stopgap), 38 berry tree ids (90-127).
+- The debug menu's Set Flag / Set Var now reach Kanto's and Johto's flags and vars.
 
-Left for J1, in order:
-1. 7 object sprites: BATTLE_GIRL, FR_LASS, NURSE_CHANSEY, PROF_ELM, SCIENTIST_F, SCIENTIST_M, SILVER. smithk200 uses its own palette tags, so each needs adapting.
-2. 3 rival trainer battles and Silver's battle picture. Johto/Kanto trainer ids clash with Emerald's (the same problem as Kanto step M4), so a stopgap may be needed.
-3. Build-fix loop: `tools/build-native.sh --os linux` until it builds. Started: the duplicate `ITEM_MYSTERY_EGG` is removed and its icon declared in `include/graphics.h`. The next error is `src/johto.c`: `EOS` undeclared.
-4. A replay test through New Bark Town.
-5. Docs (`docs/GAME_CHANGES.md`; credit HnS and smithk200 in `docs/DECISIONS.md`), then commit.
+Next, the owner's call:
+- Try it: build, start the game, SELECT on the title (quickstart), R+START for the debug menu, Utilities > Warp to map warp, group 77, map 4, warp 0.
+- Before merging: the full test set (smoke + sanitized + `make check`), as for every merge.
+- Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...).
 
-Known later problems:
-- Music is deferred: about 760 samples. smithk200's HQ-Mixer is GPLv3 and must not be taken.
-- Map sections: only 44 are free before 0xFD, and Johto needs about 54 (a J2 problem).
+Known gaps:
+- The player is still Brendan in Johto (Red or Ethan: undecided). Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
+- Trainers: Johto has 287; Emerald has only 6 spare slots left. Each region needs its own trainer table (Kanto M4) before J2's trainers.
+- Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
+- Tileset animations are off (water, flowers do not move).
+- Map sections: only 44 free before 0xFD, and Johto needs about 54 (a J2 problem).
+- Warps to maps not imported yet lead back to themselves; Route 29's and Cherrygrove's connections north (Route 46, Route 30) are left out.
+- `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).
 
 ## Johto decisions
 

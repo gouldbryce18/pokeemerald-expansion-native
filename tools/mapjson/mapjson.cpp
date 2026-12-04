@@ -746,7 +746,7 @@ static bool is_region_included(const string &region, const string &map_name) {
 
 static bool is_layout_version_included(const string &layout_version) {
     if (version == "emerald")
-        return layout_version == "emerald" || layout_version == "frlg";
+        return layout_version == "emerald" || layout_version == "frlg" || layout_version == "gs";
     if (version == "firered")
         return layout_version == "frlg";
     return true;
@@ -847,8 +847,10 @@ string generate_layout_headers_text(Json layouts_data) {
         }
         else
         {
+            // Pokémon Universe: "gs" (Johto, imported from smithk200's Gen 2 port) is Emerald's
+            // format with FRLG's tileset split (MapLayout.frlgTilesetSplit)
             text << "\t.2byte 0\n"
-                 << "\t.byte 0\n";
+                 << "\t.byte " << (layout_version == "gs" ? "TRUE" : "0") << "\n";
         }
         text << "\n";
     }
