@@ -36,8 +36,15 @@
 
 #define CHANNELS 2u
 #define BYTES_PER_SAMPLE_FRAME ((size_t)CHANNELS * sizeof(int16_t))
-/* SDL wants a power of two. 512 frames is 11 ms at 44.1 kHz. */
+/* SDL wants a power of two. 512 frames is 11 ms at 44.1 kHz. The handheld
+ * (64-bit ARM: the RG35XXSP's ALSA under SDL 2.0.12, which also converts the
+ * GBA's rate to the codec's) gets 2048, about 31 ms at 65536 Hz: with 512 its
+ * sound was choppy (2026-12-04). */
+#if defined(__aarch64__)
+#define DEVICE_BUFFER_SAMPLES 2048u
+#else
 #define DEVICE_BUFFER_SAMPLES 512u
+#endif
 
 /* The most sound kept queued, in GBA frames: more on the handheld (64-bit
  * ARM), where the queue must cover its slower frames (frame.h,
