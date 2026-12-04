@@ -51,6 +51,7 @@ static struct {
     uint64_t dropped_frames;
     uint64_t underruns;
     uint64_t total_frames;
+    uint16_t device_buffer_samples; /* what SDL gave, which may differ from DEVICE_BUFFER_SAMPLES */
 } state = {.paused = true};
 
 static int sdl_error(const char *call)
@@ -87,6 +88,7 @@ static int open_device(void)
         (void)fprintf(stderr, MODULE ": SDL_OpenAudioDevice returned a different spec than requested\n");
         return -1;
     }
+    state.device_buffer_samples = have.samples;
     return 0; /* SDL opens devices paused */
 }
 
@@ -200,4 +202,16 @@ uint64_t audio_underruns(void)
 uint64_t audio_total_frames(void)
 {
     return state.total_frames;
+}
+
+void audio_report(void)
+{
+    if (!state.initialised || state.silent) {
+        (void)fprintf(stderr, MODULE ": no audio device\n");
+        return;
+    }
+    (void)fprintf(stderr, MODULE ": %u Hz, device buffer %u samples (%.1f ms; asked for %u), queue up to %u frames\n",
+                  (unsigned)state.sample_rate_hz, (unsigned)state.device_buffer_samples,
+                  1000.0 * state.device_buffer_samples / state.sample_rate_hz, DEVICE_BUFFER_SAMPLES,
+                  MAX_QUEUED_VIDEO_FRAMES);
 }

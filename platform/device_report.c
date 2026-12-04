@@ -19,6 +19,7 @@
 
 #include <SDL.h>
 
+#include "audio.h"
 #include "video.h"
 
 #define MODULE "device_report"
@@ -58,6 +59,7 @@ static void report_versions(void)
     else
         (void)fprintf(stderr, MODULE ": display 0: unknown (%s)\n", SDL_GetError());
     video_report();
+    audio_report();
 }
 
 static void open_unmapped(int device_index)

@@ -18,6 +18,7 @@
 
 #include <SDL.h>
 
+#include "audio.h"
 #include "gba_timing.h"
 #include "host_process.h"
 
@@ -38,6 +39,8 @@ struct perf_state {
     uint32_t over_budget;
     uint64_t work_sum;
     uint64_t work_max;
+    uint64_t underruns_before; /* the audio counts at the last report */
+    uint64_t dropped_before;
 };
 
 static struct perf_state state;
@@ -68,9 +71,18 @@ static void report(void)
                   (unsigned long long)(state.frame_count + state.frames), ticks_to_ms(state.work_sum / state.frames),
                   ticks_to_ms(state.work_max), (unsigned)state.over_budget);
     if (peak_kib < 0)
-        (void)fprintf(stderr, "peak memory unknown\n");
+        (void)fprintf(stderr, "peak memory unknown; ");
     else
-        (void)fprintf(stderr, "peak memory %ld MiB\n", peak_kib / KIB_PER_MIB);
+        (void)fprintf(stderr, "peak memory %ld MiB; ", peak_kib / KIB_PER_MIB);
+    /* The sound ran dry (underruns: the game fell behind), or was too far ahead
+     * and a frame's sound was thrown away (dropped). Either is heard as a crackle. */
+    uint64_t underruns = audio_underruns();
+    uint64_t dropped = audio_dropped_frames();
+    (void)fprintf(stderr, "sound: %llu underruns, %llu samples dropped, %u bytes queued\n",
+                  (unsigned long long)(underruns - state.underruns_before),
+                  (unsigned long long)(dropped - state.dropped_before), (unsigned)audio_queued_bytes());
+    state.underruns_before = underruns;
+    state.dropped_before = dropped;
     state.frame_count += state.frames;
     state.frames = 0;
     state.over_budget = 0;
