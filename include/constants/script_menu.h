@@ -171,6 +171,8 @@ enum
     MULTI_HOF_EGGS_VICTORIES_QUIT,
     // Pokémon Universe: Johto's (from the Gen 2 port)
     MULTI_DAYS_OF_WEEK,
+    // Pokémon Universe: Mom in Kanto asks where to move
+    MULTI_MOVE_REGION,
 };
 
 #define MULTI_NONE 255

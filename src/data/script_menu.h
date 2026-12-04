@@ -1122,6 +1122,14 @@ static const struct MenuAction sMultichoiceList_HOF_Eggs_Victories_Quit[] = {
     {gText_ShopQuit}
 };
 
+// Pokémon Universe: Mom in Red's house asks where the family moves
+static const struct MenuAction sMultichoiceList_MoveRegion[] =
+{
+    {COMPOUND_STRING("HOENN")},
+    {COMPOUND_STRING("JOHTO")},
+    {COMPOUND_STRING("NOT YET")},
+};
+
 // Pokémon Universe: Johto's (from the Gen 2 port): Route 29's Tuscany asks the day
 static const struct MenuAction sMultichoiceList_DaysOfWeek[] =
 {
@@ -1308,6 +1316,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
     [MULTI_DAYS_OF_WEEK]                               = MULTICHOICE(sMultichoiceList_DaysOfWeek),
+    [MULTI_MOVE_REGION]                                = MULTICHOICE(sMultichoiceList_MoveRegion),
 };
 
 const u8 *const gStdStrings[] =

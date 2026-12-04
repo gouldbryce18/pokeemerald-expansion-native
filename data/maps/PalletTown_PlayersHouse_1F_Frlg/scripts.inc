@@ -5,7 +5,7 @@ PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
 .if KANTO_MOM_MOVES_TO_HOENN && !IS_FRLG
-	@ Pokémon Universe: the move to Hoenn (for now at any time; later at the end of Kanto)
+	@ Pokémon Universe: the move to Hoenn or Johto (for now at any time; later at the end of Kanto)
 	goto PalletTown_PlayersHouse_1F_EventScript_MomMoveToHoenn
 .endif
 	goto_if_set FLAG_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
@@ -34,13 +34,31 @@ PalletTown_PlayersHouse_1F_EventScript_MomHeal::
 	release
 	end
 
-@ Pokémon Universe: Mom tells of the move to Hoenn. YES: Emerald's moving
-@ truck, its scene as on a new game (WarpIntoMovingTruck, as the start room's
-@ door); Littleroot's intro follows, as VAR_LITTLEROOT_INTRO_STATE is still 0.
+@ Pokémon Universe: Mom tells of the move, and the player picks where to.
+@ HOENN: Emerald's moving truck, its scene as on a new game (WarpIntoMovingTruck,
+@ as the start room's door); Littleroot's intro follows, as
+@ VAR_LITTLEROOT_INTRO_STATE is still 0. JOHTO: the bedroom in New Bark Town,
+@ where Heart & Soul's story starts (its new game's spot, 1,6). NOT YET or B:
+@ the player stays.
 PalletTown_PlayersHouse_1F_EventScript_MomMoveToHoenn::
-	msgbox PalletTown_PlayersHouse_1F_Text_DadFoundHouseInHoenn
-	msgbox PalletTown_PlayersHouse_1F_Text_ReadyToGo, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, PalletTown_PlayersHouse_1F_EventScript_MomNotReady
+	msgbox PalletTown_PlayersHouse_1F_Text_DadFoundHouse
+	message PalletTown_PlayersHouse_1F_Text_WhereToMove
+	waitmessage
+	multichoice 21, 6, MULTI_MOVE_REGION, FALSE
+	switch VAR_RESULT
+	case 0, PalletTown_PlayersHouse_1F_EventScript_MomMoveHoenn
+	case 1, PalletTown_PlayersHouse_1F_EventScript_MomMoveJohto
+	goto PalletTown_PlayersHouse_1F_EventScript_MomNotReady
+
+PalletTown_PlayersHouse_1F_EventScript_MomMoveJohto::
+	msgbox PalletTown_PlayersHouse_1F_Text_SeeYouInNewBarkTown
+	closemessage
+	warp MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F, 1, 6
+	waitstate
+	release
+	end
+
+PalletTown_PlayersHouse_1F_EventScript_MomMoveHoenn::
 	msgbox PalletTown_PlayersHouse_1F_Text_SeeYouInLittleroot
 	closemessage
 	callnative WarpIntoMovingTruck, requests_effects=1
@@ -117,17 +135,27 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
 	.string "Oops, wrong side…$"
 
-PalletTown_PlayersHouse_1F_Text_DadFoundHouseInHoenn::
+PalletTown_PlayersHouse_1F_Text_DadFoundHouse::
 	.string "MOM: Oh, {PLAYER}! I have some\n"
 	.string "big news.\p"
-	.string "Your DAD called. His new job is\n"
-	.string "in a faraway region called HOENN.\p"
-	.string "He found us a house in a little\n"
-	.string "town called LITTLEROOT.$"
+	.string "Your DAD called. His company is\n"
+	.string "sending him far away, and he gets\l"
+	.string "to choose where.\p"
+	.string "In HOENN, there's a house for us\n"
+	.string "in a little town called LITTLEROOT.\p"
+	.string "In JOHTO, there's one in a quiet\n"
+	.string "town called NEW BARK TOWN.$"
 
-PalletTown_PlayersHouse_1F_Text_ReadyToGo::
-	.string "The movers are loading the truck\n"
-	.string "right now. Are you ready to go?$"
+PalletTown_PlayersHouse_1F_Text_WhereToMove::
+	.string "DAD says it's up to you.\n"
+	.string "Where would you like to live?$"
+
+PalletTown_PlayersHouse_1F_Text_SeeYouInNewBarkTown::
+	.string "MOM: JOHTO it is! The movers will\n"
+	.string "take care of everything.\p"
+	.string "Go on ahead. Your room will be\n"
+	.string "waiting for you.\p"
+	.string "See you in NEW BARK TOWN, {PLAYER}!$"
 
 PalletTown_PlayersHouse_1F_Text_SeeYouInLittleroot::
 	.string "MOM: Wonderful! Climb in the back\n"

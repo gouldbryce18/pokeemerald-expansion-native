@@ -14,8 +14,10 @@ What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto 
 - 7 sprites, Silver's battle picture, 3 rival trainers in Emerald's spare trainer slots 855-857 (stopgap), 38 berry tree ids (90-127).
 - The debug menu's Set Flag / Set Var now reach Kanto's and Johto's flags and vars.
 
+**A real way into Johto (2026-12-03):** in a game begun in Kanto, Mom in Red's house offers HOENN, JOHTO or NOT YET. JOHTO puts the player in bed in New Bark Town, where Heart & Soul starts (`tests/smoke/kanto_to_johto.replay`; `kanto_to_hoenn.replay` updated). Both pass.
+
 Next, the owner's call:
-- Try it: build, start the game, SELECT on the title (quickstart), R+START for the debug menu, Utilities > Warp to map warp, group 77, map 4, warp 0.
+- Try it: build, New Game (Kanto, as JOEY), go downstairs, talk to Mom, pick JOHTO. (Or from a quickstart Hoenn game: R+START, Utilities > Warp to map warp, group 77, map 4, warp 0.)
 - Before merging: the full test set (smoke + sanitized + `make check`), as for every merge.
 - Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...).
 
