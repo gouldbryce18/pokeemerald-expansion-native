@@ -20,7 +20,7 @@ Next, the owner's call:
 - Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...).
 
 Known gaps:
-- The player is still Brendan in Johto (Red or Ethan: undecided). Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
+- Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
 - Trainers: Johto has 287; Emerald has only 6 spare slots left. Each region needs its own trainer table (Kanto M4) before J2's trainers.
 - Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 - Tileset animations are off (water, flowers do not move).
@@ -29,6 +29,8 @@ Known gaps:
 - `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).
 
 ## Johto decisions
+
+- **The player in Johto is JOEY** (owner decision, 2026-12-03): the same player who travels the whole game, not a new Johto hero (no Ethan, no Red). They keep their name and look: Brendan's sprite in a game begun in Hoenn, Red's in one begun in Kanto. This needs no code; the J1 maps already show the player as they are.
 
 - Source: **smithk200/Gold-And-Silver-Gen-3-Decomp** (Heart & Soul ported onto expansion 1.16.3) to copy from; **Pokémon Heart & Soul (HnS)** as the reference for what is correct. The owner has permission to use both; credit both in `docs/DECISIONS.md` and in commits.
 - Local copies of the sources: `~/personal/johto-source/` (on the first computer; clone again on another).
@@ -39,7 +41,6 @@ Known gaps:
 
 Still for the owner to decide:
 - Where Johto goes in the journey (Mom's truck currently links Kanto to Hoenn).
-- The player character in Johto (Red or Ethan).
 
 ## Finished and merged to main
 

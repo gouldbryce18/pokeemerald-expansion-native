@@ -3530,3 +3530,11 @@ J1, the first slice (New Bark Town, Elm's lab, Route 29, Cherrygrove City and
 their houses, 14 maps), is reached through the debug menu's warp (group 77,
 map 4: the player's bedroom) and plays through to Silver's first battle
 (`tests/smoke/johto_j1.replay`).
+
+## 2026-12-03: The player in Johto is JOEY
+
+Asked whether Johto's player should be Red or Ethan, the owner chose neither:
+the player is JOEY, the same player who travels the whole game. Johto has no
+hero of its own; the player keeps their name and look from the region the game
+began in (Brendan's sprite from Hoenn, Red's from Kanto: `IsKantoPlayer()`).
+Johto's scripts that would name or dress a new hero are not used.
