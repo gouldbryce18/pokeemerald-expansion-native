@@ -13,6 +13,7 @@
     {gObjectEventPal_Proton, OBJ_EVENT_PAL_TAG_PROTON},
     {gObjectEventPal_Archer, OBJ_EVENT_PAL_TAG_ARCHER},
     {gObjectEventPal_Whirlpool, OBJ_EVENT_PAL_TAG_WHIRLPOOL},
+    {gObjectEventPal_Clair, OBJ_EVENT_PAL_TAG_CLAIR},
     {gObjectEventPal_Kimono, OBJ_EVENT_PAL_TAG_KIMONO},
     {gObjectEventPal_Rocket4, OBJ_EVENT_PAL_TAG_ROCKET_4},
     {gObjectEventPal_Rocket3, OBJ_EVENT_PAL_TAG_ROCKET_3},

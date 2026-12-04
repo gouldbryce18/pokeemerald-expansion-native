@@ -417,6 +417,14 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_BLACKTHORN_CITY",
+      "map": "MAP_BLACKTHORN_CITY",
+      "x": 27,
+      "y": 49,
+      "respawn_map": "MAP_BLACKTHORN_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_LAKE_OF_RAGE",
       "map": "MAP_LAKE_OF_RAGE",
       "x": 31,
@@ -457,6 +465,12 @@
     {
       "id": "HEAL_LOCATION_AZALEA_TOWN_POKEMON_CENTER",
       "map": "MAP_AZALEA_TOWN_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_BLACKTHORN_CITY_POKEMON_CENTER",
+      "map": "MAP_BLACKTHORN_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },

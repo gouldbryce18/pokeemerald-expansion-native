@@ -435,6 +435,7 @@ enum
     OBJ_EVENT_GFX_PROTON,
     OBJ_EVENT_GFX_ARCHER,
     OBJ_EVENT_GFX_WHIRLPOOL,
+    OBJ_EVENT_GFX_CLAIR,
     OBJ_EVENT_GFX_KIMONO_GIRL,
     OBJ_EVENT_GFX_PETREL,
     OBJ_EVENT_GFX_ARIANA,
@@ -624,6 +625,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_PROTON                  0x113e
 #define OBJ_EVENT_PAL_TAG_ARCHER                  0x116b
 #define OBJ_EVENT_PAL_TAG_WHIRLPOOL               0x113a
+#define OBJ_EVENT_PAL_TAG_CLAIR                   0x1138
 #define OBJ_EVENT_PAL_TAG_KIMONO                  0x113b
 #define OBJ_EVENT_PAL_TAG_ROCKET_4                0x1148
 #define OBJ_EVENT_PAL_TAG_ROCKET_3                0x1147

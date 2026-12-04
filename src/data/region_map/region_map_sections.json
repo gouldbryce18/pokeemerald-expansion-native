@@ -1736,6 +1736,18 @@
       "name": "LAKE OF RAGE"
     },
     {
+      "id": "MAPSEC_ROUTE_44",
+      "name": "ROUTE 44"
+    },
+    {
+      "id": "MAPSEC_BLACKTHORN_CITY",
+      "name": "BLACKTHORN CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_45",
+      "name": "ROUTE 45"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
@@ -1778,6 +1790,14 @@
     {
       "id": "MAPSEC_GS_ROCKET_HIDEOUT",
       "name": "ROCKET HIDEOUT"
+    },
+    {
+      "id": "MAPSEC_ICE_PATH",
+      "name": "ICE PATH"
+    },
+    {
+      "id": "MAPSEC_DRAGONS_DEN",
+      "name": "Dragon's Den"
     },
     {
       "id": "MAPSEC_OLIVINE_LIGHTHOUSE",

@@ -39,6 +39,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 - **J7 (Mahogany, Lake of Rage, the Rocket hideout)**: built, never run. Worth trying: the red
   Gyarados, the hideout with Lance (the first map imported under a new name), the Magikarp fisherman.
 
+- **J8 (Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45)**: built, never run. Worth trying:
+  the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
+  Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
+
 ## 3. Accuracy and polish (check against Heart & Soul)
 
 8. **Tileset animations are off** for every Johto tileset (water, flowers, Ilex Forest, Slowpoke
@@ -79,7 +83,7 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     Route 36; Goldenrod → Route 35 (north edge and both gate doors); Route 46 and Dark Cave's north
     side → Route 45; Ecruteak → Route 38, Route 42, Tin Tower and the Bell Tower path (Bellchime
     Trail, also from the second sage office); Route 40 → the Battle Frontier gate (Trainer Hill);
-    Cianwood → Cliff Edge Gate (Route 47); Mahogany → Route 44. The importer lists them each run.
+    Cianwood → Cliff Edge Gate (Route 47). The importer lists them each run.
 14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
     comes with HnS's HGSS Kanto.
 

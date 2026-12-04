@@ -51,7 +51,8 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(AVALANCHE) /* Pokémon Universe: TM51, Johto's (the Ice Path), as in the Gen 2 port */
 
 #define FOREACH_HM(F) \
     F(CUT) \

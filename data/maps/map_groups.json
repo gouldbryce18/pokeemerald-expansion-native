@@ -87,7 +87,8 @@
     "gMapGroup_Gs_IndoorEcruteak",
     "gMapGroup_Gs_IndoorOlivine",
     "gMapGroup_Gs_IndoorCianwood",
-    "gMapGroup_Gs_IndoorMahogany"
+    "gMapGroup_Gs_IndoorMahogany",
+    "gMapGroup_Gs_IndoorBlackthorn"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1204,7 +1205,10 @@
     "Mahoganytown",
     "Route43",
     "LakeOfRage",
-    "LakeOfRageLowTide"
+    "LakeOfRageLowTide",
+    "Route44",
+    "BlackthornCity",
+    "Route45"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1287,7 +1291,15 @@
     "MtMortar_B1F",
     "RocketHideout_B1F",
     "RocketHideout_B2F",
-    "RocketHideout_B3F"
+    "RocketHideout_B3F",
+    "IcePath_1F",
+    "IcePath_B1F",
+    "IcePath_B2F",
+    "IcePath_B3F",
+    "IcePath_B4F",
+    "DragonsDen_Entrance",
+    "DragonsDen_Cavern",
+    "DragonsDen_Shrine"
   ],
   "gMapGroup_Gs_IndoorAzalea": [
     "AzaleaTown_PokemonCenter",
@@ -1362,5 +1374,13 @@
     "MahoganyTown_Shop",
     "MahoganyTown_House1",
     "MahoganyTown_Gym"
+  ],
+  "gMapGroup_Gs_IndoorBlackthorn": [
+    "BlackthornCity_PokemonCenter",
+    "BlackthornCity_Mart",
+    "BlackthornCity_House1",
+    "BlackthornCity_House2",
+    "BlackthornCity_House3",
+    "BlackthornCity_Gym"
   ]
 }

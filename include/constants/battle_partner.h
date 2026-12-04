@@ -4,6 +4,10 @@
 
 #define PARTNER_NONE 0
 #define PARTNER_STEVEN 1
-#define PARTNER_COUNT 2
+// Pokémon Universe: Johto's rival beside the player in Dragon's Den (from the Gen 2 port)
+#define PARTNER_SILVER_CHIKORITA 2
+#define PARTNER_SILVER_TOTODILE 3
+#define PARTNER_SILVER_CYNDAQUIL 4
+#define PARTNER_COUNT 5
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

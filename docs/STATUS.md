@@ -2,7 +2,7 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) and J7 (Mahogany, Lake of Rage) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
+Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) J7 (Mahogany, Lake of Rage), Whirlpool and J8 (Blackthorn) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
 
 ## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
@@ -21,6 +21,10 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 **J2b done (2026-12-03, untested beyond the checks below): 18 more maps build and load**: Route 32 (its Pokémon Center, the Ruins of Alph gate), Route 46, Ruins of Alph (outside, lab, B1F, the puzzle and reward chambers, words rooms 1-4, the Route 36 gate), Union Cave 1F-B2F, Dark Cave south and north (debug warp: group 76 maps 6-7, group 79 maps 4-7, group 81 maps 3-14). New: the Ruins' sliding puzzle (`src/sliding_puzzle.c`, from the port, graphics in expansion's compression), the wall-chamber checks (`CheckHooh` etc., the lead Pokémon's species), 2 sprites, 6 tilesets, `Common_Movement_WalkLeft1`/`Right1`, 4 music stand-ins. Fixed from the port: the puzzle chamber's 16 commented-out `waitstate`s (a solved puzzle never opened the wall), and the Ruins lab's 8 Nuzlocke branches that read a stale answer. Checked: `johto_j2b_maps.replay` (warps into each, screenshots m01-m18), `johto_j2_maps.replay` pass; the Kabuto puzzle opens, moves, rotates and quits back to the field. Exits to maps not imported yet (Routes 33, 36, 45) lead nowhere.
 
 **Merged into main, 2026-12-04 (J2b, J3, J4 and the map-section change).** Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Testing found and fixed two bugs: every boot crashed once the game's data passed 0x42000000 (the wireless library's EWRAM test; port fix in `src/librfu_rfu.c`), and Goldenrod's Day-Care, flower shop, Game Corner and Department Store used the port's changed versions of four Emerald tilesets (now imported as `gTileset_Gs_*`).
+
+**J8 done (2026-12-04): Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45. Builds; NOT TESTED (owner's rule: test at merge).** 17 maps:
+- Route 44, Blackthorn City, Route 45 (debug warp: group 76 maps 27-29); Ice Path 1F, B1F-B4F, Dragon's Den entrance, cavern and shrine (group 81 maps 36-43); Blackthorn's Pokémon Center, Mart, 3 houses, Clair's Gym (new group 88, maps 0-5). Route 45 also completes Dark Cave's north exit.
+- New: TM51 Avalanche (the Ice Path; the empty TM51 slot, 112 Pokémon families can learn it), the elder's quiz menus in Dragon's Shrine, Silver as a battle partner (Dragon's Den's double battle with him against Lance and Clair: 3 partners by starter, and his back picture), music stand-ins for the Ice Path and Dragon's Den.
 
 **Whirlpool added (2026-12-04; builds, not tested).** HM09 Whirlpool, Johto's HM, as in HG/SS: Lance gives it after Mahogany's Rocket hideout; with the 7th badge and a Pokémon that knows it, walking into a whirlpool (Route 41, Lugia's chamber, later Dragon's Den) asks to use it and slides you past; also usable from the party menu while facing one. 179 Pokémon families can learn it (the build works this out from every game's learnsets).
 
@@ -46,7 +50,7 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
 - Known gaps: in `docs/FIXES.md`.
 
-Next (owner, 2026-12-04: keep importing; fixes later): J8, Route 44, Ice Path, Blackthorn City (Clair), Dragon's Den, Route 45-46's rest; then Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
+Next (owner, 2026-12-04: keep importing; fixes later): J9, Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau (the Elite Four), which finishes Johto; then Tin Tower, Bellchime Trail, Routes 47-48 and Safari Zone, Mt. Silver. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 

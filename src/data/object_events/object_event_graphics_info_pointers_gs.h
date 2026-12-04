@@ -14,6 +14,7 @@
     [OBJ_EVENT_GFX_PROTON] = &gObjectEventGraphicsInfo_Proton,
     [OBJ_EVENT_GFX_ARCHER] = &gObjectEventGraphicsInfo_Archer,
     [OBJ_EVENT_GFX_WHIRLPOOL] = &gObjectEventGraphicsInfo_Whirlpool,
+    [OBJ_EVENT_GFX_CLAIR] = &gObjectEventGraphicsInfo_Clair,
     [OBJ_EVENT_GFX_KIMONO_GIRL] = &gObjectEventGraphicsInfo_KimonoGirl,
     [OBJ_EVENT_GFX_PETREL] = &gObjectEventGraphicsInfo_Petrel,
     [OBJ_EVENT_GFX_ARIANA] = &gObjectEventGraphicsInfo_Ariana,

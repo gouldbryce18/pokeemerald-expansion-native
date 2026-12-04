@@ -27,7 +27,10 @@
       "Mahoganytown",
       "Route43",
       "LakeOfRage",
-      "LakeOfRageLowTide"
+      "LakeOfRageLowTide",
+      "Route44",
+      "BlackthornCity",
+      "Route45"
     ],
     "gMapGroup_Gs_IndoorNewBark": [
       "NewBarkTown_Lab",
@@ -110,7 +113,15 @@
       "MtMortar_B1F",
       "RocketHideout_B1F",
       "RocketHideout_B2F",
-      "RocketHideout_B3F"
+      "RocketHideout_B3F",
+      "IcePath_1F",
+      "IcePath_B1F",
+      "IcePath_B2F",
+      "IcePath_B3F",
+      "IcePath_B4F",
+      "DragonsDen_Entrance",
+      "DragonsDen_Cavern",
+      "DragonsDen_Shrine"
     ],
     "gMapGroup_Gs_IndoorAzalea": [
       "AzaleaTown_PokemonCenter",
@@ -185,6 +196,14 @@
       "MahoganyTown_Shop",
       "MahoganyTown_House1",
       "MahoganyTown_Gym"
+    ],
+    "gMapGroup_Gs_IndoorBlackthorn": [
+      "BlackthornCity_PokemonCenter",
+      "BlackthornCity_Mart",
+      "BlackthornCity_House1",
+      "BlackthornCity_House2",
+      "BlackthornCity_House3",
+      "BlackthornCity_Gym"
     ]
   },
   "_imported_layouts": [
@@ -215,6 +234,9 @@
     "LAYOUT_ROUTE43",
     "LAYOUT_LAKE_OF_RAGE",
     "LAYOUT_LAKE_OF_RAGE_LOW_TIDE",
+    "LAYOUT_ROUTE44",
+    "LAYOUT_BLACKTHORN_CITY",
+    "LAYOUT_ROUTE45",
     "LAYOUT_NEW_BARK_TOWN_LAB",
     "LAYOUT_NEW_BARK_TOWN_HOUSE1",
     "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -288,6 +310,14 @@
     "LAYOUT_GS_ROCKET_HIDEOUT_B1F",
     "LAYOUT_GS_ROCKET_HIDEOUT_B2F",
     "LAYOUT_GS_ROCKET_HIDEOUT_B3F",
+    "LAYOUT_ICE_PATH_1F",
+    "LAYOUT_ICE_PATH_B1F",
+    "LAYOUT_ICE_PATH_B2F",
+    "LAYOUT_ICE_PATH_B3F",
+    "LAYOUT_ICE_PATH_B4F",
+    "LAYOUT_DRAGONS_DEN_ENTRANCE",
+    "LAYOUT_DRAGONS_DEN_CAVERN",
+    "LAYOUT_DRAGONS_DEN_SHRINE",
     "LAYOUT_AZALEA_TOWN_POKEMON_CENTER",
     "LAYOUT_AZALEA_TOWN_MART",
     "LAYOUT_AZALEA_TOWN_KURTS_HOUSE",
@@ -349,7 +379,13 @@
     "LAYOUT_MAHOGANY_TOWN_POKEMON_CENTER",
     "LAYOUT_MAHOGANY_TOWN_SHOP",
     "LAYOUT_MAHOGANY_TOWN_HOUSE1",
-    "LAYOUT_MAHOGANY_TOWN_GYM"
+    "LAYOUT_MAHOGANY_TOWN_GYM",
+    "LAYOUT_BLACKTHORN_CITY_POKEMON_CENTER",
+    "LAYOUT_BLACKTHORN_CITY_MART",
+    "LAYOUT_BLACKTHORN_CITY_HOUSE1",
+    "LAYOUT_BLACKTHORN_CITY_HOUSE2",
+    "LAYOUT_BLACKTHORN_CITY_HOUSE3",
+    "LAYOUT_BLACKTHORN_CITY_GYM"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
@@ -363,7 +399,8 @@
     "gMapGroup_Gs_IndoorEcruteak",
     "gMapGroup_Gs_IndoorOlivine",
     "gMapGroup_Gs_IndoorCianwood",
-    "gMapGroup_Gs_IndoorMahogany"
+    "gMapGroup_Gs_IndoorMahogany",
+    "gMapGroup_Gs_IndoorBlackthorn"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
@@ -392,6 +429,9 @@
     "MAPSEC_MAHOGANY_TOWN",
     "MAPSEC_ROUTE_43",
     "MAPSEC_LAKE_OF_RAGE",
+    "MAPSEC_ROUTE_44",
+    "MAPSEC_BLACKTHORN_CITY",
+    "MAPSEC_ROUTE_45",
     "MAPSEC_RUINS_OF_ALPH",
     "MAPSEC_NATIONAL_PARK",
     "MAPSEC_SPROUT_TOWER",
@@ -403,6 +443,8 @@
     "MAPSEC_WHIRL_ISLANDS",
     "MAPSEC_MT_MORTAR",
     "MAPSEC_GS_ROCKET_HIDEOUT",
+    "MAPSEC_ICE_PATH",
+    "MAPSEC_DRAGONS_DEN",
     "MAPSEC_OLIVINE_LIGHTHOUSE"
   ],
   "_imported_heal_locations": [
@@ -414,12 +456,14 @@
     "HEAL_LOCATION_OLIVINE_CITY",
     "HEAL_LOCATION_CIANWOOD_CITY",
     "HEAL_LOCATION_MAHOGANYTOWN",
+    "HEAL_LOCATION_BLACKTHORN_CITY",
     "HEAL_LOCATION_LAKE_OF_RAGE",
     "HEAL_LOCATION_CHERRYGROVE_CITY",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
     "HEAL_LOCATION_ROUTE_32",
     "HEAL_LOCATION_AZALEA_TOWN_POKEMON_CENTER",
+    "HEAL_LOCATION_BLACKTHORN_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_ECRUTEAK_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
@@ -466,6 +510,14 @@
     "gMtMortar_2F",
     "gRoute43",
     "gLakeOfRage",
+    "gRoute44",
+    "gIcePath_1F",
+    "gIcePath_B1F",
+    "gIcePath_B2F",
+    "gIcePath_B3F",
+    "gIcePath_B4F",
+    "gDragonsDen_Cavern",
+    "gRoute45",
     "gDarkCave2",
     "gNewBarkTown",
     "gCherrygroveCity",
@@ -474,6 +526,7 @@
     "gOlivineCity",
     "gOlivineCity_PortOutside",
     "gCianwoodCity",
+    "gBlackthornCity",
     "gMahoganytown",
     "gNationalPark_BugContest",
     "gGs_RocketHideout",
