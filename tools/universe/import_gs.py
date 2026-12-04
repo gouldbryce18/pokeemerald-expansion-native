@@ -218,7 +218,13 @@ def main(src):
 
     for line in report:
         print(line)
-    copy_tilesets(src, tilesets)
+    renamed = copy_tilesets(src, tilesets)
+    if renamed:
+        for l in our_layouts['layouts']:
+            if l.get('id') in layouts_needed:
+                for key in ('primary_tileset', 'secondary_tileset'):
+                    l[key] = renamed.get(l[key], l[key])
+        save_json(our_layouts_path, our_layouts)
     copy_mapsecs(src, maps, manifest)
     copy_heal_locations(src, set(imported_ids), manifest)
     copy_wild_encounters(src, set(imported_ids), manifest)
@@ -268,7 +274,10 @@ def pad_palettes(tilesets_dir):
             if not f.endswith('.pal'):
                 continue
             path = os.path.join(root, f)
-            lines = open(path, encoding='utf-8', newline='').read().splitlines()
+            raw = open(path, 'rb').read()
+            if not raw.startswith(b'JASC-PAL'):
+                continue                                   # a binary palette, not one the build reads
+            lines = raw.decode('utf-8').splitlines()
             if len(lines) < 3 or lines[0] != 'JASC-PAL' or not lines[2].isdigit() or int(lines[2]) >= 16:
                 continue
             colours = [l for l in lines[3:] if l.strip()]
@@ -285,37 +294,52 @@ def copy_tilesets(src, tilesets):
     s_metatiles = c_blocks(os.path.join(src, 'src/data/tilesets/metatiles.h'))
     out = {'graphics': [], 'metatiles': [], 'headers': []}
     new = []
+    renamed = {}
     for t in tilesets:
-        if re.search(r'\b' + re.escape(t) + r'\b', ours):
-            continue                                   # one of ours (Emerald's or FRLG's)
-        new.append(t)
         header = s_headers[t]
+        if re.search(r'\b' + re.escape(t) + r'\b', ours):
+            # One of ours by name (Emerald's or FRLG's), but the port changed it for its maps
+            # (more metatiles, three layers): its version comes in as gTileset_Gs_<name>, its
+            # files under data/tilesets/<kind>/gs_<dir>/, and the imported layouts use that.
+            base = t[len('gTileset_'):]
+            renamed[t] = 'gTileset_Gs_' + base
+
+            def rename(text, base=base):
+                text = re.sub(r'\b(g\w*?)_' + base + r'\b', r'\1_Gs_' + base, text)
+                return re.sub(r'data/tilesets/(primary|secondary)/(\w+)/', r'data/tilesets/\1/gs_\2/', text)
+        else:
+            def rename(text):
+                return text
+        new.append(renamed.get(t, t))
         fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', header))
         for sym in (fields['tiles'], fields['palettes']):
-            out['graphics'].append(s_graphics[sym])
+            out['graphics'].append(rename(s_graphics[sym]))
         for sym in (fields['metatiles'], fields['metatileAttributes']):
-            out['metatiles'].append(s_metatiles[sym])
+            out['metatiles'].append(rename(s_metatiles[sym]))
         # Their animations are smithk200's code, not imported yet: none for now.
         header = re.sub(r'\.callback\s*=\s*\w+', '.callback = NULL', header)
-        out['headers'].append(header)
-        for block in out['graphics'][-2:] + out['metatiles'][-2:]:
+        out['headers'].append(rename(header))
+        for block in [s_graphics[fields['tiles']], s_graphics[fields['palettes']],
+                      s_metatiles[fields['metatiles']], s_metatiles[fields['metatileAttributes']]]:
             for p in re.findall(r'"(data/tilesets/[^"]+)"', block):
                 d = os.path.dirname(p)
                 if os.path.isdir(os.path.join(src, d)):
-                    shutil.copytree(os.path.join(src, d), os.path.join(ROOT, d), dirs_exist_ok=True,
-                                    ignore=shutil.ignore_patterns('anim'))
+                    shutil.copytree(os.path.join(src, d), os.path.join(ROOT, os.path.dirname(rename(p))),
+                                    dirs_exist_ok=True, ignore=shutil.ignore_patterns('anim'))
     pad_palettes(os.path.join(ROOT, 'data/tilesets'))
-    for t in new:
-        fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', s_headers[t]))
+    blocks = '\n'.join(out['metatiles'])
+    for header in out['headers']:
+        fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', header))
         paths = {}
         for sym in (fields['metatiles'], fields['metatileAttributes']):
-            paths[sym] = re.search(r'"(data/tilesets/[^"]+)"', s_metatiles[sym]).group(1)
+            paths[sym] = re.search(sym + r'\[\]\s*=\s*INCBIN_U16\("(data/tilesets/[^"]+)"', blocks).group(1)
         to_two_layers(os.path.join(ROOT, paths[fields['metatiles']]),
                       os.path.join(ROOT, paths[fields['metatileAttributes']]))
     for kind, blocks in out.items():
         with open(os.path.join(ROOT, f'src/data/tilesets/{kind}_gs.h'), 'w', encoding='utf-8') as f:
             f.write(GENERATED + '\n' + '\n\n'.join(blocks) + '\n')
     print(f'tilesets imported: {" ".join(new)}')
+    return renamed
 
 
 # Metatile layer types (include/global.fieldmap.h) and where each draws its two layers:

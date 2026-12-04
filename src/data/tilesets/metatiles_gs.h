@@ -75,6 +75,11 @@ const u16 gMetatiles_Gate_Standard[] = INCBIN_U16("data/tilesets/secondary/gate_
 const u16 gMetatileAttributes_Gate_Standard[] = INCBIN_U16("data/tilesets/secondary/gate_standard/metatile_attributes.bin");
 
 
+const u16 gMetatiles_Gs_PokemonDayCare[] = INCBIN_U16("data/tilesets/secondary/gs_pokemon_day_care/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_PokemonDayCare[] = INCBIN_U16("data/tilesets/secondary/gs_pokemon_day_care/metatile_attributes.bin");
+
+
 const u16 gMetatiles_TrainerSchool[] = INCBIN_U16("data/tilesets/secondary/trainer_school/metatiles.bin");
 
 const u16 gMetatileAttributes_TrainerSchool[] = INCBIN_U16("data/tilesets/secondary/trainer_school/metatile_attributes.bin");
@@ -155,9 +160,24 @@ const u16 gMetatiles_Cafe[] = INCBIN_U16("data/tilesets/secondary/cafe/metatiles
 const u16 gMetatileAttributes_Cafe[] = INCBIN_U16("data/tilesets/secondary/cafe/metatile_attributes.bin");
 
 
+const u16 gMetatiles_Gs_BikeShop[] = INCBIN_U16("data/tilesets/secondary/gs_bike_shop/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_BikeShop[] = INCBIN_U16("data/tilesets/secondary/gs_bike_shop/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_GameCorner[] = INCBIN_U16("data/tilesets/secondary/gs_game_corner/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_GameCorner[] = INCBIN_U16("data/tilesets/secondary/gs_game_corner/metatile_attributes.bin");
+
+
 const u16 gMetatiles_GoldenrodCity_TrainStation[] = INCBIN_U16("data/tilesets/secondary/goldenrod_station/metatiles.bin");
 
 const u16 gMetatileAttributes_GoldenrodCity_TrainStation[] = INCBIN_U16("data/tilesets/secondary/goldenrod_station/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_DepartmentStore[] = INCBIN_U16("data/tilesets/secondary/gs_department_store/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_DepartmentStore[] = INCBIN_U16("data/tilesets/secondary/gs_department_store/metatile_attributes.bin");
 
 
 const u16 gMetatiles_ShopRooftop[] = INCBIN_U16("data/tilesets/secondary/shop_rooftop/metatiles.bin");

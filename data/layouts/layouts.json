@@ -9693,7 +9693,7 @@
       "width": 14,
       "height": 11,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_PokemonDayCare",
+      "secondary_tileset": "gTileset_Gs_PokemonDayCare",
       "border_filepath": "data/layouts/Route34_DayCare/border.bin",
       "blockdata_filepath": "data/layouts/Route34_DayCare/map.bin",
       "layout_version": "gs"
@@ -10100,7 +10100,7 @@
       "width": 13,
       "height": 11,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_PokemonDayCare",
+      "secondary_tileset": "gTileset_Gs_PokemonDayCare",
       "border_filepath": "data/layouts/GoldenrodCity_FlowerShop/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_FlowerShop/map.bin",
       "layout_version": "gs"
@@ -10155,7 +10155,7 @@
       "width": 11,
       "height": 10,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_BikeShop",
+      "secondary_tileset": "gTileset_Gs_BikeShop",
       "border_filepath": "data/layouts/GoldenrodCity_BikeShop/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_BikeShop/map.bin",
       "layout_version": "gs"
@@ -10166,7 +10166,7 @@
       "width": 23,
       "height": 15,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_GameCorner",
+      "secondary_tileset": "gTileset_Gs_GameCorner",
       "border_filepath": "data/layouts/GoldenrodCity_GameCorner/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_GameCorner/map.bin",
       "layout_version": "gs"
@@ -10243,7 +10243,7 @@
       "width": 32,
       "height": 16,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_1F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_1F/map.bin",
       "layout_version": "gs"
@@ -10254,7 +10254,7 @@
       "width": 32,
       "height": 19,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_2F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_2F/map.bin",
       "layout_version": "gs"
@@ -10265,7 +10265,7 @@
       "width": 33,
       "height": 16,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_3F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_3F/map.bin",
       "layout_version": "gs"
@@ -10276,7 +10276,7 @@
       "width": 32,
       "height": 19,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_4F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_4F/map.bin",
       "layout_version": "gs"
@@ -10287,7 +10287,7 @@
       "width": 33,
       "height": 16,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_5F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_5F/map.bin",
       "layout_version": "gs"
@@ -10298,7 +10298,7 @@
       "width": 32,
       "height": 19,
       "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_DepartmentStore",
+      "secondary_tileset": "gTileset_Gs_DepartmentStore",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStore_6F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStore_6F/map.bin",
       "layout_version": "gs"

@@ -180,6 +180,18 @@ const struct Tileset gTileset_Gate_Standard =
 };
 
 
+const struct Tileset gTileset_Gs_PokemonDayCare =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PokemonDayCare,
+    .palettes = gTilesetPalettes_Gs_PokemonDayCare,
+    .metatiles = gMetatiles_Gs_PokemonDayCare,
+    .metatileAttributes = gMetatileAttributes_Gs_PokemonDayCare,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_TrainerSchool =
 {
     .isCompressed = TRUE,
@@ -372,6 +384,30 @@ const struct Tileset gTileset_Cafe =
 };
 
 
+const struct Tileset gTileset_Gs_BikeShop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_BikeShop,
+    .palettes = gTilesetPalettes_Gs_BikeShop,
+    .metatiles = gMetatiles_Gs_BikeShop,
+    .metatileAttributes = gMetatileAttributes_Gs_BikeShop,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_GameCorner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_GameCorner,
+    .palettes = gTilesetPalettes_Gs_GameCorner,
+    .metatiles = gMetatiles_Gs_GameCorner,
+    .metatileAttributes = gMetatileAttributes_Gs_GameCorner,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_GoldenrodCity_TrainStation =
 {
     .isCompressed = TRUE,
@@ -380,6 +416,18 @@ const struct Tileset gTileset_GoldenrodCity_TrainStation =
     .palettes = gTilesetPalettes_GoldenrodCity_TrainStation,
     .metatiles = gMetatiles_GoldenrodCity_TrainStation,
     .metatileAttributes = gMetatileAttributes_GoldenrodCity_TrainStation,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_DepartmentStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_DepartmentStore,
+    .palettes = gTilesetPalettes_Gs_DepartmentStore,
+    .metatiles = gMetatiles_Gs_DepartmentStore,
+    .metatileAttributes = gMetatileAttributes_Gs_DepartmentStore,
     .callback = NULL,
 };
 
