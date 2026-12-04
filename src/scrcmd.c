@@ -3033,7 +3033,7 @@ bool8 ScrCmd_warpspinenter(struct ScriptContext *ctx)
 bool8 ScrCmd_setmonmetlocation(struct ScriptContext *ctx)
 {
     u16 partyIndex = VarGet(ScriptReadHalfword(ctx));
-    u8 location = ScriptReadByte(ctx);
+    metloc_u8_t location = ScriptReadHalfword(ctx); // Pokémon Universe: 2 bytes
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 

@@ -49,7 +49,10 @@
 //
 // If you choose to widen Map Sections, be aware that Met Locations (below)
 // are based on Map Sections and will also be widened.
-typedef u8  mapsec_u8_t;
+// Pokémon Universe: widened to 16 bits (docs/GAME_CHANGES.md), as nine regions need far more than
+// 256 sections. The name stays mapsec_u8_t so expansion's code needs no renaming; a Pokémon's met
+// location keeps 13 bits of it (METLOC_BITS, constants/region_map_sections.h).
+typedef u16 mapsec_u8_t;
 typedef u16 mapsec_u16_t;
 typedef s16 mapsec_s16_t;
 typedef s32 mapsec_s32_t;

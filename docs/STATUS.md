@@ -16,7 +16,7 @@ Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none wri
 
 **Shelved (owner's decision, 2026-12-03):** a replay that plays the story through these maps (Elm's errand to Falkner). Come back to it later; until then the story through J2a is untested past each map loading.
 
-Next in J2: the next batch of maps (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections will run out on the way (see Known gaps).
+Next in J2: the next batch of maps (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DECISIONS.md, "Map sections are 16 bits").
 
 ## J1, done and tested (branch `feature/add-johto`)
 
@@ -38,7 +38,6 @@ Known gaps:
 - Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`, none written yet); no rematches or Match Call yet.
 - Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 - Tileset animations are off (water, flowers do not move).
-- Map sections: only 44 free before 0xFD, and Johto needs about 54 (a J2 problem).
 - Warps to maps not imported yet lead back to themselves; connections to them are left out (now: Route 29 → Route 46, New Bark → Route 27, Violet → Routes 32 and 36, Route 31 → Dark Cave).
 - `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).
 

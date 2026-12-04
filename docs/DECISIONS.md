@@ -3583,3 +3583,19 @@ the player is JOEY, the same player who travels the whole game. Johto has no
 hero of its own; the player keeps their name and look from the region the game
 began in (Brendan's sprite from Hoenn, Red's from Kanto: `IsKantoPlayer()`).
 Johto's scripts that would name or dress a new hero are not used.
+
+## 2026-12-03: Map sections are 16 bits
+
+A map section (the named place a map belongs to: its name sign, the region map, a Pokémon's
+"met at") was one byte, 256 in all, and Emerald, Kanto and Johto's first maps had used 216 of
+them. The owner asked for a limit about 20 times bigger.
+
+`mapsec_u8_t`, the type expansion gives map sections, is now a `u16` (its name is kept so
+expansion's code needs no renaming). A Pokémon's met location cannot simply grow, since it is
+inside every Pokémon's data; it takes 5 spare bits (after move 3) on top of its byte, 13 bits in
+all, so a Pokémon is no bigger. That sets the limit: **8189 sections** (8192 less the three
+special met locations, now at the top: 8189 egg, 8190 in-game trade, 8191 fateful encounter).
+A build check refuses more.
+
+Old test saves: a Pokémon whose met location was a special value (0xFD-0xFF) now shows a
+place's name instead, and TV shows already recorded may show garbled text. New saves are fine.

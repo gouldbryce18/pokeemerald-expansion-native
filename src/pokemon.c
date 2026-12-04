@@ -752,7 +752,7 @@ UNUSED static const struct BoxPokemon sBoxPokemonConstantsFit =
         .spDefenseEV = MAX_PER_STAT_EVS,
     },
     .secure.substructs[3].type3 = {
-        .metLocation = min(MAPSEC_COUNT, min(METLOC_SPECIAL_EGG, min(METLOC_IN_GAME_TRADE, METLOC_FATEFUL_ENCOUNTER))),
+        .metLocation = 0xFF, // Pokémon Universe: the low 8 bits; metLocationHigh is checked below
         .metLevel = MAX_LEVEL,
         .metGame = NUM_VERSIONS, // NOTE: NUM_VERSIONS is inclusive!
         .dynamaxLevel = MAX_DYNAMAX_LEVEL,
@@ -768,6 +768,10 @@ UNUSED static const struct BoxPokemon sBoxPokemonConstantsFit =
 };
 
 STATIC_ASSERT(MAX_LEVEL <= 100, PokemonSubstruct0_experience_PotentiallyTooSmall); // Maximum of ~2 million exp.
+// Pokémon Universe: a met location is metLocation (8 bits) and metLocationHigh (5 bits).
+STATIC_ASSERT(METLOC_FATEFUL_ENCOUNTER < (1 << 13) && METLOC_BITS == 13, MetLocation_DoesNotFit);
+// Every map section must fit a met location and stay below the special values (8189 sections).
+STATIC_ASSERT(MAPSEC_COUNT <= METLOC_SPECIAL_EGG, TooManyMapSections);
 
 static u32 CompressStatus(u32 status)
 {
@@ -2205,7 +2209,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = (GetSubstruct3(boxMon)->pokerus & 0x0F);
             break;
         case MON_DATA_MET_LOCATION:
-            retVal = GetSubstruct3(boxMon)->metLocation;
+            retVal = GetSubstruct3(boxMon)->metLocation | (GetSubstruct1(boxMon)->metLocationHigh << 8);
             break;
         case MON_DATA_MET_LEVEL:
             retVal = GetSubstruct3(boxMon)->metLevel;
@@ -2720,7 +2724,12 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             GetSubstruct3(boxMon)->pokerus = (GetSubstruct3(boxMon)->pokerus & 0xF0) | *data;
             break;
         case MON_DATA_MET_LOCATION:
-            SET8(GetSubstruct3(boxMon)->metLocation);
+        {
+            // Pokémon Universe: data is a metloc_u8_t (16 bits); 13 of them are kept.
+            metloc_u8_t metLocation = data[0] | (data[1] << 8);
+            GetSubstruct3(boxMon)->metLocation = metLocation & 0xFF;
+            GetSubstruct1(boxMon)->metLocationHigh = metLocation >> 8;
+        }
             break;
         case MON_DATA_MET_LEVEL:
             SET8(GetSubstruct3(boxMon)->metLevel);

@@ -11,9 +11,13 @@ enum {
 };
 
 // Special location IDs that use the same value space as MAPSECs.
-#define METLOC_SPECIAL_EGG         0xFD
-#define METLOC_IN_GAME_TRADE       0xFE
-#define METLOC_FATEFUL_ENCOUNTER   0xFF
+// Pokémon Universe: a met location is 13 bits (metLocation, 8, and metLocationHigh, 5, in
+// struct BoxPokemon), so there can be 8189 sections, and these three are its top values
+// (they were 0xFD-0xFF when a section was one byte).
+#define METLOC_BITS                13
+#define METLOC_SPECIAL_EGG         ((1 << METLOC_BITS) - 3)
+#define METLOC_IN_GAME_TRADE       ((1 << METLOC_BITS) - 2)
+#define METLOC_FATEFUL_ENCOUNTER   ((1 << METLOC_BITS) - 1)
 
 #define KANTO_MAPSEC_START  MAPSEC_PALLET_TOWN
 #define KANTO_MAPSEC_END    MAPSEC_SPECIAL_AREA

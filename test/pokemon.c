@@ -759,3 +759,23 @@ TEST("BoxPokemon encryption works")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_DYNAMAX_LEVEL), 3);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_OT_GENDER), 0);
 }
+
+// Pokémon Universe: a met location is 13 bits (map sections are 16 bits; gametypes.h).
+TEST("Met location keeps all 13 bits")
+{
+    u32 i;
+    static const metloc_u8_t locations[] = {
+        0, 0xFF, 0x100, 0x1234, MAPSEC_NONE, METLOC_SPECIAL_EGG, METLOC_IN_GAME_TRADE, METLOC_FATEFUL_ENCOUNTER,
+    };
+    for (i = 0; i < ARRAY_COUNT(locations); i++)
+    {
+        struct Pokemon mon;
+        metloc_u8_t metLocation = locations[i];
+        enum Move move = MOVE_TACKLE;
+        CreateMon(&mon, SPECIES_WOBBUFFET, 5, 0, OTID_STRUCT_PLAYER_ID);
+        SetMonData(&mon, MON_DATA_MOVE3, &move);
+        SetMonData(&mon, MON_DATA_MET_LOCATION, &metLocation);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_MET_LOCATION), locations[i]);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE3), MOVE_TACKLE); // its neighbour in the struct
+    }
+}
