@@ -118,3 +118,8 @@ were made under the guard, before this file existed; they are rows of
 | `include/constants/songs_gs.h` | Stand-ins for the Ice Path and Dragon's Den | J8's music | 2026-12-04 |
 | `platform/inspect.c`; new `tests/smoke/johto_j5j8_maps_1.replay`, `johto_j5j8_maps_2.replay` | The 88 J5-J8 maps' names in the replay facts; two replays that warp into each and screenshot it (two because of the 2,048-command limit) | J5-J8's test | 2026-12-04 |
 | `src/data/items.h` | HM09's description: "Crosses" for "Can cross" | It was 1 pixel too wide for the bag (`test/text.c`) | 2026-12-04 |
+| `tools/universe/gs_maps.json`, `import_gs.py` | J9's 21 maps (Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau, the League; new group `gMapGroup_Gs_IndigoPlateau`). The importer renames a map section or heal location we also have (`MAPSEC_GS_*`, `HEAL_LOCATION_GS_*`) and keeps only links between Johto's own maps (Route 26 North and the reception gate to FRLG's Route 22, Ecruteak to Hoenn's Battle Tower: cut) | Johto J9 | 2026-12-04 |
+| `src/johto.c`, `include/johto.h`, `data/specials.inc` | `CheckCelebi` special (lead Celebi, full HP, following) | Tohjo Falls' Giovanni room | 2026-12-04 |
+| `include/constants/songs_gs.h` | Stand-ins `MUS_HG_ROUTE26`, `MUS_HG_VICTORY_ROAD`, `MUS_HG_POKEMON_LEAGUE`, `MUS_HG_RADIO_ROCKET` | J9's music (`docs/MUSIC_PLACEHOLDERS.md`) | 2026-12-04 |
+| `include/constants/map_types.h` | `MAP_BATTLE_SCENE_WILL`/`KOGA`/`KAREN` as Hoenn's Phoebe/Sidney/Sidney | The port's Elite Four rooms name their own backgrounds | 2026-12-04 |
+| `platform/inspect.c`; new `tests/smoke/johto_j9_maps.replay` | J9's map names; a replay that warps into each J9 map and screenshots it | J9's test | 2026-12-04 |

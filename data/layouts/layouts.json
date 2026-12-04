@@ -9666,6 +9666,61 @@
       "layout_version": "gs"
     },
     {
+      "id": "LAYOUT_ROUTE27",
+      "name": "Route27_Layout",
+      "width": 160,
+      "height": 40,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_NewBarkTown",
+      "border_filepath": "data/layouts/Route27/border.bin",
+      "blockdata_filepath": "data/layouts/Route27/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE26",
+      "name": "Route26_Layout",
+      "width": 39,
+      "height": 81,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Blackthorn",
+      "border_filepath": "data/layouts/Route26/border.bin",
+      "blockdata_filepath": "data/layouts/Route26/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE26NORTH",
+      "name": "Route26North_Layout",
+      "width": 39,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_ViridianCity",
+      "border_filepath": "data/layouts/Route26North/border.bin",
+      "blockdata_filepath": "data/layouts/Route26North/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE23",
+      "name": "Gs_Route23_Layout",
+      "width": 24,
+      "height": 160,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_IndigoPlateau",
+      "border_filepath": "data/layouts/Route23/border.bin",
+      "blockdata_filepath": "data/layouts/Route23/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_INDIGO_PLATEAU",
+      "name": "IndigoPlateau_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_IndigoPlateau",
+      "border_filepath": "data/layouts/IndigoPlateau/border.bin",
+      "blockdata_filepath": "data/layouts/IndigoPlateau/map.bin",
+      "layout_version": "gs"
+    },
+    {
       "id": "LAYOUT_NEW_BARK_TOWN_LAB",
       "name": "NewBarkTown_Lab_Layout",
       "width": 40,
@@ -10004,6 +10059,50 @@
       "secondary_tileset": "gTileset_House_Lab",
       "border_filepath": "data/layouts/LakeOfRage_House2/border.bin",
       "blockdata_filepath": "data/layouts/LakeOfRage_House2/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE27_HOUSE",
+      "name": "Route27_House_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/Route27_House/border.bin",
+      "blockdata_filepath": "data/layouts/Route27_House/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE26_HOUSE1",
+      "name": "Route26_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/Route26_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Route26_House1/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE26_HOUSE2",
+      "name": "Route26_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/Route26_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Route26_House2/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_RECEPTION_GATE",
+      "name": "ReceptionGate_Layout",
+      "width": 22,
+      "height": 21,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PokemonCenter_White",
+      "border_filepath": "data/layouts/ReceptionGate/border.bin",
+      "blockdata_filepath": "data/layouts/ReceptionGate/map.bin",
       "layout_version": "gs"
     },
     {
@@ -10554,6 +10653,61 @@
       "secondary_tileset": "gTileset_DragonsDen_Shrine",
       "border_filepath": "data/layouts/DragonsDen_Shrine/border.bin",
       "blockdata_filepath": "data/layouts/DragonsDen_Shrine/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TOHJO_FALLS_CAVERN",
+      "name": "TohjoFalls_Cavern_Layout",
+      "width": 78,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/TohjoFalls_Cavern/border.bin",
+      "blockdata_filepath": "data/layouts/TohjoFalls_Cavern/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM",
+      "name": "TohjoFalls_GiovanniRoom_Layout",
+      "width": 11,
+      "height": 11,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/TohjoFalls_GiovanniRoom/border.bin",
+      "blockdata_filepath": "data/layouts/TohjoFalls_GiovanniRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_VICTORY_ROAD_KANTO_1F",
+      "name": "VictoryRoadKanto_1F_Layout",
+      "width": 50,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/VictoryRoadKanto_1F/border.bin",
+      "blockdata_filepath": "data/layouts/VictoryRoadKanto_1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_VICTORY_ROAD_KANTO_B1F",
+      "name": "VictoryRoadKanto_B1F_Layout",
+      "width": 60,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/VictoryRoadKanto_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/VictoryRoadKanto_B1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_VICTORY_ROAD_KANTO_B2F",
+      "name": "VictoryRoadKanto_B2F_Layout",
+      "width": 40,
+      "height": 50,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/VictoryRoadKanto_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/VictoryRoadKanto_B2F/map.bin",
       "layout_version": "gs"
     },
     {
@@ -11302,6 +11456,83 @@
       "secondary_tileset": "gTileset_BlackthornGym",
       "border_filepath": "data/layouts/BlackthornCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/BlackthornCity_Gym/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_INDIGO_PLATEAU_POKEMON_CENTER",
+      "name": "IndigoPlateau_PokemonCenter_Layout",
+      "width": 35,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PokemonCenter_White",
+      "border_filepath": "data/layouts/IndigoPlateau_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/IndigoPlateau_PokemonCenter/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_POKEMON_LEAGUE_WILLS_ROOM",
+      "name": "PokemonLeague_WillsRoom_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_PokemonLeague",
+      "border_filepath": "data/layouts/PokemonLeague_WillsRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_WillsRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_POKEMON_LEAGUE_KOGAS_ROOM",
+      "name": "PokemonLeague_KogasRoom_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_PokemonLeague",
+      "border_filepath": "data/layouts/PokemonLeague_KogasRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_KogasRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_BRUNOS_ROOM",
+      "name": "Gs_PokemonLeague_BrunosRoom_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_PokemonLeague",
+      "border_filepath": "data/layouts/PokemonLeague_BrunosRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_BrunosRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_POKEMON_LEAGUE_KARENS_ROOM",
+      "name": "PokemonLeague_KarensRoom_Layout",
+      "width": 28,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_PokemonLeague",
+      "border_filepath": "data/layouts/PokemonLeague_KarensRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_KarensRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_CHAMPIONS_ROOM",
+      "name": "Gs_PokemonLeague_ChampionsRoom_Layout",
+      "width": 13,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_PokemonLeague",
+      "border_filepath": "data/layouts/PokemonLeague_ChampionsRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_ChampionsRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_HALL_OF_FAME",
+      "name": "Gs_PokemonLeague_HallOfFame_Layout",
+      "width": 11,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gs_HallOfFame",
+      "border_filepath": "data/layouts/PokemonLeague_HallOfFame/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_HallOfFame/map.bin",
       "layout_version": "gs"
     }
   ]

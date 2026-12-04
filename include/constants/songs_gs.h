@@ -41,5 +41,9 @@
 #define MUS_HG_ICE_PATH         MUS_RG_SEVII_CAVE
 #define MUS_HG_DRAGONS_DEN      MUS_RG_SEVII_DUNGEON
 #define MUS_HG_TEAM_ROCKET_HQ   MUS_RG_ROCKET_HIDEOUT // Mahogany's hideout
+#define MUS_HG_RADIO_ROCKET     MUS_RG_ROCKET_HIDEOUT // Tohjo Falls' Giovanni scene
+#define MUS_HG_ROUTE26          MUS_RG_ROUTE11        // Routes 26-27
+#define MUS_HG_VICTORY_ROAD     MUS_RG_VICTORY_ROAD
+#define MUS_HG_POKEMON_LEAGUE   MUS_RG_VICTORY_ROAD   // Indigo Plateau (FRLG's exterior uses it too)
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

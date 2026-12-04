@@ -18,8 +18,9 @@ name Emerald also has becomes TRAINER_GS_<name>.
 It writes data/maps/gs_scripts.inc, the list of the maps' scripts, which
 data/event_scripts.s includes.
 
-Warps and connections to maps not imported yet are not kept as they are: a warp
-leads back to itself (stepping on it does nothing useful), a connection is dropped.
+Warps and connections to maps not imported yet, or to our maps of other regions, are not
+kept as they are: a warp leads back to itself (stepping on it does nothing useful), a
+connection is dropped.
 Importing the destination later and running this again restores them.
 
 Run it again whenever gs_maps.json changes; it replaces what it wrote before.
@@ -134,7 +135,8 @@ def port_script(src, m, renames, context, report=None):
 def id_renames(src, maps, manifest):
     """A port map whose id we already have (Mahogany's Rocket hideout and FRLG Kanto's are both
     MAP_ROCKET_HIDEOUT_B1F...) comes in as MAP_GS_<name>, with its layout as LAYOUT_GS_<name>
-    (layout name Gs_<name>) and, if we have its map section too, MAPSEC_GS_<name>.
+    (layout name Gs_<name>); any imported map's section or heal location we have too comes in as
+    MAPSEC_GS_<name> or HEAL_LOCATION_GS_<name>.
     Returns the three renamings and a function applying them all to a text."""
     previously = set(manifest.get('_imported_layouts', []))
     imported_ids = {load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id']: m for m in maps}
@@ -155,9 +157,20 @@ def id_renames(src, maps, manifest):
         j = load_json(os.path.join(src, 'data/maps', imported_ids[i], 'map.json'))
         if j['layout'] in our_layout_ids:
             layout_renames[j['layout']] = 'LAYOUT_GS_' + j['layout'][len('LAYOUT_'):]
-        if j['region_map_section'] in our_secs:
-            sec_renames[j['region_map_section']] = 'MAPSEC_GS_' + j['region_map_section'][len('MAPSEC_'):]
-    all_renames = {**map_renames, **layout_renames, **sec_renames}
+    # Any imported map's section we have too (Victory Road, Indigo Plateau: FRLG's) gets a Johto
+    # copy: the region comes from the map section, and these maps are the Johto story's.
+    for m in maps:
+        sec = load_json(os.path.join(src, 'data/maps', m, 'map.json'))['region_map_section']
+        if sec in our_secs:
+            sec_renames[sec] = 'MAPSEC_GS_' + sec[len('MAPSEC_'):]
+    # A heal location we have too (FRLG's Indigo Plateau) comes in as HEAL_LOCATION_GS_<name>.
+    prev_heals = set(manifest.get('_imported_heal_locations', []))
+    our_heals = {h['id'] for h in load_json(os.path.join(ROOT, 'src/data/heal_locations.json'))['heal_locations']
+                 if h['id'] not in prev_heals}
+    heal_renames = {h['id']: 'HEAL_LOCATION_GS_' + h['id'][len('HEAL_LOCATION_'):]
+                    for h in load_json(os.path.join(src, 'src/data/heal_locations.json'))['heal_locations']
+                    if h['map'] in imported_ids and h['id'] in our_heals}
+    all_renames = {**map_renames, **layout_renames, **sec_renames, **heal_renames}
 
     def rename_ids(text):
         if not all_renames:
@@ -188,7 +201,10 @@ def main(src):
     map_renames, layout_renames, sec_renames, rename_ids = id_renames(src, maps, manifest)
     for i, new in map_renames.items():
         print(f'  {imported_ids[i]}: {i} is ours too: imported as {new}')
-    known = our_map_ids | set(imported_ids) | {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
+    # Only Johto's own maps: a link into one of our other regions' maps with the same id (FRLG's
+    # Route 22, Hoenn's Battle Frontier) would cross regions, which is ours to design
+    # (docs/FIXES.md), and the two maps do not fit (FRLG's Route 22 does not link back).
+    known = set(imported_ids) | {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
     context = script_context(src, maps)
     report = []
 

@@ -666,3 +666,4 @@ gSpecials::
 	def_special ShowBugContestChosenMon
 	def_special ValidateBugContestSelectedMon
 	def_special RemoveSafariBalls
+	def_special CheckCelebi

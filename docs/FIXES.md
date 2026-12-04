@@ -39,7 +39,12 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 - **J7 (Mahogany, Lake of Rage, the Rocket hideout)**: every map loads and draws (2026-12-04); events never run. Worth trying: the red
   Gyarados, the hideout with Lance (the first map imported under a new name), the Magikarp fisherman.
 
-- **J8 (Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45)**: every map loads and draws (2026-12-04); events never run. Worth trying:
+- **J8 (Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45)**: every map loads and draws (2026-12-04); events never run.
+- **J9 (Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau, the Pokémon League)**: every map
+  loads and draws (`johto_j9_maps.replay`, 2026-12-04); the Elite Four, Lance, the Hall of Fame and
+  Tohjo Falls' Celebi scene (our `CheckCelebi`) never run. The Hall of Fame is HG/SS's room with
+  the port's scripts: whether it saves a Hall of Fame entry and what happens after (credits, back
+  to New Bark) is untested. Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
 
@@ -74,22 +79,40 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     to have one at all.
 - Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`); none are written yet.
 
+- **Johto's Elite Four battle backgrounds are Hoenn's** (`include/constants/map_types.h`): Will
+  fights on Phoebe's, Koga and Karen on Sidney's, Bruno and Lance on the plain one. The port drew
+  its own; they would need copying in (graphics and the battle-background table).
+
 ## 4. Comes with maps not imported yet
 
 12. **The Route 34 Day-Care's Eevee does nothing**: its script is Ecruteak City's
     (`EcruteakCity_EventScript_Eevee`). Comes with Ecruteak.
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
-    (connections). Now: New Bark → Route 27; Violet and the Ruins of Alph (and its gate) →
-    Route 36; Goldenrod → Route 35 (north edge and both gate doors); Route 46 and Dark Cave's north
-    side → Route 45; Ecruteak → Route 38, Route 42, Tin Tower and the Bell Tower path (Bellchime
-    Trail, also from the second sage office); Route 40 → the Battle Frontier gate (Trainer Hill);
-    Cianwood → Cliff Edge Gate (Route 47). The importer lists them each run.
+    (connections). Now (after J9): Ecruteak → Tin Tower and the Bell Tower path (Bellchime Trail,
+    also from the second sage office); Route 40 → the Battle Frontier gate (Trainer Hill); Cianwood
+    → Cliff Edge Gate (Route 47); Route 26 North and the reception gate → Route 28; New Bark's
+    two doors to the port's "world hub" and Tin Tower's roof (the port's own shortcuts, not HG/SS).
+    The importer lists them each run.
 14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
     comes with HnS's HGSS Kanto.
 
+13b. **Links from Johto into our other regions are cut (owner to decide; found 2026-12-04).** The
+    port joins Johto to its own Kanto: Route 26 North's east edge and the reception gate's door go
+    to Route 22, and Ecruteak's Battle Frontier door to the Battle Tower lobby. Our game has those
+    ids too, as FRLG's Route 22 and Hoenn's Battle Frontier, and the importer kept the links until
+    J9; now it keeps only links between Johto's own maps. Kept, they would have joined two regions
+    one way (FRLG's Route 22 does not link back, and its map is not the port's). How Johto meets
+    Kanto (and whether Johto gets its own Battle Frontier) is a region-transition design question.
+13c. **Two Indigo Plateaus, two Victory Roads, two Routes 23.** J9 brings HG/SS's (Johto's League,
+    reached from Route 26/27) beside FRLG Kanto's own; the clashing ones came in as
+    `MAP_GS_ROUTE23`, `MAP_GS_POKEMON_LEAGUE_BRUNOS_ROOM`, `..._CHAMPIONS_ROOM`, `..._HALL_OF_FAME`,
+    with `MAPSEC_GS_INDIGO_PLATEAU`, `MAPSEC_GS_VICTORY_ROAD` and `HEAL_LOCATION_GS_INDIGO_PLATEAU`.
+    Whether the finished game keeps both Leagues (one per generation's story) or merges them is the
+    owner's call.
+
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (23 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (41 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

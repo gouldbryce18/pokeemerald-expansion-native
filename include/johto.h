@@ -22,5 +22,6 @@ void RemoveNamedMon(struct ScriptContext *ctx); // callnative of removenamedmon
 void GiveNamedMon(struct ScriptContext *ctx);   // callnative of givenamedmon
 void GiveOddEgg(struct ScriptContext *ctx);     // callnative of giveoddegg
 void RemoveGenericMon(struct ScriptContext *ctx); // callnative of removegenericmon
+bool8 CheckCelebi(void);                         // special: Tohjo Falls' Celebi event
 
 #endif // GUARD_JOHTO_H

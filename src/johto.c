@@ -11,6 +11,7 @@
 #include "constants/pokemon.h"
 #include "item.h"
 #include "pokemon.h"
+#include "event_object_movement.h"
 #include "pokemon_storage_system.h"
 #include "script.h"
 #include "event_data.h"
@@ -287,4 +288,22 @@ void RemoveGenericMon(struct ScriptContext *ctx)
     ZeroMonData(mon);
     CompactPartySlots();
     CalculatePlayerPartyCount();
+}
+
+// Tohjo Falls' Giovanni room (HG/SS's Celebi event): the scene plays only when the lead Pokemon
+// is Celebi, at full HP, and visible as the follower. As the port wrote it (it read the party
+// through gParties[B_TRAINER_PLAYER], our gPlayerParty).
+bool8 CheckCelebi(void)
+{
+    struct Pokemon *mon = &gPlayerParty[0];
+    struct ObjectEvent *follower;
+
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_CELEBI)
+        return FALSE;
+    if (GetMonData(mon, MON_DATA_HP) != GetMonData(mon, MON_DATA_MAX_HP))
+        return FALSE;
+    follower = GetFollowerObject();
+    if (follower == NULL || follower->invisible)
+        return FALSE;
+    return TRUE;
 }

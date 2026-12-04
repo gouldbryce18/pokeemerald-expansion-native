@@ -80,6 +80,16 @@ const u16 gMetatiles_Blackthorn[] = INCBIN_U16("data/tilesets/secondary/blacktho
 const u16 gMetatileAttributes_Blackthorn[] = INCBIN_U16("data/tilesets/secondary/blackthorn/metatile_attributes.bin");
 
 
+const u16 gMetatiles_Gs_ViridianCity[] = INCBIN_U16("data/tilesets/secondary/gs_viridian_city/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_ViridianCity[] = INCBIN_U16("data/tilesets/secondary/gs_viridian_city/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/gs_indigo_plateau/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/gs_indigo_plateau/metatile_attributes.bin");
+
+
 const u16 gMetatiles_Johto_Building[] = INCBIN_U16("data/tilesets/primary/johto_building/metatiles.bin");
 
 const u16 gMetatileAttributes_Johto_Building[] = INCBIN_U16("data/tilesets/primary/johto_building/metatile_attributes.bin");
@@ -118,6 +128,11 @@ const u16 gMetatileAttributes_Gs_PokemonDayCare[] = INCBIN_U16("data/tilesets/se
 const u16 gMetatiles_Barn[] = INCBIN_U16("data/tilesets/secondary/barn/metatiles.bin");
 
 const u16 gMetatileAttributes_Barn[] = INCBIN_U16("data/tilesets/secondary/barn/metatile_attributes.bin");
+
+
+const u16 gMetatiles_PokemonCenter_White[] = INCBIN_U16("data/tilesets/secondary/pokemon_center_white/metatiles.bin");
+
+const u16 gMetatileAttributes_PokemonCenter_White[] = INCBIN_U16("data/tilesets/secondary/pokemon_center_white/metatile_attributes.bin");
 
 
 const u16 gMetatiles_TrainerSchool[] = INCBIN_U16("data/tilesets/secondary/trainer_school/metatiles.bin");
@@ -288,4 +303,14 @@ const u16 gMetatileAttributes_Gs_SootopolisGym[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_BlackthornGym[] = INCBIN_U16("data/tilesets/secondary/blackthorn_gym/metatiles.bin");
 
 const u16 gMetatileAttributes_BlackthornGym[] = INCBIN_U16("data/tilesets/secondary/blackthorn_gym/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_PokemonLeague[] = INCBIN_U16("data/tilesets/secondary/gs_pokemon_league/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_PokemonLeague[] = INCBIN_U16("data/tilesets/secondary/gs_pokemon_league/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/gs_hall_of_fame/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/gs_hall_of_fame/metatile_attributes.bin");
 

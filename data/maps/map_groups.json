@@ -88,7 +88,8 @@
     "gMapGroup_Gs_IndoorOlivine",
     "gMapGroup_Gs_IndoorCianwood",
     "gMapGroup_Gs_IndoorMahogany",
-    "gMapGroup_Gs_IndoorBlackthorn"
+    "gMapGroup_Gs_IndoorBlackthorn",
+    "gMapGroup_Gs_IndigoPlateau"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1208,7 +1209,12 @@
     "LakeOfRageLowTide",
     "Route44",
     "BlackthornCity",
-    "Route45"
+    "Route45",
+    "Route27",
+    "Route26",
+    "Route26North",
+    "Route23",
+    "IndigoPlateau"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1245,7 +1251,11 @@
     "Gate_MahoganyTown_Route43",
     "Gate_Route43",
     "LakeOfRage_House1",
-    "LakeOfRage_House2"
+    "LakeOfRage_House2",
+    "Route27_House",
+    "Route26_House1",
+    "Route26_House2",
+    "ReceptionGate"
   ],
   "gMapGroup_Gs_IndoorViolet": [
     "VioletCity_PokemonCenter",
@@ -1299,7 +1309,12 @@
     "IcePath_B4F",
     "DragonsDen_Entrance",
     "DragonsDen_Cavern",
-    "DragonsDen_Shrine"
+    "DragonsDen_Shrine",
+    "TohjoFalls_Cavern",
+    "TohjoFalls_GiovanniRoom",
+    "VictoryRoadKanto_1F",
+    "VictoryRoadKanto_B1F",
+    "VictoryRoadKanto_B2F"
   ],
   "gMapGroup_Gs_IndoorAzalea": [
     "AzaleaTown_PokemonCenter",
@@ -1382,5 +1397,14 @@
     "BlackthornCity_House2",
     "BlackthornCity_House3",
     "BlackthornCity_Gym"
+  ],
+  "gMapGroup_Gs_IndigoPlateau": [
+    "IndigoPlateau_PokemonCenter",
+    "PokemonLeague_WillsRoom",
+    "PokemonLeague_KogasRoom",
+    "PokemonLeague_BrunosRoom",
+    "PokemonLeague_KarensRoom",
+    "PokemonLeague_ChampionsRoom",
+    "PokemonLeague_HallOfFame"
   ]
 }

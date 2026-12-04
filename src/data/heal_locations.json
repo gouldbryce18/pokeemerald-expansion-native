@@ -433,6 +433,14 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_GS_INDIGO_PLATEAU",
+      "map": "MAP_INDIGO_PLATEAU",
+      "x": 11,
+      "y": 7,
+      "respawn_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
       "map": "MAP_CHERRYGROVE_CITY",
       "x": 47,
@@ -461,6 +469,18 @@
       "map": "MAP_ROUTE32",
       "x": 25,
       "y": 85
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE26NORTH",
+      "map": "MAP_ROUTE26NORTH",
+      "x": 12,
+      "y": 6
+    },
+    {
+      "id": "HEAL_LOCATION_INDIGO_PLATEAU_POKEMON_CENTER",
+      "map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER",
+      "x": 19,
+      "y": 12
     },
     {
       "id": "HEAL_LOCATION_AZALEA_TOWN_POKEMON_CENTER",

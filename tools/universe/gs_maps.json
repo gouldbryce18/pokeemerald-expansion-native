@@ -30,7 +30,12 @@
       "LakeOfRageLowTide",
       "Route44",
       "BlackthornCity",
-      "Route45"
+      "Route45",
+      "Route27",
+      "Route26",
+      "Route26North",
+      "Route23",
+      "IndigoPlateau"
     ],
     "gMapGroup_Gs_IndoorNewBark": [
       "NewBarkTown_Lab",
@@ -67,7 +72,11 @@
       "Gate_MahoganyTown_Route43",
       "Gate_Route43",
       "LakeOfRage_House1",
-      "LakeOfRage_House2"
+      "LakeOfRage_House2",
+      "Route27_House",
+      "Route26_House1",
+      "Route26_House2",
+      "ReceptionGate"
     ],
     "gMapGroup_Gs_IndoorViolet": [
       "VioletCity_PokemonCenter",
@@ -121,7 +130,12 @@
       "IcePath_B4F",
       "DragonsDen_Entrance",
       "DragonsDen_Cavern",
-      "DragonsDen_Shrine"
+      "DragonsDen_Shrine",
+      "TohjoFalls_Cavern",
+      "TohjoFalls_GiovanniRoom",
+      "VictoryRoadKanto_1F",
+      "VictoryRoadKanto_B1F",
+      "VictoryRoadKanto_B2F"
     ],
     "gMapGroup_Gs_IndoorAzalea": [
       "AzaleaTown_PokemonCenter",
@@ -204,6 +218,15 @@
       "BlackthornCity_House2",
       "BlackthornCity_House3",
       "BlackthornCity_Gym"
+    ],
+    "gMapGroup_Gs_IndigoPlateau": [
+      "IndigoPlateau_PokemonCenter",
+      "PokemonLeague_WillsRoom",
+      "PokemonLeague_KogasRoom",
+      "PokemonLeague_BrunosRoom",
+      "PokemonLeague_KarensRoom",
+      "PokemonLeague_ChampionsRoom",
+      "PokemonLeague_HallOfFame"
     ]
   },
   "_imported_layouts": [
@@ -237,6 +260,11 @@
     "LAYOUT_ROUTE44",
     "LAYOUT_BLACKTHORN_CITY",
     "LAYOUT_ROUTE45",
+    "LAYOUT_ROUTE27",
+    "LAYOUT_ROUTE26",
+    "LAYOUT_ROUTE26NORTH",
+    "LAYOUT_GS_ROUTE23",
+    "LAYOUT_INDIGO_PLATEAU",
     "LAYOUT_NEW_BARK_TOWN_LAB",
     "LAYOUT_NEW_BARK_TOWN_HOUSE1",
     "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -268,6 +296,10 @@
     "LAYOUT_GATE_ROUTE43",
     "LAYOUT_LAKE_OF_RAGE_HOUSE1",
     "LAYOUT_LAKE_OF_RAGE_HOUSE2",
+    "LAYOUT_ROUTE27_HOUSE",
+    "LAYOUT_ROUTE26_HOUSE1",
+    "LAYOUT_ROUTE26_HOUSE2",
+    "LAYOUT_RECEPTION_GATE",
     "LAYOUT_VIOLET_CITY_POKEMON_CENTER",
     "LAYOUT_VIOLET_CITY_MART",
     "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
@@ -318,6 +350,11 @@
     "LAYOUT_DRAGONS_DEN_ENTRANCE",
     "LAYOUT_DRAGONS_DEN_CAVERN",
     "LAYOUT_DRAGONS_DEN_SHRINE",
+    "LAYOUT_TOHJO_FALLS_CAVERN",
+    "LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM",
+    "LAYOUT_VICTORY_ROAD_KANTO_1F",
+    "LAYOUT_VICTORY_ROAD_KANTO_B1F",
+    "LAYOUT_VICTORY_ROAD_KANTO_B2F",
     "LAYOUT_AZALEA_TOWN_POKEMON_CENTER",
     "LAYOUT_AZALEA_TOWN_MART",
     "LAYOUT_AZALEA_TOWN_KURTS_HOUSE",
@@ -385,7 +422,14 @@
     "LAYOUT_BLACKTHORN_CITY_HOUSE1",
     "LAYOUT_BLACKTHORN_CITY_HOUSE2",
     "LAYOUT_BLACKTHORN_CITY_HOUSE3",
-    "LAYOUT_BLACKTHORN_CITY_GYM"
+    "LAYOUT_BLACKTHORN_CITY_GYM",
+    "LAYOUT_INDIGO_PLATEAU_POKEMON_CENTER",
+    "LAYOUT_POKEMON_LEAGUE_WILLS_ROOM",
+    "LAYOUT_POKEMON_LEAGUE_KOGAS_ROOM",
+    "LAYOUT_GS_POKEMON_LEAGUE_BRUNOS_ROOM",
+    "LAYOUT_POKEMON_LEAGUE_KARENS_ROOM",
+    "LAYOUT_GS_POKEMON_LEAGUE_CHAMPIONS_ROOM",
+    "LAYOUT_GS_POKEMON_LEAGUE_HALL_OF_FAME"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
@@ -400,7 +444,8 @@
     "gMapGroup_Gs_IndoorOlivine",
     "gMapGroup_Gs_IndoorCianwood",
     "gMapGroup_Gs_IndoorMahogany",
-    "gMapGroup_Gs_IndoorBlackthorn"
+    "gMapGroup_Gs_IndoorBlackthorn",
+    "gMapGroup_Gs_IndigoPlateau"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
@@ -432,8 +477,12 @@
     "MAPSEC_ROUTE_44",
     "MAPSEC_BLACKTHORN_CITY",
     "MAPSEC_ROUTE_45",
+    "MAPSEC_ROUTE_27",
+    "MAPSEC_ROUTE_26",
+    "MAPSEC_GS_INDIGO_PLATEAU",
     "MAPSEC_RUINS_OF_ALPH",
     "MAPSEC_NATIONAL_PARK",
+    "MAPSEC_GS_VICTORY_ROAD",
     "MAPSEC_SPROUT_TOWER",
     "MAPSEC_UNION_CAVE",
     "MAPSEC_DARK_CAVE",
@@ -445,6 +494,7 @@
     "MAPSEC_GS_ROCKET_HIDEOUT",
     "MAPSEC_ICE_PATH",
     "MAPSEC_DRAGONS_DEN",
+    "MAPSEC_TOHJO_FALLS",
     "MAPSEC_OLIVINE_LIGHTHOUSE"
   ],
   "_imported_heal_locations": [
@@ -458,10 +508,13 @@
     "HEAL_LOCATION_MAHOGANYTOWN",
     "HEAL_LOCATION_BLACKTHORN_CITY",
     "HEAL_LOCATION_LAKE_OF_RAGE",
+    "HEAL_LOCATION_GS_INDIGO_PLATEAU",
     "HEAL_LOCATION_CHERRYGROVE_CITY",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
     "HEAL_LOCATION_ROUTE_32",
+    "HEAL_LOCATION_ROUTE26NORTH",
+    "HEAL_LOCATION_INDIGO_PLATEAU_POKEMON_CENTER",
     "HEAL_LOCATION_AZALEA_TOWN_POKEMON_CENTER",
     "HEAL_LOCATION_BLACKTHORN_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
@@ -519,6 +572,12 @@
     "gDragonsDen_Cavern",
     "gRoute45",
     "gDarkCave2",
+    "gTohjoFalls",
+    "gRoute27",
+    "gRoute26",
+    "gVictoryRoadKanto_B2F",
+    "gVictoryRoadKanto_B1F",
+    "gVictoryRoadKanto_1F",
     "gNewBarkTown",
     "gCherrygroveCity",
     "gVioletCity",

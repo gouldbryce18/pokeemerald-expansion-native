@@ -1748,12 +1748,28 @@
       "name": "ROUTE 45"
     },
     {
+      "id": "MAPSEC_ROUTE_27",
+      "name": "ROUTE 27"
+    },
+    {
+      "id": "MAPSEC_ROUTE_26",
+      "name": "ROUTE 26"
+    },
+    {
+      "id": "MAPSEC_GS_INDIGO_PLATEAU",
+      "name": "INDIGO PLATEAU"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
     {
       "id": "MAPSEC_NATIONAL_PARK",
       "name": "NATIONAL PARK"
+    },
+    {
+      "id": "MAPSEC_GS_VICTORY_ROAD",
+      "name": "VICTORY ROAD"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1798,6 +1814,10 @@
     {
       "id": "MAPSEC_DRAGONS_DEN",
       "name": "Dragon's Den"
+    },
+    {
+      "id": "MAPSEC_TOHJO_FALLS",
+      "name": "TOHJO FALLS"
     },
     {
       "id": "MAPSEC_OLIVINE_LIGHTHOUSE",

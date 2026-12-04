@@ -53,6 +53,10 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_ICE_PATH` | `MUS_RG_SEVII_CAVE` | IcePath_1F, B1F-B4F | |
 | `MUS_HG_DRAGONS_DEN` | `MUS_RG_SEVII_DUNGEON` | DragonsDen_Entrance, DragonsDen_Cavern, DragonsDen_Shrine | |
 | `MUS_HG_TEAM_ROCKET_HQ` | `MUS_RG_ROCKET_HIDEOUT` | MahoganyTown_Shop (in a scene), RocketHideout_B1F-B3F | |
+| `MUS_HG_ROUTE26` | `MUS_RG_ROUTE11` | Route26, Route26North, Route27, their houses | |
+| `MUS_HG_VICTORY_ROAD` | `MUS_RG_VICTORY_ROAD` | VictoryRoadKanto_1F, B1F, B2F | FRLG's own Victory Road song |
+| `MUS_HG_POKEMON_LEAGUE` | `MUS_RG_VICTORY_ROAD` | IndigoPlateau, the Pokémon League rooms | FRLG's Indigo Plateau plays it too |
+| `MUS_HG_RADIO_ROCKET` | `MUS_RG_ROCKET_HIDEOUT` | TohjoFalls_GiovanniRoom (in a scene) | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

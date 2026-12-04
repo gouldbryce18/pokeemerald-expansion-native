@@ -192,6 +192,30 @@ const struct Tileset gTileset_Blackthorn =
 };
 
 
+const struct Tileset gTileset_Gs_ViridianCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_ViridianCity,
+    .palettes = gTilesetPalettes_Gs_ViridianCity,
+    .metatiles = gMetatiles_Gs_ViridianCity,
+    .metatileAttributes = gMetatileAttributes_Gs_ViridianCity,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_IndigoPlateau =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_IndigoPlateau,
+    .palettes = gTilesetPalettes_Gs_IndigoPlateau,
+    .metatiles = gMetatiles_Gs_IndigoPlateau,
+    .metatileAttributes = gMetatileAttributes_Gs_IndigoPlateau,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_Johto_Building =
 {
     .isCompressed = TRUE,
@@ -284,6 +308,18 @@ const struct Tileset gTileset_Barn =
     .palettes = gTilesetPalettes_Barn,
     .metatiles = gMetatiles_Barn,
     .metatileAttributes = gMetatileAttributes_Barn,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_PokemonCenter_White =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonCenter_White,
+    .palettes = gTilesetPalettes_PokemonCenter_White,
+    .metatiles = gMetatiles_PokemonCenter_White,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter_White,
     .callback = NULL,
 };
 
@@ -692,6 +728,30 @@ const struct Tileset gTileset_BlackthornGym =
     .palettes = gTilesetPalettes_BlackthornGym,
     .metatiles = gMetatiles_BlackthornGym,
     .metatileAttributes = gMetatileAttributes_BlackthornGym,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_PokemonLeague =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PokemonLeague,
+    .palettes = gTilesetPalettes_Gs_PokemonLeague,
+    .metatiles = gMetatiles_Gs_PokemonLeague,
+    .metatileAttributes = gMetatileAttributes_Gs_PokemonLeague,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_HallOfFame =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_HallOfFame,
+    .palettes = gTilesetPalettes_Gs_HallOfFame,
+    .metatiles = gMetatiles_Gs_HallOfFame,
+    .metatileAttributes = gMetatileAttributes_Gs_HallOfFame,
     .callback = NULL,
 };
 
