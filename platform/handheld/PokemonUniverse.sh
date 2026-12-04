@@ -40,6 +40,12 @@ fi
 {
     echo "=== started $(date)"
     uname -a
+    # Whether the firmware could give a remote shell over Wi-Fi (to copy and run
+    # builds without moving the card): an SSH server, and the network.
+    echo "=== remote shell: SSH servers, running ones, network"
+    ls /usr/sbin/sshd /usr/sbin/dropbear /usr/bin/dropbear /sbin/dropbear 2>&1
+    ps -e 2>/dev/null | grep -E "sshd|dropbear|ftp|smbd" | grep -v grep
+    ip -4 addr 2>&1 | grep -E "^[0-9]|inet "
     echo "=== the firmware's port controls (/mnt/mod/ctrl)"; ls /mnt/mod/ctrl 2>&1 | head -n 40
     echo "=== controller mappings: ${mapping_file:-none found}"
     [ -n "$mapping_file" ] && grep -i "anbernic" "$mapping_file"
