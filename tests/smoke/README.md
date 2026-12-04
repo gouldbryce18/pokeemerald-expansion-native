@@ -401,6 +401,9 @@ Four replays play Kanto and Johto. They are run on their own (the command is in 
 - `johto_j9_maps.replay`: the same for J9's 21 maps (Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau and the Pokémon League; m01-m21).
 - `johto_j10_maps.replay`: the same for J10's 40 maps (Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the Safari Zone, Route 28, Mt. Silver; m01-m40).
 - `gs_kanto_overlap.replay`: Gen 2 Kanto (smithk200's Pallet Town, Route 1, Viridian City, Route 22) beside FRLG Kanto's maps of the same names: warps into each Gen 2 map, walks out of five Gen 2 buildings (Gen 2 Pallet/Viridian expected) and two FRLG ones (FRLG's expected).
+- `gs_kanto_k2_maps.replay`: warps into each of Gen 2 Kanto K2's maps (Route 2 to Lavender; m01-m52, no m16: Route 4's Pokémon Center, the port's own, was cut).
+- `gs_kanto_k3_maps_1.replay`, `gs_kanto_k3_maps_2.replay`: the same for K3's 71 maps (Routes 5-8, Saffron, Vermilion, Celadon, Routes 11, 12, 16, the S.S. Aqua; m01-m36, m37-m71).
+- `gs_kanto_k4_maps.replay`: the same for K4's 22 maps (Routes 13-15, 17-21, Fuchsia, Cinnabar, the Seafoam Islands with Blaine's Gym; trainer sight off; m01-m22).
 - `johto_j3j4_maps.replay`: the same for J3/J4's 44 maps (Azalea and Goldenrod; m01-m44).
 - `johto_j2b_maps.replay`: the same for J2b's 18 maps (Route 32, Route 46, Ruins of Alph, Union Cave, Dark Cave; m01-m18).
 - `johto_j2_maps.replay`: Johto J2a's 15 new maps, each reached with the debug menu's warp and screenshotted (m01-m15), to see that each draws and its scripts start without a crash.

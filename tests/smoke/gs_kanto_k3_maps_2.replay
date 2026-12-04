@@ -1,0 +1,1004 @@
+# Gen 2 Kanto K3's maps, part 2 of 2 (the replay tool's command limit): Routes 5-8 and their gates
+# and tunnels, Saffron, Vermilion, Celadon, Routes 11, 12, 16, the S.S. Aqua (smithk200's; tools/universe/
+# gs_maps.json). From a quickstart Hoenn game, the debug menu's warp (warp 0) into each new map in turn;
+# each draws and its scripts run without a crash. Trainer sight is off (the debug menu's toggle).
+# Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
+#   --replay tests/smoke/gs_kanto_k3_maps_2.replay --out OUT --save OUT/s.sav \
+#   --rtc-offset OUT/s.rtc --rtc-fixed 1700000000      (exit 0: every expect held)
+# Not part of run.sh. Screenshots m37..m71 are to look at, not compared.
+include opening_start.replay
+wait-until controls_locked=0 max 600
+wait 10  # settle
+# Debug menu > Flags & Vars > Toggle Trainer See OFF (OW_FLAG_NO_TRAINER_SEE, 0x407E): the S.S. Aqua's
+# cabins have trainers who see the door, and a quickstart game has no Pokémon to battle them with.
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN times 15 # Toggle Trainer See OFF
+press A
+wait-until flag:16510=1 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 120
+wait 10
+# MAP_VERMILION_CITY_FAN_CLUB (group 100, map 3)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+expect debug_input=3
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_VERMILION_CITY_FAN_CLUB max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m37
+# MAP_VERMILION_CITY_PORT_INSIDE (group 100, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_VERMILION_CITY_PORT_INSIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m38
+# MAP_VERMILION_CITY_PORT_OUTSIDE (group 100, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_VERMILION_CITY_PORT_OUTSIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m39
+# MAP_GS_VERMILION_CITY_HOUSE1 (group 100, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_VERMILION_CITY_HOUSE1 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m40
+# MAP_GS_VERMILION_CITY_HOUSE2 (group 100, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_VERMILION_CITY_HOUSE2 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m41
+# MAP_GS_VERMILION_CITY_HOUSE3 (group 100, map 8)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 10
+expect debug_input=100
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+expect debug_input=8
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_VERMILION_CITY_HOUSE3 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m42
+# MAP_CELADON_CITY_POKEMON_CENTER (group 101, map 0)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+expect debug_input=0
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_POKEMON_CENTER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m43
+# MAP_GS_CELADON_CITY_GYM (group 101, map 1)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+expect debug_input=1
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_GYM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m44
+# MAP_GS_CELADON_CITY_GAME_CORNER (group 101, map 2)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+expect debug_input=2
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_GAME_CORNER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m45
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_1F (group 101, map 3)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+expect debug_input=3
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m46
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_2F (group 101, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_2F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m47
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_3F (group 101, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_3F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m48
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_4F (group 101, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_4F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m49
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_5F (group 101, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_5F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m50
+# MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY (group 101, map 8)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+expect debug_input=8
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m51
+# MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT (group 101, map 9)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+expect debug_input=9
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m52
+# MAP_CELADON_CITY_APARTMENTS_1F (group 101, map 10)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 1
+expect debug_input=10
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m53
+# MAP_CELADON_CITY_APARTMENTS_2F (group 101, map 11)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+press RIGHT
+press UP times 1
+expect debug_input=11
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_2F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m54
+# MAP_CELADON_CITY_APARTMENTS_3F (group 101, map 12)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+press RIGHT
+press UP times 1
+expect debug_input=12
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_3F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m55
+# MAP_CELADON_CITY_APARTMENTS_ROOF_DAY (group 101, map 13)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+press RIGHT
+press UP times 1
+expect debug_input=13
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_DAY max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m56
+# MAP_CELADON_CITY_APARTMENTS_ROOF_NIGHT (group 101, map 14)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+press RIGHT
+press UP times 1
+expect debug_input=14
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_NIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m57
+# MAP_CELADON_CITY_APARTMENTS_ROOF_HOUSE (group 101, map 15)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press UP times 1
+expect debug_input=15
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_HOUSE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m58
+# MAP_GS_CELADON_CITY_HOUSE1 (group 101, map 16)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+press RIGHT
+press UP times 1
+expect debug_input=16
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GS_CELADON_CITY_HOUSE1 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m59
+# MAP_CELADON_CITY_HOUSE2 (group 101, map 17)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 10
+expect debug_input=101
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+press RIGHT
+press UP times 1
+expect debug_input=17
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CELADON_CITY_HOUSE2 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m60
+# MAP_SSAQUA_1F (group 102, map 0)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+expect debug_input=0
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m61
+# MAP_SSAQUA_B1F (group 102, map 1)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+expect debug_input=1
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_B1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m62
+# MAP_SSAQUA_CAPTAINS_ROOM (group 102, map 2)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+expect debug_input=2
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_CAPTAINS_ROOM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m63
+# MAP_SSAQUA_PLAYERS_ROOM (group 102, map 3)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+expect debug_input=3
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_PLAYERS_ROOM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m64
+# MAP_SSAQUA_ROOM_NE (group 102, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_NE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m65
+# MAP_SSAQUA_ROOM_NNE (group 102, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_NNE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m66
+# MAP_SSAQUA_ROOM_NW (group 102, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_NW max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m67
+# MAP_SSAQUA_ROOM_SE (group 102, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_SE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m68
+# MAP_SSAQUA_ROOM_SSE (group 102, map 8)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+expect debug_input=8
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_SSE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m69
+# MAP_SSAQUA_ROOM_SSW (group 102, map 9)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+expect debug_input=9
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_SSW max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m70
+# MAP_SSAQUA_ROOM_SW (group 102, map 10)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 2
+press RIGHT
+press UP times 10
+expect debug_input=102
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 1
+expect debug_input=10
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SSAQUA_ROOM_SW max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m71

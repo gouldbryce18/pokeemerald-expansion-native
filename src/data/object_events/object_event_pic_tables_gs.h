@@ -37,6 +37,18 @@ static const struct SpriteFrameImage sPicTable_Sage[] = {
     overworld_frame(gObjectEventPic_Sage, 2, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_Surge[] = {
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Surge, 2, 4, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_Janine[] = {
     overworld_frame(gObjectEventPic_Janine, 2, 4, 0),
     overworld_frame(gObjectEventPic_Janine, 2, 4, 1),
@@ -341,6 +353,10 @@ static const struct SpriteFrameImage sPicTable_SlowpokeNoTail[] = {
     overworld_frame(gObjectEventPic_SlowpokeNoTail, 4, 4, 3),
     overworld_frame(gObjectEventPic_SlowpokeNoTail, 4, 4, 4),
     overworld_frame(gObjectEventPic_SlowpokeNoTail, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_TrainBack[] = {
+    obj_frame_tiles(gObjectEventPic_TrainBack),
 };
 
 static const struct SpriteFrameImage sPicTable_TowerBeam[] = {

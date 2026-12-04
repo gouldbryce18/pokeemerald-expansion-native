@@ -1,0 +1,21 @@
+diff --git a/data/maps/Route10/scripts.inc b/data/maps/Route10/scripts.inc
+index 6998be7e44..f5397da875 100644
+--- a/data/maps/Route10/scripts.inc
++++ b/data/maps/Route10/scripts.inc
+@@ -69,7 +69,7 @@ Route10_EventScript_Zapdos::
+ 	lock
+ 	faceplayer
+ 	playmoncry SPECIES_ZAPDOS, CRY_MODE_ENCOUNTER
+-	msgbox SeafoamIslands_B1F_Text_ArticunoBattle
++	msgbox Route10_Text_ZapdosBattle
+ 	delay 40
+ 	waitmoncry
+ 	seteventmon SPECIES_ZAPDOS, 50
+@@ -116,3 +116,7 @@ Gs_Route10_Text_PowerPlant:
+ Route10_Text_Sign:
+ 	.string "ROUTE 10\p"
+ 	.string "CERULEAN CITY - LAVENDER TOWN$"
++
++@ Pokémon Universe: the port borrowed Seafoam Islands' line (not imported yet).
++Route10_Text_ZapdosBattle:
++	.string "Gyaoo!$"

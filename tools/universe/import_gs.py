@@ -78,6 +78,10 @@ def script_context(src, maps):
     for d in os.listdir(os.path.join(ROOT, 'data/maps')):
         p = os.path.join(ROOT, 'data/maps', d, 'map.json')
         if os.path.exists(p) and d not in maps:
+            # Our maps' object local ids become C #defines (include/constants/map_event_ids.h):
+            # an imported script's '.set' of the same name would read '.set 11, 2' (FRLG's
+            # Cerulean and the port's both name LOCALID_CERULEAN_WOMAN).
+            labels.update(o['local_id'] for o in load_json(p).get('object_events') or [] if o.get('local_id'))
             s = os.path.join(ROOT, 'data/maps', d, 'scripts.inc')
             if os.path.exists(s):
                 labels.update(re.findall(r'^(\w+):', open(s, encoding='utf-8').read(), re.M))
@@ -104,7 +108,8 @@ def port_script(src, m, renames, context, report=None):
       - a warp to a map not imported (or one of our other regions') goes to this map instead
         (as a warp event's does)
       - a label one of our own scripts also defines gets a Gs_ prefix (the port copied some of
-        Emerald's scripts, e.g. Goldenrod's flower shop is Route 104's)
+        Emerald's scripts, e.g. Goldenrod's flower shop is Route 104's); so does a '.set' name one
+        of our maps also gives an object as its local id (FRLG's Cerulean, LOCALID_CERULEAN_WOMAN)
       - a branch on the port's Nuzlocke check, commented out in the port while the branch was
         not, is commented out too (it read a stale VAR_RESULT)"""
     known, our_labels = context
@@ -126,7 +131,7 @@ def port_script(src, m, renames, context, report=None):
             report.append(f'  {m}: script warp to {mo.group(2)} (not imported) goes to {own_id}')
         return mo.group(1) + own_id
     text = re.sub(r'^(\s*\w*warp\w*\s+)(MAP_\w+)', retarget, text, flags=re.M)
-    defined = set(re.findall(r'^(\w+):', text, re.M))
+    defined = set(re.findall(r'^(\w+):', text, re.M)) | set(re.findall(r'^\.set\s+(\w+)\s*,', text, re.M))
     for label in sorted(defined & our_labels):
         text = re.sub(r'\b' + label + r'\b', 'Gs_' + label, text)
     text = re.sub(r'^(\t@specialvar VAR_RESULT, IsNuzlockeNicknamingActive\n)\t(goto_if_eq VAR_RESULT, TRUE, \w+)\n',
@@ -223,9 +228,13 @@ def main(src):
         j = load_json(os.path.join(sdir, 'map.json'))
         j['region'] = REGION
         j.setdefault('floor_number', 0)
+        cut = [o for o in j.get('object_events') or [] if (m, o.get('script')) in CUT_OBJECTS]
+        if cut:
+            print(f'  {m}: {len(cut)} of the port\'s own people/Pokémon left out')
+            j['object_events'] = [o for o in j['object_events'] if o not in cut]
         for i, w in enumerate(j.get('warp_events') or []):
             if (m, i) in CUT_WARPS:
-                print(f'  {m}: warp {i} to {w["dest_map"]} (the port\'s shortcut) leads back to itself')
+                print(f'  {m}: warp {i} to {w["dest_map"]} (the port\'s own, cut) leads back to itself')
                 w['dest_map'] = j['id']
                 w['dest_warp_id'] = str(i)
             elif w['dest_map'] not in known:
@@ -496,9 +505,27 @@ def copy_heal_locations(src, map_ids, manifest, rename_ids):
     manifest['_imported_heal_locations'] = [h['id'] for h in new]
 
 
-# The port's own test shortcuts, not HG/SS's: cut like warps to maps not imported.
+# The port's own test shortcuts and additions, not HG/SS's (owner decision 2026-12-04: none of
+# smithk200's own features are kept): cut like warps to maps not imported.
 CUT_WARPS = {
     ('NewBarkTown', 5),  # behind Elm's lab, to Tin Tower's roof
+    ('Route4', 2),       # a Pokémon Center by Mt. Moon (HG/SS has none)
+    ('SaffronCity_FightingDojo', 1),  # the port's VIP room: a Battle Point move tutor
+    ('NewBarkTown', 4), ('NewBarkTown', 7),  # the port's "world hub"
+    ('EcruteakCity', 14),  # a Battle Tower door (HG/SS's Battle Frontier is off Route 40)
+    ('FuchsiaCity', 0),    # the port's Safari Zone (HG/SS's Kanto Safari Zone is closed)
+    ('Route19', 0),        # the port's Kyogre cave
+    ('SeafoamIslands_Gym', 1),  # the port's Groudon cave
+}
+
+# The port's own people and Pokémon on imported maps, by (map, script): left out.
+CUT_OBJECTS = {
+    # Saffron's Fighting Dojo: six Pokémon to battle for EVs, a nurse, an Ability changer.
+    *(('SaffronCity_FightingDojo', f'SaffronCity_FightingDojo_EventScript_{s}') for s in (
+        'Lickilicky_EV_HP', 'Machamp_EV_Attack', 'Steelix_EV_Defense', 'Alakazam_EV_SpecialAttack',
+        'Slowking_EV_SpecialDefense', 'Raichu_EV_Speed')),
+    ('SaffronCity_FightingDojo', 'BattleFrontier_Lounge9_Heal'),  # the nurse
+    ('SaffronCity_FightingDojo', 'SaffronCity_FightingDojo_Ability_Man'),
 }
 
 TIME_SUFFIXES = ('_Morning', '_Day', '_Evening', '_Night')

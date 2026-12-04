@@ -117,6 +117,10 @@ def main(src):
     our_defined = set(re.findall(r'\b(sPicTable_\w+)\[\]\s*=', read('src/data/object_events/object_event_pic_tables.h')))
     our_defined |= set(re.findall(r'\b(gObjectEvent(?:Pic|Pal)_\w+)\[\]\s*=', read('src/data/object_events/object_event_graphics.h')))
     copied = set(our_defined)
+    # Graphics info we already define (the port's Celadon Snorlax doll is Emerald's
+    # gObjectEventGraphicsInfo_BigSnorlaxDoll): the new constant points at ours.
+    our_infos = set(re.findall(r'\bconst struct ObjectEventGraphicsInfo (gObjectEventGraphicsInfo_\w+)\s*=',
+                               read('src/data/object_events/object_event_graphics_info.h')))
 
     def copy_asset(array, kind):
         """Copies a port picture/palette array's file; returns our declaration of it."""
@@ -137,6 +141,10 @@ def main(src):
         if not m:
             sys.exit(f'the port has no graphics for {gfx}')
         info_name = m.group(1)
+        if info_name in our_infos:
+            pointers.append(f'    [{gfx}] = &{info_name},\n')
+            enum.append(f'    {gfx},\n')
+            continue
         info = graphics_info(s_info, info_name)
         tag = info['paletteTag']
         if tag not in our_tags and tag != 'OBJ_EVENT_PAL_TAG_NONE' and tag not in new_tags:

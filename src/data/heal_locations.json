@@ -441,6 +441,70 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_GS_PEWTER_CITY",
+      "map": "MAP_GS_PEWTER_CITY",
+      "x": 19,
+      "y": 30,
+      "respawn_map": "MAP_PEWTER_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_CERULEAN_CITY",
+      "map": "MAP_GS_CERULEAN_CITY",
+      "x": 30,
+      "y": 20,
+      "respawn_map": "MAP_CERULEAN_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_VERMILION_CITY",
+      "map": "MAP_GS_VERMILION_CITY",
+      "x": 22,
+      "y": 5,
+      "respawn_map": "MAP_VERMILION_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_LAVENDER_TOWN",
+      "map": "MAP_GS_LAVENDER_TOWN",
+      "x": 10,
+      "y": 6,
+      "respawn_map": "MAP_LAVENDER_TOWN_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_CELADON_CITY",
+      "map": "MAP_GS_CELADON_CITY",
+      "x": 48,
+      "y": 12,
+      "respawn_map": "MAP_CELADON_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_SAFFRON_CITY",
+      "map": "MAP_GS_SAFFRON_CITY",
+      "x": 16,
+      "y": 39,
+      "respawn_map": "MAP_SAFFRON_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_FUCHSIA_CITY",
+      "map": "MAP_GS_FUCHSIA_CITY",
+      "x": 25,
+      "y": 32,
+      "respawn_map": "MAP_FUCHSIA_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_CINNABAR_ISLAND",
+      "map": "MAP_GS_CINNABAR_ISLAND",
+      "x": 45,
+      "y": 30,
+      "respawn_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_MT_SILVER",
       "map": "MAP_MT_SILVER_OUTSIDE",
       "x": 25,
@@ -527,8 +591,26 @@
       "y": 4
     },
     {
+      "id": "HEAL_LOCATION_CELADON_CITY_POKEMON_CENTER",
+      "map": "MAP_CELADON_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_CERULEAN_CITY_POKEMON_CENTER",
+      "map": "MAP_CERULEAN_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
       "map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_CINNABAR_ISLAND_POKEMON_CENTER",
+      "map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },
@@ -539,8 +621,20 @@
       "y": 4
     },
     {
+      "id": "HEAL_LOCATION_FUCHSIA_CITY_POKEMON_CENTER",
+      "map": "MAP_FUCHSIA_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
       "id": "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
       "map": "MAP_GOLDENROD_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_LAVENDER_TOWN_POKEMON_CENTER",
+      "map": "MAP_LAVENDER_TOWN_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },
@@ -557,6 +651,24 @@
       "y": 4
     },
     {
+      "id": "HEAL_LOCATION_PEWTER_CITY_POKEMON_CENTER",
+      "map": "MAP_PEWTER_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SAFFRON_CITY_POKEMON_CENTER",
+      "map": "MAP_SAFFRON_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_VERMILION_CITY_POKEMON_CENTER",
+      "map": "MAP_VERMILION_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
       "id": "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER",
       "map": "MAP_VIOLET_CITY_POKEMON_CENTER",
       "x": 7,
@@ -567,6 +679,12 @@
       "map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_GS_ROUTE10",
+      "map": "MAP_GS_ROUTE10",
+      "x": 21,
+      "y": 21
     }
   ]
 }

@@ -109,7 +109,7 @@ OlivinePort_EventScript_Youngster::
 OlivinePort_EventScript_Sailor::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_RED, OlivinePort_EventScript_Sailor_AfterRed
+	goto_if_set FLAG_DEFEATED_RED, OlivinePort_EventScript_Sailor_AfterKanto  @ Pokémon Universe: no extra destinations
 	goto_if_ge VAR_SSAQUA_STATE, 7, OlivinePort_EventScript_Sailor_AfterKanto
 	msgbox OlivinePort_Text_AskBoard, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_Refused
@@ -121,16 +121,11 @@ OlivinePort_EventScript_Sailor::
 	end
 
 OlivinePort_EventScript_Sailor_AfterKanto::
-	message OlivinePort_Text_WhereSail
-	multichoice 20, 0, MULTI_OLIVINE_HARBOR, FALSE
-	switch VAR_RESULT
-	case 0, OlivinePort_EventScript_ChoseVermilion
-	case 1, OlivinePort_EventScript_ChoseSouthernIsland
-	case 2, OlivinePort_EventScript_ChoseBirthIsland
-	case 3, OlivinePort_EventScript_ChoseFarawayIsland
-	case 4, OlivinePort_EventScript_Sailor_Refused
-	case MULTI_B_PRESSED, OlivinePort_EventScript_Sailor_Refused
-	release
+	@ Pokémon Universe: HG/SS's yes/no to Vermilion, not the port's menu of Hoenn's islands,
+	@ Slateport and the Battle Frontier.
+	msgbox OlivinePort_Text_AskBoard, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_Refused
+	goto OlivinePort_EventScript_ChoseVermilion
 	end
 
 OlivinePort_EventScript_Sailor_AfterRed::
@@ -192,7 +187,7 @@ OlivinePort_EventScript_ChoseVermilion::
 	bufferitemname STR_VAR_1, ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 8, 9
+	warpsilent MAP_VERMILION_CITY_PORT_INSIDE, 8, 9
 	release
 	end
 
@@ -239,7 +234,7 @@ OlivinePort_EventScript_Sailor_MaidenVoyage::
 	clearflag FLAG_HIDE_SSAQUA_SAILOR
 	clearflag FLAG_HIDE_SSAQUA_CAPTAINS_ROOM_GRANDDAUGHTER
 
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 29, 3
+	warpsilent MAP_SSAQUA_1F, 29, 3
 	release
 	end
 

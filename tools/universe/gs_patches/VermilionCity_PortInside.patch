@@ -1,0 +1,35 @@
+diff --git a/data/maps/VermilionCity_PortInside/scripts.inc b/data/maps/VermilionCity_PortInside/scripts.inc
+index cf692899a9..257e1a3d56 100644
+--- a/data/maps/VermilionCity_PortInside/scripts.inc
++++ b/data/maps/VermilionCity_PortInside/scripts.inc
+@@ -23,7 +23,7 @@ VermilionPort_EventScript_Sailor::
+ 	lock
+ 	faceplayer
+ 	goto_if_unset FLAG_RETURNED_MACHINE_PART, VermilionPort_EventScript_SailorCantSail
+-	goto_if_set FLAG_DEFEATED_RED, VermilionPort_EventScript_Sailor_After_Red
++	goto_if_set FLAG_DEFEATED_RED, VermilionPort_EventScript_Sailor_AfterKanto  @ Pokémon Universe: no extra destinations
+ 	goto_if_ge VAR_SSAQUA_STATE, 7, VermilionPort_EventScript_Sailor_AfterKanto
+ 	msgbox VermilionPort_Text_AskBoard, MSGBOX_YESNO
+ 	goto_if_eq VAR_RESULT, FALSE, VermilionPort_EventScript_Sailor_Refused
+@@ -41,16 +41,11 @@ VermilionPort_EventScript_SailorCantSail::
+ 	end
+ 
+ VermilionPort_EventScript_Sailor_AfterKanto::
+-	message VermilionPort_Text_WhereSail
+-	multichoice 20, 0, MULTI_VERMILION_HARBOR, FALSE
+-	switch VAR_RESULT
+-	case 0, VermilionPort_EventScript_ChoseOlivine
+-	case 1, VermilionPort_EventScript_ChoseSouthernIsland
+-	case 2, VermilionPort_EventScript_ChoseBirthIsland
+-	case 3, VermilionPort_EventScript_ChoseFarawayIsland
+-	case 4, VermilionPort_EventScript_Sailor_Refused
+-	case MULTI_B_PRESSED, VermilionPort_EventScript_Sailor_Refused
+-	release
++	@ Pokémon Universe: HG/SS's yes/no to Olivine, not the port's menu of Hoenn's islands,
++	@ Slateport and the Battle Frontier.
++	msgbox VermilionPort_Text_AskBoard, MSGBOX_YESNO
++	goto_if_eq VAR_RESULT, FALSE, VermilionPort_EventScript_Sailor_Refused
++	goto VermilionPort_EventScript_ChoseOlivine
+ 	end
+ 
+ VermilionPort_EventScript_Sailor_After_Red::

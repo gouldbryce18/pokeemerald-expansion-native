@@ -50,7 +50,17 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   nothing played. Ho-Oh on Tin Tower's roof (day and night roofs: which one the game sends you
   to is untested), the Embedded Tower (Kyogre/Groudon/Rayquaza in HG/SS), Moltres in Mt. Silver
   (as in HG/SS), Red on the summit (day and night summits), Baoba's four challenges (our `BaobaCheckMon`), the Safari Zone's rules (balls,
-  steps). Worth trying:
+  steps).
+- **Gen 2 Kanto (overlap slice, K2 and K3: Pallet to Celadon and the S.S. Aqua, 136 maps)**: every map loads and draws
+  (`gs_kanto_overlap.replay`, `gs_kanto_k2_maps.replay`, 2026-12-04); nothing played. Silver's
+  battle in Mt. Moon starts on entry (the port's team: Ursaluna Bloodmoon Lv64; which team he
+  uses follows `VAR_STARTER_MON`, item 3), Zapdos at the Power Plant (Route 10), Mewtwo's
+  Cerulean Cave, Kanto's Gym Leaders, the Power Plant's missing part, Bill's house.
+  K3: the Magnet Train (Goldenrod ↔ Saffron) and the S.S. Aqua (Olivine ↔ Vermilion) are linked
+  again but never ridden; Steven's Hoenn starter in Silph Co. (our `MULTI_HOENN_STARTERS`); the
+  Snorlax on Route 11/12 and the Poké Flute channel; Celadon's Game Corner and store. The harbor
+  menus still offer Southern/Birth/Faraway Island, Slateport and the Battle Frontier, which the
+  importer cut (Hoenn's maps): choosing one leaves you in the port. Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
 
@@ -98,10 +108,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 12. **The Route 34 Day-Care's Eevee does nothing**: its script is Ecruteak City's
     (`EcruteakCity_EventScript_Eevee`). Comes with Ecruteak.
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
-    (connections). Now (after J10): Route 40 → the Battle Frontier gate (Trainer Hill); Route 26
-    North and the reception gate → Route 22 (13b); Ecruteak's Battle Frontier door. New Bark's
-    doors to the port's "world hub" and Tin Tower's roof are the port's test shortcuts, cut for
-    good (`CUT_WARPS` in `import_gs.py`). The importer lists them each run.
+    (connections). Now: Route 40 → the Battle Frontier (the port's leads to its own Trainer Hill;
+    HG/SS's Frontier is ours to build); Gen 2 Kanto: Vermilion's north edge (the port's "MAP_TREES"). The importer lists them each run. The port's
+    own additions are cut for good (`CUT_WARPS` in `import_gs.py`; decided 2026-12-04, none of
+    smithk200's own features are kept): see 13e.
 13b. **Johto's links into Gen 2 Kanto** come back as its maps are imported (decided 2026-12-04,
     `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 22 is in (Route
     26 North and the reception gate lead to it again); Ecruteak's door → the port's Battle Frontier
@@ -113,9 +123,21 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     those screens are done.
 13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
+13e. **smithk200's own additions are cut** (owner decision 2026-12-04, `docs/DECISIONS.md`): the
+    Fighting Dojo's VIP room, EV-training Pokémon, nurse and Ability changer; Route 4's Pokémon
+    Center; Route 19's Kyogre cave; Seafoam's Groudon cave; the Kanto Safari Zone; New Bark's
+    "world hub" and Tin Tower doors; Ecruteak's Battle Tower door; the S.S. Aqua's extra
+    destinations. Their doors lead back to themselves; the buildings still show on the maps
+    (Route 4's Pokémon Center, Fuchsia's Safari Zone gate). Redraw those tiles, or put a sign or
+    a locked-door message on them, when the maps are polished.
+13f. **Swaps inside HG/SS events, to put back**: Bill's grandfather (Route 25) asks for Spinda,
+    Roselia and Lotad where HG/SS has Lickitung, Oddish and Staryu (and has a leftover test script
+    giving all five); wild Pokémon lists add later Pokémon (Annihilape in Cerulean Cave, Spheal,
+    Snorunt in Seafoam).
+
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (49 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (62 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

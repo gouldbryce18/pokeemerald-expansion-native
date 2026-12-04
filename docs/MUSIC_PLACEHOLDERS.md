@@ -65,6 +65,19 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_PALLET` | `MUS_RG_PALLET` | Gen 2 Pallet Town and its buildings | FRLG's own Pallet song |
 | `MUS_HG_ROUTE1` | `MUS_RG_ROUTE1` | Gen 2 Route 1 | |
 | `MUS_HG_ROUTE3` | `MUS_RG_ROUTE3` | Gen 2 Route 22 (HG/SS plays Route 3's song there) | |
+| `MUS_HG_VIRIDIAN_FOREST` | `MUS_RG_VIRIDIAN_FOREST` | Gen 2 Viridian Forest | |
+| `MUS_HG_PEWTER` | `MUS_RG_PEWTER` | Gen 2 Pewter City | |
+| `MUS_HG_MT_MOON_SQUARE` | `MUS_RG_MT_MOON` | Gen 2 Mt. Moon outside, its shop | |
+| `MUS_HG_CERULEAN` | `MUS_RG_FUCHSIA` | Gen 2 Cerulean City | FRLG's Cerulean plays it too |
+| `MUS_HG_ROUTE24` | `MUS_RG_ROUTE24` | Gen 2 Routes 24-25 | |
+| `MUS_HG_ROCK_TUNNEL` | `MUS_RG_MT_MOON` | Gen 2 Rock Tunnel | FRLG's Rock Tunnel plays it too |
+| `MUS_HG_LAVENDER` | `MUS_RG_LAVENDER` | Gen 2 Lavender Town | |
+| `MUS_HG_VERMILION` | `MUS_RG_VERMILLION` | Gen 2 Vermilion City | |
+| `MUS_HG_CINNABAR` | `MUS_RG_CINNABAR` | Gen 2 Cinnabar Island | |
+| `MUS_HG_CELADON` | `MUS_RG_CELADON` | Gen 2 Celadon City | |
+| `MUS_HG_ROUTE11` | `MUS_RG_ROUTE11` | Gen 2 Routes 11, 12, 16 | |
+| `MUS_HG_SS_AQUA` | `MUS_RG_SS_ANNE` | the S.S. Aqua | FRLG's ship |
+| `MUS_HG_RADIO_POKE_FLUTE` | `MUS_RG_POKE_FLUTE` | Route 11/12's Snorlax (in a scene) | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

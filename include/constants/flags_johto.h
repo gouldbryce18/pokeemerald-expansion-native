@@ -718,5 +718,8 @@
 #define FLAG_BADGE_23_GET                                        0x1b27 // port 0x907
 #define FLAG_BADGE_24_GET                                        0x1b28 // port 0x908
 #define FLAG_DAILY_BUG_CONTEST_COMPLETED                         0x1b43 // port 0x923
+#define FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ULTRA_BALL           0x14d1 // port 0x2b1
+#define FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ICE_HEAL             0x14d2 // port 0x2b2
+#define FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_RARE_CANDY           0x14d3 // port 0x2b3
 
 #endif // GUARD_CONSTANTS_FLAGS_JOHTO_H

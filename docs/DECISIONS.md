@@ -3618,3 +3618,21 @@ smith's game, don't reuse."
 - Stand-ins borrowed from our games (Hoenn's Elite Four battle backgrounds, FRLG/Emerald music)
   are to be replaced with the port's (`docs/FIXES.md`); the music needs HG/SS's songs, not
   smithk200's GPLv3 mixer.
+
+## 2026-12-04: none of smithk200's own features are kept
+
+Owner's decision, after K3: "do not keep unique features smith added like the VIP region". Only
+what HG/SS has comes in from the port; smithk200's own additions are left out.
+
+- Cut for good (`CUT_WARPS` / `CUT_OBJECTS` in `tools/universe/import_gs.py`; their doors lead
+  back to themselves): Saffron's Fighting Dojo VIP room (a Battle Point tutor) and the Dojo's
+  EV-training Pokémon, nurse and Ability changer; the Pokémon Center on Route 4; the Kyogre cave
+  on Route 19 and the Groudon cave in Seafoam; the Kanto Safari Zone (closed in HG/SS); New Bark's
+  "world hub" and Tin Tower shortcut doors; Ecruteak's Battle Tower door.
+- The S.S. Aqua's sailors ask "board?" (HG/SS) instead of offering Hoenn's islands, Slateport and
+  the Battle Frontier (patches in `tools/universe/gs_patches/`).
+- Kept because HG/SS has them: Steven's Hoenn starter in Silph Co., Cerulean Cave and Mewtwo,
+  Blaine's Gym in the Seafoam Islands, Route 40's way to the Battle Frontier (ours to build later:
+  the port's leads to its own Trainer Hill, so it stays cut until then).
+- Smaller swaps inside HG/SS events (Bill's grandfather's Pokémon, wild Pokémon lists) are listed
+  in `docs/FIXES.md` to put back one by one.
