@@ -79,7 +79,9 @@
     "gMapGroup_Gs_TownsAndRoutes",
     "gMapGroup_Gs_IndoorNewBark",
     "gMapGroup_Gs_IndoorCherrygrove",
-    "gMapGroup_Gs_IndoorJohtoRoutes"
+    "gMapGroup_Gs_IndoorJohtoRoutes",
+    "gMapGroup_Gs_IndoorViolet",
+    "gMapGroup_Gs_Dungeons"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1172,7 +1174,10 @@
   "gMapGroup_Gs_TownsAndRoutes": [
     "NewBarkTown",
     "Route29",
-    "CherrygroveCity"
+    "CherrygroveCity",
+    "Route30",
+    "Route31",
+    "VioletCity"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1189,6 +1194,22 @@
     "CherrygroveCity_House3"
   ],
   "gMapGroup_Gs_IndoorJohtoRoutes": [
-    "Gate_Route29_Route46"
+    "Gate_Route29_Route46",
+    "Gate_Route31_VioletCity",
+    "Route30_House",
+    "Route30_MrPokemonsHouse"
+  ],
+  "gMapGroup_Gs_IndoorViolet": [
+    "VioletCity_PokemonCenter",
+    "VioletCity_Mart",
+    "VioletCity_TrainerSchool",
+    "VioletCity_House1",
+    "VioletCity_House2",
+    "VioletCity_Gym"
+  ],
+  "gMapGroup_Gs_Dungeons": [
+    "SproutTower_1F",
+    "SproutTower_2F",
+    "SproutTower_3F"
   ]
 }

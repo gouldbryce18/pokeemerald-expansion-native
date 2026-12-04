@@ -17,4 +17,7 @@ static inline bool32 IsGen2MapGroup(u8 mapGroup)
 // The Gen 2 rival's name, kept in Johto's save space (not Kanto's rival, Blue).
 const u8 *GetJohtoRivalName(void);
 
+struct ScriptContext;
+void RemoveNamedMon(struct ScriptContext *ctx); // callnative of removenamedmon
+
 #endif // GUARD_JOHTO_H

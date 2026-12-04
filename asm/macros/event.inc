@@ -2683,6 +2683,13 @@
 	.byte \facility
 	.endm
 
+	@ Pokémon Universe (Johto): takes back a Pokémon of the player's by its nickname for an
+	@ errand: 1 KENYA (holding mail), 2 SHUCKIE. VAR_RESULT as RemoveNamedMon (src/johto.c).
+	.macro removenamedmon giftId:req
+	callnative RemoveNamedMon
+	.2byte \giftId
+	.endm
+
 	.macro ingame_trade tradeId:req wantTradeMsg:req, declineTradeJump:req, wrongMonJump:req, tradeCompleteMsg:req
 	setvar VAR_0x8005, \tradeId
 	specialvar VAR_0x8009, GetInGameTradeSpeciesInfo

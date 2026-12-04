@@ -21,6 +21,16 @@ enum InGameTradeID
     INGAME_TRADE_ELECTRODE,
     INGAME_TRADE_TANGELA,
     INGAME_TRADE_SEEL,
+    // Pokémon Universe: Johto's (Heart & Soul's), from smithk200's Gen 2 port
+    INGAME_TRADE_ONIX,
+    INGAME_TRADE_MACHOP,
+    INGAME_TRADE_VOLTORB,
+    INGAME_TRADE_MAGNETON,
+    INGAME_TRADE_HAUNTER,
+    INGAME_TRADE_PIKACHU,
+    INGAME_TRADE_BELDUM,
+    INGAME_TRADE_BONSLY,
+    INGAME_TRADE_STEELIX,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

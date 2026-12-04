@@ -1054,6 +1054,16 @@ enum __attribute__((packed)) Item
 
     // Pokémon Universe: Johto's key items (from the Gen 2 port)
     ITEM_MYSTERY_EGG = 874,
+    ITEM_LOST_ITEM = 875,
+    ITEM_MACHINE_PART = 876,
+    ITEM_PASS = 877,
+    ITEM_RAINBOW_WING = 878,
+    ITEM_RED_SCALE = 879,
+    ITEM_SECRET_POTION = 880,
+    ITEM_SILVER_WING = 881,
+    ITEM_CLEAR_BELL = 882,
+    ITEM_TIDAL_BELL = 883,
+    ITEM_RADIO = 884,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

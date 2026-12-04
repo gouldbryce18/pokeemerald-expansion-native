@@ -645,3 +645,4 @@ const u32 gObjectEventPic_NurseChansey[] = INCGFX_U32("graphics/object_events/pi
 const u16 gObjectEventPal_Silver[] = INCGFX_U16("graphics/object_events/palettes/silver.pal", ".gbapal");
 const u16 gObjectEventPal_Elm[] = INCGFX_U16("graphics/object_events/palettes/elm.pal", ".gbapal");
 const u16 gObjectEventPal_ScientistF[] = INCGFX_U16("graphics/object_events/palettes/scientist_f.pal", ".gbapal");
+#include "object_event_graphics_gs.h"

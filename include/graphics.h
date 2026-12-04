@@ -1774,6 +1774,26 @@ extern const u16 gItemIconPalette_TwiceSpicedRadish[];
 // Pokémon Universe: Johto's items (from the Gen 2 port)
 extern const u32 gItemIcon_MysteryEgg[];
 extern const u16 gItemIconPalette_MysteryEgg[];
+extern const u32 gItemIcon_LostItem[];
+extern const u16 gItemIconPalette_LostItem[];
+extern const u32 gItemIcon_MachinePart[];
+extern const u16 gItemIconPalette_MachinePart[];
+extern const u32 gItemIcon_Pass[];
+extern const u16 gItemIconPalette_Pass[];
+extern const u32 gItemIcon_RainbowWing[];
+extern const u16 gItemIconPalette_RainbowWing[];
+extern const u32 gItemIcon_RedScale[];
+extern const u16 gItemIconPalette_RedScale[];
+extern const u32 gItemIcon_SecretPotion[];
+extern const u16 gItemIconPalette_SecretPotion[];
+extern const u32 gItemIcon_SilverWing[];
+extern const u16 gItemIconPalette_SilverWing[];
+extern const u32 gItemIcon_ClearBell[];
+extern const u16 gItemIconPalette_ClearBell[];
+extern const u32 gItemIcon_TidalBell[];
+extern const u16 gItemIconPalette_TidalBell[];
+extern const u32 gItemIcon_Radio[];
+extern const u16 gItemIconPalette_Radio[];
 
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];

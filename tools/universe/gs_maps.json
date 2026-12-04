@@ -3,7 +3,10 @@
     "gMapGroup_Gs_TownsAndRoutes": [
       "NewBarkTown",
       "Route29",
-      "CherrygroveCity"
+      "CherrygroveCity",
+      "Route30",
+      "Route31",
+      "VioletCity"
     ],
     "gMapGroup_Gs_IndoorNewBark": [
       "NewBarkTown_Lab",
@@ -20,13 +23,32 @@
       "CherrygroveCity_House3"
     ],
     "gMapGroup_Gs_IndoorJohtoRoutes": [
-      "Gate_Route29_Route46"
+      "Gate_Route29_Route46",
+      "Gate_Route31_VioletCity",
+      "Route30_House",
+      "Route30_MrPokemonsHouse"
+    ],
+    "gMapGroup_Gs_IndoorViolet": [
+      "VioletCity_PokemonCenter",
+      "VioletCity_Mart",
+      "VioletCity_TrainerSchool",
+      "VioletCity_House1",
+      "VioletCity_House2",
+      "VioletCity_Gym"
+    ],
+    "gMapGroup_Gs_Dungeons": [
+      "SproutTower_1F",
+      "SproutTower_2F",
+      "SproutTower_3F"
     ]
   },
   "_imported_layouts": [
     "LAYOUT_NEW_BARK_TOWN",
     "LAYOUT_ROUTE29",
     "LAYOUT_CHERRYGROVE_CITY",
+    "LAYOUT_ROUTE30",
+    "LAYOUT_ROUTE31",
+    "LAYOUT_VIOLET_CITY",
     "LAYOUT_NEW_BARK_TOWN_LAB",
     "LAYOUT_NEW_BARK_TOWN_HOUSE1",
     "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -37,29 +59,54 @@
     "LAYOUT_CHERRYGROVE_CITY_HOUSE1",
     "LAYOUT_CHERRYGROVE_CITY_HOUSE2",
     "LAYOUT_CHERRYGROVE_CITY_HOUSE3",
-    "LAYOUT_GATE_ROUTE29_ROUTE46"
+    "LAYOUT_GATE_ROUTE29_ROUTE46",
+    "LAYOUT_GATE_ROUTE31_VIOLET_CITY",
+    "LAYOUT_ROUTE30_HOUSE",
+    "LAYOUT_ROUTE30_MR_POKEMONS_HOUSE",
+    "LAYOUT_VIOLET_CITY_POKEMON_CENTER",
+    "LAYOUT_VIOLET_CITY_MART",
+    "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
+    "LAYOUT_VIOLET_CITY_HOUSE1",
+    "LAYOUT_VIOLET_CITY_HOUSE2",
+    "LAYOUT_VIOLET_CITY_GYM",
+    "LAYOUT_SPROUT_TOWER_1F",
+    "LAYOUT_SPROUT_TOWER_2F",
+    "LAYOUT_SPROUT_TOWER_3F"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
     "gMapGroup_Gs_IndoorNewBark",
     "gMapGroup_Gs_IndoorCherrygrove",
-    "gMapGroup_Gs_IndoorJohtoRoutes"
+    "gMapGroup_Gs_IndoorJohtoRoutes",
+    "gMapGroup_Gs_IndoorViolet",
+    "gMapGroup_Gs_Dungeons"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
     "MAPSEC_ROUTE_29",
-    "MAPSEC_CHERRYGROVE_CITY"
+    "MAPSEC_CHERRYGROVE_CITY",
+    "MAPSEC_ROUTE_30",
+    "MAPSEC_ROUTE_31",
+    "MAPSEC_VIOLET_CITY",
+    "MAPSEC_SPROUT_TOWER"
   ],
   "_imported_heal_locations": [
     "HEAL_LOCATION_NEW_BARK_TOWN",
+    "HEAL_LOCATION_VIOLET_CITY",
     "HEAL_LOCATION_CHERRYGROVE_CITY",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
-    "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER"
+    "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
+    "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER"
   ],
   "_imported_wild": [
     "gRoute29",
+    "gRoute30",
+    "gRoute31",
+    "gSproutTower_2",
+    "gSproutTower_3",
     "gNewBarkTown",
-    "gCherrygroveCity"
+    "gCherrygroveCity",
+    "gVioletCity"
   ]
 }

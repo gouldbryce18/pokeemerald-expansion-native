@@ -3561,6 +3561,20 @@ trainers (Johto and HGSS's Kanto) in Emerald's slots and often under Emerald's n
 - Not done: rematches and Match Call for Johto's trainers (their tables are indexed by
   Emerald's ids).
 
+## 2026-12-03: Johto's sprites come from the port by a tool
+
+About 320 overworld sprites are still to come, so `tools/universe/gs_sprites.py` copies
+each sprite the imported maps name and we lack (its picture, palette, picture table and
+graphics info, the last rewritten with named fields) into generated `*_gs.h` files and
+`graphics/object_events/{pics,palettes}/gs/`. Run it after `import_gs.py`. A sprite of
+the same name that we already have is ours (no copy). Palette tags keep the port's
+numbers unless one clashes with ours, which stops the tool. J1's seven hand-made sprites
+stay as they are.
+
+Movement types the port invented without code are mapped to existing ones, and each is
+listed in docs/STATUS.md's known gaps: so far `MOVEMENT_TYPE_TOWER_BEAM` (Sprout Tower's
+pillar) is `MOVEMENT_TYPE_NONE` and does not sway.
+
 ## 2026-12-03: The player in Johto is JOEY
 
 Asked whether Johto's player should be Red or Ethan, the owner chose neither:

@@ -805,6 +805,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BATTLE_GIRL] = &gObjectEventGraphicsInfo_BattleGirl,
     [OBJ_EVENT_GFX_FR_LASS] = &gObjectEventGraphicsInfo_FR_Lass,
     [OBJ_EVENT_GFX_NURSE_CHANSEY] = &gObjectEventGraphicsInfo_NurseChansey,
+#include "object_event_graphics_info_pointers_gs.h"
 // End of FRLG's object event graphics (was #endif // IS_FRLG).
 };
 
