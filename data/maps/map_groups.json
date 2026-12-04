@@ -89,7 +89,8 @@
     "gMapGroup_Gs_IndoorCianwood",
     "gMapGroup_Gs_IndoorMahogany",
     "gMapGroup_Gs_IndoorBlackthorn",
-    "gMapGroup_Gs_IndigoPlateau"
+    "gMapGroup_Gs_IndigoPlateau",
+    "gMapGroup_Gs_SafariZone"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1214,7 +1215,12 @@
     "Route26",
     "Route26North",
     "Route23",
-    "IndigoPlateau"
+    "IndigoPlateau",
+    "BellchimeTrail",
+    "Route47",
+    "Route48",
+    "Route28",
+    "MtSilver_Outside"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1255,7 +1261,10 @@
     "Route27_House",
     "Route26_House1",
     "Route26_House2",
-    "ReceptionGate"
+    "ReceptionGate",
+    "CliffEdgeGate",
+    "Route28_House",
+    "MtSilver_PokemonCenter"
   ],
   "gMapGroup_Gs_IndoorViolet": [
     "VioletCity_PokemonCenter",
@@ -1314,7 +1323,29 @@
     "TohjoFalls_GiovanniRoom",
     "VictoryRoadKanto_1F",
     "VictoryRoadKanto_B1F",
-    "VictoryRoadKanto_B2F"
+    "VictoryRoadKanto_B2F",
+    "TinTower_1F",
+    "TinTower_2F",
+    "TinTower_3F",
+    "TinTower_4F",
+    "TinTower_5F",
+    "TinTower_6F",
+    "TinTower_7F",
+    "TinTower_8F",
+    "TinTower_9F",
+    "TinTower_RoofDay",
+    "TinTower_RoofNight",
+    "CliffEdgeCave",
+    "EmbeddedTower",
+    "MtSilver_1F_WaterfallRoom",
+    "MtSilver_1F_ItemRoom",
+    "MtSilver_1F_MoltresRoom",
+    "MtSilver_MountainSide",
+    "MtSilver_2F",
+    "MtSilver_Snow",
+    "MtSilver_3F",
+    "MtSilver_SummitDay",
+    "MtSilver_SummitNight"
   ],
   "gMapGroup_Gs_IndoorAzalea": [
     "AzaleaTown_PokemonCenter",
@@ -1406,5 +1437,17 @@
     "PokemonLeague_KarensRoom",
     "PokemonLeague_ChampionsRoom",
     "PokemonLeague_HallOfFame"
+  ],
+  "gMapGroup_Gs_SafariZone": [
+    "SafariZoneGate",
+    "SafariZoneGate_PokemonCenter",
+    "SafariZoneGate_SafariZoneEntrance",
+    "SafariZone_Enterance",
+    "SafariZone_Low_Left",
+    "SafariZone_Low_Mid",
+    "SafariZone_Low_Right",
+    "SafariZone_Top_Left",
+    "SafariZone_Top_Mid",
+    "SafariZone_Top_Right"
   ]
 }

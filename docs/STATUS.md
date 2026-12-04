@@ -26,6 +26,11 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J5-J8, Whirlpool, the Pokémon Center freeze fix)**, after the full test above.
 
+**J10 done (2026-12-04, branch `feature/johto-j10` from `feature/johto-j2`): Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the Safari Zone, Route 28, Mt. Silver. Every map loads and draws; events NOT TESTED.** 40 maps, which finish Johto (all but the Battle Frontier):
+- Bellchime Trail, Route 47, Route 48, Route 28, Mt. Silver outside (debug warp: group 76 maps 35-39); Cliff Edge Gate, Route 28's house, Mt. Silver's Pokémon Center (group 79 maps 25-27); Tin Tower 1F-9F and its day and night roofs, Cliff Cave, the Embedded Tower, Mt. Silver's rooms, snowfield and day/night summits (group 81 maps 49-70); the Safari Zone gate, its Pokémon Center and entrance building, the six areas (new group 90, maps 0-9).
+- New: `baobacheckmon` (Baoba's Safari Zone challenges; ours: the port's read party slot 0 and misread its argument), music stand-ins (Bell Tower, Ho-Oh, Route 47, the Safari Zone and its gate), Mt. Silver's Moltres room has its own "Gyaoo!" (the port borrowed Seafoam's; patch). The importer cuts the port's test shortcut from behind Elm's lab to Tin Tower's roof (`CUT_WARPS`).
+- Test: new `tests/smoke/johto_j10_maps.replay` passes on the plain and sanitized builds, no sanitizer reports; all 40 screenshots checked by eye. `johto_j9_maps`, `kanto_to_johto` and `johto_j1` still pass.
+
 **J9 done (2026-12-04): Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau, the Pokémon League. Every map loads and draws; events NOT TESTED.** 21 maps, which complete Johto's main story:
 - Route 27, Route 26, Route 26 North, Route 23 (as `MAP_GS_ROUTE23`), Indigo Plateau (debug warp: group 76 maps 30-34); Route 27's house, Route 26's two houses, the reception gate (group 79 maps 21-24); Tohjo Falls and its Giovanni room, Victory Road 1F, B1F, B2F (group 81 maps 44-48); Indigo Plateau's Pokémon Center, Will's, Koga's, Bruno's, Karen's and Lance's rooms and the Hall of Fame (new group 89, maps 0-6). New Bark Town now leads east to Route 27.
 - New: `CheckCelebi` (Tohjo Falls' Celebi scene: the lead Pokémon must be Celebi, at full HP, following), music stand-ins (Routes 26-27, Victory Road, the League, the radio), the Elite Four rooms' battle backgrounds (Hoenn's stand in).
@@ -60,7 +65,7 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
 - Known gaps: in `docs/FIXES.md`.
 
-Next (owner, 2026-12-04: keep importing; fixes later): J9 is done; next J10, Tin Tower, Bellchime Trail, Routes 47-48 and Safari Zone, Mt. Silver. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
+Next (owner, 2026-12-04: keep importing; fixes later): J9 and J10 are done: Johto's maps are all in, but the Battle Frontier. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 

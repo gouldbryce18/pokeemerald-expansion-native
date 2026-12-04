@@ -307,3 +307,41 @@ bool8 CheckCelebi(void)
         return FALSE;
     return TRUE;
 }
+
+// Baoba's Safari Zone challenges (baobacheckmon N): is the Pokemon the player chose (VAR_0x8004)
+// one of challenge N's species? The species lists are the port's. The port's own version read
+// party slot 0 whatever was chosen, and read N as one byte where the macro writes two.
+void BaobaCheckMon(struct ScriptContext *ctx)
+{
+    static const u16 sChallenge1[] = {SPECIES_CACNEA, SPECIES_LOTAD, SPECIES_MAKUHITA, SPECIES_LOMBRE,
+                                      SPECIES_TRAPINCH, SPECIES_BELDUM, SPECIES_VIBRAVA, SPECIES_NONE};
+    static const u16 sChallenge2[] = {SPECIES_TROPIUS, SPECIES_CHIMECHO, SPECIES_ABSOL, SPECIES_CASTFORM,
+                                      SPECIES_NONE};
+    static const u16 sChallenge3[] = {SPECIES_BARBOACH, SPECIES_WHISCASH, SPECIES_MEDITITE, SPECIES_NUMEL,
+                                      SPECIES_BALTOY, SPECIES_ABSOL, SPECIES_MEDICHAM, SPECIES_CAMERUPT,
+                                      SPECIES_NONE};
+    static const u16 sChallenge4[] = {SPECIES_WHISMUR, SPECIES_NOSEPASS, SPECIES_BAGON, SPECIES_RELICANTH,
+                                      SPECIES_FEEBAS, SPECIES_NONE};
+    static const u16 *const sChallenges[] = {sChallenge1, sChallenge2, sChallenge3, sChallenge4};
+    u16 challenge = ScriptReadHalfword(ctx);
+    u16 slot = VarGet(VAR_0x8004);
+    const u16 *list;
+    u16 species;
+
+    gSpecialVar_Result = FALSE;
+    if (challenge < 1 || challenge > ARRAY_COUNT(sChallenges) || slot >= PARTY_SIZE)
+        return;
+    if (GetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG))
+        return;
+    species = GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES);
+    if (species == SPECIES_NONE)
+        return;
+    for (list = sChallenges[challenge - 1]; *list != SPECIES_NONE; list++)
+    {
+        if (*list == species)
+        {
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}

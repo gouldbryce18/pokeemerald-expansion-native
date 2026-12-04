@@ -45,5 +45,10 @@
 #define MUS_HG_ROUTE26          MUS_RG_ROUTE11        // Routes 26-27
 #define MUS_HG_VICTORY_ROAD     MUS_RG_VICTORY_ROAD
 #define MUS_HG_POKEMON_LEAGUE   MUS_RG_VICTORY_ROAD   // Indigo Plateau (FRLG's exterior uses it too)
+#define MUS_HG_BELL_TOWER       MUS_MT_PYRE           // Tin Tower, Bellchime Trail
+#define MUS_HG_VS_HO_OH         MUS_RG_VS_LEGEND      // Tin Tower's roof
+#define MUS_HG_ROUTE47          MUS_ROUTE119          // Routes 47-48, Cliff Cave, Embedded Tower
+#define MUS_HG_SAFARI_ZONE      MUS_SAFARI_ZONE       // Emerald's Safari Zone
+#define MUS_HG_SAFARI_ZONE_GATE MUS_RG_FUCHSIA        // the Safari Zone gate
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

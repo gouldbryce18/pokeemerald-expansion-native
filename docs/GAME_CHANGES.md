@@ -123,3 +123,7 @@ were made under the guard, before this file existed; they are rows of
 | `include/constants/songs_gs.h` | Stand-ins `MUS_HG_ROUTE26`, `MUS_HG_VICTORY_ROAD`, `MUS_HG_POKEMON_LEAGUE`, `MUS_HG_RADIO_ROCKET` | J9's music (`docs/MUSIC_PLACEHOLDERS.md`) | 2026-12-04 |
 | `include/constants/map_types.h` | `MAP_BATTLE_SCENE_WILL`/`KOGA`/`KAREN` as Hoenn's Phoebe/Sidney/Sidney | The port's Elite Four rooms name their own backgrounds | 2026-12-04 |
 | `platform/inspect.c`; new `tests/smoke/johto_j9_maps.replay` | J9's map names; a replay that warps into each J9 map and screenshots it | J9's test | 2026-12-04 |
+| `tools/universe/gs_maps.json`, `import_gs.py`, new `gs_patches/MtSilver_1F_MoltresRoom.patch` | J10's 40 maps (new group `gMapGroup_Gs_SafariZone`); `CUT_WARPS` cuts the port's shortcut behind Elm's lab to Tin Tower's roof; Moltres's room gets its own cry line | Johto J10 | 2026-12-04 |
+| `src/johto.c`, `include/johto.h`, `asm/macros/event.inc` | `baobacheckmon` as a callnative of our `BaobaCheckMon` (the chosen slot, the port's species lists) | Baoba's Safari Zone challenges | 2026-12-04 |
+| `include/constants/songs_gs.h` | Stand-ins for the Bell Tower, Ho-Oh, Route 47, the Safari Zone and its gate | J10's music | 2026-12-04 |
+| `platform/inspect.c`; new `tests/smoke/johto_j10_maps.replay` | J10's map names; a replay that warps into each and screenshots it | J10's test | 2026-12-04 |

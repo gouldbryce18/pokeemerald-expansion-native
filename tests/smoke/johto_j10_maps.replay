@@ -1,0 +1,1142 @@
+# Johto J10's maps (Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the
+# Safari Zone, Route 28, Mt. Silver; tools/universe/gs_maps.json): from a quickstart Hoenn game, the
+# debug menu's warp (warp 0) into each new map in turn; each draws and its scripts run without a crash.
+# Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
+#   --replay tests/smoke/johto_j10_maps.replay --out OUT --save OUT/s.sav \
+#   --rtc-offset OUT/s.rtc --rtc-fixed 1700000000      (exit 0: every expect held)
+# Not part of run.sh. Screenshots m01..m40 are to look at, not compared.
+include opening_start.replay
+wait-until controls_locked=0 max 600
+wait 10  # settle
+# MAP_BELLCHIME_TRAIL (group 76, map 35)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press UP times 3
+expect debug_input=35
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_BELLCHIME_TRAIL max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m01
+# MAP_ROUTE47 (group 76, map 36)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+press RIGHT
+press UP times 3
+expect debug_input=36
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE47 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m02
+# MAP_ROUTE48 (group 76, map 37)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+press RIGHT
+press UP times 3
+expect debug_input=37
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE48 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m03
+# MAP_ROUTE28 (group 76, map 38)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+press RIGHT
+press UP times 3
+expect debug_input=38
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE28 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m04
+# MAP_MT_SILVER_OUTSIDE (group 76, map 39)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+press RIGHT
+press UP times 3
+expect debug_input=39
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_OUTSIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m05
+# MAP_CLIFF_EDGE_GATE (group 79, map 25)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press UP times 2
+expect debug_input=25
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CLIFF_EDGE_GATE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m06
+# MAP_ROUTE28_HOUSE (group 79, map 26)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+press RIGHT
+press UP times 2
+expect debug_input=26
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE28_HOUSE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m07
+# MAP_MT_SILVER_POKEMON_CENTER (group 79, map 27)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+press RIGHT
+press UP times 2
+expect debug_input=27
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_POKEMON_CENTER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m08
+# MAP_TIN_TOWER_1F (group 81, map 49)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+press RIGHT
+press UP times 4
+expect debug_input=49
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m09
+# MAP_TIN_TOWER_2F (group 81, map 50)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 5
+expect debug_input=50
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_2F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m10
+# MAP_TIN_TOWER_3F (group 81, map 51)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+press RIGHT
+press UP times 5
+expect debug_input=51
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_3F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m11
+# MAP_TIN_TOWER_4F (group 81, map 52)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+press RIGHT
+press UP times 5
+expect debug_input=52
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_4F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m12
+# MAP_TIN_TOWER_5F (group 81, map 53)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+press RIGHT
+press UP times 5
+expect debug_input=53
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_5F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m13
+# MAP_TIN_TOWER_6F (group 81, map 54)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+press RIGHT
+press UP times 5
+expect debug_input=54
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_6F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m14
+# MAP_TIN_TOWER_7F (group 81, map 55)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press UP times 5
+expect debug_input=55
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_7F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m15
+# MAP_TIN_TOWER_8F (group 81, map 56)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+press RIGHT
+press UP times 5
+expect debug_input=56
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_8F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m16
+# MAP_TIN_TOWER_9F (group 81, map 57)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+press RIGHT
+press UP times 5
+expect debug_input=57
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_9F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m17
+# MAP_TIN_TOWER_ROOF_DAY (group 81, map 58)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+press RIGHT
+press UP times 5
+expect debug_input=58
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_ROOF_DAY max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m18
+# MAP_TIN_TOWER_ROOF_NIGHT (group 81, map 59)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+press RIGHT
+press UP times 5
+expect debug_input=59
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_TIN_TOWER_ROOF_NIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m19
+# MAP_CLIFF_EDGE_CAVE (group 81, map 60)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 6
+expect debug_input=60
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_CLIFF_EDGE_CAVE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m20
+# MAP_EMBEDDED_TOWER (group 81, map 61)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+press RIGHT
+press UP times 6
+expect debug_input=61
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_EMBEDDED_TOWER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m21
+# MAP_MT_SILVER_1F_WATERFALL_ROOM (group 81, map 62)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+press RIGHT
+press UP times 6
+expect debug_input=62
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_1F_WATERFALL_ROOM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m22
+# MAP_MT_SILVER_1F_ITEM_ROOM (group 81, map 63)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+press RIGHT
+press UP times 6
+expect debug_input=63
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_1F_ITEM_ROOM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m23
+# MAP_MT_SILVER_1F_MOLTRES_ROOM (group 81, map 64)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+press RIGHT
+press UP times 6
+expect debug_input=64
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_1F_MOLTRES_ROOM max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m24
+# MAP_MT_SILVER_MOUNTAIN_SIDE (group 81, map 65)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press UP times 6
+expect debug_input=65
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_MOUNTAIN_SIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m25
+# MAP_MT_SILVER_2F (group 81, map 66)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+press RIGHT
+press UP times 6
+expect debug_input=66
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_2F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m26
+# MAP_MT_SILVER_SNOW (group 81, map 67)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+press RIGHT
+press UP times 6
+expect debug_input=67
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_SNOW max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m27
+# MAP_MT_SILVER_3F (group 81, map 68)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+press RIGHT
+press UP times 6
+expect debug_input=68
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_3F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m28
+# MAP_MT_SILVER_SUMMIT_DAY (group 81, map 69)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+press RIGHT
+press UP times 6
+expect debug_input=69
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_SUMMIT_DAY max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m29
+# MAP_MT_SILVER_SUMMIT_NIGHT (group 81, map 70)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 7
+expect debug_input=70
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_MT_SILVER_SUMMIT_NIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m30
+# MAP_SAFARI_ZONE_GATE (group 90, map 0)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+expect debug_input=0
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_GATE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m31
+# MAP_SAFARI_ZONE_GATE_POKEMON_CENTER (group 90, map 1)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+expect debug_input=1
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_GATE_POKEMON_CENTER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m32
+# MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE (group 90, map 2)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+expect debug_input=2
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+wait 120  # the map's entry scene
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m33
+# MAP_SAFARI_ZONE_ENTERANCE (group 90, map 3)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+expect debug_input=3
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_ENTERANCE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m34
+# MAP_SAFARI_ZONE_LOW_LEFT (group 90, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_LOW_LEFT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m35
+# MAP_SAFARI_ZONE_LOW_MID (group 90, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_LOW_MID max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m36
+# MAP_SAFARI_ZONE_LOW_RIGHT (group 90, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_LOW_RIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m37
+# MAP_SAFARI_ZONE_TOP_LEFT (group 90, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_TOP_LEFT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m38
+# MAP_SAFARI_ZONE_TOP_MID (group 90, map 8)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+expect debug_input=8
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_TOP_MID max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m39
+# MAP_SAFARI_ZONE_TOP_RIGHT (group 90, map 9)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press RIGHT
+press UP times 9
+expect debug_input=90
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+expect debug_input=9
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_SAFARI_ZONE_TOP_RIGHT max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m40

@@ -9721,6 +9721,61 @@
       "layout_version": "gs"
     },
     {
+      "id": "LAYOUT_BELLCHIME_TRAIL",
+      "name": "BellchimeTrail_Layout",
+      "width": 70,
+      "height": 69,
+      "primary_tileset": "gTileset_Johto_NorthWest",
+      "secondary_tileset": "gTileset_BellchimeTrail",
+      "border_filepath": "data/layouts/BellchimeTrail/border.bin",
+      "blockdata_filepath": "data/layouts/BellchimeTrail/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE47",
+      "name": "Route47_Layout",
+      "width": 120,
+      "height": 61,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_CianwoodCity",
+      "border_filepath": "data/layouts/Route47/border.bin",
+      "blockdata_filepath": "data/layouts/Route47/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE48",
+      "name": "Route48_Layout",
+      "width": 55,
+      "height": 32,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_CianwoodCity",
+      "border_filepath": "data/layouts/Route48/border.bin",
+      "blockdata_filepath": "data/layouts/Route48/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE28",
+      "name": "Route28_Layout",
+      "width": 67,
+      "height": 36,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_Gs_ViridianCity",
+      "border_filepath": "data/layouts/Route28/border.bin",
+      "blockdata_filepath": "data/layouts/Route28/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_OUTSIDE",
+      "name": "MtSilver_Outside_Layout",
+      "width": 44,
+      "height": 36,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_MahoganyTown",
+      "border_filepath": "data/layouts/MtSilver_Outside/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_Outside/map.bin",
+      "layout_version": "gs"
+    },
+    {
       "id": "LAYOUT_NEW_BARK_TOWN_LAB",
       "name": "NewBarkTown_Lab_Layout",
       "width": 40,
@@ -10103,6 +10158,39 @@
       "secondary_tileset": "gTileset_PokemonCenter_White",
       "border_filepath": "data/layouts/ReceptionGate/border.bin",
       "blockdata_filepath": "data/layouts/ReceptionGate/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_CLIFF_EDGE_GATE",
+      "name": "CliffEdgeGate_Layout",
+      "width": 40,
+      "height": 29,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/CliffEdgeGate/border.bin",
+      "blockdata_filepath": "data/layouts/CliffEdgeGate/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE28_HOUSE",
+      "name": "Route28_House_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/Route28_House/border.bin",
+      "blockdata_filepath": "data/layouts/Route28_House/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_POKEMON_CENTER",
+      "name": "MtSilver_PokemonCenter_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PokemonCenter_White",
+      "border_filepath": "data/layouts/MtSilver_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_PokemonCenter/map.bin",
       "layout_version": "gs"
     },
     {
@@ -10708,6 +10796,248 @@
       "secondary_tileset": "gTileset_Cave_Default",
       "border_filepath": "data/layouts/VictoryRoadKanto_B2F/border.bin",
       "blockdata_filepath": "data/layouts/VictoryRoadKanto_B2F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_1F",
+      "name": "TinTower_1F_Layout",
+      "width": 21,
+      "height": 19,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_2F",
+      "name": "TinTower_2F_Layout",
+      "width": 22,
+      "height": 19,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_2F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_2F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_3F",
+      "name": "TinTower_3F_Layout",
+      "width": 21,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_3F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_3F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_4F",
+      "name": "TinTower_4F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_4F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_4F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_5F",
+      "name": "TinTower_5F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_5F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_5F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_6F",
+      "name": "TinTower_6F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_6F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_6F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_7F",
+      "name": "TinTower_7F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_7F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_7F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_8F",
+      "name": "TinTower_8F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_8F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_8F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_9F",
+      "name": "TinTower_9F_Layout",
+      "width": 21,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_9F/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_9F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_ROOF_DAY",
+      "name": "TinTower_RoofDay_Layout",
+      "width": 23,
+      "height": 21,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_RoofDay/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_RoofDay/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_TIN_TOWER_ROOF_NIGHT",
+      "name": "TinTower_RoofNight_Layout",
+      "width": 23,
+      "height": 21,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_PowerPlant_GeneratorRoom",
+      "border_filepath": "data/layouts/TinTower_RoofNight/border.bin",
+      "blockdata_filepath": "data/layouts/TinTower_RoofNight/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_CLIFF_EDGE_CAVE",
+      "name": "CliffEdgeCave_Layout",
+      "width": 44,
+      "height": 34,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Default",
+      "border_filepath": "data/layouts/CliffEdgeCave/border.bin",
+      "blockdata_filepath": "data/layouts/CliffEdgeCave/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_EMBEDDED_TOWER",
+      "name": "EmbeddedTower_Layout",
+      "width": 29,
+      "height": 31,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_BurnedTower",
+      "border_filepath": "data/layouts/EmbeddedTower/border.bin",
+      "blockdata_filepath": "data/layouts/EmbeddedTower/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_1F_WATERFALL_ROOM",
+      "name": "MtSilver_1F_WaterfallRoom_Layout",
+      "width": 60,
+      "height": 50,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/MtSilver_1F_WaterfallRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_1F_WaterfallRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_1F_ITEM_ROOM",
+      "name": "MtSilver_1F_ItemRoom_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/MtSilver_1F_ItemRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_1F_ItemRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_1F_MOLTRES_ROOM",
+      "name": "MtSilver_1F_MoltresRoom_Layout",
+      "width": 35,
+      "height": 35,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/MtSilver_1F_MoltresRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_1F_MoltresRoom/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_MOUNTAIN_SIDE",
+      "name": "MtSilver_MountainSide_Layout",
+      "width": 55,
+      "height": 61,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_Blackthorn",
+      "border_filepath": "data/layouts/MtSilver_MountainSide/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_MountainSide/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_2F",
+      "name": "MtSilver_2F_Layout",
+      "width": 51,
+      "height": 51,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/MtSilver_2F/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_2F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_SNOW",
+      "name": "MtSilver_Snow_Layout",
+      "width": 55,
+      "height": 64,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_MtSilverSnow",
+      "border_filepath": "data/layouts/MtSilver_Snow/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_Snow/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_3F",
+      "name": "MtSilver_3F_Layout",
+      "width": 55,
+      "height": 25,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_Cave_Gray",
+      "border_filepath": "data/layouts/MtSilver_3F/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_3F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_SUMMIT_DAY",
+      "name": "MtSilver_SummitDay_Layout",
+      "width": 21,
+      "height": 27,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_MtSilverSnow",
+      "border_filepath": "data/layouts/MtSilver_SummitDay/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_SummitDay/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_SUMMIT_NIGHT",
+      "name": "MtSilver_SummitNight_Layout",
+      "width": 21,
+      "height": 27,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_MtSilverSnow",
+      "border_filepath": "data/layouts/MtSilver_SummitNight/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_SummitNight/map.bin",
       "layout_version": "gs"
     },
     {
@@ -11533,6 +11863,116 @@
       "secondary_tileset": "gTileset_Gs_HallOfFame",
       "border_filepath": "data/layouts/PokemonLeague_HallOfFame/border.bin",
       "blockdata_filepath": "data/layouts/PokemonLeague_HallOfFame/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_GATE",
+      "name": "SafariZoneGate_Layout",
+      "width": 26,
+      "height": 31,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_SafariZoneJohto",
+      "border_filepath": "data/layouts/SafariZoneGate/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZoneGate/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_GATE_POKEMON_CENTER",
+      "name": "SafariZoneGate_PokemonCenter_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
+      "border_filepath": "data/layouts/SafariZoneGate_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZoneGate_PokemonCenter/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
+      "name": "SafariZoneGate_SafariZoneGate_SafariZoneEntrance_Layout",
+      "width": 19,
+      "height": 15,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_SafariZone_Entrance",
+      "border_filepath": "data/layouts/SafariZoneGate_SafariZoneEntrance/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZoneGate_SafariZoneEntrance/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_ENTERANCE",
+      "name": "SafariZone_Enterance_Layout",
+      "width": 36,
+      "height": 16,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_SafariZoneJohto",
+      "border_filepath": "data/layouts/SafariZone_Enterance/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Enterance/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_LOW_LEFT",
+      "name": "SafariZone_Low_Left_Layout",
+      "width": 36,
+      "height": 32,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_SafariZoneJohto",
+      "border_filepath": "data/layouts/SafariZone_Low_Left/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Low_Left/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_LOW_MID",
+      "name": "SafariZone_Low_Mid_Layout",
+      "width": 38,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_WhirlIslands",
+      "border_filepath": "data/layouts/SafariZone_Low_Mid/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Low_Mid/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_LOW_RIGHT",
+      "name": "SafariZone_Low_Right_Layout",
+      "width": 34,
+      "height": 38,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_WhirlIslands",
+      "border_filepath": "data/layouts/SafariZone_Low_Right/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Low_Right/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_TOP_LEFT",
+      "name": "SafariZone_Top_Left_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_SafariZoneJohto",
+      "border_filepath": "data/layouts/SafariZone_Top_Left/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Top_Left/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_TOP_MID",
+      "name": "SafariZone_Top_Mid_Layout",
+      "width": 38,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_SafariZoneJohto",
+      "border_filepath": "data/layouts/SafariZone_Top_Mid/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Top_Mid/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SAFARI_ZONE_TOP_RIGHT",
+      "name": "SafariZone_Top_Right_Layout",
+      "width": 30,
+      "height": 32,
+      "primary_tileset": "gTileset_Johto_NorthEast",
+      "secondary_tileset": "gTileset_CianwoodCity",
+      "border_filepath": "data/layouts/SafariZone_Top_Right/border.bin",
+      "blockdata_filepath": "data/layouts/SafariZone_Top_Right/map.bin",
       "layout_version": "gs"
     }
   ]

@@ -306,8 +306,8 @@
       "x": 14,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_CIANWOOD_CITY",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_CLIFF_EDGE_GATE",
+      "dest_warp_id": "0"
     },
     {
       "x": 23,

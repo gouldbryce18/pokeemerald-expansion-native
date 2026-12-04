@@ -222,7 +222,11 @@ def main(src):
         j['region'] = REGION
         j.setdefault('floor_number', 0)
         for i, w in enumerate(j.get('warp_events') or []):
-            if w['dest_map'] not in known:
+            if (m, i) in CUT_WARPS:
+                print(f'  {m}: warp {i} to {w["dest_map"]} (the port\'s shortcut) leads back to itself')
+                w['dest_map'] = j['id']
+                w['dest_warp_id'] = str(i)
+            elif w['dest_map'] not in known:
                 print(f'  {m}: warp {i} to {w["dest_map"]} (not imported) leads back to itself')
                 w['dest_map'] = j['id']
                 w['dest_warp_id'] = str(i)
@@ -489,6 +493,11 @@ def copy_heal_locations(src, map_ids, manifest, rename_ids):
     save_json(path, data)
     manifest['_imported_heal_locations'] = [h['id'] for h in new]
 
+
+# The port's own test shortcuts, not HG/SS's: cut like warps to maps not imported.
+CUT_WARPS = {
+    ('NewBarkTown', 5),  # behind Elm's lab, to Tin Tower's roof
+}
 
 TIME_SUFFIXES = ('_Morning', '_Day', '_Evening', '_Night')
 

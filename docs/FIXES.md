@@ -44,7 +44,13 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   loads and draws (`johto_j9_maps.replay`, 2026-12-04); the Elite Four, Lance, the Hall of Fame and
   Tohjo Falls' Celebi scene (our `CheckCelebi`) never run. The Hall of Fame is HG/SS's room with
   the port's scripts: whether it saves a Hall of Fame entry and what happens after (credits, back
-  to New Bark) is untested. Worth trying:
+  to New Bark) is untested.
+- **J10 (Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the Safari
+  Zone, Route 28, Mt. Silver)**: every map loads and draws (`johto_j10_maps.replay`, 2026-12-04);
+  nothing played. Ho-Oh on Tin Tower's roof (day and night roofs: which one the game sends you
+  to is untested), the Embedded Tower (Kyogre/Groudon/Rayquaza in HG/SS), Moltres in Mt. Silver
+  (as in HG/SS), Red on the summit (day and night summits), Baoba's four challenges (our `BaobaCheckMon`), the Safari Zone's rules (balls,
+  steps). Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
 
@@ -83,19 +89,19 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   fights on Phoebe's, Koga and Karen on Sidney's, Bruno and Lance on the plain one. Copy in the
   port's (graphics and the battle-background table): owner, 2026-12-04, use the port's, reuse nothing.
 
+- **The Safari Zone has 6 areas, HG/SS has 12**, and none of HG/SS's area-arranging or object
+  placing. The port's set is the one we have; Baoba's challenges ask for Hoenn Pokémon (the
+  port's lists) rather than HG/SS's.
+
 ## 4. Comes with maps not imported yet
 
 12. **The Route 34 Day-Care's Eevee does nothing**: its script is Ecruteak City's
     (`EcruteakCity_EventScript_Eevee`). Comes with Ecruteak.
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
-    (connections). Now (after J9): Ecruteak → Tin Tower and the Bell Tower path (Bellchime Trail,
-    also from the second sage office); Route 40 → the Battle Frontier gate (Trainer Hill); Cianwood
-    → Cliff Edge Gate (Route 47); Route 26 North and the reception gate → Route 28; New Bark's
-    two doors to the port's "world hub" and Tin Tower's roof (the port's own shortcuts, not HG/SS).
-    The importer lists them each run.
-14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
-    comes with HnS's HGSS Kanto.
-
+    (connections). Now (after J10): Route 40 → the Battle Frontier gate (Trainer Hill); Route 26
+    North and the reception gate → Route 22 (13b); Ecruteak's Battle Frontier door. New Bark's
+    doors to the port's "world hub" and Tin Tower's roof are the port's test shortcuts, cut for
+    good (`CUT_WARPS` in `import_gs.py`). The importer lists them each run.
 13b. **Johto's links into Gen 2 Kanto are cut until it is imported** (decided 2026-12-04,
     `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 26 North and the
     reception gate → the port's Route 22; Ecruteak's door → the port's Battle Frontier. They come
@@ -104,7 +110,7 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (41 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (46 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

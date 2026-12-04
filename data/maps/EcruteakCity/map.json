@@ -19,6 +19,11 @@
       "direction": "down"
     },
     {
+      "map": "MAP_BELLCHIME_TRAIL",
+      "offset": 34,
+      "direction": "up"
+    },
+    {
       "map": "MAP_ROUTE38",
       "offset": 19,
       "direction": "left"
@@ -500,8 +505,8 @@
       "x": 37,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": "5"
+      "dest_map": "MAP_TIN_TOWER_1F",
+      "dest_warp_id": "0"
     },
     {
       "x": 39,

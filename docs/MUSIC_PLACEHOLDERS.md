@@ -57,6 +57,11 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_VICTORY_ROAD` | `MUS_RG_VICTORY_ROAD` | VictoryRoadKanto_1F, B1F, B2F | FRLG's own Victory Road song |
 | `MUS_HG_POKEMON_LEAGUE` | `MUS_RG_VICTORY_ROAD` | IndigoPlateau, the Pokémon League rooms | FRLG's Indigo Plateau plays it too |
 | `MUS_HG_RADIO_ROCKET` | `MUS_RG_ROCKET_HIDEOUT` | TohjoFalls_GiovanniRoom (in a scene) | |
+| `MUS_HG_BELL_TOWER` | `MUS_MT_PYRE` | BellchimeTrail, TinTower_1F-9F | |
+| `MUS_HG_VS_HO_OH` | `MUS_RG_VS_LEGEND` | TinTower_RoofDay, TinTower_RoofNight (in a scene) | |
+| `MUS_HG_ROUTE47` | `MUS_ROUTE119` | Route47, Route48, CliffEdgeGate, CliffEdgeCave, EmbeddedTower | |
+| `MUS_HG_SAFARI_ZONE` | `MUS_SAFARI_ZONE` | the Safari Zone's six areas | Emerald's Safari Zone song |
+| `MUS_HG_SAFARI_ZONE_GATE` | `MUS_RG_FUCHSIA` | SafariZoneGate, its entrance building | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

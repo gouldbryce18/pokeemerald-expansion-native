@@ -425,6 +425,14 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_MT_SILVER",
+      "map": "MAP_MT_SILVER_OUTSIDE",
+      "x": 25,
+      "y": 15,
+      "respawn_map": "MAP_MT_SILVER_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_LAKE_OF_RAGE",
       "map": "MAP_LAKE_OF_RAGE",
       "x": 31,
@@ -438,6 +446,14 @@
       "x": 11,
       "y": 7,
       "respawn_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_SAFARI_ZONE_GATE",
+      "map": "MAP_SAFARI_ZONE_GATE",
+      "x": 11,
+      "y": 16,
+      "respawn_map": "MAP_SAFARI_ZONE_GATE_POKEMON_CENTER",
       "respawn_npc": "0"
     },
     {

@@ -1,0 +1,24 @@
+diff --git a/data/maps/MtSilver_1F_MoltresRoom/scripts.inc b/data/maps/MtSilver_1F_MoltresRoom/scripts.inc
+index eb0fc0d3bf..d80035d433 100644
+--- a/data/maps/MtSilver_1F_MoltresRoom/scripts.inc
++++ b/data/maps/MtSilver_1F_MoltresRoom/scripts.inc
+@@ -14,7 +14,7 @@ MtSilver_1F_MoltresRoom_EventScript_Moltres::
+ 	lock
+ 	faceplayer
+ 	playmoncry SPECIES_MOLTRES, CRY_MODE_ENCOUNTER
+-	msgbox SeafoamIslands_B1F_Text_ArticunoBattle
++	msgbox MtSilver_1F_MoltresRoom_Text_MoltresBattle
+ 	delay 40
+ 	waitmoncry
+ 	seteventmon SPECIES_MOLTRES, 50
+@@ -31,4 +31,8 @@ MtSilver_1F_MoltresRoom_EventScript_Moltres::
+ 
+ MtSilver_1F_MoltresRoom_EventScript_MoltresRan::
+ 	release
+-	end
+\ No newline at end of file
++	end
++
++@ Pokémon Universe: the port borrowed Seafoam Islands' line (Gen 2 Kanto, not imported yet).
++MtSilver_1F_MoltresRoom_Text_MoltresBattle:
++	.string "Gyaoo!$"

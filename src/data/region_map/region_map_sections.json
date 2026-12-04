@@ -1760,6 +1760,22 @@
       "name": "INDIGO PLATEAU"
     },
     {
+      "id": "MAPSEC_ROUTE_47",
+      "name": "ROUTE 47"
+    },
+    {
+      "id": "MAPSEC_ROUTE_48",
+      "name": "ROUTE 48"
+    },
+    {
+      "id": "MAPSEC_ROUTE_28",
+      "name": "ROUTE 28"
+    },
+    {
+      "id": "MAPSEC_MT_SILVER",
+      "name": "MT. SILVER"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
@@ -1770,6 +1786,10 @@
     {
       "id": "MAPSEC_GS_VICTORY_ROAD",
       "name": "VICTORY ROAD"
+    },
+    {
+      "id": "MAPSEC_CLIFF_CAVE",
+      "name": "CLIFF CAVE"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1820,8 +1840,24 @@
       "name": "TOHJO FALLS"
     },
     {
+      "id": "MAPSEC_TIN_TOWER",
+      "name": "TIN TOWER"
+    },
+    {
+      "id": "MAPSEC_EMBEDDED_TOWER",
+      "name": "EMBEDDED TOWER"
+    },
+    {
       "id": "MAPSEC_OLIVINE_LIGHTHOUSE",
       "name": "LIGHTHOUSE"
+    },
+    {
+      "id": "MAPSEC_SAFARI_ZONE_GATE",
+      "name": "SAFARI ZONE GATE"
+    },
+    {
+      "id": "MAPSEC_GS_SAFARI_ZONE",
+      "name": "SAFARI ZONE"
     }
   ]
 }
