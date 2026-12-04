@@ -5,7 +5,10 @@ This folder is **pokeemerald-expansion-native** (uehlbran): a native 64-bit PC p
 ## The project in one paragraph
 One Pokémon game containing all 9 main regions (Kanto → Paldea) and every Pokémon, played as one continuous journey with in-game region transitions and **no reboot**. GBA look and feel, built on pokeemerald-expansion, running as a **native build** (not a GBA ROM) so there is **no 32MB size limit**. Target device: **Anbernic RG35XXSP** (Allwinner H700, 4× Cortex-A53, 1 GB RAM, 64-bit ARM Linux, 640×480 screen), installed later as a PortMaster port. Development happens on Windows + WSL (Ubuntu 24.04) in VS Code.
 
-## Where we are
+## Where we left off (read first)
+The owner works on two computers, and Claude's local memory does not travel between them. **`docs/STATUS.md` is the shared record of progress, decisions and open questions.** Read it at the start of a session; update it (and commit it with the work) whenever work is committed or a decision is made. Keep only computer-specific notes in local memory.
+
+## Where we are (original plan; see docs/STATUS.md for current state)
 - **Phase 0A (done):** port builds with `tools/build-native.sh --os linux` and runs (`./build/native64/pokeemerald-native`).
 - **Phase 0B (now): "Can it go past 32MB?"** — a go/no-go size test. Work on branch `size-test`.
 - Later phases: make it run like the final product (controller, 640×480, ARM64 CI) → prove Emerald can be edited → a one-room test region that transitions into Emerald's Littleroot and back (region files, per-region save sections) → handheld → grow the test room into Kanto.
