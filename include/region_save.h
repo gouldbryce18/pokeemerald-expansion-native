@@ -49,12 +49,29 @@ struct JohtoSaveData
 };
 #endif
 
+// Every region's common part (docs/REGION_TEMPLATE.md): the same things, in the same place at the
+// end of its space, whatever the region keeps before it. Hoenn's are Emerald's, in SaveBlock1.
+// Zero in a save made before it was added: no badges, no Pokémon, no starter chosen.
+#define REGION_COMMON_SIZE 64
+struct RegionCommonSave
+{
+    // The region's own copy of system flags SYSTEM_FLAGS + 0x00..0x0F: of those, its
+    // FLAG_SYS_POKEMON_GET ("got a Pokémon") and FLAG_BADGE01_GET..FLAG_BADGE08_GET.
+    u8 systemFlags[2];
+    u16 starter; // its VAR_STARTER_MON
+};
+
 union RegionSaveData
 {
 #if !IS_FRLG
     struct KantoSaveData kanto;
     struct JohtoSaveData johto;
 #endif
+    struct
+    {
+        u8 own[REGION_SAVE_SIZE - REGION_COMMON_SIZE]; // the region's own data, above
+        struct RegionCommonSave common;
+    } shared;
     u8 space[REGION_SAVE_SIZE];
 };
 
@@ -71,6 +88,18 @@ extern struct SaveRegions gSaveRegions;
 #define gKantoSave (gSaveRegions.region[REGION_SAVE_INDEX(REGION_KANTO)].kanto)
 #define gJohtoSave (gSaveRegions.region[REGION_SAVE_INDEX(REGION_JOHTO)].johto)
 #endif
+#define GetRegionCommonSave(r) (&gSaveRegions.region[REGION_SAVE_INDEX(r)].shared.common)
+
+// Pokémon Universe: whether a region keeps its own badges, "got a Pokémon" and starter in its
+// common part: every region but Hoenn, which keeps Emerald's.
+static inline bool32 RegionKeepsOwnStory(u32 region)
+{
+#if IS_FRLG
+    return FALSE;
+#else
+    return region != REGION_NONE && region != REGION_HOENN && region < REGIONS_COUNT;
+#endif
+}
 
 // New game: every region's space is zero.
 void ClearSaveRegions(void);

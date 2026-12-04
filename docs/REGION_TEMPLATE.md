@@ -31,6 +31,7 @@ The numbers (all made from `R` by the macros in `include/constants/regions.h`):
 | Vars | `0x4100 + (R-1)*0x100` | 256 vars |
 | Trainer ids | `R*0x1000` + the region's own number | 1024 trainers |
 | Save space | `gSaveRegions.region[R-1]` (`include/region_save.h`) | 2 sectors, 7936 bytes |
+| Common part | the last 64 bytes of its save space (`struct RegionCommonSave`): its badges 1-8, "got a Pokémon", starter | the same for every region |
 | Map groups | a run of groups of its own, appended after the last region's | as needed |
 
 Hoenn (R=3) keeps Emerald's flags, vars, trainers and SaveBlock1; its slots are left empty.
@@ -55,7 +56,12 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 - [ ] Its flags, vars and trainers' "beaten" flags in its slots above; hidden items' flags in
       its block (a hidden item's flag is counted from the start of the region's block).
 - [ ] Its own 8 badges. Obedience and HM use go by the badges of the region the player is in.
-- [ ] Its own starter (`VAR_<R>_STARTER`), "got a Pokémon" flag, rival name.
+      Nothing to write: scripts use `FLAG_BADGE01_GET`-`08` as in Emerald, and the flag code leads
+      them to the common part of the region the player is in (`src/event_data.c`).
+- [ ] Its own starter and "got a Pokémon" flag: likewise `VAR_STARTER_MON` and
+      `FLAG_SYS_POKEMON_GET`, in its common part. Its rival's name in its own save space
+      (Gen 1 Kanto's is still in SaveBlock1, `GetRivalNamePtr`). Which badge allows which HM is
+      still Emerald's everywhere (`src/field_move.c`, an `IS_FRLG` choice: second pass).
 - [ ] Anything else saved per place (Day-Care, contests, ...) in the region's save space, never
       in Hoenn's SaveBlock1.
 
@@ -99,7 +105,7 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 | Sub-regions | done (Sevii) | Gen 2 Kanto: done | — |
 | Flags, vars in slots | done | done | Emerald's |
 | Trainers | own table at 0x1000: done | own table at 0x2000: done | Emerald's |
-| Badges, starter, got-a-Pokémon | **Hoenn's** | **Hoenn's** | Emerald's |
+| Badges, starter, got-a-Pokémon | own (common part): done | own (common part): done | Emerald's |
 | Wild, music, region map by region | **build-time FRLG choices** (second pass) | done, music stand-ins | Emerald's |
 | Way in and out | Mom's truck (test) | Mom (test) | the truck |
 | One-command import | n/a (expansion's maps) | **to do** | n/a |

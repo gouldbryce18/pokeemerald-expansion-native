@@ -31,6 +31,7 @@
 #include "item.h"
 #include "load_save.h"
 #include "regions.h"
+#include "region_save.h"
 #include "item_menu.h"
 #include "event_data.h"
 #include "constants/vars.h"
@@ -682,6 +683,41 @@ static void fact_subregion(char *out, size_t size)
     (void)snprintf(out, size, "%u", (unsigned)GetCurrentSubregion());
 }
 
+/* Pokémon Universe: one of a region's own system flags (docs/REGION_TEMPLATE.md), read from its
+ * save memory, not by the region the player is in: Hoenn's in SaveBlock1, the others' in their
+ * common part. */
+static bool region_system_flag(u32 region, u16 flag)
+{
+    const u8 *flags = RegionKeepsOwnStory(region)
+                      ? GetRegionCommonSave(region)->systemFlags + (flag - SYSTEM_FLAGS) / 8
+                      : &gSaveBlock1Ptr->flags[flag / 8];
+    return (*flags >> (flag & 7)) & 1;
+}
+
+/* Each region's "got a Pokémon", as region:0/1, e.g. "1:1,2:0,3:0,...". */
+static void fact_got_pokemon(char *out, size_t size)
+{
+    size_t n = 0;
+    out[0] = '\0';
+    for (u32 r = REGION_NONE + 1; r < REGIONS_COUNT && n < size; r++)
+        n += (size_t)snprintf(out + n, size - n, "%s%u:%d", r > 1 ? "," : "", (unsigned)r,
+                              region_system_flag(r, FLAG_SYS_POKEMON_GET));
+}
+
+/* Each region's badges, as region:count, e.g. "1:2,2:0,3:8,...". */
+static void fact_badges(char *out, size_t size)
+{
+    size_t n = 0;
+    out[0] = '\0';
+    for (u32 r = REGION_NONE + 1; r < REGIONS_COUNT && n < size; r++)
+    {
+        int count = 0;
+        for (u16 f = FLAG_BADGE01_GET; f <= FLAG_BADGE08_GET; f++)
+            count += region_system_flag(r, f);
+        n += (size_t)snprintf(out + n, size - n, "%s%u:%d", r > 1 ? "," : "", (unsigned)r, count);
+    }
+}
+
 static void fact_pos(char *out, size_t size)
 {
     (void)snprintf(out, size, "%d,%d", gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
@@ -801,6 +837,8 @@ static const struct inspect_fact facts[] = {
     {"map_name", fact_map_name, inspect_none_text},
     {"region", fact_region, NULL},
     {"subregion", fact_subregion, NULL},
+    {"got_pokemon", fact_got_pokemon, NULL},
+    {"badges", fact_badges, NULL},
     {"pos", fact_pos, inspect_none_text},
     {"party_count", fact_party_count, NULL},
     {"party0_species", fact_party0_species, NULL},

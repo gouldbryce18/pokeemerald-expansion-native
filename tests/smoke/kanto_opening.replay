@@ -1280,6 +1280,10 @@ expect flag:25144=1
 # Kanto's own trainers (docs/REGION_TEMPLATE.md): the rival with Charmander,
 # TRAINER_RIVAL_OAKS_LAB_CHARMANDER (Kanto id 0x1000 + FRLG 228), is beaten: its flag is
 # KANTO_TRAINER_FLAGS_START 0x6C00 + 228 = 27876, in Kanto's save space
+# Kanto's own "got a Pokémon" (docs/REGION_TEMPLATE.md): set in Kanto's save space, not Hoenn's
+# (3) or Johto's (2), so Elm still gives a starter; no region has a badge yet
+expect got_pokemon=1:1,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0
+expect badges=1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0
 expect flag:27876=1
 expect flag:27875=0  # the Bulbasaur rival (227) was not fought
 expect var:16725=4

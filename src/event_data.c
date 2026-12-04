@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "region_save.h"
+#include "regions.h"
 #include "constants/trainers.h"
 #include "pokedex.h"
 
@@ -57,6 +58,12 @@ STATIC_ASSERT(KANTO_FLAGS_START == REGION_FLAGS_START(REGION_KANTO)
            && KANTO_FLAGS_END < REGION_FLAGS_START(REGION_KANTO) + REGION_STORY_FLAGS_COUNT, KantoFlagsInItsSlot);
 STATIC_ASSERT(KANTO_VARS_START == REGION_VARS_START(REGION_KANTO) && KANTO_VARS_START > VARS_END
            && KANTO_VARS_END < REGION_VARS_START(REGION_KANTO) + REGION_VARS_SIZE, KantoVarsInItsSlot);
+STATIC_ASSERT(sizeof(struct KantoSaveData) <= REGION_SAVE_SIZE - REGION_COMMON_SIZE
+           && sizeof(struct JohtoSaveData) <= REGION_SAVE_SIZE - REGION_COMMON_SIZE
+           && sizeof(struct RegionCommonSave) <= REGION_COMMON_SIZE, RegionsOwnDataClearOfCommonPart);
+// The common part's systemFlags are SYSTEM_FLAGS + 0x00..0x0F, on a byte so FlagSet's id & 7 holds.
+STATIC_ASSERT(SYSTEM_FLAGS % 8 == 0 && FLAG_SYS_POKEMON_GET - SYSTEM_FLAGS < 16
+           && FLAG_BADGE08_GET - SYSTEM_FLAGS < 16, RegionSystemFlagsFit);
 STATIC_ASSERT(KANTO_TRAINER_FLAGS_START == REGION_TRAINER_FLAGS_START(REGION_KANTO)
            && KANTO_TRAINERS_COUNT <= REGION_TRAINERS_MAX, KantoTrainerFlagsInItsSlot);
 STATIC_ASSERT(KANTO_TRAINERS_START == REGION_TRAINERS_START(REGION_KANTO)
@@ -198,6 +205,9 @@ u16 *GetVarPointer(u16 id)
     if (id < VARS_START)
         return NULL;
 #if !IS_FRLG
+    // Pokémon Universe: the starter of the region the player is in (docs/REGION_TEMPLATE.md)
+    else if (id == VAR_STARTER_MON && RegionKeepsOwnStory(GetCurrentRegion()))
+        return &GetRegionCommonSave(GetCurrentRegion())->starter;
     else if (id >= KANTO_VARS_START && id <= KANTO_VARS_END)
         return &gKantoSave.vars[id - KANTO_VARS_START];
     else if (id >= JOHTO_VARS_START && id <= JOHTO_VARS_END)
@@ -270,7 +280,32 @@ static u8 *GetRegionFlagPointer(u16 id)
     }
     return NULL;
 }
+
+// Pokémon Universe: the flags every region keeps its own of (docs/REGION_TEMPLATE.md): its
+// 8 badges and "got a Pokémon", so a gym, obedience, HM use and the trainer card go by the
+// region the player is in, and Elm gives a starter to a player who already has Pokémon.
+static inline bool32 IsRegionCommonFlag(u16 id)
+{
+    return id == FLAG_SYS_POKEMON_GET || (id >= FLAG_BADGE01_GET && id <= FLAG_BADGE08_GET);
+}
 #endif
+
+// Pokémon Universe: whether the player has got a Pokémon in any region (the start menu's
+// POKéMON entry: the party goes with the player from region to region).
+bool32 PlayerHasGotAPokemon(void)
+{
+    if (gSaveBlock1Ptr->flags[FLAG_SYS_POKEMON_GET / 8] & (1 << (FLAG_SYS_POKEMON_GET & 7)))
+        return TRUE;
+#if !IS_FRLG
+    for (u32 region = REGION_NONE + 1; region < REGIONS_COUNT; region++)
+    {
+        if (RegionKeepsOwnStory(region)
+         && GetRegionCommonSave(region)->systemFlags[(FLAG_SYS_POKEMON_GET - SYSTEM_FLAGS) / 8] & (1 << (FLAG_SYS_POKEMON_GET & 7)))
+            return TRUE;
+    }
+#endif
+    return FALSE;
+}
 
 u8 *GetFlagPointer(u16 id)
 {
@@ -282,6 +317,8 @@ u8 *GetFlagPointer(u16 id)
     // region does not use has no storage.
     else if (id >= REGION_FLAGS_BASE)
         return GetRegionFlagPointer(id);
+    else if (IsRegionCommonFlag(id) && RegionKeepsOwnStory(GetCurrentRegion()))
+        return &GetRegionCommonSave(GetCurrentRegion())->systemFlags[(id - SYSTEM_FLAGS) / 8];
 #endif
     else if (id < SPECIAL_FLAGS_START)
         return id < FLAGS_COUNT ? &gSaveBlock1Ptr->flags[id / 8] : NULL; // Pokémon Universe: NULL past Emerald's

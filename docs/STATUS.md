@@ -2,9 +2,15 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-04: J5-J8 and Whirlpool pass the full test set (not merged yet); J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) J7 (Mahogany, Lake of Rage), Whirlpool and J8 (Blackthorn) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
+Last updated: 2026-12-04: the region template (branch `feature/region-template`) passes the full merge test set and is merged into main. Next: the handheld (the device probe is on the SD card).
 
-## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
+## Right now: the handheld (RG35XXSP, stock Anbernic firmware)
+
+**Plan (owner agreed, 2026-12-04):** 1. the device probe (`platform/handheld/device_probe.sh`, copied to the card as `Roms/PORTS/DeviceProbe.sh`; run from Ports, it writes `device_info.txt`); 2. today's game built for AArch64 and the replays run under qemu; 3. first run on the device from Ports (`make handheld-package`, docs/BUILDING.md); 4. fix what it finds; 5. memory and frame time measured on the device. The card: stock firmware (Sept. 2024), games partition FAT32 (Windows F:), a working Ports menu (`Roms/PORTS/*.sh`). **Waiting for:** the probe's result.
+
+**Merged into main, 2026-12-04: the region template** (`docs/REGION_TEMPLATE.md`; owner decisions in `docs/DECISIONS.md`). Every region in fixed slots (flags, vars, trainer ids, save space); each map header names its region; every Gen 2 name carries `GS`; Gen 2 Kanto is Johto's sub-region; Kanto has its own trainer table (fixes Kanto's trainers being Hoenn's of the same number); each region's own badges, "got a Pokémon" and starter (fixes Elm refusing a starter after Kanto). Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), all 16 region replays; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Not tested by a replay: earning a badge (same code as "got a Pokémon", which is), hidden-item pickup in a region block. Still to do for Kanto: the ~212 `IS_FRLG` build-time choices (second pass, incl. which badge allows which HM); then Sinnoh to test the template.
+
+## Earlier: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
 **Merged into main, 2026-12-03** (J1 and J2 so far, merged locally with `git merge --no-ff`: `gh` is not installed in WSL, so no PR). Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh`, `run_debug_menu.sh`, `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`; platform tests pass; `make check`: 5437 passed, 9 assumption failures, of 5893 (the same as before Johto).
 
