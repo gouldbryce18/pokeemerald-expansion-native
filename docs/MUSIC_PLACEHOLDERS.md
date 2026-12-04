@@ -39,6 +39,14 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_ROCKET_TAKEOVER` | `MUS_RG_ROCKET_HIDEOUT` | GoldenrodCity (in a scene), GoldenrodCity_UndergroundStorage, GoldenrodCity_UndergroundSwitches | |
 | `MUS_HG_AZALEA` | `MUS_FALLARBOR` | AzaleaTown, AzaleaTown_House1, AzaleaTown_KurtsHouse, Gate_AzaleaTown_IlexForest | |
 | `MUS_HG_GAME_CORNER` | `MUS_GAME_CORNER` | GoldenrodCity_GameCorner | |
+| `MUS_HG_ECRUTEAK` | `MUS_FORTREE` | EcruteakCity, its houses, sage offices, Mart's and the Gate_EcruteakCity_* gates | |
+| `MUS_HG_ROUTE38` | `MUS_ROUTE120` | Route36, Route37 | |
+| `MUS_HG_NATIONAL_PARK` | `MUS_VERDANTURF` | NationalPark_Normal, NationalPark_BugContest | |
+| `MUS_HG_BURNED_TOWER` | `MUS_RG_POKE_TOWER` | BurnedTower_1F, BurnedTower_B1F | |
+| `MUS_HG_DANCE_THEATER` | `MUS_CONTEST_LOBBY` | EcruteakCity_Theater | |
+
+Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
+1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.
 
 Note: the port gives Ilex Forest and Slowpoke Well the Union Cave song; HG/SS has their own
 (check when replacing).

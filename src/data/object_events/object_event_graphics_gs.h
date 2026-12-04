@@ -15,6 +15,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bugsy;
 const u16 gObjectEventPal_Whitney[] = INCGFX_U16("graphics/object_events/palettes/gs/whitney.pal", ".gbapal");
 const u32 gObjectEventPic_Whitney[] = INCGFX_U32("graphics/object_events/pics/gs/whitney.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Whitney;
+const u16 gObjectEventPal_Morty[] = INCGFX_U16("graphics/object_events/palettes/gs/morty.pal", ".gbapal");
+const u32 gObjectEventPic_Morty[] = INCGFX_U32("graphics/object_events/pics/gs/morty.png", ".4bpp", "-mwidth 2 -mheight 4");
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Morty;
 const u16 gObjectEventPal_Proton[] = INCGFX_U16("graphics/object_events/palettes/gs/proton.pal", ".gbapal");
 const u32 gObjectEventPic_Proton[] = INCGFX_U32("graphics/object_events/pics/gs/proton.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Proton;
@@ -34,6 +37,8 @@ const u32 gObjectEventPic_Burglar[] = INCGFX_U32("graphics/object_events/pics/gs
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Burglar;
 const u32 gObjectEventPic_Kurt[] = INCGFX_U32("graphics/object_events/pics/gs/kurt.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kurt;
+const u32 gObjectEventPic_Juggler[] = INCGFX_U32("graphics/object_events/pics/gs/juggler.png", ".4bpp", "-mwidth 2 -mheight 4");
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Juggler;
 const u32 gObjectEventPic_SuperNerd[] = INCGFX_U32("graphics/object_events/pics/gs/super_nerd.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuperNerd;
 const u32 gObjectEventPic_AttendantM[] = INCGFX_U32("graphics/object_events/pics/gs/attendant_m.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -44,6 +49,9 @@ const u32 gObjectEventPic_Engineer[] = INCGFX_U32("graphics/object_events/pics/g
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Engineer;
 const u32 gObjectEventPic_TrainFront[] = INCGFX_U32("graphics/object_events/pics/gs/train_front.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TrainFront;
+const u16 gObjectEventPal_Eusine[] = INCGFX_U16("graphics/object_events/palettes/gs/eusine.pal", ".gbapal");
+const u32 gObjectEventPic_Eusine[] = INCGFX_U32("graphics/object_events/pics/gs/eusine.png", ".4bpp", "-mwidth 2 -mheight 4");
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eusine;
 const u16 gObjectEventPal_Slowpoke[] = INCGFX_U16("graphics/object_events/palettes/gs/slowpoke.pal", ".gbapal");
 const u32 gObjectEventPic_SlowpokeNoTail[] = INCGFX_U32("graphics/object_events/pics/gs/slowpoke_no_tail.png", ".4bpp", "-mwidth 4 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SlowpokeNoTail;

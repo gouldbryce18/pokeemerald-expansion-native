@@ -2699,6 +2699,12 @@
 
 	@ Pokémon Universe (Johto): the Day-Care's Odd Egg; number (a value or a VAR) 1-7 picks the
 	@ baby Pokémon. VAR_RESULT as givemon (GiveOddEgg, src/johto.c).
+	@ Pokémon Universe: the Bug-Catching Contest's attendant takes the Pokémon in slots 2-6
+	@ (src/bug_contest.c). VAR_RESULT: MON_GIVEN_TO_PARTY, or MON_CANT_GIVE if the lead can't battle.
+	.macro remove5mons
+	callnative BugContestHoldParty
+	.endm
+
 	.macro giveoddegg number:req
 	callnative GiveOddEgg
 	.2byte \number

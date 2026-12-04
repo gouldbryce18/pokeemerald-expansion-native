@@ -659,3 +659,10 @@ gSpecials::
 	def_special CheckOmanyte
 	def_special HaircutBrother1       @ Goldenrod Underground's haircut
 	def_special HaircutBrother2
+	def_special EnterBugContestMode
+	def_special ExitBugContestMode
+	def_special TransferBugContestMon
+	def_special JudgeBugContestMon
+	def_special ShowBugContestChosenMon
+	def_special ValidateBugContestSelectedMon
+	def_special RemoveSafariBalls

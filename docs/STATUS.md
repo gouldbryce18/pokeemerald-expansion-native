@@ -2,7 +2,7 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-04: J2b, J3 (Azalea) and J4 (Goldenrod) tested and merged into main; Johto continues on `feature/johto-j2`.
+Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
 
 ## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
@@ -22,13 +22,19 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J2b, J3, J4 and the map-section change).** Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Testing found and fixed two bugs: every boot crashed once the game's data passed 0x42000000 (the wireless library's EWRAM test; port fix in `src/librfu_rfu.c`), and Goldenrod's Day-Care, flower shop, Game Corner and Department Store used the port's changed versions of four Emerald tilesets (now imported as `gTileset_Gs_*`).
 
+**J5 done (2026-12-04): Route 35, National Park, Routes 36-37, Ecruteak. Builds; NOT TESTED (owner's rule: test at merge).** 22 maps:
+- Route 35, Route 36, Route 37, Ecruteak City (debug warp: group 76 maps 12-15); the gates Goldenrod-Route 35, National Park, Ecruteak-Route 38, Ecruteak-Route 42 (group 79 maps 11-14); National Park (normal and contest), Burned Tower 1F and B1F (group 81 maps 18-21); Ecruteak's Pokémon Center, Mart, two houses, two sage offices, theater, Morty's Gym (new group 84, maps 0-7).
+- Tin Tower (11 maps) is left for later: in HG/SS it opens much later in the story.
+- **The Bug-Catching Contest** is ours, after the port's (`src/bug_contest.c`, `data/scripts/bug_contest.inc`): the attendant keeps party slots 2-6 in `gJohtoSave` (safe to save during the contest; a white-out ends it and gives them back), you catch with 30 Safari Balls, end it by talking to the park's attendant, choose one bug to be judged (by max HP; it goes to the PC) and the rest are released.
+- Music stand-ins for Ecruteak, Routes 36-37, National Park, Burned Tower and the theater (`docs/MUSIC_PLACEHOLDERS.md`).
+
 **J3 (Azalea) and J4 (Goldenrod) (2026-12-03; tested 2026-12-04 with `johto_j3j4_maps.replay`, each map draws).** 44 maps:
 - Azalea: Route 33, Azalea Town (Pokémon Center, Mart, Kurt's house, a house, Bugsy's Gym), Slowpoke Well B1F-B2F, Ilex Forest, its two gates (debug warp: group 76 maps 8-9, group 79 maps 8-9, group 81 maps 15-17, group 82 maps 0-4).
 - Goldenrod: Route 34 and its Day-Care, Goldenrod City and its 29 buildings (Department Store B1F-7F and elevator, Radio Tower 1F-5F, Underground, Game Corner, train station, Bill's house, bike and flower shops, Whitney's Gym, houses) (group 76 maps 10-11, group 79 map 10, group 83 maps 0-28).
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
 - Known gaps: in `docs/FIXES.md`.
 
-Next: `docs/FIXES.md` tier 1 (starting with Johto's own Day-Care), then Route 35, National Park (Bug-Catching Contest), Routes 36-37, Ecruteak City (Morty, Burned Tower, the theater). Still shelved: the story replay (Elm's errand through Whitney).
+Next (owner, 2026-12-04: keep importing; fixes later): J6, Route 38-39, Olivine City (lighthouse) and Route 40-41, Cianwood. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 

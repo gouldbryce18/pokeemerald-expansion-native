@@ -1680,12 +1680,36 @@
       "name": "GOLDENROD CITY"
     },
     {
+      "id": "MAPSEC_ROUTE_35",
+      "name": "ROUTE 35"
+    },
+    {
       "id": "MAPSEC_ROUTE_36",
       "name": "ROUTE 36"
     },
     {
+      "id": "MAPSEC_ROUTE_37",
+      "name": "ROUTE 37"
+    },
+    {
+      "id": "MAPSEC_ECRUTEAK_CITY",
+      "name": "ECRUTEAK CITY"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
+    },
+    {
+      "id": "MAPSEC_NATIONAL_PARK",
+      "name": "NATIONAL PARK"
+    },
+    {
+      "id": "MAPSEC_ROUTE_38",
+      "name": "ROUTE 38"
+    },
+    {
+      "id": "MAPSEC_ROUTE_42",
+      "name": "ROUTE 42"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1706,6 +1730,10 @@
     {
       "id": "MAPSEC_ILEX_FOREST",
       "name": "ILEX FOREST"
+    },
+    {
+      "id": "MAPSEC_BURNED_TOWER",
+      "name": "BURNED TOWER"
     }
   ]
 }

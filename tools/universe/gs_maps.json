@@ -12,7 +12,11 @@
       "Route33",
       "AzaleaTown",
       "Route34",
-      "GoldenrodCity"
+      "GoldenrodCity",
+      "Route35",
+      "Route36",
+      "Route37",
+      "EcruteakCity"
     ],
     "gMapGroup_Gs_IndoorNewBark": [
       "NewBarkTown_Lab",
@@ -39,7 +43,11 @@
       "RuinsOfAlph_Lab",
       "Gate_AzaleaTown_IlexForest",
       "Gate_IlexForest_Route34",
-      "Route34_DayCare"
+      "Route34_DayCare",
+      "Gate_GoldenrodCity_Route35",
+      "Gate_NationalPark",
+      "Gate_EcruteakCity_Route38",
+      "Gate_EcruteakCity_Route42"
     ],
     "gMapGroup_Gs_IndoorViolet": [
       "VioletCity_PokemonCenter",
@@ -67,7 +75,11 @@
       "DarkCave_NorthSide",
       "SlowpokeWell_B1F",
       "SlowpokeWell_B2F",
-      "IlexForest"
+      "IlexForest",
+      "NationalPark_Normal",
+      "NationalPark_BugContest",
+      "BurnedTower_1F",
+      "BurnedTower_B1F"
     ],
     "gMapGroup_Gs_IndoorAzalea": [
       "AzaleaTown_PokemonCenter",
@@ -106,6 +118,16 @@
       "GoldenrodCity_DepartmentStore_7F",
       "GoldenrodCity_DepartmentStore_7FNight",
       "GoldenrodCity_DepartmentStoreElevator"
+    ],
+    "gMapGroup_Gs_IndoorEcruteak": [
+      "EcruteakCity_PokemonCenter",
+      "EcruteakCity_Mart",
+      "EcruteakCity_House1",
+      "EcruteakCity_House2",
+      "EcruteakCity_SageOffice1",
+      "EcruteakCity_SageOffice2",
+      "EcruteakCity_Theater",
+      "EcruteakCity_Gym"
     ]
   },
   "_imported_layouts": [
@@ -121,6 +143,10 @@
     "LAYOUT_AZALEA_TOWN",
     "LAYOUT_ROUTE34",
     "LAYOUT_GOLDENROD_CITY",
+    "LAYOUT_ROUTE35",
+    "LAYOUT_ROUTE36",
+    "LAYOUT_ROUTE37",
+    "LAYOUT_ECRUTEAK_CITY",
     "LAYOUT_NEW_BARK_TOWN_LAB",
     "LAYOUT_NEW_BARK_TOWN_HOUSE1",
     "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -142,6 +168,10 @@
     "LAYOUT_GATE_AZALEA_TOWN_ILEX_FOREST",
     "LAYOUT_GATE_ILEX_FOREST_ROUTE34",
     "LAYOUT_ROUTE34_DAY_CARE",
+    "LAYOUT_GATE_GOLDENROD_CITY_ROUTE35",
+    "LAYOUT_GATE_NATIONAL_PARK",
+    "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE38",
+    "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE42",
     "LAYOUT_VIOLET_CITY_POKEMON_CENTER",
     "LAYOUT_VIOLET_CITY_MART",
     "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
@@ -166,6 +196,10 @@
     "LAYOUT_SLOWPOKE_WELL_B1F",
     "LAYOUT_SLOWPOKE_WELL_B2F",
     "LAYOUT_ILEX_FOREST",
+    "LAYOUT_NATIONAL_PARK_NORMAL",
+    "LAYOUT_NATIONAL_PARK_BUG_CONTEST",
+    "LAYOUT_BURNED_TOWER_1F",
+    "LAYOUT_BURNED_TOWER_B1F",
     "LAYOUT_AZALEA_TOWN_POKEMON_CENTER",
     "LAYOUT_AZALEA_TOWN_MART",
     "LAYOUT_AZALEA_TOWN_KURTS_HOUSE",
@@ -199,7 +233,15 @@
     "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
     "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_7F",
     "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT",
-    "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR"
+    "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR",
+    "LAYOUT_ECRUTEAK_CITY_POKEMON_CENTER",
+    "LAYOUT_ECRUTEAK_CITY_MART",
+    "LAYOUT_ECRUTEAK_CITY_HOUSE1",
+    "LAYOUT_ECRUTEAK_CITY_HOUSE2",
+    "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE1",
+    "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE2",
+    "LAYOUT_ECRUTEAK_CITY_THEATER",
+    "LAYOUT_ECRUTEAK_CITY_GYM"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
@@ -209,7 +251,8 @@
     "gMapGroup_Gs_IndoorViolet",
     "gMapGroup_Gs_Dungeons",
     "gMapGroup_Gs_IndoorAzalea",
-    "gMapGroup_Gs_IndoorGoldenrod"
+    "gMapGroup_Gs_IndoorGoldenrod",
+    "gMapGroup_Gs_IndoorEcruteak"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
@@ -224,25 +267,34 @@
     "MAPSEC_AZALEA_TOWN",
     "MAPSEC_ROUTE_34",
     "MAPSEC_GOLDENROD_CITY",
+    "MAPSEC_ROUTE_35",
     "MAPSEC_ROUTE_36",
+    "MAPSEC_ROUTE_37",
+    "MAPSEC_ECRUTEAK_CITY",
     "MAPSEC_RUINS_OF_ALPH",
+    "MAPSEC_NATIONAL_PARK",
+    "MAPSEC_ROUTE_38",
+    "MAPSEC_ROUTE_42",
     "MAPSEC_SPROUT_TOWER",
     "MAPSEC_UNION_CAVE",
     "MAPSEC_DARK_CAVE",
     "MAPSEC_SLOWPOKE_WELL",
-    "MAPSEC_ILEX_FOREST"
+    "MAPSEC_ILEX_FOREST",
+    "MAPSEC_BURNED_TOWER"
   ],
   "_imported_heal_locations": [
     "HEAL_LOCATION_NEW_BARK_TOWN",
     "HEAL_LOCATION_VIOLET_CITY",
     "HEAL_LOCATION_AZALEA_TOWN",
     "HEAL_LOCATION_GOLDENROD_CITY",
+    "HEAL_LOCATION_ECRUTEAK_CITY",
     "HEAL_LOCATION_CHERRYGROVE_CITY",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
     "HEAL_LOCATION_ROUTE_32",
     "HEAL_LOCATION_AZALEA_TOWN_POKEMON_CENTER",
     "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
+    "HEAL_LOCATION_ECRUTEAK_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER"
   ],
@@ -254,6 +306,7 @@
     "gDarkCave_SouthSide",
     "gSproutTower_2",
     "gSproutTower_3",
+    "gRoute36",
     "gRuinsOfAlph_1",
     "gRuinsOfAlph",
     "gRoute32",
@@ -265,10 +318,17 @@
     "gSlowpokeWell_B2F",
     "gIlexForest",
     "gRoute34",
+    "gRoute35",
+    "gNationalPark",
+    "gRoute37",
+    "gBurnedTower_1F",
+    "gBurnedTower_B1F",
     "gDarkCave2",
     "gNewBarkTown",
     "gCherrygroveCity",
     "gVioletCity",
+    "gEcruteakCity",
+    "gNationalPark_BugContest",
     "gAzaleaTown",
     "gGoldenrodCity"
   ]

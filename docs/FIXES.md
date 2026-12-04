@@ -28,6 +28,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 7. **The story through J2a-J4**: Elm's errand through Whitney (trainers, Gyms, Team Rocket in
    Slowpoke Well and Goldenrod). The story replay is shelved; the biggest unknown.
 
+- **J5 (Route 35 to Ecruteak) and the Bug-Catching Contest**: built, never run. Check a full contest:
+  enter with 6 Pokémon, save during it, catch, retire, get judged, and the party comes back; and a
+  white-out during it.
+
 ## 3. Accuracy and polish (check against Heart & Soul)
 
 8. **Tileset animations are off** for every Johto tileset (water, flowers, Ilex Forest, Slowpoke
@@ -41,6 +45,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     - Kenya (Route 31 errand) is given only with room in the party (her errand needs her carried);
       the other gift Pokémon go to the PC when the party is full (the port had no PC case).
     - Sprout Tower's pillar sway: the pace (about 1.3 s a sway) is ours.
+- **The Bug-Catching Contest is the port's simpler version**: no time limit (HG/SS: 20 minutes;
+  it ends when you talk to the attendant), Safari Balls (HG/SS: 20 Sport Balls), judged on max HP
+  alone (HG/SS scores level, IVs, HP and species), the same three rival results every time, any day
+  (HG/SS: Tuesday, Thursday, Saturday), and you may not swap a new catch for the one you hold.
 11. **Nuzlocke mode**: the port's is not in our game (its checks are off). Owner to decide whether
     to have one at all.
 - Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`); none are written yet.
@@ -52,7 +60,8 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
     (connections). Now: New Bark → Route 27; Violet and the Ruins of Alph (and its gate) →
     Route 36; Goldenrod → Route 35 (north edge and both gate doors); Route 46 and Dark Cave's north
-    side → Route 45. The importer lists them each run.
+    side → Route 45; Ecruteak → Route 38, Route 42, Tin Tower and the Bell Tower path (Bellchime
+    Trail, also from the second sage office). The importer lists them each run.
 14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
     comes with HnS's HGSS Kanto.
 

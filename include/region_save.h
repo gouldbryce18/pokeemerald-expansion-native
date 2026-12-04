@@ -12,6 +12,7 @@
 
 #include "global.h"
 #include "save.h"
+#include "pokemon.h"
 #include "constants/regions.h"
 #include "constants/opponents.h"
 
@@ -38,6 +39,11 @@ struct JohtoSaveData
     u16 vars[JOHTO_VARS_COUNT];
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     u8 trainerFlags[ROUND_BITS_TO_BYTES(JOHTO_TRAINERS_COUNT)]; // JOHTO_TRAINER_FLAGS_START..END
+    // The Bug-Catching Contest (src/bug_contest.c): the Pokémon left with the attendant, and the
+    // lead's identity. Added after the rest, so an older save reads them as zero: none held.
+    struct Pokemon bugContestHeldMons[PARTY_SIZE - 1];
+    u32 bugContestLeadPersonality;
+    u32 bugContestLeadOtId;
 };
 #endif
 

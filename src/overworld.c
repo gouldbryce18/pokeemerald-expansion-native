@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bug_contest.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -393,6 +394,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 void DoWhiteOut(void)
 {
     RunScriptImmediately(EventScript_WhiteOut);
+    BugContest_OnWhiteOut(); // Pokémon Universe: the contest ends; the held Pokémon come back
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();

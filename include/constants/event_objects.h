@@ -427,6 +427,7 @@ enum
     OBJ_EVENT_GFX_FALKNER,
     OBJ_EVENT_GFX_BUGSY,
     OBJ_EVENT_GFX_WHITNEY,
+    OBJ_EVENT_GFX_MORTY,
     OBJ_EVENT_GFX_PROTON,
     OBJ_EVENT_GFX_ARCHER,
     OBJ_EVENT_GFX_KIMONO_GIRL,
@@ -434,11 +435,13 @@ enum
     OBJ_EVENT_GFX_ARIANA,
     OBJ_EVENT_GFX_BURGLAR,
     OBJ_EVENT_GFX_KURT,
+    OBJ_EVENT_GFX_JUGGLER,
     OBJ_EVENT_GFX_SUPER_NERD,
     OBJ_EVENT_GFX_ATTENDANT_M,
     OBJ_EVENT_GFX_ATTENDANT,
     OBJ_EVENT_GFX_ENGINEER,
     OBJ_EVENT_GFX_TRAIN_FRONT,
+    OBJ_EVENT_GFX_EUSINE,
     OBJ_EVENT_GFX_SLOWPOKE_NO_TAIL,
     OBJ_EVENT_GFX_TOWER_BEAM,
     // END Johto object events
@@ -607,11 +610,13 @@ enum
 #define OBJ_EVENT_PAL_TAG_FALKNER                 0x1149
 #define OBJ_EVENT_PAL_TAG_BUGSY                   0x114a
 #define OBJ_EVENT_PAL_TAG_WHITNEY                 0x114b
+#define OBJ_EVENT_PAL_TAG_MORTY                   0x114c
 #define OBJ_EVENT_PAL_TAG_PROTON                  0x113e
 #define OBJ_EVENT_PAL_TAG_ARCHER                  0x116b
 #define OBJ_EVENT_PAL_TAG_KIMONO                  0x113b
 #define OBJ_EVENT_PAL_TAG_ROCKET_4                0x1148
 #define OBJ_EVENT_PAL_TAG_ROCKET_3                0x1147
+#define OBJ_EVENT_PAL_TAG_EUSINE                  0x1135
 #define OBJ_EVENT_PAL_TAG_SLOWPOKE                0x113c
 #define OBJ_EVENT_PAL_TAG_TOWER_BEAM              0x1144
 // END Johto palette tags

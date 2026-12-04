@@ -9468,6 +9468,50 @@
       "layout_version": "gs"
     },
     {
+      "id": "LAYOUT_ROUTE35",
+      "name": "Route35_Layout",
+      "width": 40,
+      "height": 49,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Goldenrod",
+      "border_filepath": "data/layouts/Route35/border.bin",
+      "blockdata_filepath": "data/layouts/Route35/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE36",
+      "name": "Route36_Layout",
+      "width": 66,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_VioletCity",
+      "border_filepath": "data/layouts/Route36/border.bin",
+      "blockdata_filepath": "data/layouts/Route36/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE37",
+      "name": "Route37_Layout",
+      "width": 44,
+      "height": 41,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Ecruteak_City",
+      "border_filepath": "data/layouts/Route37/border.bin",
+      "blockdata_filepath": "data/layouts/Route37/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY",
+      "name": "EcruteakCity_Layout",
+      "width": 66,
+      "height": 61,
+      "primary_tileset": "gTileset_Johto_NorthWest",
+      "secondary_tileset": "gTileset_Ecruteak_City",
+      "border_filepath": "data/layouts/EcruteakCity/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity/map.bin",
+      "layout_version": "gs"
+    },
+    {
       "id": "LAYOUT_NEW_BARK_TOWN_LAB",
       "name": "NewBarkTown_Lab_Layout",
       "width": 40,
@@ -9696,6 +9740,50 @@
       "secondary_tileset": "gTileset_Gs_PokemonDayCare",
       "border_filepath": "data/layouts/Route34_DayCare/border.bin",
       "blockdata_filepath": "data/layouts/Route34_DayCare/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GATE_GOLDENROD_CITY_ROUTE35",
+      "name": "Gate_GoldenrodCity_Route35_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/Gate_GoldenrodCity_Route35/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_GoldenrodCity_Route35/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GATE_NATIONAL_PARK",
+      "name": "Gate_NationalPark_Layout",
+      "width": 50,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/Gate_NationalPark/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_NationalPark/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE38",
+      "name": "Gate_EcruteakCity_Route38_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/Gate_EcruteakCity_Route38/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_EcruteakCity_Route38/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE42",
+      "name": "Gate_EcruteakCity_Route42_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/Gate_EcruteakCity_Route42/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_EcruteakCity_Route42/map.bin",
       "layout_version": "gs"
     },
     {
@@ -9960,6 +10048,50 @@
       "secondary_tileset": "gTileset_IlexForest",
       "border_filepath": "data/layouts/IlexForest/border.bin",
       "blockdata_filepath": "data/layouts/IlexForest/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_NATIONAL_PARK_NORMAL",
+      "name": "NationalPark_Layout",
+      "width": 48,
+      "height": 56,
+      "primary_tileset": "gTileset_Kanto_General",
+      "secondary_tileset": "gTileset_NationalPark",
+      "border_filepath": "data/layouts/NationalPark_Normal/border.bin",
+      "blockdata_filepath": "data/layouts/NationalPark_Normal/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_NATIONAL_PARK_BUG_CONTEST",
+      "name": "NationalPark_BugContest_Layout",
+      "width": 48,
+      "height": 56,
+      "primary_tileset": "gTileset_Kanto_General",
+      "secondary_tileset": "gTileset_NationalPark",
+      "border_filepath": "data/layouts/NationalPark_BugContest/border.bin",
+      "blockdata_filepath": "data/layouts/NationalPark_BugContest/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_BURNED_TOWER_1F",
+      "name": "BurnedTower_1F_Layout",
+      "width": 27,
+      "height": 25,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_BurnedTower",
+      "border_filepath": "data/layouts/BurnedTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/BurnedTower_1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_BURNED_TOWER_B1F",
+      "name": "BurnedTower_B1F_Layout",
+      "width": 28,
+      "height": 19,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_BurnedTower",
+      "border_filepath": "data/layouts/BurnedTower_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/BurnedTower_B1F/map.bin",
       "layout_version": "gs"
     },
     {
@@ -10334,6 +10466,94 @@
       "secondary_tileset": "gTileset_GoldenrodUndergroundRocket",
       "border_filepath": "data/layouts/GoldenrodCity_DepartmentStoreElevator/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DepartmentStoreElevator/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_POKEMON_CENTER",
+      "name": "EcruteakCity_PokemonCenter_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
+      "border_filepath": "data/layouts/EcruteakCity_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_PokemonCenter/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_MART",
+      "name": "EcruteakCity_Mart_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_JohtoMart",
+      "border_filepath": "data/layouts/EcruteakCity_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_Mart/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_HOUSE1",
+      "name": "EcruteakCity_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/EcruteakCity_House1/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_House1/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_HOUSE2",
+      "name": "EcruteakCity_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/EcruteakCity_House2/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_House2/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE1",
+      "name": "EcruteakCity_SageOffice1_Layout",
+      "width": 19,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_EcruteakTheater",
+      "border_filepath": "data/layouts/EcruteakCity_SageOffice1/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_SageOffice1/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE2",
+      "name": "EcruteakCity_SageOffice2_Layout",
+      "width": 10,
+      "height": 17,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_EcruteakTheater",
+      "border_filepath": "data/layouts/EcruteakCity_SageOffice2/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_SageOffice2/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_THEATER",
+      "name": "EcruteakCity_Theater_Layout",
+      "width": 21,
+      "height": 19,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_EcruteakTheater",
+      "border_filepath": "data/layouts/EcruteakCity_Theater/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_Theater/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ECRUTEAK_CITY_GYM",
+      "name": "EcruteakCity_Gym_Layout",
+      "width": 17,
+      "height": 48,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_EcruteakCity_Gym",
+      "border_filepath": "data/layouts/EcruteakCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/EcruteakCity_Gym/map.bin",
       "layout_version": "gs"
     }
   ]
