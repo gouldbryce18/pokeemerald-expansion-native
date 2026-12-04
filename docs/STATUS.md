@@ -24,6 +24,27 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Full test, 2026-12-04 (J5-J8 and Whirlpool; owner's request, not a merge).** All pass on the plain and sanitized 64-bit builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`, and the new `johto_j5j8_maps_1`/`_2` (all 88 J5-J8 maps draw; checked by eye); platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Found and fixed: **entering a Pokémon Center froze the game** (most of Hoenn's too: the Union Room check switched `WaitForVBlank` to a busy wait that never ends natively; port fix in `src/main.c`), an integer overflow in the rain (`src/field_weather_effect.c`, port fix), and HM09's description was 1 pixel too wide. The batch counts were corrected: J5 is 20 maps, J6 31.
 
+**Merged into main, 2026-12-04 (J5-J8, Whirlpool, the Pokémon Center freeze fix)**, after the full test above.
+
+**Gen 2 Kanto overlap test (2026-12-04, branch `feature/gs-kanto-overlap` from `feature/johto-j10`; owner's request).** smithk200's first Gen 2 Kanto maps beside FRLG Kanto's of the same names: Pallet Town (Red's house 1F-2F, Oak's lab, a house), Route 1, Viridian City (Pokémon Center, Mart, Gym, two houses), Route 22 (debug warp: groups 91-93). Results:
+- Names: 7 maps, their layouts, 4 map sections and 2 heal locations clash with FRLG's and came in as `MAP_GS_*`, `LAYOUT_GS_*`, `MAPSEC_GS_*`, `HEAL_LOCATION_GS_*`; no duplicate map, layout, section or heal location anywhere; no script label clash (the build); FRLG's map files untouched.
+- Links: a check over every map found no map of one Kanto linking into the other; it found the port's scripts warping into FRLG's Celadon store (Goldenrod's elevator) and Hoenn's islands (Olivine's port), now cut by the importer. Johto's Route 26 North and reception gate lead to Gen 2 Route 22 again.
+- Play: new `tests/smoke/gs_kanto_overlap.replay` warps into all 13 Gen 2 maps, walks out of five Gen 2 buildings into Gen 2 Pallet/Viridian and out of two FRLG buildings into FRLG's, and loads FRLG's Viridian Mart; passes.
+- **Found and fixed: entering any FRLG Poké Mart crashed the game** (12 maps; nothing to do with Gen 2: the 64-bit build tool read the mart layout's width and height as pointers). Port fix in `platform/build_glue/`.
+- Open: Gen 2 Kanto is tagged as Johto for now (`docs/FIXES.md` 13d).
+- Full test set on this branch, plain and sanitized 64-bit, all pass, no sanitizer reports: `run.sh`, `run_debug_menu.sh`, the 3 Kanto replays, all Johto replays (J1 to J10) and `gs_kanto_overlap`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged).
+
+**J10 done (2026-12-04, branch `feature/johto-j10` from `feature/johto-j2`): Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the Safari Zone, Route 28, Mt. Silver. Every map loads and draws; events NOT TESTED.** 40 maps, which finish Johto (all but the Battle Frontier):
+- Bellchime Trail, Route 47, Route 48, Route 28, Mt. Silver outside (debug warp: group 76 maps 35-39); Cliff Edge Gate, Route 28's house, Mt. Silver's Pokémon Center (group 79 maps 25-27); Tin Tower 1F-9F and its day and night roofs, Cliff Cave, the Embedded Tower, Mt. Silver's rooms, snowfield and day/night summits (group 81 maps 49-70); the Safari Zone gate, its Pokémon Center and entrance building, the six areas (new group 90, maps 0-9).
+- New: `baobacheckmon` (Baoba's Safari Zone challenges; ours: the port's read party slot 0 and misread its argument), music stand-ins (Bell Tower, Ho-Oh, Route 47, the Safari Zone and its gate), Mt. Silver's Moltres room has its own "Gyaoo!" (the port borrowed Seafoam's; patch). The importer cuts the port's test shortcut from behind Elm's lab to Tin Tower's roof (`CUT_WARPS`).
+- Test: new `tests/smoke/johto_j10_maps.replay` passes on the plain and sanitized builds, no sanitizer reports; all 40 screenshots checked by eye. `johto_j9_maps`, `kanto_to_johto` and `johto_j1` still pass.
+
+**J9 done (2026-12-04): Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau, the Pokémon League. Every map loads and draws; events NOT TESTED.** 21 maps, which complete Johto's main story:
+- Route 27, Route 26, Route 26 North, Route 23 (as `MAP_GS_ROUTE23`), Indigo Plateau (debug warp: group 76 maps 30-34); Route 27's house, Route 26's two houses, the reception gate (group 79 maps 21-24); Tohjo Falls and its Giovanni room, Victory Road 1F, B1F, B2F (group 81 maps 44-48); Indigo Plateau's Pokémon Center, Will's, Koga's, Bruno's, Karen's and Lance's rooms and the Hall of Fame (new group 89, maps 0-6). New Bark Town now leads east to Route 27.
+- New: `CheckCelebi` (Tohjo Falls' Celebi scene: the lead Pokémon must be Celebi, at full HP, following), music stand-ins (Routes 26-27, Victory Road, the League, the radio), the Elite Four rooms' battle backgrounds (Hoenn's stand in).
+- Importer: a map section or heal location we also have comes in renamed (`MAPSEC_GS_INDIGO_PLATEAU`, `MAPSEC_GS_VICTORY_ROAD`, `HEAL_LOCATION_GS_INDIGO_PLATEAU`), and only links between Johto's own maps are kept: the port's links into Kanto's Route 22 and Hoenn's Battle Frontier are cut (open question, `docs/FIXES.md` 13b-13c).
+- Test: new `tests/smoke/johto_j9_maps.replay` passes on the plain and sanitized builds, no sanitizer reports; all 21 screenshots checked by eye. (It enters Koga's room by its north door, so the room's walk-in scene walks the player out of the room's top: a test artifact.)
+
 **J8 done (2026-12-04): Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45. Builds; NOT TESTED (owner's rule: test at merge).** 17 maps:
 - Route 44, Blackthorn City, Route 45 (debug warp: group 76 maps 27-29); Ice Path 1F, B1F-B4F, Dragon's Den entrance, cavern and shrine (group 81 maps 36-43); Blackthorn's Pokémon Center, Mart, 3 houses, Clair's Gym (new group 88, maps 0-5). Route 45 also completes Dark Cave's north exit.
 - New: TM51 Avalanche (the Ice Path; the empty TM51 slot, 112 Pokémon families can learn it), the elder's quiz menus in Dragon's Shrine, Silver as a battle partner (Dragon's Den's double battle with him against Lance and Clair: 3 partners by starter, and his back picture), music stand-ins for the Ice Path and Dragon's Den.
@@ -52,7 +73,7 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
 - Known gaps: in `docs/FIXES.md`.
 
-Next (owner, 2026-12-04: keep importing; fixes later): J9, Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau (the Elite Four), which finishes Johto; then Tin Tower, Bellchime Trail, Routes 47-48 and Safari Zone, Mt. Silver. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
+Next (owner, 2026-12-04: keep importing; fixes later): J9 and J10 are done: Johto's maps are all in, but the Battle Frontier. Then `docs/FIXES.md` tier 1. Still shelved: the story replay (Elm's errand through Whitney).
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 
@@ -85,6 +106,8 @@ Known gaps and fixes: **all in `docs/FIXES.md`**, the one prioritized list.
 - Plan: J1 slice first, then the rest in batches.
 
 Decided: Johto goes between Kanto and Hoenn (Kanto → Johto → Hoenn, owner's choice, 2026-12-03).
+
+Decided (owner, 2026-12-04): **Gen 2 Kanto is completely separate; every Gen 2 place is the port's, none of ours is reused** (both Leagues stay; Johto's links to Route 22 and the Battle Frontier return when the port's are imported). `docs/DECISIONS.md`, 2026-12-04.
 
 ## Finished and merged to main
 

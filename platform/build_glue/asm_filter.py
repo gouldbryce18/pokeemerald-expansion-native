@@ -116,8 +116,11 @@ SELF_TEST_CASES = (
 #            is aligned to 8, which also gives struct MapHeader and struct
 #            MapLayout their tail padding, and at the end. Every '.4byte' is
 #            a pointer ('.8byte', NULL included) except the first two after
-#            a '*_Layout' label (width, height) and the first after a
-#            '*_MapConnections' label (count, then 4 bytes of padding).
+#            a layout's label (width, height) and the first after a
+#            '*_MapConnections' label (count, then 4 bytes of padding). A
+#            layout's label is '*_Layout' or, as expansion names FRLG's
+#            shared mart, 'Mart_Layout_FRLG', '*_Layout_*' other than the
+#            border and block data ('*_Border', '*_Blockdata').
 #   song     A mid2agb song: after the song's last label comes its header,
 #            struct SongHeader: four bytes, then the voicegroup and one word
 #            per track. Aligned to 8, four bytes of padding after the four
@@ -206,6 +209,14 @@ def widen_tables(lines):
     return rewrite_statements(lines, visit)
 
 
+def is_layout_label(label):
+    """A struct MapLayout's label: '*_Layout', or '*_Layout_*' that is not the
+    layout's border or block data ('Mart_Layout_FRLG', not 'Mart_Layout_FRLG_Border')."""
+    if label.endswith("_Layout"):
+        return True
+    return "_Layout_" in label and not label.endswith(("_Border", "_Blockdata"))
+
+
 def widen_mapjson(lines):
     """The 'mapjson' rule."""
     label = None
@@ -220,7 +231,7 @@ def widen_mapjson(lines):
             prefix = POINTER_ALIGN
             scalars, padding = 0, None
             for suffix, count, pad in MAPJSON_SCALAR_WORDS:
-                if label.endswith(suffix):
+                if label.endswith(suffix) or (suffix == "_Layout" and is_layout_label(label)):
                     scalars, padding = count, pad
         if directive == ".4byte" and scalars:
             if operand_count(statement, end) != 1:
@@ -475,6 +486,9 @@ SELF_TEST_PROGRAMS = (
     (8, "data", TABLES, TABLES_8),
     (4, "data", TABLES, "".join(filter_line(line) for line in TABLES.splitlines(True))),
     (8, "mapjson", MAPS, MAPS_8),
+    # A layout named '*_Layout_*' (expansion's 'Mart_Layout_FRLG'): width and height stay words.
+    (8, "mapjson", "M_Layout_FRLG::\n\t.4byte 11\n\t.4byte 9\n\t.4byte M_Layout_FRLG_Border\n",
+     "\t.balign 8\nM_Layout_FRLG::\n\t.4byte 11\n\t.4byte 9\n\t.8byte M_Layout_FRLG_Border\n\t.balign 8\n"),
     (8, "mapjson", "Y_MapConnections: .4byte 2 ; .word L\n",
      "\t.balign 8\nY_MapConnections: .4byte 2 ;\t.space 4 ; .8byte L\n\t.balign 8\n"),
     (8, "mapjson", "X_Layout::\n\t.4byte 30, 20\n", FilterError("mapjson: X_Layout: one word per statement expected, got '.4byte 30, 20'")),

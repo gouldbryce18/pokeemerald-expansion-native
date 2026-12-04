@@ -192,6 +192,42 @@ const struct Tileset gTileset_Blackthorn =
 };
 
 
+const struct Tileset gTileset_Gs_ViridianCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_ViridianCity,
+    .palettes = gTilesetPalettes_Gs_ViridianCity,
+    .metatiles = gMetatiles_Gs_ViridianCity,
+    .metatileAttributes = gMetatileAttributes_Gs_ViridianCity,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_IndigoPlateau =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_IndigoPlateau,
+    .palettes = gTilesetPalettes_Gs_IndigoPlateau,
+    .metatiles = gMetatiles_Gs_IndigoPlateau,
+    .metatileAttributes = gMetatileAttributes_Gs_IndigoPlateau,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_BellchimeTrail =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BellchimeTrail,
+    .palettes = gTilesetPalettes_BellchimeTrail,
+    .metatiles = gMetatiles_BellchimeTrail,
+    .metatileAttributes = gMetatileAttributes_BellchimeTrail,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_Johto_Building =
 {
     .isCompressed = TRUE,
@@ -288,6 +324,30 @@ const struct Tileset gTileset_Barn =
 };
 
 
+const struct Tileset gTileset_PokemonCenter_White =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonCenter_White,
+    .palettes = gTilesetPalettes_PokemonCenter_White,
+    .metatiles = gMetatiles_PokemonCenter_White,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter_White,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Cave_Default =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Default,
+    .palettes = gTilesetPalettes_Cave_Default,
+    .metatiles = gMetatiles_Cave_Default,
+    .metatileAttributes = gMetatileAttributes_Cave_Default,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_TrainerSchool =
 {
     .isCompressed = TRUE,
@@ -356,18 +416,6 @@ const struct Tileset gTileset_RuinsOfAlphWriting =
     .palettes = gTilesetPalettes_RuinsOfAlphWriting,
     .metatiles = gMetatiles_RuinsOfAlphWriting,
     .metatileAttributes = gMetatileAttributes_RuinsOfAlphWriting,
-    .callback = NULL,
-};
-
-
-const struct Tileset gTileset_Cave_Default =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Cave_Default,
-    .palettes = gTilesetPalettes_Cave_Default,
-    .metatiles = gMetatiles_Cave_Default,
-    .metatileAttributes = gMetatileAttributes_Cave_Default,
     .callback = NULL,
 };
 
@@ -488,6 +536,18 @@ const struct Tileset gTileset_DragonsDen_Shrine =
     .palettes = gTilesetPalettes_DragonsDen_Shrine,
     .metatiles = gMetatiles_DragonsDen_Shrine,
     .metatileAttributes = gMetatileAttributes_DragonsDen_Shrine,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_MtSilverSnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MtSilverSnow,
+    .palettes = gTilesetPalettes_MtSilverSnow,
+    .metatiles = gMetatiles_MtSilverSnow,
+    .metatileAttributes = gMetatileAttributes_MtSilverSnow,
     .callback = NULL,
 };
 
@@ -692,6 +752,102 @@ const struct Tileset gTileset_BlackthornGym =
     .palettes = gTilesetPalettes_BlackthornGym,
     .metatiles = gMetatiles_BlackthornGym,
     .metatileAttributes = gMetatileAttributes_BlackthornGym,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_PokemonLeague =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PokemonLeague,
+    .palettes = gTilesetPalettes_Gs_PokemonLeague,
+    .metatiles = gMetatiles_Gs_PokemonLeague,
+    .metatileAttributes = gMetatileAttributes_Gs_PokemonLeague,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_HallOfFame =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_HallOfFame,
+    .palettes = gTilesetPalettes_Gs_HallOfFame,
+    .metatiles = gMetatiles_Gs_HallOfFame,
+    .metatileAttributes = gMetatileAttributes_Gs_HallOfFame,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_SafariZoneJohto =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SafariZoneJohto,
+    .palettes = gTilesetPalettes_SafariZoneJohto,
+    .metatiles = gMetatiles_SafariZoneJohto,
+    .metatileAttributes = gMetatileAttributes_SafariZoneJohto,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_SafariZone_Entrance =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SafariZone_Entrance,
+    .palettes = gTilesetPalettes_SafariZone_Entrance,
+    .metatiles = gMetatiles_SafariZone_Entrance,
+    .metatileAttributes = gMetatileAttributes_SafariZone_Entrance,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_PalletTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PalletTown,
+    .palettes = gTilesetPalettes_Gs_PalletTown,
+    .metatiles = gMetatiles_Gs_PalletTown,
+    .metatileAttributes = gMetatileAttributes_Gs_PalletTown,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Kanto_Building =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Kanto_Building,
+    .palettes = gTilesetPalettes_Kanto_Building,
+    .metatiles = gMetatiles_Kanto_Building,
+    .metatileAttributes = gMetatileAttributes_Kanto_Building,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_KantoMart =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoMart,
+    .palettes = gTilesetPalettes_KantoMart,
+    .metatiles = gMetatiles_KantoMart,
+    .metatileAttributes = gMetatileAttributes_KantoMart,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ViridianCity_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianCity_Gym,
+    .palettes = gTilesetPalettes_ViridianCity_Gym,
+    .metatiles = gMetatiles_ViridianCity_Gym,
+    .metatileAttributes = gMetatileAttributes_ViridianCity_Gym,
     .callback = NULL,
 };
 

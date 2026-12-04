@@ -1748,12 +1748,48 @@
       "name": "ROUTE 45"
     },
     {
+      "id": "MAPSEC_ROUTE_27",
+      "name": "ROUTE 27"
+    },
+    {
+      "id": "MAPSEC_ROUTE_26",
+      "name": "ROUTE 26"
+    },
+    {
+      "id": "MAPSEC_GS_INDIGO_PLATEAU",
+      "name": "INDIGO PLATEAU"
+    },
+    {
+      "id": "MAPSEC_ROUTE_47",
+      "name": "ROUTE 47"
+    },
+    {
+      "id": "MAPSEC_ROUTE_48",
+      "name": "ROUTE 48"
+    },
+    {
+      "id": "MAPSEC_ROUTE_28",
+      "name": "ROUTE 28"
+    },
+    {
+      "id": "MAPSEC_MT_SILVER",
+      "name": "MT. SILVER"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
     {
       "id": "MAPSEC_NATIONAL_PARK",
       "name": "NATIONAL PARK"
+    },
+    {
+      "id": "MAPSEC_GS_VICTORY_ROAD",
+      "name": "VICTORY ROAD"
+    },
+    {
+      "id": "MAPSEC_CLIFF_CAVE",
+      "name": "CLIFF CAVE"
     },
     {
       "id": "MAPSEC_SPROUT_TOWER",
@@ -1800,8 +1836,44 @@
       "name": "Dragon's Den"
     },
     {
+      "id": "MAPSEC_TOHJO_FALLS",
+      "name": "TOHJO FALLS"
+    },
+    {
+      "id": "MAPSEC_TIN_TOWER",
+      "name": "TIN TOWER"
+    },
+    {
+      "id": "MAPSEC_EMBEDDED_TOWER",
+      "name": "EMBEDDED TOWER"
+    },
+    {
       "id": "MAPSEC_OLIVINE_LIGHTHOUSE",
       "name": "LIGHTHOUSE"
+    },
+    {
+      "id": "MAPSEC_SAFARI_ZONE_GATE",
+      "name": "SAFARI ZONE GATE"
+    },
+    {
+      "id": "MAPSEC_GS_SAFARI_ZONE",
+      "name": "SAFARI ZONE"
+    },
+    {
+      "id": "MAPSEC_GS_PALLET_TOWN",
+      "name": "PALLET TOWN"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_1",
+      "name": "ROUTE 1"
+    },
+    {
+      "id": "MAPSEC_GS_VIRIDIAN_CITY",
+      "name": "VIRIDIAN CITY"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_22",
+      "name": "ROUTE 22"
     }
   ]
 }

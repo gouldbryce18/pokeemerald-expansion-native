@@ -3599,3 +3599,22 @@ A build check refuses more.
 
 Old test saves: a Pokémon whose met location was a special value (0xFD-0xFF) now shows a
 place's name instead, and TV shows already recorded may show garbled text. New saves are fine.
+
+## 2026-12-04: Gen 2 Kanto is wholly separate; take smithk200's, reuse nothing
+
+Owner's decision, answering J9's two questions (two Indigo Plateaus; Johto's links into our
+Kanto and Hoenn maps): "The gen 2 version of kanto will be completely separated. Use the ones from
+smith's game, don't reuse."
+
+- Every Gen 2 place comes from smithk200's port, even where FRLG's Kanto (or Emerald) has the same
+  place: Route 22-23, Victory Road, Indigo Plateau and the League, and later all of HGSS Kanto.
+  None of our FRLG or Emerald maps is reused for the Gen 2 story.
+- Both Leagues stay: FRLG's for the Gen 1 story, the port's (J9) for the Gen 2 story.
+- An imported map whose id we already have comes in as `MAP_GS_<name>` (its layout, map section
+  and heal location likewise), as the importer already does.
+- Johto's links go only to Gen 2 maps. The cut links come back by themselves when their
+  destination is imported: Route 26 North and the reception gate to the port's Route 22 (it will
+  be `MAP_GS_ROUTE22`), Ecruteak's door to the port's Battle Frontier maps.
+- Stand-ins borrowed from our games (Hoenn's Elite Four battle backgrounds, FRLG/Emerald music)
+  are to be replaced with the port's (`docs/FIXES.md`); the music needs HG/SS's songs, not
+  smithk200's GPLv3 mixer.

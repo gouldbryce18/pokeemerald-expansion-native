@@ -2711,6 +2711,13 @@
 	.2byte \species
 	.endm
 
+	@ Pokémon Universe: VAR_RESULT = TRUE if the chosen party Pokémon (VAR_0x8004) is one Baoba asked
+	@ for in challenge 1-4 (the Johto Safari Zone; src/johto.c).
+	.macro baobacheckmon number:req
+	callnative BaobaCheckMon
+	.2byte \number
+	.endm
+
 	.macro giveoddegg number:req
 	callnative GiveOddEgg
 	.2byte \number

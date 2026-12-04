@@ -398,6 +398,9 @@ Four replays play Kanto and Johto. They are run on their own (the command is in 
 - `kanto_to_johto.replay`: New Game, downstairs, Mom's talk of the move to Johto (`MOM_MOVES_TO_NEXT_REGION`), YES, and JOEY in bed in New Bark Town's bedroom with Johto's story not begun.
 - `kanto_to_hoenn.replay`: the whole journey so far, Kanto → Johto → Hoenn: as `kanto_to_johto.replay`, then New Bark Town's clock, Mom's intro downstairs, Mom's talk of the move to Hoenn, YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.
 - `johto_j5j8_maps_1.replay`, `johto_j5j8_maps_2.replay`: the same for J5-J8's 88 maps (Route 35 to Blackthorn; m01-m44 and m45-m88; two files because one replay may hold at most 2,048 commands, REPLAY_MAX_COMMANDS).
+- `johto_j9_maps.replay`: the same for J9's 21 maps (Routes 26-27, Tohjo Falls, Victory Road, Indigo Plateau and the Pokémon League; m01-m21).
+- `johto_j10_maps.replay`: the same for J10's 40 maps (Bellchime Trail, Tin Tower, Routes 47-48, Cliff Cave, the Embedded Tower, the Safari Zone, Route 28, Mt. Silver; m01-m40).
+- `gs_kanto_overlap.replay`: Gen 2 Kanto (smithk200's Pallet Town, Route 1, Viridian City, Route 22) beside FRLG Kanto's maps of the same names: warps into each Gen 2 map, walks out of five Gen 2 buildings (Gen 2 Pallet/Viridian expected) and two FRLG ones (FRLG's expected).
 - `johto_j3j4_maps.replay`: the same for J3/J4's 44 maps (Azalea and Goldenrod; m01-m44).
 - `johto_j2b_maps.replay`: the same for J2b's 18 maps (Route 32, Route 46, Ruins of Alph, Union Cave, Dark Cave; m01-m18).
 - `johto_j2_maps.replay`: Johto J2a's 15 new maps, each reached with the debug menu's warp and screenshotted (m01-m15), to see that each draws and its scripts start without a crash.

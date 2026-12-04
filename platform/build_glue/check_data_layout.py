@@ -54,7 +54,9 @@ RULES = (
     ("sound/songs/midi/*.o", "{stem}", "SongHeader", ONE),
     ("data/maps.o", "*_Layout", "MapLayout", ONE),
     ("data/maps.o", "*_MapConnections", "MapConnections", ONE),
-    ("data/maps.o", "*_Layout_*", None, ONE),            # border and block data
+    ("data/maps.o", "*_Layout_*Border", None, ONE),      # border and block data
+    ("data/maps.o", "*_Layout_*Blockdata", None, ONE),
+    ("data/maps.o", "*_Layout_*", "MapLayout", ONE),     # expansion's Mart_Layout_FRLG
     ("data/maps.o", "*_MapConnectionsList", None, ONE),  # struct MapConnection has no pointer
     ("data/maps.o", "gMap*", None, ONE),                 # pointer arrays: check_relocations.py
     ("data/maps.o", "*", "MapHeader", ONE),
