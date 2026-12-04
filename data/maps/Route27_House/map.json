@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE27_HOUSE",
+  "id": "MAP_GS_ROUTE27_HOUSE",
   "name": "Route27_House",
-  "layout": "LAYOUT_ROUTE27_HOUSE",
+  "layout": "LAYOUT_GS_ROUTE27_HOUSE",
   "music": "MUS_HG_ROUTE26",
-  "region_map_section": "MAPSEC_ROUTE_27",
+  "region_map_section": "MAPSEC_GS_ROUTE_27",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -33,7 +33,7 @@
       "x": 4,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE27",
+      "dest_map": "MAP_GS_ROUTE27",
       "dest_warp_id": "2"
     }
   ],

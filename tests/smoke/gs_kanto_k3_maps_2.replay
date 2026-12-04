@@ -28,7 +28,7 @@ press B
 wait-until debug_menu_open=0 max 60
 wait-until controls_locked=0 max 120
 wait 10
-# MAP_VERMILION_CITY_FAN_CLUB (group 100, map 3)
+# MAP_GS_VERMILION_CITY_FAN_CLUB (group 100, map 3)
 hold R
 press START
 release R
@@ -49,12 +49,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VERMILION_CITY_FAN_CLUB max 600
+wait-until map_name=MAP_GS_VERMILION_CITY_FAN_CLUB max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m37
-# MAP_VERMILION_CITY_PORT_INSIDE (group 100, map 4)
+# MAP_GS_VERMILION_CITY_PORT_INSIDE (group 100, map 4)
 hold R
 press START
 release R
@@ -75,12 +75,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VERMILION_CITY_PORT_INSIDE max 600
+wait-until map_name=MAP_GS_VERMILION_CITY_PORT_INSIDE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m38
-# MAP_VERMILION_CITY_PORT_OUTSIDE (group 100, map 5)
+# MAP_GS_VERMILION_CITY_PORT_OUTSIDE (group 100, map 5)
 hold R
 press START
 release R
@@ -101,7 +101,7 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VERMILION_CITY_PORT_OUTSIDE max 600
+wait-until map_name=MAP_GS_VERMILION_CITY_PORT_OUTSIDE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -184,7 +184,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m42
-# MAP_CELADON_CITY_POKEMON_CENTER (group 101, map 0)
+# MAP_GS_CELADON_CITY_POKEMON_CENTER (group 101, map 0)
 hold R
 press START
 release R
@@ -205,7 +205,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_CELADON_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -414,7 +414,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m50
-# MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY (group 101, map 8)
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY (group 101, map 8)
 hold R
 press START
 release R
@@ -436,12 +436,12 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY max 600
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m51
-# MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT (group 101, map 9)
+# MAP_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT (group 101, map 9)
 hold R
 press START
 release R
@@ -463,12 +463,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT max 600
+wait-until map_name=MAP_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m52
-# MAP_CELADON_CITY_APARTMENTS_1F (group 101, map 10)
+# MAP_GS_CELADON_CITY_APARTMENTS_1F (group 101, map 10)
 hold R
 press START
 release R
@@ -491,12 +491,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_1F max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m53
-# MAP_CELADON_CITY_APARTMENTS_2F (group 101, map 11)
+# MAP_GS_CELADON_CITY_APARTMENTS_2F (group 101, map 11)
 hold R
 press START
 release R
@@ -520,12 +520,12 @@ expect debug_input=11
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_2F max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m54
-# MAP_CELADON_CITY_APARTMENTS_3F (group 101, map 12)
+# MAP_GS_CELADON_CITY_APARTMENTS_3F (group 101, map 12)
 hold R
 press START
 release R
@@ -549,12 +549,12 @@ expect debug_input=12
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_3F max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_3F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m55
-# MAP_CELADON_CITY_APARTMENTS_ROOF_DAY (group 101, map 13)
+# MAP_GS_CELADON_CITY_APARTMENTS_ROOF_DAY (group 101, map 13)
 hold R
 press START
 release R
@@ -578,12 +578,12 @@ expect debug_input=13
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_DAY max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_ROOF_DAY max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m56
-# MAP_CELADON_CITY_APARTMENTS_ROOF_NIGHT (group 101, map 14)
+# MAP_GS_CELADON_CITY_APARTMENTS_ROOF_NIGHT (group 101, map 14)
 hold R
 press START
 release R
@@ -607,12 +607,12 @@ expect debug_input=14
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_NIGHT max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_ROOF_NIGHT max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m57
-# MAP_CELADON_CITY_APARTMENTS_ROOF_HOUSE (group 101, map 15)
+# MAP_GS_CELADON_CITY_APARTMENTS_ROOF_HOUSE (group 101, map 15)
 hold R
 press START
 release R
@@ -636,7 +636,7 @@ expect debug_input=15
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_APARTMENTS_ROOF_HOUSE max 600
+wait-until map_name=MAP_GS_CELADON_CITY_APARTMENTS_ROOF_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -670,7 +670,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m59
-# MAP_CELADON_CITY_HOUSE2 (group 101, map 17)
+# MAP_GS_CELADON_CITY_HOUSE2 (group 101, map 17)
 hold R
 press START
 release R
@@ -694,12 +694,12 @@ expect debug_input=17
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CELADON_CITY_HOUSE2 max 600
+wait-until map_name=MAP_GS_CELADON_CITY_HOUSE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m60
-# MAP_SSAQUA_1F (group 102, map 0)
+# MAP_GS_SSAQUA_1F (group 102, map 0)
 hold R
 press START
 release R
@@ -720,7 +720,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_1F max 600
+wait-until map_name=MAP_GS_SSAQUA_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -728,7 +728,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m61
-# MAP_SSAQUA_B1F (group 102, map 1)
+# MAP_GS_SSAQUA_B1F (group 102, map 1)
 hold R
 press START
 release R
@@ -750,12 +750,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_B1F max 600
+wait-until map_name=MAP_GS_SSAQUA_B1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m62
-# MAP_SSAQUA_CAPTAINS_ROOM (group 102, map 2)
+# MAP_GS_SSAQUA_CAPTAINS_ROOM (group 102, map 2)
 hold R
 press START
 release R
@@ -777,12 +777,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_CAPTAINS_ROOM max 600
+wait-until map_name=MAP_GS_SSAQUA_CAPTAINS_ROOM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m63
-# MAP_SSAQUA_PLAYERS_ROOM (group 102, map 3)
+# MAP_GS_SSAQUA_PLAYERS_ROOM (group 102, map 3)
 hold R
 press START
 release R
@@ -804,12 +804,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_PLAYERS_ROOM max 600
+wait-until map_name=MAP_GS_SSAQUA_PLAYERS_ROOM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m64
-# MAP_SSAQUA_ROOM_NE (group 102, map 4)
+# MAP_GS_SSAQUA_ROOM_NE (group 102, map 4)
 hold R
 press START
 release R
@@ -831,12 +831,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_NE max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_NE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m65
-# MAP_SSAQUA_ROOM_NNE (group 102, map 5)
+# MAP_GS_SSAQUA_ROOM_NNE (group 102, map 5)
 hold R
 press START
 release R
@@ -858,12 +858,12 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_NNE max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_NNE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m66
-# MAP_SSAQUA_ROOM_NW (group 102, map 6)
+# MAP_GS_SSAQUA_ROOM_NW (group 102, map 6)
 hold R
 press START
 release R
@@ -885,12 +885,12 @@ expect debug_input=6
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_NW max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_NW max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m67
-# MAP_SSAQUA_ROOM_SE (group 102, map 7)
+# MAP_GS_SSAQUA_ROOM_SE (group 102, map 7)
 hold R
 press START
 release R
@@ -912,12 +912,12 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_SE max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_SE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m68
-# MAP_SSAQUA_ROOM_SSE (group 102, map 8)
+# MAP_GS_SSAQUA_ROOM_SSE (group 102, map 8)
 hold R
 press START
 release R
@@ -939,7 +939,7 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_SSE max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_SSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -947,7 +947,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m69
-# MAP_SSAQUA_ROOM_SSW (group 102, map 9)
+# MAP_GS_SSAQUA_ROOM_SSW (group 102, map 9)
 hold R
 press START
 release R
@@ -969,12 +969,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_SSW max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_SSW max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m70
-# MAP_SSAQUA_ROOM_SW (group 102, map 10)
+# MAP_GS_SSAQUA_ROOM_SW (group 102, map 10)
 hold R
 press START
 release R
@@ -997,7 +997,7 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SSAQUA_ROOM_SW max 600
+wait-until map_name=MAP_GS_SSAQUA_ROOM_SW max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_RUINS_OF_ALPH_LAB",
+  "id": "MAP_GS_RUINS_OF_ALPH_LAB",
   "name": "RuinsOfAlph_Lab",
-  "layout": "LAYOUT_RUINS_OF_ALPH_LAB",
+  "layout": "LAYOUT_GS_RUINS_OF_ALPH_LAB",
   "music": "MUS_HG_RUINS_OF_ALPH",
-  "region_map_section": "MAPSEC_RUINS_OF_ALPH",
+  "region_map_section": "MAPSEC_GS_RUINS_OF_ALPH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -98,7 +98,7 @@
       "x": 2,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_RUINS_OF_ALPH_OUTSIDE",
+      "dest_map": "MAP_GS_RUINS_OF_ALPH_OUTSIDE",
       "dest_warp_id": "4"
     }
   ],

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MAHOGANY_TOWN_GYM",
+  "id": "MAP_GS_MAHOGANY_TOWN_GYM",
   "name": "MahoganyTown_Gym",
-  "layout": "LAYOUT_MAHOGANY_TOWN_GYM",
+  "layout": "LAYOUT_GS_MAHOGANY_TOWN_GYM",
   "music": "MUS_HG_GYM",
-  "region_map_section": "MAPSEC_MAHOGANY_TOWN",
+  "region_map_section": "MAPSEC_GS_MAHOGANY_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -124,7 +124,7 @@
       "x": 12,
       "y": 28,
       "elevation": 0,
-      "dest_map": "MAP_MAHOGANYTOWN",
+      "dest_map": "MAP_GS_MAHOGANYTOWN",
       "dest_warp_id": "3"
     }
   ],

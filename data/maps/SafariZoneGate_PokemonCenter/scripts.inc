@@ -5,7 +5,7 @@ SafariZoneGate_PokemonCenter_MapScripts::
 	.byte 0
 
 SafariZoneGate_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_SAFARI_ZONE_GATE
+	setrespawn HEAL_LOCATION_GS_SAFARI_ZONE_GATE
 	end
 
 SafariZoneGate_PokemonCenter_EventScript_NPC1::

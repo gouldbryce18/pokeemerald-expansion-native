@@ -5,7 +5,7 @@ MtSilver_PokemonCenter_MapScripts::
 	.byte 0
 
 MtSilver_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_MT_SILVER
+	setrespawn HEAL_LOCATION_GS_MT_SILVER
 	end
 
 MtSilver_PokemonCenter_EventScript_Meara::

@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SAFARI_ZONE_TOP_LEFT",
+  "id": "MAP_GS_SAFARI_ZONE_TOP_LEFT",
   "name": "SafariZone_Top_Left",
-  "layout": "LAYOUT_SAFARI_ZONE_TOP_LEFT",
+  "layout": "LAYOUT_GS_SAFARI_ZONE_TOP_LEFT",
   "music": "MUS_HG_SAFARI_ZONE",
   "region_map_section": "MAPSEC_GS_SAFARI_ZONE",
   "requires_flash": false,
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_SAFARI_ZONE_LOW_LEFT",
+      "map": "MAP_GS_SAFARI_ZONE_LOW_LEFT",
       "offset": -6,
       "direction": "down"
     },
     {
-      "map": "MAP_SAFARI_ZONE_TOP_MID",
+      "map": "MAP_GS_SAFARI_ZONE_TOP_MID",
       "offset": 0,
       "direction": "right"
     }

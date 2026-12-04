@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MT_SILVER_3F",
+  "id": "MAP_GS_MT_SILVER_3F",
   "name": "MtSilver_3F",
-  "layout": "LAYOUT_MT_SILVER_3F",
+  "layout": "LAYOUT_GS_MT_SILVER_3F",
   "music": "MUS_HG_LIGHTHOUSE",
-  "region_map_section": "MAPSEC_MT_SILVER",
+  "region_map_section": "MAPSEC_GS_MT_SILVER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -19,14 +19,14 @@
       "x": 12,
       "y": 1,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SUMMIT_DAY",
+      "dest_map": "MAP_GS_MT_SILVER_SUMMIT_DAY",
       "dest_warp_id": "0"
     },
     {
       "x": 32,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "0"
     }
   ],

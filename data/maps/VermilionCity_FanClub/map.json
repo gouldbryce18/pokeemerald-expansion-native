@@ -1,7 +1,7 @@
 {
-  "id": "MAP_VERMILION_CITY_FAN_CLUB",
+  "id": "MAP_GS_VERMILION_CITY_FAN_CLUB",
   "name": "VermilionCity_FanClub",
-  "layout": "LAYOUT_VERMILION_CITY_FAN_CLUB",
+  "layout": "LAYOUT_GS_VERMILION_CITY_FAN_CLUB",
   "music": "MUS_HG_VERMILION",
   "region_map_section": "MAPSEC_GS_VERMILION_CITY",
   "requires_flash": false,

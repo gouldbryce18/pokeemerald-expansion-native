@@ -1,9 +1,9 @@
 {
-  "id": "MAP_BURNED_TOWER_1F",
+  "id": "MAP_GS_BURNED_TOWER_1F",
   "name": "BurnedTower_1F",
-  "layout": "LAYOUT_BURNED_TOWER_1F",
+  "layout": "LAYOUT_GS_BURNED_TOWER_1F",
   "music": "MUS_HG_BURNED_TOWER",
-  "region_map_section": "MAPSEC_BURNED_TOWER",
+  "region_map_section": "MAPSEC_GS_BURNED_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -202,21 +202,21 @@
       "x": 15,
       "y": 22,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_map": "MAP_GS_ECRUTEAK_CITY",
       "dest_warp_id": "2"
     },
     {
       "x": 24,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_BURNED_TOWER_B1F",
+      "dest_map": "MAP_GS_BURNED_TOWER_B1F",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_BURNED_TOWER_B1F",
+      "dest_map": "MAP_GS_BURNED_TOWER_B1F",
       "dest_warp_id": "1"
     }
   ],

@@ -24,7 +24,7 @@
       "direction": "down"
     },
     {
-      "map": "MAP_MT_MOON_OUTSIDE",
+      "map": "MAP_GS_MT_MOON_OUTSIDE",
       "offset": 18,
       "direction": "up"
     }
@@ -179,14 +179,14 @@
       "x": 32,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_MT_MOON_CAVE",
+      "dest_map": "MAP_GS_MT_MOON_CAVE",
       "dest_warp_id": "0"
     },
     {
       "x": 19,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_MT_MOON_CAVE",
+      "dest_map": "MAP_GS_MT_MOON_CAVE",
       "dest_warp_id": "1"
     },
     {

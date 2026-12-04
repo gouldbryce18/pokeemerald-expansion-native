@@ -298,7 +298,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_ROUTE5_HOUSE (group 94, map 9)
+# MAP_GS_ROUTE5_HOUSE (group 94, map 9)
 hold R
 press START
 release R
@@ -320,12 +320,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE5_HOUSE max 600
+wait-until map_name=MAP_GS_ROUTE5_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_ROUTE5_TUNNEL_ENTRANCE (group 94, map 10)
+# MAP_GS_ROUTE5_TUNNEL_ENTRANCE (group 94, map 10)
 hold R
 press START
 release R
@@ -348,12 +348,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE5_TUNNEL_ENTRANCE max 600
+wait-until map_name=MAP_GS_ROUTE5_TUNNEL_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_ROUTE6_TUNNEL_ENTRANCE (group 94, map 11)
+# MAP_GS_ROUTE6_TUNNEL_ENTRANCE (group 94, map 11)
 hold R
 press START
 release R
@@ -377,12 +377,12 @@ expect debug_input=11
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE6_TUNNEL_ENTRANCE max 600
+wait-until map_name=MAP_GS_ROUTE6_TUNNEL_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_ROUTE7_TUNNEL_ENTRANCE (group 94, map 12)
+# MAP_GS_ROUTE7_TUNNEL_ENTRANCE (group 94, map 12)
 hold R
 press START
 release R
@@ -406,12 +406,12 @@ expect debug_input=12
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE7_TUNNEL_ENTRANCE max 600
+wait-until map_name=MAP_GS_ROUTE7_TUNNEL_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_ROUTE8_TUNNEL_ENTRANCE (group 94, map 13)
+# MAP_GS_ROUTE8_TUNNEL_ENTRANCE (group 94, map 13)
 hold R
 press START
 release R
@@ -435,12 +435,12 @@ expect debug_input=13
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE8_TUNNEL_ENTRANCE max 600
+wait-until map_name=MAP_GS_ROUTE8_TUNNEL_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m15
-# MAP_GATE_SAFFRON_CITY_ROUTE5 (group 94, map 14)
+# MAP_GS_GATE_SAFFRON_CITY_ROUTE5 (group 94, map 14)
 hold R
 press START
 release R
@@ -464,7 +464,7 @@ expect debug_input=14
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_SAFFRON_CITY_ROUTE5 max 600
+wait-until map_name=MAP_GS_GATE_SAFFRON_CITY_ROUTE5 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -472,7 +472,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m16
-# MAP_GATE_SAFFRON_CITY_ROUTE6 (group 94, map 15)
+# MAP_GS_GATE_SAFFRON_CITY_ROUTE6 (group 94, map 15)
 hold R
 press START
 release R
@@ -496,7 +496,7 @@ expect debug_input=15
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_SAFFRON_CITY_ROUTE6 max 600
+wait-until map_name=MAP_GS_GATE_SAFFRON_CITY_ROUTE6 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -504,7 +504,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m17
-# MAP_GATE_SAFFRON_CITY_ROUTE7 (group 94, map 16)
+# MAP_GS_GATE_SAFFRON_CITY_ROUTE7 (group 94, map 16)
 hold R
 press START
 release R
@@ -528,7 +528,7 @@ expect debug_input=16
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_SAFFRON_CITY_ROUTE7 max 600
+wait-until map_name=MAP_GS_GATE_SAFFRON_CITY_ROUTE7 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -536,7 +536,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m18
-# MAP_GATE_SAFFRON_CITY_ROUTE8 (group 94, map 17)
+# MAP_GS_GATE_SAFFRON_CITY_ROUTE8 (group 94, map 17)
 hold R
 press START
 release R
@@ -560,7 +560,7 @@ expect debug_input=17
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_SAFFRON_CITY_ROUTE8 max 600
+wait-until map_name=MAP_GS_GATE_SAFFRON_CITY_ROUTE8 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -568,7 +568,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m19
-# MAP_ROUTE12_HOUSE (group 94, map 18)
+# MAP_GS_ROUTE12_HOUSE (group 94, map 18)
 hold R
 press START
 release R
@@ -592,7 +592,7 @@ expect debug_input=18
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE12_HOUSE max 600
+wait-until map_name=MAP_GS_ROUTE12_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -626,7 +626,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m21
-# MAP_GATE_CELADON_CITY_ROUTE16 (group 94, map 20)
+# MAP_GS_GATE_CELADON_CITY_ROUTE16 (group 94, map 20)
 hold R
 press START
 release R
@@ -649,12 +649,12 @@ expect debug_input=20
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_CELADON_CITY_ROUTE16 max 600
+wait-until map_name=MAP_GS_GATE_CELADON_CITY_ROUTE16 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m22
-# MAP_SAFFRON_CITY_TUNNEL_NS (group 95, map 10)
+# MAP_GS_SAFFRON_CITY_TUNNEL_NS (group 95, map 10)
 hold R
 press START
 release R
@@ -677,12 +677,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_TUNNEL_NS max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_TUNNEL_NS max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m23
-# MAP_SAFFRON_CITY_TUNNEL_SW (group 95, map 11)
+# MAP_GS_SAFFRON_CITY_TUNNEL_SW (group 95, map 11)
 hold R
 press START
 release R
@@ -706,12 +706,12 @@ expect debug_input=11
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_TUNNEL_SW max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_TUNNEL_SW max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m24
-# MAP_SAFFRON_CITY_POKEMON_CENTER (group 99, map 0)
+# MAP_GS_SAFFRON_CITY_POKEMON_CENTER (group 99, map 0)
 hold R
 press START
 release R
@@ -732,7 +732,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -791,7 +791,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m27
-# MAP_SAFFRON_CITY_FIGHTING_DOJO (group 99, map 3)
+# MAP_GS_SAFFRON_CITY_FIGHTING_DOJO (group 99, map 3)
 hold R
 press START
 release R
@@ -813,12 +813,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_FIGHTING_DOJO max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_FIGHTING_DOJO max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m28
-# MAP_SAFFRON_CITY_SILPH_CO (group 99, map 4)
+# MAP_GS_SAFFRON_CITY_SILPH_CO (group 99, map 4)
 hold R
 press START
 release R
@@ -840,12 +840,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_SILPH_CO max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_SILPH_CO max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m29
-# MAP_SAFFRON_CITY_TRAIN_STATION (group 99, map 5)
+# MAP_GS_SAFFRON_CITY_TRAIN_STATION (group 99, map 5)
 hold R
 press START
 release R
@@ -867,7 +867,7 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_TRAIN_STATION max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_TRAIN_STATION max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -875,7 +875,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m30
-# MAP_SAFFRON_CITY_COPY_CATS_HOUSE_1F (group 99, map 6)
+# MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_1F (group 99, map 6)
 hold R
 press START
 release R
@@ -897,12 +897,12 @@ expect debug_input=6
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_COPY_CATS_HOUSE_1F max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m31
-# MAP_SAFFRON_CITY_COPY_CATS_HOUSE_2F (group 99, map 7)
+# MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_2F (group 99, map 7)
 hold R
 press START
 release R
@@ -924,12 +924,12 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_COPY_CATS_HOUSE_2F max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m32
-# MAP_SAFFRON_CITY_HOUSE1 (group 99, map 8)
+# MAP_GS_SAFFRON_CITY_HOUSE1 (group 99, map 8)
 hold R
 press START
 release R
@@ -951,12 +951,12 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SAFFRON_CITY_HOUSE1 max 600
+wait-until map_name=MAP_GS_SAFFRON_CITY_HOUSE1 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m33
-# MAP_VERMILION_CITY_POKEMON_CENTER (group 100, map 0)
+# MAP_GS_VERMILION_CITY_POKEMON_CENTER (group 100, map 0)
 hold R
 press START
 release R
@@ -976,7 +976,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VERMILION_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_VERMILION_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

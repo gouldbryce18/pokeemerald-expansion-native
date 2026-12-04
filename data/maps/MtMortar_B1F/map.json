@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MT_MORTAR_B1F",
+  "id": "MAP_GS_MT_MORTAR_B1F",
   "name": "MtMortar_B1F",
-  "layout": "LAYOUT_MT_MORTAR_B1F",
+  "layout": "LAYOUT_GS_MT_MORTAR_B1F",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_MT_MORTAR",
+  "region_map_section": "MAPSEC_GS_MT_MORTAR",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -163,14 +163,14 @@
       "x": 3,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_MT_MORTAR_1F_NORTH",
+      "dest_map": "MAP_GS_MT_MORTAR_1F_NORTH",
       "dest_warp_id": "5"
     },
     {
       "x": 19,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_MT_MORTAR_1F_SOUTH",
+      "dest_map": "MAP_GS_MT_MORTAR_1F_SOUTH",
       "dest_warp_id": "8"
     }
   ],

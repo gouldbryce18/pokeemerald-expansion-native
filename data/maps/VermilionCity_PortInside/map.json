@@ -1,7 +1,7 @@
 {
-  "id": "MAP_VERMILION_CITY_PORT_INSIDE",
+  "id": "MAP_GS_VERMILION_CITY_PORT_INSIDE",
   "name": "VermilionCity_PortInside",
-  "layout": "LAYOUT_VERMILION_CITY_PORT_INSIDE",
+  "layout": "LAYOUT_GS_VERMILION_CITY_PORT_INSIDE",
   "music": "MUS_HG_VERMILION",
   "region_map_section": "MAPSEC_GS_VERMILION_CITY",
   "requires_flash": false,
@@ -72,7 +72,7 @@
       "x": 8,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_VERMILION_CITY_PORT_OUTSIDE",
+      "dest_map": "MAP_GS_VERMILION_CITY_PORT_OUTSIDE",
       "dest_warp_id": "0"
     }
   ],

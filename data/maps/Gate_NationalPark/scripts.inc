@@ -37,7 +37,7 @@ Gate_NationalPark_EventScript_AttendantStart::
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	special EnterBugContestMode
 	setvar VAR_BUG_CONTEST_STATE, 1
-	warp MAP_NATIONAL_PARK_BUG_CONTEST, 1
+	warp MAP_GS_NATIONAL_PARK_BUG_CONTEST, 1
 	@waitstate
 	end
 
@@ -55,7 +55,7 @@ Gate_NationalPark_EventScript_OnlyOneMon::
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	special EnterBugContestMode
 	setvar VAR_BUG_CONTEST_STATE, 1
-	warp MAP_NATIONAL_PARK_BUG_CONTEST, 1
+	warp MAP_GS_NATIONAL_PARK_BUG_CONTEST, 1
 	@waitstate
 	end
 
@@ -148,7 +148,7 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	special EnterBugContestMode
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	setvar VAR_BUG_CONTEST_STATE, 5
-	warp MAP_NATIONAL_PARK_BUG_CONTEST, 40, 19
+	warp MAP_GS_NATIONAL_PARK_BUG_CONTEST, 40, 19
 	@waitstate
 	end
 
@@ -166,7 +166,7 @@ Gate_NationalPark_EventScript_OnlyOneMonB::
 	special EnterBugContestMode
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	setvar VAR_BUG_CONTEST_STATE, 5
-	warp MAP_NATIONAL_PARK_BUG_CONTEST, 40, 19
+	warp MAP_GS_NATIONAL_PARK_BUG_CONTEST, 40, 19
 	@waitstate
 	end
 

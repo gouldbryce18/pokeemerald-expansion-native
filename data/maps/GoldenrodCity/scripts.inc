@@ -5,7 +5,7 @@ GoldenrodCity_MapScripts::
 	.byte 0
 
 GoldenrodCity_OnLoad::
-	setrespawn HEAL_LOCATION_GOLDENROD_CITY
+	setrespawn HEAL_LOCATION_GS_GOLDENROD_CITY
 	end
 
 GoldenrodCity_EventScript_Trigger:: @flagheap

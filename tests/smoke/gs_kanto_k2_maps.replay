@@ -90,7 +90,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m03
-# MAP_MT_MOON_OUTSIDE (group 91, map 7)
+# MAP_GS_MT_MOON_OUTSIDE (group 91, map 7)
 hold R
 press START
 release R
@@ -112,7 +112,7 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_MT_MOON_OUTSIDE max 600
+wait-until map_name=MAP_GS_MT_MOON_OUTSIDE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -341,7 +341,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_GATE_ROUTE2 (group 94, map 1)
+# MAP_GS_GATE_ROUTE2 (group 94, map 1)
 hold R
 press START
 release R
@@ -363,12 +363,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_ROUTE2 max 600
+wait-until map_name=MAP_GS_GATE_ROUTE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_GATE_ROUTE2_VIRIDIAN_FOREST (group 94, map 2)
+# MAP_GS_GATE_ROUTE2_VIRIDIAN_FOREST (group 94, map 2)
 hold R
 press START
 release R
@@ -390,12 +390,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_ROUTE2_VIRIDIAN_FOREST max 600
+wait-until map_name=MAP_GS_GATE_ROUTE2_VIRIDIAN_FOREST max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_GATE_VIRIDIAN_FOREST_ROUTE2 (group 94, map 3)
+# MAP_GS_GATE_VIRIDIAN_FOREST_ROUTE2 (group 94, map 3)
 hold R
 press START
 release R
@@ -417,12 +417,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_VIRIDIAN_FOREST_ROUTE2 max 600
+wait-until map_name=MAP_GS_GATE_VIRIDIAN_FOREST_ROUTE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m15
-# MAP_ROUTE25_BILLS_HOUSE (group 94, map 4)
+# MAP_GS_ROUTE25_BILLS_HOUSE (group 94, map 4)
 hold R
 press START
 release R
@@ -444,12 +444,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE25_BILLS_HOUSE max 600
+wait-until map_name=MAP_GS_ROUTE25_BILLS_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m17
-# MAP_ROUTE9_POKEMON_CENTER (group 94, map 5)
+# MAP_GS_ROUTE9_POKEMON_CENTER (group 94, map 5)
 hold R
 press START
 release R
@@ -471,12 +471,12 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE9_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_ROUTE9_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m18
-# MAP_ROUTE10_POWER_PLANT_ENTRANCE (group 94, map 6)
+# MAP_GS_ROUTE10_POWER_PLANT_ENTRANCE (group 94, map 6)
 hold R
 press START
 release R
@@ -498,12 +498,12 @@ expect debug_input=6
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE10_POWER_PLANT_ENTRANCE max 600
+wait-until map_name=MAP_GS_ROUTE10_POWER_PLANT_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m19
-# MAP_ROUTE10_POWER_PLANT_BACK_ROOM (group 94, map 7)
+# MAP_GS_ROUTE10_POWER_PLANT_BACK_ROOM (group 94, map 7)
 hold R
 press START
 release R
@@ -525,12 +525,12 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE10_POWER_PLANT_BACK_ROOM max 600
+wait-until map_name=MAP_GS_ROUTE10_POWER_PLANT_BACK_ROOM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m20
-# MAP_MT_MOON_SHOP (group 94, map 8)
+# MAP_GS_MT_MOON_SHOP (group 94, map 8)
 hold R
 press START
 release R
@@ -552,7 +552,7 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_MT_MOON_SHOP max 600
+wait-until map_name=MAP_GS_MT_MOON_SHOP max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -583,7 +583,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m22
-# MAP_DIGLETTS_CAVE_ENTRANCE_NORTH (group 95, map 1)
+# MAP_GS_DIGLETTS_CAVE_ENTRANCE_NORTH (group 95, map 1)
 hold R
 press START
 release R
@@ -605,12 +605,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_DIGLETTS_CAVE_ENTRANCE_NORTH max 600
+wait-until map_name=MAP_GS_DIGLETTS_CAVE_ENTRANCE_NORTH max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m23
-# MAP_DIGLETTS_CAVE_TUNNEL (group 95, map 2)
+# MAP_GS_DIGLETTS_CAVE_TUNNEL (group 95, map 2)
 hold R
 press START
 release R
@@ -632,12 +632,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_DIGLETTS_CAVE_TUNNEL max 600
+wait-until map_name=MAP_GS_DIGLETTS_CAVE_TUNNEL max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m24
-# MAP_DIGLETTS_CAVE_ENTRANCE_SOUTH (group 95, map 3)
+# MAP_GS_DIGLETTS_CAVE_ENTRANCE_SOUTH (group 95, map 3)
 hold R
 press START
 release R
@@ -659,7 +659,7 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_DIGLETTS_CAVE_ENTRANCE_SOUTH max 600
+wait-until map_name=MAP_GS_DIGLETTS_CAVE_ENTRANCE_SOUTH max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -718,7 +718,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m28
-# MAP_CERULEAN_CAVE_B2F (group 95, map 7)
+# MAP_GS_CERULEAN_CAVE_B2F (group 95, map 7)
 hold R
 press START
 release R
@@ -740,7 +740,7 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CERULEAN_CAVE_B2F max 600
+wait-until map_name=MAP_GS_CERULEAN_CAVE_B2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -799,7 +799,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m31
-# MAP_PEWTER_CITY_POKEMON_CENTER (group 96, map 0)
+# MAP_GS_PEWTER_CITY_POKEMON_CENTER (group 96, map 0)
 hold R
 press START
 release R
@@ -820,7 +820,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_PEWTER_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_PEWTER_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -987,7 +987,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m38
-# MAP_CERULEAN_CITY_POKEMON_CENTER (group 97, map 0)
+# MAP_GS_CERULEAN_CITY_POKEMON_CENTER (group 97, map 0)
 hold R
 press START
 release R
@@ -1008,7 +1008,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CERULEAN_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_CERULEAN_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -1178,7 +1178,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m45
-# MAP_LAVENDER_TOWN_POKEMON_CENTER (group 98, map 0)
+# MAP_GS_LAVENDER_TOWN_POKEMON_CENTER (group 98, map 0)
 hold R
 press START
 release R
@@ -1199,7 +1199,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_LAVENDER_TOWN_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_LAVENDER_TOWN_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -1231,7 +1231,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m47
-# MAP_LAVENDER_TOWN_RADIO_STATION (group 98, map 2)
+# MAP_GS_LAVENDER_TOWN_RADIO_STATION (group 98, map 2)
 hold R
 press START
 release R
@@ -1253,12 +1253,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_LAVENDER_TOWN_RADIO_STATION max 600
+wait-until map_name=MAP_GS_LAVENDER_TOWN_RADIO_STATION max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m48
-# MAP_LAVENDER_TOWN_SOUL_HOUSE (group 98, map 3)
+# MAP_GS_LAVENDER_TOWN_SOUL_HOUSE (group 98, map 3)
 hold R
 press START
 release R
@@ -1280,7 +1280,7 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_LAVENDER_TOWN_SOUL_HOUSE max 600
+wait-until map_name=MAP_GS_LAVENDER_TOWN_SOUL_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -1339,7 +1339,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m51
-# MAP_LAVENDER_TOWN_HOUSE3 (group 98, map 6)
+# MAP_GS_LAVENDER_TOWN_HOUSE3 (group 98, map 6)
 hold R
 press START
 release R
@@ -1361,12 +1361,12 @@ expect debug_input=6
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_LAVENDER_TOWN_HOUSE3 max 600
+wait-until map_name=MAP_GS_LAVENDER_TOWN_HOUSE3 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m52
-# MAP_MT_MOON_CAVE (group 95, map 4): last, because its entry scene is Silver's battle, which a
+# MAP_GS_MT_MOON_CAVE (group 95, map 4): last, because its entry scene is Silver's battle, which a
 # quickstart game (no Pokémon) cannot play: the screenshot is the scene starting.
 hold R
 press START
@@ -1389,7 +1389,7 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_MT_MOON_CAVE max 600
+wait-until map_name=MAP_GS_MT_MOON_CAVE max 600
 wait-until callback2=CB2_Overworld max 600
 wait 90
 screenshot m26

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
+  "id": "MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
   "name": "GoldenrodCity_DepartmentStore_6F",
-  "layout": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
+  "layout": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
   "music": "MUS_HG_POKE_MART",
-  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "region_map_section": "MAPSEC_GS_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -72,21 +72,21 @@
       "x": 24,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_DEPARTMENT_STORE_5F",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_5F",
       "dest_warp_id": "0"
     },
     {
       "x": 9,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR",
       "dest_warp_id": "0"
     },
     {
       "x": 17,
       "y": 5,
       "elevation": 3,
-      "dest_map": "MAP_GOLDENROD_CITY_DEPARTMENT_STORE_7F",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7F",
       "dest_warp_id": "0"
     }
   ],

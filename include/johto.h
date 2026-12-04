@@ -11,7 +11,7 @@
 // ours, the first holding New Bark Town.
 static inline bool32 IsGen2MapGroup(u8 mapGroup)
 {
-    return mapGroup >= MAP_GROUP(MAP_NEW_BARK_TOWN);
+    return mapGroup >= MAP_GROUP(MAP_GS_NEW_BARK_TOWN);
 }
 
 // The Gen 2 rival's name, kept in Johto's save space (not Kanto's rival, Blue).

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE46",
+  "id": "MAP_GS_ROUTE46",
   "name": "Route46",
-  "layout": "LAYOUT_ROUTE46",
+  "layout": "LAYOUT_GS_ROUTE46",
   "music": "MUS_HG_ROUTE42",
-  "region_map_section": "MAPSEC_ROUTE_46",
+  "region_map_section": "MAPSEC_GS_ROUTE_46",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE45",
+      "map": "MAP_GS_ROUTE45",
       "offset": -75,
       "direction": "right"
     },
     {
-      "map": "MAP_ROUTE29",
+      "map": "MAP_GS_ROUTE29",
       "offset": -24,
       "direction": "down"
     }
@@ -200,21 +200,21 @@
       "x": 10,
       "y": 40,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ROUTE29_ROUTE46",
+      "dest_map": "MAP_GS_GATE_ROUTE29_ROUTE46",
       "dest_warp_id": "0"
     },
     {
       "x": 11,
       "y": 40,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ROUTE29_ROUTE46",
+      "dest_map": "MAP_GS_GATE_ROUTE29_ROUTE46",
       "dest_warp_id": "0"
     },
     {
       "x": 20,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_DARK_CAVE_SOUTH_SIDE",
+      "dest_map": "MAP_GS_DARK_CAVE_SOUTH_SIDE",
       "dest_warp_id": "2"
     }
   ],

@@ -85,6 +85,7 @@ static void map_structs(void)
     FIELD(MapHeader, weather, KIND_VALUE);
     FIELD(MapHeader, mapType, KIND_VALUE);
     FIELD(MapHeader, floorNumber, KIND_VALUE);
+    FIELD(MapHeader, region, KIND_VALUE); /* Pokémon Universe: the map's region (was padding) */
     FIELD(MapHeader, nightMusic, KIND_VALUE);
     (void)printf(LAYOUT_MEMBER " MapHeader flags %zu 1 " KIND_VALUE "\n", MAP_HEADER_FLAGS_OFFSET);
     FIELD(MapHeader, battleType, KIND_VALUE);

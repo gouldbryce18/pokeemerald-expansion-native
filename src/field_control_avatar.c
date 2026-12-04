@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h" // Pokémon Universe: GetHiddenItemFlag
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -455,7 +456,7 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
     case BG_EVENT_HIDDEN_ITEM:
         if (bgEvent->bgUnion.hiddenItem.underfoot == TRUE)
             return NULL;
-        gSpecialVar_0x8004 = bgEvent->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
+        gSpecialVar_0x8004 = GetHiddenItemFlag(bgEvent->bgUnion.hiddenItem.hiddenItemId); // Pokémon Universe: regions' blocks
         gSpecialVar_0x8005 = bgEvent->bgUnion.hiddenItem.item;
         gSpecialVar_0x8009 = bgEvent->bgUnion.hiddenItem.quantity;
         if (FlagGet(gSpecialVar_0x8004) == TRUE)

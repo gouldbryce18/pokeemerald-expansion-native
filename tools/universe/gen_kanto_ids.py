@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generates include/constants/flags_kanto.h and include/constants/vars_kanto.h.
+"""Generates include/constants/flags_kanto.h, vars_kanto.h and opponents_kanto.h.
 
 Pokémon Universe builds Kanto into the Emerald game. Expansion's Emerald build
 stubs every FRLG-only flag to 0 and gives FRLG-only vars FRLG's own numbers,
 which are Emerald vars. Here each FRLG-only flag and var gets its own number in
-a Kanto block, kept in SaveBlock3 (src/event_data.c), so Emerald's SaveBlock1
-is unchanged.
+Kanto's block of the region template (docs/REGION_TEMPLATE.md), kept in Kanto's
+save space (include/region_save.h), so Emerald's SaveBlock1 is unchanged.
 
 The numbers are a fixed offset from FRLG's (not the next free one), so a name
 keeps its number when others are added or removed, and saves stay valid:
@@ -16,6 +16,11 @@ keeps its number when others are added or removed, and saves stay valid:
         temp and object graphics vars (below 0x4020) are the same in both
 Names that Emerald also defines (badges, system flags, VAR_STARTER_MON...) stay
 Emerald's and are shared by both regions.
+
+Trainers (opponents_kanto.h): each FRLG trainer is Kanto's own, id
+  KANTO_TRAINERS_START (0x1000) + its FRLG number, in Kanto's table gKantoTrainers
+  (src/data.c, from src/data/trainers_frlg.party), its "beaten" flag at
+  KANTO_TRAINER_FLAGS_START (0x6C00) + its FRLG number, in Kanto's save space.
 
 Adapted from Super Emerald's tools/sfr/gen_kanto_flags.py and gen_kanto_vars.py
 (used with permission, docs/DECISIONS.md).
@@ -37,6 +42,8 @@ VARS_H = 'include/constants/vars.h'
 VARS_FRLG_H = 'include/constants/vars_frlg.h'
 FLAGS_OUT = 'include/constants/flags_kanto.h'
 VARS_OUT = 'include/constants/vars_kanto.h'
+OPPONENTS_FRLG_H = 'include/constants/opponents_frlg.h'
+OPPONENTS_OUT = 'include/constants/opponents_kanto.h'
 
 FRLG_FLAGS_FIRST, FRLG_FLAGS_LAST = 0x20, 0x8FF
 FRLG_VARS_FIRST, FRLG_VARS_LAST = 0x4020, 0x40FF
@@ -80,6 +87,9 @@ def evaluate(names, game, header):
     return {l.split()[0]: int(l.split()[1]) for l in out.splitlines()}
 
 
+# Kanto is region 1: its slot of the region template (docs/REGION_TEMPLATE.md).
+REGION_FLAGS_START = 0x6000 + (1 - 1) * 0x1000
+
 HEADER = '''#ifndef GUARD_CONSTANTS_{guard}_KANTO_H
 #define GUARD_CONSTANTS_{guard}_KANTO_H
 
@@ -90,13 +100,12 @@ HEADER = '''#ifndef GUARD_CONSTANTS_{guard}_KANTO_H
 
 def gen_flags():
     names = stub_names()
-    em = evaluate(['DAILY_FLAGS_END'], 'EMERALD', 'constants/flags.h')
     fr = evaluate(names, 'FIRERED', 'constants/flags.h')
-    start = em['DAILY_FLAGS_END'] + 1
-    out = [HEADER.format(guard='FLAGS', what='FRLG-only flags in their own block after Emerald\'s, kept in SaveBlock3.\n'
+    start = REGION_FLAGS_START  # Kanto's block (docs/REGION_TEMPLATE.md)
+    out = [HEADER.format(guard='FLAGS', what='FRLG-only flags in Kanto\'s block (region 1, docs/REGION_TEMPLATE.md), kept in Kanto\'s save space.\n'
                          '// A name FRLG does not use stays 0, as expansion stubbed it.'),
            '// Plain numbers: FRLG scripts pass flags to macros without commas.',
-           f'#define KANTO_FLAGS_START {start:#06x} // DAILY_FLAGS_END + 1',
+           f'#define KANTO_FLAGS_START {start:#06x} // REGION_FLAGS_START(REGION_KANTO)',
            f'#define KANTO_FLAGS_END   {start + FRLG_FLAGS_LAST - FRLG_FLAGS_FIRST:#06x}',
            f'#define KANTO_FLAG(frlgFlag) (KANTO_FLAGS_START + (frlgFlag) - {FRLG_FLAGS_FIRST:#x})', '']
     real = 0
@@ -122,7 +131,7 @@ def gen_vars():
     emerald = set(defined_names(VARS_H))
     names = [n for n in frlg if not NOT_A_VAR.match(n) and n not in emerald]
     fr = evaluate(names, 'FIRERED', 'constants/vars.h')
-    out = [HEADER.format(guard='VARS', what='FRLG-only vars in their own block after Emerald\'s, kept in SaveBlock3.\n'
+    out = [HEADER.format(guard='VARS', what='FRLG-only vars in Kanto\'s block (region 1), kept in Kanto\'s save space.\n'
                          '// Vars Emerald also defines are Emerald\'s, shared by both regions.'),
            f'#define KANTO_VARS_START {KANTO_VARS_START:#06x}',
            f'#define KANTO_VARS_END   {KANTO_VARS_START + FRLG_VARS_LAST - 0x4000:#06x}',
@@ -143,6 +152,36 @@ def gen_vars():
     print(f'{VARS_OUT}: {real} Kanto vars, {len(names) - real} the same in both games')
 
 
+def gen_trainers():
+    text = open(OPPONENTS_FRLG_H).read()
+    trainers = re.findall(r'^#define\s+(TRAINER_\w+)\s+(\d+)\s*$', text, re.M)
+    count = int(re.search(r'#define\s+TRAINERS_COUNT_FRLG\s+(\d+)', text).group(1))
+    max_count = int(re.search(r'#define\s+MAX_TRAINERS_COUNT_FRLG\s+(\d+)', text).group(1))
+    start, flags_start = 1 * 0x1000, REGION_FLAGS_START + 0xC00   # Kanto's slots (docs/REGION_TEMPLATE.md)
+    if max_count > 0x400:
+        sys.exit(f'MAX_TRAINERS_COUNT_FRLG {max_count} is more than a region\'s 1024 trainer flags')
+    out = ['#ifndef GUARD_CONSTANTS_OPPONENTS_KANTO_H', '#define GUARD_CONSTANTS_OPPONENTS_KANTO_H', '',
+           '// GENERATED by tools/universe/gen_kanto_ids.py - do not edit by hand.',
+           '// FRLG\'s trainers as Kanto\'s own (docs/REGION_TEMPLATE.md): id = KANTO_TRAINERS_START + the FRLG',
+           '// number, in Kanto\'s table gKantoTrainers; "beaten" flag in Kanto\'s block. The Emerald build',
+           '// includes this instead of opponents_frlg.h.', '',
+           '#include "constants/battle_partner.h"', '',
+           f'#define KANTO_TRAINERS_START      {start:#06x} // REGION_TRAINERS_START(REGION_KANTO)',
+           f'#define KANTO_TRAINERS_COUNT      {max_count} // MAX_TRAINERS_COUNT_FRLG',
+           f'#define KANTO_TRAINER_FLAGS_START {flags_start:#06x} // REGION_TRAINER_FLAGS_START(REGION_KANTO)',
+           f'#define KANTO_TRAINER_FLAGS_END   {flags_start + max_count - 1:#06x}',
+           f'#define TRAINERS_COUNT_FRLG       {count}',
+           f'#define MAX_TRAINERS_COUNT_FRLG   {max_count}', '']
+    for name, n in trainers:
+        if name == 'TRAINER_NONE':
+            continue
+        out.append(f'#define {name:<42} {start + int(n):#06x} // FRLG {n}')
+    out.append('\n#endif // GUARD_CONSTANTS_OPPONENTS_KANTO_H\n')
+    open(OPPONENTS_OUT, 'w').write('\n'.join(out))
+    print(f'{OPPONENTS_OUT}: {len(trainers) - 1} Kanto trainers, ids {start + 1:#x}-{start + max_count - 1:#x}')
+
+
 if __name__ == '__main__':
     gen_flags()
     gen_vars()
+    gen_trainers()

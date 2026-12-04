@@ -43,6 +43,9 @@ struct inspect_arg_limits {
     bool has_second_range;
     uint32_t second_first;
     uint32_t second_last;
+    /* Pokémon Universe: the regions' flag blocks (docs/REGION_TEMPLATE.md) */
+    uint32_t third_first;
+    uint32_t third_last; /* 0 with third_first 0: none */
 };
 
 struct inspect_arg_spec {

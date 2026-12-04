@@ -7,7 +7,7 @@
 include opening_start.replay
 wait-until controls_locked=0 max 600
 wait 10  # settle
-# MAP_ROUTE30 (group 76, map 3)
+# MAP_GS_ROUTE30 (group 76, map 3)
 hold R
 press START
 release R
@@ -29,12 +29,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE30 max 600
+wait-until map_name=MAP_GS_ROUTE30 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m01
-# MAP_ROUTE31 (group 76, map 4)
+# MAP_GS_ROUTE31 (group 76, map 4)
 hold R
 press START
 release R
@@ -56,12 +56,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE31 max 600
+wait-until map_name=MAP_GS_ROUTE31 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m02
-# MAP_VIOLET_CITY (group 76, map 5)
+# MAP_GS_VIOLET_CITY (group 76, map 5)
 hold R
 press START
 release R
@@ -83,12 +83,12 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY max 600
+wait-until map_name=MAP_GS_VIOLET_CITY max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m03
-# MAP_GATE_ROUTE31_VIOLET_CITY (group 79, map 1)
+# MAP_GS_GATE_ROUTE31_VIOLET_CITY (group 79, map 1)
 hold R
 press START
 release R
@@ -110,12 +110,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_ROUTE31_VIOLET_CITY max 600
+wait-until map_name=MAP_GS_GATE_ROUTE31_VIOLET_CITY max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m04
-# MAP_ROUTE30_HOUSE (group 79, map 2)
+# MAP_GS_ROUTE30_HOUSE (group 79, map 2)
 hold R
 press START
 release R
@@ -137,12 +137,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE30_HOUSE max 600
+wait-until map_name=MAP_GS_ROUTE30_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m05
-# MAP_ROUTE30_MR_POKEMONS_HOUSE (group 79, map 3)
+# MAP_GS_ROUTE30_MR_POKEMONS_HOUSE (group 79, map 3)
 hold R
 press START
 release R
@@ -164,12 +164,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE30_MR_POKEMONS_HOUSE max 600
+wait-until map_name=MAP_GS_ROUTE30_MR_POKEMONS_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m06
-# MAP_VIOLET_CITY_POKEMON_CENTER (group 80, map 0)
+# MAP_GS_VIOLET_CITY_POKEMON_CENTER (group 80, map 0)
 hold R
 press START
 release R
@@ -189,12 +189,12 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m07
-# MAP_VIOLET_CITY_MART (group 80, map 1)
+# MAP_GS_VIOLET_CITY_MART (group 80, map 1)
 hold R
 press START
 release R
@@ -215,12 +215,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_MART max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_MART max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m08
-# MAP_VIOLET_CITY_TRAINER_SCHOOL (group 80, map 2)
+# MAP_GS_VIOLET_CITY_TRAINER_SCHOOL (group 80, map 2)
 hold R
 press START
 release R
@@ -241,12 +241,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_TRAINER_SCHOOL max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_TRAINER_SCHOOL max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m09
-# MAP_VIOLET_CITY_HOUSE1 (group 80, map 3)
+# MAP_GS_VIOLET_CITY_HOUSE1 (group 80, map 3)
 hold R
 press START
 release R
@@ -267,12 +267,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_HOUSE1 max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_HOUSE1 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_VIOLET_CITY_HOUSE2 (group 80, map 4)
+# MAP_GS_VIOLET_CITY_HOUSE2 (group 80, map 4)
 hold R
 press START
 release R
@@ -293,12 +293,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_HOUSE2 max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_HOUSE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_VIOLET_CITY_GYM (group 80, map 5)
+# MAP_GS_VIOLET_CITY_GYM (group 80, map 5)
 hold R
 press START
 release R
@@ -319,12 +319,12 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIOLET_CITY_GYM max 600
+wait-until map_name=MAP_GS_VIOLET_CITY_GYM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_SPROUT_TOWER_1F (group 81, map 0)
+# MAP_GS_SPROUT_TOWER_1F (group 81, map 0)
 hold R
 press START
 release R
@@ -345,12 +345,12 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SPROUT_TOWER_1F max 600
+wait-until map_name=MAP_GS_SPROUT_TOWER_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_SPROUT_TOWER_2F (group 81, map 1)
+# MAP_GS_SPROUT_TOWER_2F (group 81, map 1)
 hold R
 press START
 release R
@@ -372,12 +372,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SPROUT_TOWER_2F max 600
+wait-until map_name=MAP_GS_SPROUT_TOWER_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_SPROUT_TOWER_3F (group 81, map 2)
+# MAP_GS_SPROUT_TOWER_3F (group 81, map 2)
 hold R
 press START
 release R
@@ -399,7 +399,7 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SPROUT_TOWER_3F max 600
+wait-until map_name=MAP_GS_SPROUT_TOWER_3F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

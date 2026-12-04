@@ -19,7 +19,7 @@
       "direction": "right"
     },
     {
-      "map": "MAP_ROUTE26NORTH",
+      "map": "MAP_GS_ROUTE26NORTH",
       "offset": 28,
       "direction": "left"
     }
@@ -122,7 +122,7 @@
       "x": 12,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_RECEPTION_GATE",
+      "dest_map": "MAP_GS_RECEPTION_GATE",
       "dest_warp_id": "4"
     }
   ],

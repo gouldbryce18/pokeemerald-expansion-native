@@ -133,7 +133,7 @@ BurnedTower_1F_EventScript_Silver::
 	delay 60
 	msgbox BurnedTowerSilver_AfterText2, MSGBOX_AUTOCLOSE
 	waitmessage
-	warphole MAP_BURNED_TOWER_B1F
+	warphole MAP_GS_BURNED_TOWER_B1F
 	setvar VAR_ECRUTEAK_CITY_STATE, 3
 	release
 	end

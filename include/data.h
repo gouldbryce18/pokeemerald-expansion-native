@@ -219,6 +219,8 @@ extern const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT];
 
 extern const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT];
 #if !IS_FRLG
+// Pokémon Universe: Kanto's own trainers, ids KANTO_TRAINERS_START.. (constants/opponents_kanto.h)
+extern const struct Trainer gKantoTrainers[DIFFICULTY_COUNT][KANTO_TRAINERS_COUNT];
 // Pokémon Universe: Johto's own trainers, ids JOHTO_TRAINERS_START.. (constants/opponents_johto.h)
 extern const struct Trainer gJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT];
 #endif
@@ -261,7 +263,16 @@ static inline bool32 IsSpecialTrainer(u16 trainerId)
     return FALSE;
 }
 
-// Pokémon Universe: a trainer of a region's own table (Johto's), not Emerald's gTrainers.
+// Pokémon Universe: a trainer of a region's own table (Kanto's, Johto's), not Emerald's gTrainers.
+static inline bool32 IsKantoTrainerId(u16 trainerId)
+{
+#if !IS_FRLG
+    return trainerId > KANTO_TRAINERS_START && trainerId < KANTO_TRAINERS_START + KANTO_TRAINERS_COUNT;
+#else
+    return FALSE;
+#endif
+}
+
 static inline bool32 IsJohtoTrainerId(u16 trainerId)
 {
 #if !IS_FRLG
@@ -273,7 +284,7 @@ static inline bool32 IsJohtoTrainerId(u16 trainerId)
 
 static inline u16 SanitizeTrainerId(u16 trainerId)
 {
-    assertf(trainerId < TRAINERS_COUNT || IsJohtoTrainerId(trainerId), "invalid trainer: %d", trainerId)
+    assertf(trainerId < TRAINERS_COUNT || IsKantoTrainerId(trainerId) || IsJohtoTrainerId(trainerId), "invalid trainer: %d", trainerId)
     {
         return TRAINER_NONE;
     }
@@ -286,6 +297,8 @@ static inline u16 SanitizeTrainerId(u16 trainerId)
 static inline const struct Trainer *GetTrainerTableEntry(enum DifficultyLevel difficulty, u16 trainerId)
 {
 #if !IS_FRLG
+    if (IsKantoTrainerId(trainerId))
+        return &gKantoTrainers[difficulty][trainerId - KANTO_TRAINERS_START];
     if (IsJohtoTrainerId(trainerId))
         return &gJohtoTrainers[difficulty][trainerId - JOHTO_TRAINERS_START];
 #endif

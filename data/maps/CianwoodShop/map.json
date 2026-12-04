@@ -1,9 +1,9 @@
 {
-  "id": "MAP_CIANWOOD_SHOP",
+  "id": "MAP_GS_CIANWOOD_SHOP",
   "name": "CianwoodShop",
-  "layout": "LAYOUT_CIANWOOD_SHOP",
+  "layout": "LAYOUT_GS_CIANWOOD_SHOP",
   "music": "MUS_HG_CIANWOOD",
-  "region_map_section": "MAPSEC_CIANWOOD_CITY",
+  "region_map_section": "MAPSEC_GS_CIANWOOD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -33,7 +33,7 @@
       "x": 8,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_CIANWOOD_CITY",
+      "dest_map": "MAP_GS_CIANWOOD_CITY",
       "dest_warp_id": "6"
     }
   ],

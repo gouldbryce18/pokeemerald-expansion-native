@@ -19,7 +19,7 @@
       "direction": "up"
     },
     {
-      "map": "MAP_ROUTE21",
+      "map": "MAP_GS_ROUTE21",
       "offset": 0,
       "direction": "down"
     }
@@ -135,21 +135,21 @@
       "x": 6,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_PALLET_TOWN_REDS_HOUSE_1F",
+      "dest_map": "MAP_GS_PALLET_TOWN_REDS_HOUSE_1F",
       "dest_warp_id": "0"
     },
     {
       "x": 15,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_PALLET_TOWN_HOUSE2",
+      "dest_map": "MAP_GS_PALLET_TOWN_HOUSE2",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_PALLET_TOWN_LAB",
+      "dest_map": "MAP_GS_PALLET_TOWN_LAB",
       "dest_warp_id": "0"
     }
   ],

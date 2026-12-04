@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SEAFOAM_ISLANDS_GYM",
+  "id": "MAP_GS_SEAFOAM_ISLANDS_GYM",
   "name": "SeafoamIslands_Gym",
-  "layout": "LAYOUT_SEAFOAM_ISLANDS_GYM",
+  "layout": "LAYOUT_GS_SEAFOAM_ISLANDS_GYM",
   "music": "MUS_HG_ICE_PATH",
   "region_map_section": "MAPSEC_GS_SEAFOAM_ISLANDS",
   "requires_flash": false,
@@ -170,7 +170,7 @@
       "x": 18,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_SEAFOAM_ISLANDS_GYM",
+      "dest_map": "MAP_GS_SEAFOAM_ISLANDS_GYM",
       "dest_warp_id": "1"
     }
   ],

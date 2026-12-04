@@ -1,9 +1,9 @@
 {
-  "id": "MAP_EMBEDDED_TOWER",
+  "id": "MAP_GS_EMBEDDED_TOWER",
   "name": "EmbeddedTower",
-  "layout": "LAYOUT_EMBEDDED_TOWER",
+  "layout": "LAYOUT_GS_EMBEDDED_TOWER",
   "music": "MUS_HG_ROUTE47",
-  "region_map_section": "MAPSEC_EMBEDDED_TOWER",
+  "region_map_section": "MAPSEC_GS_EMBEDDED_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -33,7 +33,7 @@
       "x": 14,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE47",
+      "dest_map": "MAP_GS_ROUTE47",
       "dest_warp_id": "4"
     }
   ],

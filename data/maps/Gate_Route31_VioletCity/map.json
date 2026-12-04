@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GATE_ROUTE31_VIOLET_CITY",
+  "id": "MAP_GS_GATE_ROUTE31_VIOLET_CITY",
   "name": "Gate_Route31_VioletCity",
-  "layout": "LAYOUT_GATE_ROUTE31_VIOLET_CITY",
+  "layout": "LAYOUT_GS_GATE_ROUTE31_VIOLET_CITY",
   "music": "MUS_HG_ROUTE30",
-  "region_map_section": "MAPSEC_ROUTE_31",
+  "region_map_section": "MAPSEC_GS_ROUTE_31",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -46,14 +46,14 @@
       "x": 11,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE31",
+      "dest_map": "MAP_GS_ROUTE31",
       "dest_warp_id": "1"
     },
     {
       "x": 1,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY",
+      "dest_map": "MAP_GS_VIOLET_CITY",
       "dest_warp_id": "0"
     }
   ],

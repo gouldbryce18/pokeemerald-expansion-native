@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GOLDENROD_CITY_UNDERGROUND_STORAGE",
+  "id": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_STORAGE",
   "name": "GoldenrodCity_UndergroundStorage",
-  "layout": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_STORAGE",
+  "layout": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_STORAGE",
   "music": "MUS_HG_ROCKET_TAKEOVER",
-  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "region_map_section": "MAPSEC_GS_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -111,14 +111,14 @@
       "x": 19,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT",
       "dest_warp_id": "0"
     },
     {
       "x": 3,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
       "dest_warp_id": "0"
     }
   ],

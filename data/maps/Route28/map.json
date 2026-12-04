@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE28",
+  "id": "MAP_GS_ROUTE28",
   "name": "Route28",
-  "layout": "LAYOUT_ROUTE28",
+  "layout": "LAYOUT_GS_ROUTE28",
   "music": "MUS_HG_ROUTE26",
-  "region_map_section": "MAPSEC_ROUTE_28",
+  "region_map_section": "MAPSEC_GS_ROUTE_28",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_MT_SILVER_OUTSIDE",
+      "map": "MAP_GS_MT_SILVER_OUTSIDE",
       "offset": -6,
       "direction": "left"
     },
     {
-      "map": "MAP_ROUTE26NORTH",
+      "map": "MAP_GS_ROUTE26NORTH",
       "offset": 29,
       "direction": "right"
     }
@@ -226,14 +226,14 @@
       "x": 53,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_RECEPTION_GATE",
+      "dest_map": "MAP_GS_RECEPTION_GATE",
       "dest_warp_id": "3"
     },
     {
       "x": 20,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE28_HOUSE",
+      "dest_map": "MAP_GS_ROUTE28_HOUSE",
       "dest_warp_id": "0"
     }
   ],

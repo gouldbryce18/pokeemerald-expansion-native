@@ -287,7 +287,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m09
-# MAP_ROUTE21 (group 91, map 34)
+# MAP_GS_ROUTE21 (group 91, map 34)
 hold R
 press START
 release R
@@ -311,12 +311,12 @@ expect debug_input=34
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE21 max 600
+wait-until map_name=MAP_GS_ROUTE21 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_FUCHSIA_CITY_ROUTE15_GATE (group 94, map 21)
+# MAP_GS_FUCHSIA_CITY_ROUTE15_GATE (group 94, map 21)
 hold R
 press START
 release R
@@ -340,7 +340,7 @@ expect debug_input=21
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_FUCHSIA_CITY_ROUTE15_GATE max 600
+wait-until map_name=MAP_GS_FUCHSIA_CITY_ROUTE15_GATE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -348,7 +348,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_FUCHSIA_ROUTE19GATE (group 94, map 22)
+# MAP_GS_FUCHSIA_ROUTE19GATE (group 94, map 22)
 hold R
 press START
 release R
@@ -372,12 +372,12 @@ expect debug_input=22
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_FUCHSIA_ROUTE19GATE max 600
+wait-until map_name=MAP_GS_FUCHSIA_ROUTE19GATE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_GATE_FUCHSIA_CITY_ROUTE18 (group 94, map 23)
+# MAP_GS_GATE_FUCHSIA_CITY_ROUTE18 (group 94, map 23)
 hold R
 press START
 release R
@@ -401,12 +401,12 @@ expect debug_input=23
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_FUCHSIA_CITY_ROUTE18 max 600
+wait-until map_name=MAP_GS_GATE_FUCHSIA_CITY_ROUTE18 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_CINNABAR_ISLAND_POKEMON_CENTER (group 94, map 24)
+# MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER (group 94, map 24)
 hold R
 press START
 release R
@@ -430,7 +430,7 @@ expect debug_input=24
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_CINNABAR_ISLAND_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -496,7 +496,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m16
-# MAP_SEAFOAM_ISLANDS_GYM (group 95, map 14)
+# MAP_GS_SEAFOAM_ISLANDS_GYM (group 95, map 14)
 hold R
 press START
 release R
@@ -520,12 +520,12 @@ expect debug_input=14
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SEAFOAM_ISLANDS_GYM max 600
+wait-until map_name=MAP_GS_SEAFOAM_ISLANDS_GYM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m17
-# MAP_FUCHSIA_CITY_POKEMON_CENTER (group 103, map 0)
+# MAP_GS_FUCHSIA_CITY_POKEMON_CENTER (group 103, map 0)
 hold R
 press START
 release R
@@ -546,7 +546,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_FUCHSIA_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_FUCHSIA_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

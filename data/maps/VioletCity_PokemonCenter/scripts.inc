@@ -5,7 +5,7 @@ VioletCity_PokemonCenter_MapScripts::
 	.byte 0
 
 VioletCity_Pokecenter_OnTransition::
-	setrespawn HEAL_LOCATION_VIOLET_CITY
+	setrespawn HEAL_LOCATION_GS_VIOLET_CITY
 	end
 
 VioletCity_PokemonCenter_EventScript_Aide::

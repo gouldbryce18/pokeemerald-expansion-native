@@ -1,9 +1,9 @@
 {
-  "id": "MAP_DARK_CAVE_NORTH_SIDE",
+  "id": "MAP_GS_DARK_CAVE_NORTH_SIDE",
   "name": "DarkCave_NorthSide",
-  "layout": "LAYOUT_DARK_CAVE_NORTH_SIDE",
+  "layout": "LAYOUT_GS_DARK_CAVE_NORTH_SIDE",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_DARK_CAVE",
+  "region_map_section": "MAPSEC_GS_DARK_CAVE",
   "requires_flash": true,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -150,14 +150,14 @@
       "x": 45,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE45",
+      "dest_map": "MAP_GS_ROUTE45",
       "dest_warp_id": "0"
     },
     {
       "x": 6,
       "y": 38,
       "elevation": 0,
-      "dest_map": "MAP_DARK_CAVE_SOUTH_SIDE",
+      "dest_map": "MAP_GS_DARK_CAVE_SOUTH_SIDE",
       "dest_warp_id": "1"
     }
   ],

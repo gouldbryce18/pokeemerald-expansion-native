@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GOLDENROD_CITY_HOUSE1",
+  "id": "MAP_GS_GOLDENROD_CITY_HOUSE1",
   "name": "GoldenrodCity_House1",
-  "layout": "LAYOUT_GOLDENROD_CITY_HOUSE1",
+  "layout": "LAYOUT_GS_GOLDENROD_CITY_HOUSE1",
   "music": "MUS_HG_GOLDENROD",
-  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "region_map_section": "MAPSEC_GS_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -33,7 +33,7 @@
       "x": 4,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY",
+      "dest_map": "MAP_GS_GOLDENROD_CITY",
       "dest_warp_id": "3"
     }
   ],

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MT_SILVER_2F",
+  "id": "MAP_GS_MT_SILVER_2F",
   "name": "MtSilver_2F",
-  "layout": "LAYOUT_MT_SILVER_2F",
+  "layout": "LAYOUT_GS_MT_SILVER_2F",
   "music": "MUS_HG_LIGHTHOUSE",
-  "region_map_section": "MAPSEC_MT_SILVER",
+  "region_map_section": "MAPSEC_GS_MT_SILVER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -241,49 +241,49 @@
       "x": 25,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "2"
     },
     {
       "x": 26,
       "y": 48,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "1"
     },
     {
       "x": 35,
       "y": 48,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "2"
     },
     {
       "x": 48,
       "y": 31,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "3"
     },
     {
       "x": 48,
       "y": 25,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "4"
     },
     {
       "x": 48,
       "y": 17,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "5"
     },
     {
       "x": 25,
       "y": 1,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_SNOW",
+      "dest_map": "MAP_GS_MT_SILVER_SNOW",
       "dest_warp_id": "6"
     }
   ],

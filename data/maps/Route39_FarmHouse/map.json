@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE39_FARM_HOUSE",
+  "id": "MAP_GS_ROUTE39_FARM_HOUSE",
   "name": "Route39_FarmHouse",
-  "layout": "LAYOUT_ROUTE39_FARM_HOUSE",
+  "layout": "LAYOUT_GS_ROUTE39_FARM_HOUSE",
   "music": "MUS_HG_ROUTE38",
-  "region_map_section": "MAPSEC_ROUTE_39",
+  "region_map_section": "MAPSEC_GS_ROUTE_39",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -46,7 +46,7 @@
       "x": 4,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE39",
+      "dest_map": "MAP_GS_ROUTE39",
       "dest_warp_id": "0"
     }
   ],

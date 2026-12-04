@@ -8,7 +8,7 @@
 include opening_start.replay
 wait-until controls_locked=0 max 600
 wait 10  # settle
-# MAP_ROUTE33 (group 76, map 8)
+# MAP_GS_ROUTE33 (group 76, map 8)
 hold R
 press START
 release R
@@ -30,12 +30,12 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE33 max 600
+wait-until map_name=MAP_GS_ROUTE33 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m01
-# MAP_AZALEA_TOWN (group 76, map 9)
+# MAP_GS_AZALEA_TOWN (group 76, map 9)
 hold R
 press START
 release R
@@ -57,12 +57,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m02
-# MAP_ROUTE34 (group 76, map 10)
+# MAP_GS_ROUTE34 (group 76, map 10)
 hold R
 press START
 release R
@@ -85,12 +85,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE34 max 600
+wait-until map_name=MAP_GS_ROUTE34 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m03
-# MAP_GOLDENROD_CITY (group 76, map 11)
+# MAP_GS_GOLDENROD_CITY (group 76, map 11)
 hold R
 press START
 release R
@@ -114,12 +114,12 @@ expect debug_input=11
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m04
-# MAP_GATE_AZALEA_TOWN_ILEX_FOREST (group 79, map 8)
+# MAP_GS_GATE_AZALEA_TOWN_ILEX_FOREST (group 79, map 8)
 hold R
 press START
 release R
@@ -141,12 +141,12 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_AZALEA_TOWN_ILEX_FOREST max 600
+wait-until map_name=MAP_GS_GATE_AZALEA_TOWN_ILEX_FOREST max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m05
-# MAP_GATE_ILEX_FOREST_ROUTE34 (group 79, map 9)
+# MAP_GS_GATE_ILEX_FOREST_ROUTE34 (group 79, map 9)
 hold R
 press START
 release R
@@ -168,12 +168,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GATE_ILEX_FOREST_ROUTE34 max 600
+wait-until map_name=MAP_GS_GATE_ILEX_FOREST_ROUTE34 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m06
-# MAP_ROUTE34_DAY_CARE (group 79, map 10)
+# MAP_GS_ROUTE34_DAY_CARE (group 79, map 10)
 hold R
 press START
 release R
@@ -196,12 +196,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ROUTE34_DAY_CARE max 600
+wait-until map_name=MAP_GS_ROUTE34_DAY_CARE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m07
-# MAP_SLOWPOKE_WELL_B1F (group 81, map 15)
+# MAP_GS_SLOWPOKE_WELL_B1F (group 81, map 15)
 hold R
 press START
 release R
@@ -225,12 +225,12 @@ expect debug_input=15
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SLOWPOKE_WELL_B1F max 600
+wait-until map_name=MAP_GS_SLOWPOKE_WELL_B1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m08
-# MAP_SLOWPOKE_WELL_B2F (group 81, map 16)
+# MAP_GS_SLOWPOKE_WELL_B2F (group 81, map 16)
 hold R
 press START
 release R
@@ -254,12 +254,12 @@ expect debug_input=16
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_SLOWPOKE_WELL_B2F max 600
+wait-until map_name=MAP_GS_SLOWPOKE_WELL_B2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m09
-# MAP_ILEX_FOREST (group 81, map 17)
+# MAP_GS_ILEX_FOREST (group 81, map 17)
 hold R
 press START
 release R
@@ -283,12 +283,12 @@ expect debug_input=17
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_ILEX_FOREST max 600
+wait-until map_name=MAP_GS_ILEX_FOREST max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_AZALEA_TOWN_POKEMON_CENTER (group 82, map 0)
+# MAP_GS_AZALEA_TOWN_POKEMON_CENTER (group 82, map 0)
 hold R
 press START
 release R
@@ -309,12 +309,12 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_AZALEA_TOWN_MART (group 82, map 1)
+# MAP_GS_AZALEA_TOWN_MART (group 82, map 1)
 hold R
 press START
 release R
@@ -336,12 +336,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN_MART max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN_MART max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_AZALEA_TOWN_KURTS_HOUSE (group 82, map 2)
+# MAP_GS_AZALEA_TOWN_KURTS_HOUSE (group 82, map 2)
 hold R
 press START
 release R
@@ -363,12 +363,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN_KURTS_HOUSE max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN_KURTS_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_AZALEA_TOWN_HOUSE1 (group 82, map 3)
+# MAP_GS_AZALEA_TOWN_HOUSE1 (group 82, map 3)
 hold R
 press START
 release R
@@ -390,12 +390,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN_HOUSE1 max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN_HOUSE1 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_AZALEA_TOWN_GYM (group 82, map 4)
+# MAP_GS_AZALEA_TOWN_GYM (group 82, map 4)
 hold R
 press START
 release R
@@ -417,12 +417,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_AZALEA_TOWN_GYM max 600
+wait-until map_name=MAP_GS_AZALEA_TOWN_GYM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m15
-# MAP_GOLDENROD_CITY_POKEMON_CENTER (group 83, map 0)
+# MAP_GS_GOLDENROD_CITY_POKEMON_CENTER (group 83, map 0)
 hold R
 press START
 release R
@@ -443,12 +443,12 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m16
-# MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE (group 83, map 1)
+# MAP_GS_GOLDENROD_CITY_UNDERGROUND_ENTRANCE (group 83, map 1)
 hold R
 press START
 release R
@@ -470,12 +470,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_UNDERGROUND_ENTRANCE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m17
-# MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL (group 83, map 2)
+# MAP_GS_GOLDENROD_CITY_UNDERGROUND_TUNNEL (group 83, map 2)
 hold R
 press START
 release R
@@ -497,12 +497,12 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_UNDERGROUND_TUNNEL max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m18
-# MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES (group 83, map 3)
+# MAP_GS_GOLDENROD_CITY_UNDERGROUND_SWITCHES (group 83, map 3)
 hold R
 press START
 release R
@@ -524,12 +524,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_UNDERGROUND_SWITCHES max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m19
-# MAP_GOLDENROD_CITY_UNDERGROUND_STORAGE (group 83, map 4)
+# MAP_GS_GOLDENROD_CITY_UNDERGROUND_STORAGE (group 83, map 4)
 hold R
 press START
 release R
@@ -551,12 +551,12 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_UNDERGROUND_STORAGE max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_UNDERGROUND_STORAGE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m20
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT (group 83, map 5)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT (group 83, map 5)
 hold R
 press START
 release R
@@ -578,12 +578,12 @@ expect debug_input=5
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m21
-# MAP_GOLDENROD_CITY_GYM (group 83, map 6)
+# MAP_GS_GOLDENROD_CITY_GYM (group 83, map 6)
 hold R
 press START
 release R
@@ -605,12 +605,12 @@ expect debug_input=6
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_GYM max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_GYM max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m22
-# MAP_GOLDENROD_CITY_FLOWER_SHOP (group 83, map 7)
+# MAP_GS_GOLDENROD_CITY_FLOWER_SHOP (group 83, map 7)
 hold R
 press START
 release R
@@ -632,12 +632,12 @@ expect debug_input=7
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_FLOWER_SHOP max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_FLOWER_SHOP max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m23
-# MAP_GOLDENROD_CITY_HOUSE1 (group 83, map 8)
+# MAP_GS_GOLDENROD_CITY_HOUSE1 (group 83, map 8)
 hold R
 press START
 release R
@@ -659,12 +659,12 @@ expect debug_input=8
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_HOUSE1 max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_HOUSE1 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m24
-# MAP_GOLDENROD_CITY_HOUSE2 (group 83, map 9)
+# MAP_GS_GOLDENROD_CITY_HOUSE2 (group 83, map 9)
 hold R
 press START
 release R
@@ -686,12 +686,12 @@ expect debug_input=9
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_HOUSE2 max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_HOUSE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m25
-# MAP_GOLDENROD_CITY_HOUSE3 (group 83, map 10)
+# MAP_GS_GOLDENROD_CITY_HOUSE3 (group 83, map 10)
 hold R
 press START
 release R
@@ -714,12 +714,12 @@ expect debug_input=10
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_HOUSE3 max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_HOUSE3 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m26
-# MAP_GOLDENROD_CITY_BILLS_HOUSE (group 83, map 11)
+# MAP_GS_GOLDENROD_CITY_BILLS_HOUSE (group 83, map 11)
 hold R
 press START
 release R
@@ -743,12 +743,12 @@ expect debug_input=11
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_BILLS_HOUSE max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_BILLS_HOUSE max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m27
-# MAP_GOLDENROD_CITY_BIKE_SHOP (group 83, map 12)
+# MAP_GS_GOLDENROD_CITY_BIKE_SHOP (group 83, map 12)
 hold R
 press START
 release R
@@ -772,12 +772,12 @@ expect debug_input=12
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_BIKE_SHOP max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_BIKE_SHOP max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m28
-# MAP_GOLDENROD_CITY_GAME_CORNER (group 83, map 13)
+# MAP_GS_GOLDENROD_CITY_GAME_CORNER (group 83, map 13)
 hold R
 press START
 release R
@@ -801,12 +801,12 @@ expect debug_input=13
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_GAME_CORNER max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_GAME_CORNER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m29
-# MAP_GOLDENROD_CITY_TRAIN_STATION (group 83, map 14)
+# MAP_GS_GOLDENROD_CITY_TRAIN_STATION (group 83, map 14)
 hold R
 press START
 release R
@@ -830,12 +830,12 @@ expect debug_input=14
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_TRAIN_STATION max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_TRAIN_STATION max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m30
-# MAP_GOLDENROD_CITY_RADIO_TOWER_1F (group 83, map 15)
+# MAP_GS_GOLDENROD_CITY_RADIO_TOWER_1F (group 83, map 15)
 hold R
 press START
 release R
@@ -859,12 +859,12 @@ expect debug_input=15
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_RADIO_TOWER_1F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_RADIO_TOWER_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m31
-# MAP_GOLDENROD_CITY_RADIO_TOWER_2F (group 83, map 16)
+# MAP_GS_GOLDENROD_CITY_RADIO_TOWER_2F (group 83, map 16)
 hold R
 press START
 release R
@@ -888,12 +888,12 @@ expect debug_input=16
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_RADIO_TOWER_2F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_RADIO_TOWER_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m32
-# MAP_GOLDENROD_CITY_RADIO_TOWER_3F (group 83, map 17)
+# MAP_GS_GOLDENROD_CITY_RADIO_TOWER_3F (group 83, map 17)
 hold R
 press START
 release R
@@ -917,12 +917,12 @@ expect debug_input=17
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_RADIO_TOWER_3F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_RADIO_TOWER_3F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m33
-# MAP_GOLDENROD_CITY_RADIO_TOWER_4F (group 83, map 18)
+# MAP_GS_GOLDENROD_CITY_RADIO_TOWER_4F (group 83, map 18)
 hold R
 press START
 release R
@@ -946,12 +946,12 @@ expect debug_input=18
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_RADIO_TOWER_4F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_RADIO_TOWER_4F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m34
-# MAP_GOLDENROD_CITY_RADIO_TOWER_5F (group 83, map 19)
+# MAP_GS_GOLDENROD_CITY_RADIO_TOWER_5F (group 83, map 19)
 hold R
 press START
 release R
@@ -975,12 +975,12 @@ expect debug_input=19
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_RADIO_TOWER_5F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_RADIO_TOWER_5F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m35
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F (group 83, map 20)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_1F (group 83, map 20)
 hold R
 press START
 release R
@@ -1003,12 +1003,12 @@ expect debug_input=20
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m36
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_2F (group 83, map 21)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_2F (group 83, map 21)
 hold R
 press START
 release R
@@ -1032,12 +1032,12 @@ expect debug_input=21
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_2F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m37
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_3F (group 83, map 22)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_3F (group 83, map 22)
 hold R
 press START
 release R
@@ -1061,12 +1061,12 @@ expect debug_input=22
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_3F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_3F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m38
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_4F (group 83, map 23)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_4F (group 83, map 23)
 hold R
 press START
 release R
@@ -1090,12 +1090,12 @@ expect debug_input=23
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_4F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_4F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m39
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_5F (group 83, map 24)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_5F (group 83, map 24)
 hold R
 press START
 release R
@@ -1119,12 +1119,12 @@ expect debug_input=24
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_5F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_5F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m40
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_6F (group 83, map 25)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F (group 83, map 25)
 hold R
 press START
 release R
@@ -1148,12 +1148,12 @@ expect debug_input=25
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_6F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m41
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_7F (group 83, map 26)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7F (group 83, map 26)
 hold R
 press START
 release R
@@ -1177,12 +1177,12 @@ expect debug_input=26
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_7F max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m42
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT (group 83, map 27)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT (group 83, map 27)
 hold R
 press START
 release R
@@ -1206,12 +1206,12 @@ expect debug_input=27
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m43
-# MAP_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR (group 83, map 28)
+# MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR (group 83, map 28)
 hold R
 press START
 release R
@@ -1235,7 +1235,7 @@ expect debug_input=28
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR max 600
+wait-until map_name=MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

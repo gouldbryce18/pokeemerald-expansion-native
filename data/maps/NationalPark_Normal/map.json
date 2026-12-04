@@ -1,9 +1,9 @@
 {
-  "id": "MAP_NATIONAL_PARK_NORMAL",
+  "id": "MAP_GS_NATIONAL_PARK_NORMAL",
   "name": "NationalPark_Normal",
-  "layout": "LAYOUT_NATIONAL_PARK_NORMAL",
+  "layout": "LAYOUT_GS_NATIONAL_PARK_NORMAL",
   "music": "MUS_HG_NATIONAL_PARK",
-  "region_map_section": "MAPSEC_NATIONAL_PARK",
+  "region_map_section": "MAPSEC_GS_NATIONAL_PARK",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -371,35 +371,35 @@
       "x": 12,
       "y": 49,
       "elevation": 0,
-      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_map": "MAP_GS_GATE_NATIONAL_PARK",
       "dest_warp_id": "1"
     },
     {
       "x": 13,
       "y": 49,
       "elevation": 0,
-      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_map": "MAP_GS_GATE_NATIONAL_PARK",
       "dest_warp_id": "1"
     },
     {
       "x": 40,
       "y": 19,
       "elevation": 0,
-      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_map": "MAP_GS_GATE_NATIONAL_PARK",
       "dest_warp_id": "2"
     },
     {
       "x": 11,
       "y": 49,
       "elevation": 0,
-      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_map": "MAP_GS_GATE_NATIONAL_PARK",
       "dest_warp_id": "1"
     },
     {
       "x": 14,
       "y": 49,
       "elevation": 0,
-      "dest_map": "MAP_GATE_NATIONAL_PARK",
+      "dest_map": "MAP_GS_GATE_NATIONAL_PARK",
       "dest_warp_id": "1"
     }
   ],

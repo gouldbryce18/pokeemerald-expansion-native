@@ -9336,7 +9336,7 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN",
       "name": "NewBarkTown_Layout",
       "width": 30,
       "height": 39,
@@ -9347,7 +9347,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE29",
+      "id": "LAYOUT_GS_ROUTE29",
       "name": "Route29_Layout",
       "width": 70,
       "height": 32,
@@ -9358,7 +9358,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY",
       "name": "CherrygroveCity_Layout",
       "width": 65,
       "height": 42,
@@ -9369,7 +9369,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE30",
+      "id": "LAYOUT_GS_ROUTE30",
       "name": "Route30_Layout",
       "width": 58,
       "height": 58,
@@ -9380,7 +9380,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE31",
+      "id": "LAYOUT_GS_ROUTE31",
       "name": "Route31_Layout",
       "width": 60,
       "height": 23,
@@ -9391,7 +9391,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY",
+      "id": "LAYOUT_GS_VIOLET_CITY",
       "name": "VioletCity_Layout",
       "width": 54,
       "height": 55,
@@ -9402,7 +9402,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE32",
+      "id": "LAYOUT_GS_ROUTE32",
       "name": "Route32_Layout",
       "width": 42,
       "height": 103,
@@ -9413,7 +9413,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE46",
+      "id": "LAYOUT_GS_ROUTE46",
       "name": "Route46_Layout",
       "width": 27,
       "height": 46,
@@ -9424,7 +9424,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE33",
+      "id": "LAYOUT_GS_ROUTE33",
       "name": "Route33_Layout",
       "width": 44,
       "height": 40,
@@ -9435,7 +9435,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN",
+      "id": "LAYOUT_GS_AZALEA_TOWN",
       "name": "AzaleaTown_Layout",
       "width": 62,
       "height": 36,
@@ -9446,7 +9446,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE34",
+      "id": "LAYOUT_GS_ROUTE34",
       "name": "Route34_Layout",
       "width": 60,
       "height": 90,
@@ -9457,7 +9457,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY",
+      "id": "LAYOUT_GS_GOLDENROD_CITY",
       "name": "GoldenrodCity_Layout",
       "width": 58,
       "height": 46,
@@ -9468,7 +9468,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE35",
+      "id": "LAYOUT_GS_ROUTE35",
       "name": "Route35_Layout",
       "width": 40,
       "height": 49,
@@ -9479,7 +9479,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE36",
+      "id": "LAYOUT_GS_ROUTE36",
       "name": "Route36_Layout",
       "width": 66,
       "height": 30,
@@ -9490,7 +9490,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE37",
+      "id": "LAYOUT_GS_ROUTE37",
       "name": "Route37_Layout",
       "width": 44,
       "height": 41,
@@ -9501,7 +9501,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY",
       "name": "EcruteakCity_Layout",
       "width": 66,
       "height": 61,
@@ -9512,7 +9512,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE38",
+      "id": "LAYOUT_GS_ROUTE38",
       "name": "Route38_Layout",
       "width": 52,
       "height": 50,
@@ -9523,7 +9523,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE39",
+      "id": "LAYOUT_GS_ROUTE39",
       "name": "Route39_Layout",
       "width": 40,
       "height": 54,
@@ -9534,7 +9534,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY",
+      "id": "LAYOUT_GS_OLIVINE_CITY",
       "name": "OlivineCity_Layout",
       "width": 52,
       "height": 72,
@@ -9545,7 +9545,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE40",
+      "id": "LAYOUT_GS_ROUTE40",
       "name": "Route40_Layout",
       "width": 34,
       "height": 64,
@@ -9556,7 +9556,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE41",
+      "id": "LAYOUT_GS_ROUTE41",
       "name": "Route41_Layout",
       "width": 74,
       "height": 89,
@@ -9567,7 +9567,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_CITY",
+      "id": "LAYOUT_GS_CIANWOOD_CITY",
       "name": "CianwoodCity_Layout",
       "width": 37,
       "height": 61,
@@ -9578,7 +9578,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE42",
+      "id": "LAYOUT_GS_ROUTE42",
       "name": "Route42_Layout",
       "width": 76,
       "height": 26,
@@ -9589,7 +9589,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MAHOGANYTOWN",
+      "id": "LAYOUT_GS_MAHOGANYTOWN",
       "name": "Mahoganytown_Layout",
       "width": 44,
       "height": 28,
@@ -9600,7 +9600,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE43",
+      "id": "LAYOUT_GS_ROUTE43",
       "name": "Route43_Layout",
       "width": 34,
       "height": 53,
@@ -9611,7 +9611,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAKE_OF_RAGE",
+      "id": "LAYOUT_GS_LAKE_OF_RAGE",
       "name": "LakeOfRage_Layout",
       "width": 64,
       "height": 47,
@@ -9622,7 +9622,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAKE_OF_RAGE_LOW_TIDE",
+      "id": "LAYOUT_GS_LAKE_OF_RAGE_LOW_TIDE",
       "name": "LakeOfRageLowTide_Layout",
       "width": 64,
       "height": 47,
@@ -9633,7 +9633,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE44",
+      "id": "LAYOUT_GS_ROUTE44",
       "name": "Route44_Layout",
       "width": 78,
       "height": 36,
@@ -9644,7 +9644,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY",
       "name": "BlackthornCity_Layout",
       "width": 59,
       "height": 60,
@@ -9655,7 +9655,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE45",
+      "id": "LAYOUT_GS_ROUTE45",
       "name": "Route45_Layout",
       "width": 46,
       "height": 100,
@@ -9666,7 +9666,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE27",
+      "id": "LAYOUT_GS_ROUTE27",
       "name": "Route27_Layout",
       "width": 160,
       "height": 40,
@@ -9677,7 +9677,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE26",
+      "id": "LAYOUT_GS_ROUTE26",
       "name": "Route26_Layout",
       "width": 39,
       "height": 81,
@@ -9688,7 +9688,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE26NORTH",
+      "id": "LAYOUT_GS_ROUTE26NORTH",
       "name": "Route26North_Layout",
       "width": 39,
       "height": 30,
@@ -9710,7 +9710,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_INDIGO_PLATEAU",
+      "id": "LAYOUT_GS_INDIGO_PLATEAU",
       "name": "IndigoPlateau_Layout",
       "width": 24,
       "height": 20,
@@ -9721,7 +9721,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BELLCHIME_TRAIL",
+      "id": "LAYOUT_GS_BELLCHIME_TRAIL",
       "name": "BellchimeTrail_Layout",
       "width": 70,
       "height": 69,
@@ -9732,7 +9732,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE47",
+      "id": "LAYOUT_GS_ROUTE47",
       "name": "Route47_Layout",
       "width": 120,
       "height": 61,
@@ -9743,7 +9743,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE48",
+      "id": "LAYOUT_GS_ROUTE48",
       "name": "Route48_Layout",
       "width": 55,
       "height": 32,
@@ -9754,7 +9754,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE28",
+      "id": "LAYOUT_GS_ROUTE28",
       "name": "Route28_Layout",
       "width": 67,
       "height": 36,
@@ -9765,7 +9765,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_OUTSIDE",
+      "id": "LAYOUT_GS_MT_SILVER_OUTSIDE",
       "name": "MtSilver_Outside_Layout",
       "width": 44,
       "height": 36,
@@ -9776,7 +9776,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN_LAB",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN_LAB",
       "name": "NewBarkTown_Lab_Layout",
       "width": 40,
       "height": 14,
@@ -9787,7 +9787,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE1",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN_HOUSE1",
       "name": "NewBarkTown_House1_Layout",
       "width": 13,
       "height": 10,
@@ -9798,7 +9798,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE2",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN_HOUSE2",
       "name": "NewBarkTown_House2_Layout",
       "width": 13,
       "height": 10,
@@ -9809,7 +9809,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
       "name": "NewBarkTown_PlayersHouse_1F_Layout",
       "width": 17,
       "height": 10,
@@ -9820,7 +9820,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
+      "id": "LAYOUT_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
       "name": "NewBarkTown_PlayersHouse_2F_Layout",
       "width": 11,
       "height": 9,
@@ -9831,7 +9831,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY_POKEMON_CENTER",
       "name": "CherrygroveCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -9842,7 +9842,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY_MART",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY_MART",
       "name": "CherrygroveCity_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -9853,7 +9853,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE1",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY_HOUSE1",
       "name": "CherrygroveCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -9864,7 +9864,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE2",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY_HOUSE2",
       "name": "CherrygroveCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -9875,7 +9875,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CHERRYGROVE_CITY_HOUSE3",
+      "id": "LAYOUT_GS_CHERRYGROVE_CITY_HOUSE3",
       "name": "CherrygroveCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -9886,7 +9886,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ROUTE29_ROUTE46",
+      "id": "LAYOUT_GS_GATE_ROUTE29_ROUTE46",
       "name": "Gate_Route29_Route46_Layout",
       "width": 15,
       "height": 12,
@@ -9897,7 +9897,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ROUTE31_VIOLET_CITY",
+      "id": "LAYOUT_GS_GATE_ROUTE31_VIOLET_CITY",
       "name": "Gate_Route31_VioletCity_Layout",
       "width": 13,
       "height": 9,
@@ -9908,7 +9908,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE30_HOUSE",
+      "id": "LAYOUT_GS_ROUTE30_HOUSE",
       "name": "Route30_House_Layout",
       "width": 11,
       "height": 10,
@@ -9919,7 +9919,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE30_MR_POKEMONS_HOUSE",
+      "id": "LAYOUT_GS_ROUTE30_MR_POKEMONS_HOUSE",
       "name": "Route30_MrPokemonsHouse_Layout",
       "width": 13,
       "height": 10,
@@ -9930,7 +9930,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE32_POKEMON_CENTER",
+      "id": "LAYOUT_GS_ROUTE32_POKEMON_CENTER",
       "name": "Route32_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -9941,7 +9941,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_RUINS_OF_ALPH_ROUTE32",
+      "id": "LAYOUT_GS_GATE_RUINS_OF_ALPH_ROUTE32",
       "name": "Gate_RuinsOfAlph_Route32_Layout",
       "width": 13,
       "height": 9,
@@ -9952,7 +9952,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_RUINS_OF_ALPH_ROUTE36",
+      "id": "LAYOUT_GS_GATE_RUINS_OF_ALPH_ROUTE36",
       "name": "Gate_RuinsOfAlph_Route36_Layout",
       "width": 15,
       "height": 12,
@@ -9963,7 +9963,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_LAB",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_LAB",
       "name": "RuinsOfAlph_Lab_Layout",
       "width": 10,
       "height": 9,
@@ -9974,7 +9974,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_AZALEA_TOWN_ILEX_FOREST",
+      "id": "LAYOUT_GS_GATE_AZALEA_TOWN_ILEX_FOREST",
       "name": "Gate_AzaleaTown_IlexForest_Layout",
       "width": 13,
       "height": 9,
@@ -9985,7 +9985,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ILEX_FOREST_ROUTE34",
+      "id": "LAYOUT_GS_GATE_ILEX_FOREST_ROUTE34",
       "name": "Gate_IlexForest_Route34_Layout",
       "width": 15,
       "height": 12,
@@ -9996,7 +9996,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE34_DAY_CARE",
+      "id": "LAYOUT_GS_ROUTE34_DAY_CARE",
       "name": "Route34_DayCare_Layout",
       "width": 14,
       "height": 11,
@@ -10007,7 +10007,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_GOLDENROD_CITY_ROUTE35",
+      "id": "LAYOUT_GS_GATE_GOLDENROD_CITY_ROUTE35",
       "name": "Gate_GoldenrodCity_Route35_Layout",
       "width": 15,
       "height": 12,
@@ -10018,7 +10018,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_NATIONAL_PARK",
+      "id": "LAYOUT_GS_GATE_NATIONAL_PARK",
       "name": "Gate_NationalPark_Layout",
       "width": 50,
       "height": 18,
@@ -10029,7 +10029,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE38",
+      "id": "LAYOUT_GS_GATE_ECRUTEAK_CITY_ROUTE38",
       "name": "Gate_EcruteakCity_Route38_Layout",
       "width": 13,
       "height": 9,
@@ -10040,7 +10040,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE42",
+      "id": "LAYOUT_GS_GATE_ECRUTEAK_CITY_ROUTE42",
       "name": "Gate_EcruteakCity_Route42_Layout",
       "width": 13,
       "height": 9,
@@ -10051,7 +10051,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE39_BARN",
+      "id": "LAYOUT_GS_ROUTE39_BARN",
       "name": "Route39_Barn_Layout",
       "width": 17,
       "height": 22,
@@ -10062,7 +10062,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE39_FARM_HOUSE",
+      "id": "LAYOUT_GS_ROUTE39_FARM_HOUSE",
       "name": "Route39_FarmHouse_Layout",
       "width": 13,
       "height": 10,
@@ -10073,7 +10073,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_MAHOGANY_TOWN_ROUTE43",
+      "id": "LAYOUT_GS_GATE_MAHOGANY_TOWN_ROUTE43",
       "name": "Gate_MahoganyTown_Route43_Layout",
       "width": 15,
       "height": 12,
@@ -10084,7 +10084,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ROUTE43",
+      "id": "LAYOUT_GS_GATE_ROUTE43",
       "name": "Gate_Route43_Layout",
       "width": 15,
       "height": 12,
@@ -10095,7 +10095,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAKE_OF_RAGE_HOUSE1",
+      "id": "LAYOUT_GS_LAKE_OF_RAGE_HOUSE1",
       "name": "LakeOfRage_House1_Layout",
       "width": 13,
       "height": 10,
@@ -10106,7 +10106,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAKE_OF_RAGE_HOUSE2",
+      "id": "LAYOUT_GS_LAKE_OF_RAGE_HOUSE2",
       "name": "LakeOfRage_House2_Layout",
       "width": 13,
       "height": 10,
@@ -10117,7 +10117,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE27_HOUSE",
+      "id": "LAYOUT_GS_ROUTE27_HOUSE",
       "name": "Route27_House_Layout",
       "width": 13,
       "height": 10,
@@ -10128,7 +10128,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE26_HOUSE1",
+      "id": "LAYOUT_GS_ROUTE26_HOUSE1",
       "name": "Route26_House1_Layout",
       "width": 13,
       "height": 10,
@@ -10139,7 +10139,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE26_HOUSE2",
+      "id": "LAYOUT_GS_ROUTE26_HOUSE2",
       "name": "Route26_House2_Layout",
       "width": 13,
       "height": 10,
@@ -10150,7 +10150,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RECEPTION_GATE",
+      "id": "LAYOUT_GS_RECEPTION_GATE",
       "name": "ReceptionGate_Layout",
       "width": 22,
       "height": 21,
@@ -10161,7 +10161,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CLIFF_EDGE_GATE",
+      "id": "LAYOUT_GS_CLIFF_EDGE_GATE",
       "name": "CliffEdgeGate_Layout",
       "width": 40,
       "height": 29,
@@ -10172,7 +10172,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE28_HOUSE",
+      "id": "LAYOUT_GS_ROUTE28_HOUSE",
       "name": "Route28_House_Layout",
       "width": 13,
       "height": 10,
@@ -10183,7 +10183,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_POKEMON_CENTER",
+      "id": "LAYOUT_GS_MT_SILVER_POKEMON_CENTER",
       "name": "MtSilver_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -10194,7 +10194,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_VIOLET_CITY_POKEMON_CENTER",
       "name": "VioletCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -10205,7 +10205,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_MART",
+      "id": "LAYOUT_GS_VIOLET_CITY_MART",
       "name": "VioletCity_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -10216,7 +10216,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
+      "id": "LAYOUT_GS_VIOLET_CITY_TRAINER_SCHOOL",
       "name": "VioletCity_TrainerSchool_Layout",
       "width": 10,
       "height": 21,
@@ -10227,7 +10227,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_HOUSE1",
+      "id": "LAYOUT_GS_VIOLET_CITY_HOUSE1",
       "name": "VioletCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -10238,7 +10238,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_HOUSE2",
+      "id": "LAYOUT_GS_VIOLET_CITY_HOUSE2",
       "name": "VioletCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -10249,7 +10249,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIOLET_CITY_GYM",
+      "id": "LAYOUT_GS_VIOLET_CITY_GYM",
       "name": "VioletCity_Gym_Layout",
       "width": 19,
       "height": 21,
@@ -10260,7 +10260,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SPROUT_TOWER_1F",
+      "id": "LAYOUT_GS_SPROUT_TOWER_1F",
       "name": "SproutTower_1F_Layout",
       "width": 25,
       "height": 25,
@@ -10271,7 +10271,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SPROUT_TOWER_2F",
+      "id": "LAYOUT_GS_SPROUT_TOWER_2F",
       "name": "SproutTower_2F_Layout",
       "width": 25,
       "height": 25,
@@ -10282,7 +10282,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SPROUT_TOWER_3F",
+      "id": "LAYOUT_GS_SPROUT_TOWER_3F",
       "name": "SproutTower_3F_Layout",
       "width": 25,
       "height": 25,
@@ -10293,7 +10293,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_OUTSIDE",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_OUTSIDE",
       "name": "RuinsOfAlph_Outside_Layout",
       "width": 46,
       "height": 48,
@@ -10304,7 +10304,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_B1F",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_B1F",
       "name": "RuinsOfAlph_B1F_Layout",
       "width": 29,
       "height": 32,
@@ -10315,7 +10315,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS",
       "name": "RuinsOfAlph_PuzzleAndRewardChambers_Layout",
       "width": 26,
       "height": 68,
@@ -10326,7 +10326,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM1",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_WORDS_ROOM1",
       "name": "RuinsOfAlph_WordsRoom1_Layout",
       "width": 20,
       "height": 17,
@@ -10337,7 +10337,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM2",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_WORDS_ROOM2",
       "name": "RuinsOfAlph_WordsRoom2_Layout",
       "width": 20,
       "height": 13,
@@ -10348,7 +10348,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM3",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_WORDS_ROOM3",
       "name": "RuinsOfAlph_WordsRoom3_Layout",
       "width": 20,
       "height": 13,
@@ -10359,7 +10359,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM4",
+      "id": "LAYOUT_GS_RUINS_OF_ALPH_WORDS_ROOM4",
       "name": "RuinsOfAlph_WordsRoom4_Layout",
       "width": 20,
       "height": 13,
@@ -10370,7 +10370,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_UNION_CAVE_1F",
+      "id": "LAYOUT_GS_UNION_CAVE_1F",
       "name": "UnionCave_1F_Layout",
       "width": 48,
       "height": 60,
@@ -10381,7 +10381,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_UNION_CAVE_B1F",
+      "id": "LAYOUT_GS_UNION_CAVE_B1F",
       "name": "UnionCave_B1F_Layout",
       "width": 48,
       "height": 48,
@@ -10392,7 +10392,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_UNION_CAVE_B2F",
+      "id": "LAYOUT_GS_UNION_CAVE_B2F",
       "name": "UnionCave_B2F_Layout",
       "width": 40,
       "height": 50,
@@ -10403,7 +10403,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DARK_CAVE_SOUTH_SIDE",
+      "id": "LAYOUT_GS_DARK_CAVE_SOUTH_SIDE",
       "name": "DarkCave_SouthSide_Layout",
       "width": 78,
       "height": 50,
@@ -10414,7 +10414,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DARK_CAVE_NORTH_SIDE",
+      "id": "LAYOUT_GS_DARK_CAVE_NORTH_SIDE",
       "name": "DarkCave_NorthSide_Layout",
       "width": 57,
       "height": 44,
@@ -10425,7 +10425,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SLOWPOKE_WELL_B1F",
+      "id": "LAYOUT_GS_SLOWPOKE_WELL_B1F",
       "name": "SlowpokeWell_B1F_Layout",
       "width": 32,
       "height": 32,
@@ -10436,7 +10436,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SLOWPOKE_WELL_B2F",
+      "id": "LAYOUT_GS_SLOWPOKE_WELL_B2F",
       "name": "SlowpokeWell_B2F_Layout",
       "width": 34,
       "height": 30,
@@ -10447,7 +10447,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ILEX_FOREST",
+      "id": "LAYOUT_GS_ILEX_FOREST",
       "name": "IlexForest_Layout",
       "width": 82,
       "height": 73,
@@ -10458,7 +10458,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NATIONAL_PARK_NORMAL",
+      "id": "LAYOUT_GS_NATIONAL_PARK_NORMAL",
       "name": "NationalPark_Layout",
       "width": 48,
       "height": 56,
@@ -10469,7 +10469,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_NATIONAL_PARK_BUG_CONTEST",
+      "id": "LAYOUT_GS_NATIONAL_PARK_BUG_CONTEST",
       "name": "NationalPark_BugContest_Layout",
       "width": 48,
       "height": 56,
@@ -10480,7 +10480,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BURNED_TOWER_1F",
+      "id": "LAYOUT_GS_BURNED_TOWER_1F",
       "name": "BurnedTower_1F_Layout",
       "width": 27,
       "height": 25,
@@ -10491,7 +10491,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BURNED_TOWER_B1F",
+      "id": "LAYOUT_GS_BURNED_TOWER_B1F",
       "name": "BurnedTower_B1F_Layout",
       "width": 28,
       "height": 19,
@@ -10502,7 +10502,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_1F",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_1F",
       "name": "WhirlIslands_1F_Layout",
       "width": 60,
       "height": 60,
@@ -10513,7 +10513,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_B1F",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_B1F",
       "name": "WhirlIslands_B1F_Layout",
       "width": 86,
       "height": 80,
@@ -10524,7 +10524,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_B1F_INNER",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_B1F_INNER",
       "name": "WhirlIslands_B1F_Inner_Layout",
       "width": 30,
       "height": 30,
@@ -10535,7 +10535,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_B2F",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_B2F",
       "name": "WhirlIslands_B2F_Layout",
       "width": 70,
       "height": 27,
@@ -10546,7 +10546,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_B3F",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_B3F",
       "name": "WhirlIslands_B3F_Layout",
       "width": 70,
       "height": 27,
@@ -10557,7 +10557,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_DESCENT",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_DESCENT",
       "name": "WhirlIslands_Descent_Layout",
       "width": 70,
       "height": 101,
@@ -10568,7 +10568,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_WHIRL_ISLANDS_LUGIA_CHAMBER",
+      "id": "LAYOUT_GS_WHIRL_ISLANDS_LUGIA_CHAMBER",
       "name": "WhirlIslands_LugiaChamber_Layout",
       "width": 59,
       "height": 40,
@@ -10579,7 +10579,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MORTAR_1F_SOUTH",
+      "id": "LAYOUT_GS_MT_MORTAR_1F_SOUTH",
       "name": "MtMortar_1F_South_Layout",
       "width": 72,
       "height": 54,
@@ -10590,7 +10590,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MORTAR_1F_NORTH",
+      "id": "LAYOUT_GS_MT_MORTAR_1F_NORTH",
       "name": "MtMortar_1F_North_Layout",
       "width": 40,
       "height": 50,
@@ -10601,7 +10601,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MORTAR_2F",
+      "id": "LAYOUT_GS_MT_MORTAR_2F",
       "name": "MtMortar_2F_Layout",
       "width": 40,
       "height": 40,
@@ -10612,7 +10612,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MORTAR_B1F",
+      "id": "LAYOUT_GS_MT_MORTAR_B1F",
       "name": "MtMortar_B1F_Layout",
       "width": 40,
       "height": 36,
@@ -10656,7 +10656,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ICE_PATH_1F",
+      "id": "LAYOUT_GS_ICE_PATH_1F",
       "name": "IcePath_1F_Layout",
       "width": 53,
       "height": 35,
@@ -10667,7 +10667,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ICE_PATH_B1F",
+      "id": "LAYOUT_GS_ICE_PATH_B1F",
       "name": "IcePath_B1F_Layout",
       "width": 35,
       "height": 50,
@@ -10678,7 +10678,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ICE_PATH_B2F",
+      "id": "LAYOUT_GS_ICE_PATH_B2F",
       "name": "IcePath_B2F_Layout",
       "width": 34,
       "height": 28,
@@ -10689,7 +10689,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ICE_PATH_B3F",
+      "id": "LAYOUT_GS_ICE_PATH_B3F",
       "name": "IcePath_B3F_Layout",
       "width": 26,
       "height": 28,
@@ -10700,7 +10700,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ICE_PATH_B4F",
+      "id": "LAYOUT_GS_ICE_PATH_B4F",
       "name": "IcePath_B4F_Layout",
       "width": 30,
       "height": 28,
@@ -10711,7 +10711,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DRAGONS_DEN_ENTRANCE",
+      "id": "LAYOUT_GS_DRAGONS_DEN_ENTRANCE",
       "name": "DragonsDen_Entrance_Layout",
       "width": 10,
       "height": 18,
@@ -10722,7 +10722,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DRAGONS_DEN_CAVERN",
+      "id": "LAYOUT_GS_DRAGONS_DEN_CAVERN",
       "name": "DragonsDen_Cavern_Layout",
       "width": 60,
       "height": 54,
@@ -10733,7 +10733,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DRAGONS_DEN_SHRINE",
+      "id": "LAYOUT_GS_DRAGONS_DEN_SHRINE",
       "name": "DragonsDen_Shrine_Layout",
       "width": 14,
       "height": 18,
@@ -10744,7 +10744,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TOHJO_FALLS_CAVERN",
+      "id": "LAYOUT_GS_TOHJO_FALLS_CAVERN",
       "name": "TohjoFalls_Cavern_Layout",
       "width": 78,
       "height": 30,
@@ -10755,7 +10755,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TOHJO_FALLS_GIOVANNI_ROOM",
+      "id": "LAYOUT_GS_TOHJO_FALLS_GIOVANNI_ROOM",
       "name": "TohjoFalls_GiovanniRoom_Layout",
       "width": 11,
       "height": 11,
@@ -10766,7 +10766,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VICTORY_ROAD_KANTO_1F",
+      "id": "LAYOUT_GS_VICTORY_ROAD_KANTO_1F",
       "name": "VictoryRoadKanto_1F_Layout",
       "width": 50,
       "height": 30,
@@ -10777,7 +10777,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VICTORY_ROAD_KANTO_B1F",
+      "id": "LAYOUT_GS_VICTORY_ROAD_KANTO_B1F",
       "name": "VictoryRoadKanto_B1F_Layout",
       "width": 60,
       "height": 30,
@@ -10788,7 +10788,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VICTORY_ROAD_KANTO_B2F",
+      "id": "LAYOUT_GS_VICTORY_ROAD_KANTO_B2F",
       "name": "VictoryRoadKanto_B2F_Layout",
       "width": 40,
       "height": 50,
@@ -10799,7 +10799,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_1F",
+      "id": "LAYOUT_GS_TIN_TOWER_1F",
       "name": "TinTower_1F_Layout",
       "width": 21,
       "height": 19,
@@ -10810,7 +10810,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_2F",
+      "id": "LAYOUT_GS_TIN_TOWER_2F",
       "name": "TinTower_2F_Layout",
       "width": 22,
       "height": 19,
@@ -10821,7 +10821,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_3F",
+      "id": "LAYOUT_GS_TIN_TOWER_3F",
       "name": "TinTower_3F_Layout",
       "width": 21,
       "height": 18,
@@ -10832,7 +10832,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_4F",
+      "id": "LAYOUT_GS_TIN_TOWER_4F",
       "name": "TinTower_4F_Layout",
       "width": 22,
       "height": 18,
@@ -10843,7 +10843,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_5F",
+      "id": "LAYOUT_GS_TIN_TOWER_5F",
       "name": "TinTower_5F_Layout",
       "width": 22,
       "height": 18,
@@ -10854,7 +10854,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_6F",
+      "id": "LAYOUT_GS_TIN_TOWER_6F",
       "name": "TinTower_6F_Layout",
       "width": 22,
       "height": 18,
@@ -10865,7 +10865,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_7F",
+      "id": "LAYOUT_GS_TIN_TOWER_7F",
       "name": "TinTower_7F_Layout",
       "width": 22,
       "height": 18,
@@ -10876,7 +10876,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_8F",
+      "id": "LAYOUT_GS_TIN_TOWER_8F",
       "name": "TinTower_8F_Layout",
       "width": 22,
       "height": 18,
@@ -10887,7 +10887,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_9F",
+      "id": "LAYOUT_GS_TIN_TOWER_9F",
       "name": "TinTower_9F_Layout",
       "width": 21,
       "height": 18,
@@ -10898,7 +10898,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_ROOF_DAY",
+      "id": "LAYOUT_GS_TIN_TOWER_ROOF_DAY",
       "name": "TinTower_RoofDay_Layout",
       "width": 23,
       "height": 21,
@@ -10909,7 +10909,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_TIN_TOWER_ROOF_NIGHT",
+      "id": "LAYOUT_GS_TIN_TOWER_ROOF_NIGHT",
       "name": "TinTower_RoofNight_Layout",
       "width": 23,
       "height": 21,
@@ -10920,7 +10920,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CLIFF_EDGE_CAVE",
+      "id": "LAYOUT_GS_CLIFF_EDGE_CAVE",
       "name": "CliffEdgeCave_Layout",
       "width": 44,
       "height": 34,
@@ -10931,7 +10931,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_EMBEDDED_TOWER",
+      "id": "LAYOUT_GS_EMBEDDED_TOWER",
       "name": "EmbeddedTower_Layout",
       "width": 29,
       "height": 31,
@@ -10942,7 +10942,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_1F_WATERFALL_ROOM",
+      "id": "LAYOUT_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "name": "MtSilver_1F_WaterfallRoom_Layout",
       "width": 60,
       "height": 50,
@@ -10953,7 +10953,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_1F_ITEM_ROOM",
+      "id": "LAYOUT_GS_MT_SILVER_1F_ITEM_ROOM",
       "name": "MtSilver_1F_ItemRoom_Layout",
       "width": 20,
       "height": 20,
@@ -10964,7 +10964,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_1F_MOLTRES_ROOM",
+      "id": "LAYOUT_GS_MT_SILVER_1F_MOLTRES_ROOM",
       "name": "MtSilver_1F_MoltresRoom_Layout",
       "width": 35,
       "height": 35,
@@ -10975,7 +10975,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_MOUNTAIN_SIDE",
+      "id": "LAYOUT_GS_MT_SILVER_MOUNTAIN_SIDE",
       "name": "MtSilver_MountainSide_Layout",
       "width": 55,
       "height": 61,
@@ -10986,7 +10986,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_2F",
+      "id": "LAYOUT_GS_MT_SILVER_2F",
       "name": "MtSilver_2F_Layout",
       "width": 51,
       "height": 51,
@@ -10997,7 +10997,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_SNOW",
+      "id": "LAYOUT_GS_MT_SILVER_SNOW",
       "name": "MtSilver_Snow_Layout",
       "width": 55,
       "height": 64,
@@ -11008,7 +11008,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_3F",
+      "id": "LAYOUT_GS_MT_SILVER_3F",
       "name": "MtSilver_3F_Layout",
       "width": 55,
       "height": 25,
@@ -11019,7 +11019,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_SUMMIT_DAY",
+      "id": "LAYOUT_GS_MT_SILVER_SUMMIT_DAY",
       "name": "MtSilver_SummitDay_Layout",
       "width": 21,
       "height": 27,
@@ -11030,7 +11030,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_SILVER_SUMMIT_NIGHT",
+      "id": "LAYOUT_GS_MT_SILVER_SUMMIT_NIGHT",
       "name": "MtSilver_SummitNight_Layout",
       "width": 21,
       "height": 27,
@@ -11041,7 +11041,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN_POKEMON_CENTER",
+      "id": "LAYOUT_GS_AZALEA_TOWN_POKEMON_CENTER",
       "name": "AzaleaTown_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11052,7 +11052,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN_MART",
+      "id": "LAYOUT_GS_AZALEA_TOWN_MART",
       "name": "AzaleaTown_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -11063,7 +11063,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN_KURTS_HOUSE",
+      "id": "LAYOUT_GS_AZALEA_TOWN_KURTS_HOUSE",
       "name": "AzaleaTown_KurtsHouse_Layout",
       "width": 25,
       "height": 10,
@@ -11074,7 +11074,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN_HOUSE1",
+      "id": "LAYOUT_GS_AZALEA_TOWN_HOUSE1",
       "name": "AzaleaTown_House1_Layout",
       "width": 11,
       "height": 10,
@@ -11085,7 +11085,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_AZALEA_TOWN_GYM",
+      "id": "LAYOUT_GS_AZALEA_TOWN_GYM",
       "name": "AzaleaTown_Gym_Layout",
       "width": 24,
       "height": 60,
@@ -11096,7 +11096,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_POKEMON_CENTER",
       "name": "GoldenrodCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11107,7 +11107,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
       "name": "GoldenrodCity_UndergroundEntrance_Layout",
       "width": 28,
       "height": 10,
@@ -11118,7 +11118,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
       "name": "GoldenrodCity_UndergroundTunnel_Layout",
       "width": 16,
       "height": 36,
@@ -11129,7 +11129,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
       "name": "GoldenrodCity_UndergroundSwitches_Layout",
       "width": 60,
       "height": 18,
@@ -11140,7 +11140,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_STORAGE",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_STORAGE",
       "name": "GoldenrodCity_UndergroundStorage_Layout",
       "width": 30,
       "height": 19,
@@ -11151,7 +11151,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT",
       "name": "GoldenrodCity_DepartmentStoreBasement_Layout",
       "width": 30,
       "height": 24,
@@ -11162,7 +11162,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_GYM",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_GYM",
       "name": "GoldenrodCity_Gym_Layout",
       "width": 34,
       "height": 27,
@@ -11173,7 +11173,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_FLOWER_SHOP",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_FLOWER_SHOP",
       "name": "GoldenrodCity_FlowerShop_Layout",
       "width": 13,
       "height": 11,
@@ -11184,7 +11184,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_HOUSE1",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_HOUSE1",
       "name": "GoldenrodCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -11195,7 +11195,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_HOUSE2",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_HOUSE2",
       "name": "GoldenrodCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -11206,7 +11206,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_HOUSE3",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_HOUSE3",
       "name": "GoldenrodCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -11217,7 +11217,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_BILLS_HOUSE",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_BILLS_HOUSE",
       "name": "GoldenrodCity_BillsHouse_Layout",
       "width": 13,
       "height": 10,
@@ -11228,7 +11228,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_BIKE_SHOP",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_BIKE_SHOP",
       "name": "GoldenrodCity_BikeShop_Layout",
       "width": 11,
       "height": 10,
@@ -11239,7 +11239,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_GAME_CORNER",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_GAME_CORNER",
       "name": "GoldenrodCity_GameCorner_Layout",
       "width": 23,
       "height": 15,
@@ -11250,7 +11250,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_TRAIN_STATION",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_TRAIN_STATION",
       "name": "GoldenrodCity_TrainStation_Layout",
       "width": 154,
       "height": 28,
@@ -11261,7 +11261,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_1F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_RADIO_TOWER_1F",
       "name": "GoldenrodCity_RadioTower_1F_Layout",
       "width": 32,
       "height": 16,
@@ -11272,7 +11272,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_2F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_RADIO_TOWER_2F",
       "name": "GoldenrodCity_RadioTower_2F_Layout",
       "width": 32,
       "height": 16,
@@ -11283,7 +11283,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_3F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_RADIO_TOWER_3F",
       "name": "GoldenrodCity_RadioTower_3F_Layout",
       "width": 32,
       "height": 16,
@@ -11294,7 +11294,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_4F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_RADIO_TOWER_4F",
       "name": "GoldenrodCity_RadioTower_4F_Layout",
       "width": 32,
       "height": 16,
@@ -11305,7 +11305,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_5F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_RADIO_TOWER_5F",
       "name": "GoldenrodCity_RadioTower_5F_Layout",
       "width": 34,
       "height": 16,
@@ -11316,7 +11316,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_1F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_1F",
       "name": "GoldenrodCity_DepartmentStore_1F_Layout",
       "width": 32,
       "height": 16,
@@ -11327,7 +11327,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_2F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_2F",
       "name": "GoldenrodCity_DepartmentStore_2F_Layout",
       "width": 32,
       "height": 19,
@@ -11338,7 +11338,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_3F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_3F",
       "name": "GoldenrodCity_DepartmentStore_3F_Layout",
       "width": 33,
       "height": 16,
@@ -11349,7 +11349,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_4F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_4F",
       "name": "GoldenrodCity_DepartmentStore_4F_Layout",
       "width": 32,
       "height": 19,
@@ -11360,7 +11360,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_5F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_5F",
       "name": "GoldenrodCity_DepartmentStore_5F_Layout",
       "width": 33,
       "height": 16,
@@ -11371,7 +11371,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F",
       "name": "GoldenrodCity_DepartmentStore_6F_Layout",
       "width": 32,
       "height": 19,
@@ -11382,7 +11382,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_7F",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7F",
       "name": "GoldenrodCity_DepartmentStore_7F_Layout",
       "width": 32,
       "height": 19,
@@ -11393,7 +11393,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_7FNIGHT",
       "name": "GoldenrodCity_DepartmentStore_7FNight_Layout",
       "width": 32,
       "height": 19,
@@ -11404,7 +11404,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR",
+      "id": "LAYOUT_GS_GOLDENROD_CITY_DEPARTMENT_STORE_ELEVATOR",
       "name": "GoldenrodCity_DepartmentStoreElevator_Layout",
       "width": 5,
       "height": 7,
@@ -11415,7 +11415,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_POKEMON_CENTER",
       "name": "EcruteakCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11426,7 +11426,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_MART",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_MART",
       "name": "EcruteakCity_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -11437,7 +11437,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_HOUSE1",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_HOUSE1",
       "name": "EcruteakCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -11448,7 +11448,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_HOUSE2",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_HOUSE2",
       "name": "EcruteakCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -11459,7 +11459,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE1",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_SAGE_OFFICE1",
       "name": "EcruteakCity_SageOffice1_Layout",
       "width": 19,
       "height": 10,
@@ -11470,7 +11470,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE2",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_SAGE_OFFICE2",
       "name": "EcruteakCity_SageOffice2_Layout",
       "width": 10,
       "height": 17,
@@ -11481,7 +11481,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_THEATER",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_THEATER",
       "name": "EcruteakCity_Theater_Layout",
       "width": 21,
       "height": 19,
@@ -11492,7 +11492,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ECRUTEAK_CITY_GYM",
+      "id": "LAYOUT_GS_ECRUTEAK_CITY_GYM",
       "name": "EcruteakCity_Gym_Layout",
       "width": 17,
       "height": 48,
@@ -11503,7 +11503,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_OLIVINE_CITY_POKEMON_CENTER",
       "name": "OlivineCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11514,7 +11514,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_MART",
+      "id": "LAYOUT_GS_OLIVINE_CITY_MART",
       "name": "OlivineCity_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -11525,7 +11525,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_CAFE",
+      "id": "LAYOUT_GS_OLIVINE_CITY_CAFE",
       "name": "OlivineCity_Cafe_Layout",
       "width": 8,
       "height": 10,
@@ -11536,7 +11536,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_HOUSE1",
+      "id": "LAYOUT_GS_OLIVINE_CITY_HOUSE1",
       "name": "OlivineCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -11547,7 +11547,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_HOUSE2",
+      "id": "LAYOUT_GS_OLIVINE_CITY_HOUSE2",
       "name": "OlivineCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -11558,7 +11558,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_HOUSE3",
+      "id": "LAYOUT_GS_OLIVINE_CITY_HOUSE3",
       "name": "OlivineCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -11569,7 +11569,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_GYM",
+      "id": "LAYOUT_GS_OLIVINE_CITY_GYM",
       "name": "OlivineCity_Gym_Layout",
       "width": 17,
       "height": 22,
@@ -11580,7 +11580,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_LIGHTHOUSE",
+      "id": "LAYOUT_GS_OLIVINE_CITY_LIGHTHOUSE",
       "name": "OlivineCity_Lighthouse_Layout",
       "width": 170,
       "height": 20,
@@ -11591,7 +11591,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_PORT_INSIDE",
+      "id": "LAYOUT_GS_OLIVINE_CITY_PORT_INSIDE",
       "name": "OlivineCity_PortInside_Layout",
       "width": 18,
       "height": 28,
@@ -11602,7 +11602,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_OLIVINE_CITY_PORT_OUTSIDE",
+      "id": "LAYOUT_GS_OLIVINE_CITY_PORT_OUTSIDE",
       "name": "OlivineCity_PortOutside_Layout",
       "width": 32,
       "height": 23,
@@ -11613,7 +11613,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_POKECENTER",
+      "id": "LAYOUT_GS_CIANWOOD_POKECENTER",
       "name": "CianwoodPokecenter_Layout",
       "width": 16,
       "height": 10,
@@ -11624,7 +11624,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_SHOP",
+      "id": "LAYOUT_GS_CIANWOOD_SHOP",
       "name": "CianwoodShop_Layout",
       "width": 16,
       "height": 15,
@@ -11635,7 +11635,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_HOUSE1",
+      "id": "LAYOUT_GS_CIANWOOD_HOUSE1",
       "name": "CianwoodHouse1_Layout",
       "width": 13,
       "height": 10,
@@ -11646,7 +11646,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_HOUSE2",
+      "id": "LAYOUT_GS_CIANWOOD_HOUSE2",
       "name": "CianwoodHouse2_Layout",
       "width": 13,
       "height": 10,
@@ -11657,7 +11657,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_HOUSE3",
+      "id": "LAYOUT_GS_CIANWOOD_HOUSE3",
       "name": "CianwoodHouse3_Layout",
       "width": 13,
       "height": 10,
@@ -11668,7 +11668,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CIANWOOD_GYM",
+      "id": "LAYOUT_GS_CIANWOOD_GYM",
       "name": "CianwoodGym_Layout",
       "width": 21,
       "height": 17,
@@ -11679,7 +11679,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MAHOGANY_TOWN_POKEMON_CENTER",
+      "id": "LAYOUT_GS_MAHOGANY_TOWN_POKEMON_CENTER",
       "name": "MahoganyTown_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11690,7 +11690,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MAHOGANY_TOWN_SHOP",
+      "id": "LAYOUT_GS_MAHOGANY_TOWN_SHOP",
       "name": "MahoganyTown_Shop_Layout",
       "width": 10,
       "height": 12,
@@ -11701,7 +11701,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MAHOGANY_TOWN_HOUSE1",
+      "id": "LAYOUT_GS_MAHOGANY_TOWN_HOUSE1",
       "name": "MahoganyTown_House1_Layout",
       "width": 13,
       "height": 10,
@@ -11712,7 +11712,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MAHOGANY_TOWN_GYM",
+      "id": "LAYOUT_GS_MAHOGANY_TOWN_GYM",
       "name": "MahoganyTown_Gym_Layout",
       "width": 25,
       "height": 30,
@@ -11723,7 +11723,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_POKEMON_CENTER",
       "name": "BlackthornCity_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11734,7 +11734,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_MART",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_MART",
       "name": "BlackthornCity_Mart_Layout",
       "width": 14,
       "height": 9,
@@ -11745,7 +11745,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE1",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_HOUSE1",
       "name": "BlackthornCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -11756,7 +11756,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE2",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_HOUSE2",
       "name": "BlackthornCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -11767,7 +11767,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE3",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_HOUSE3",
       "name": "BlackthornCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -11778,7 +11778,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_BLACKTHORN_CITY_GYM",
+      "id": "LAYOUT_GS_BLACKTHORN_CITY_GYM",
       "name": "BlackthornCity_Gym_Layout",
       "width": 41,
       "height": 60,
@@ -11789,7 +11789,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_INDIGO_PLATEAU_POKEMON_CENTER",
+      "id": "LAYOUT_GS_INDIGO_PLATEAU_POKEMON_CENTER",
       "name": "IndigoPlateau_PokemonCenter_Layout",
       "width": 35,
       "height": 18,
@@ -11800,7 +11800,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_POKEMON_LEAGUE_WILLS_ROOM",
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_WILLS_ROOM",
       "name": "PokemonLeague_WillsRoom_Layout",
       "width": 13,
       "height": 13,
@@ -11811,7 +11811,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_POKEMON_LEAGUE_KOGAS_ROOM",
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_KOGAS_ROOM",
       "name": "PokemonLeague_KogasRoom_Layout",
       "width": 13,
       "height": 13,
@@ -11833,7 +11833,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_POKEMON_LEAGUE_KARENS_ROOM",
+      "id": "LAYOUT_GS_POKEMON_LEAGUE_KARENS_ROOM",
       "name": "PokemonLeague_KarensRoom_Layout",
       "width": 28,
       "height": 13,
@@ -11866,7 +11866,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_GATE",
+      "id": "LAYOUT_GS_SAFARI_ZONE_GATE",
       "name": "SafariZoneGate_Layout",
       "width": 26,
       "height": 31,
@@ -11877,7 +11877,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_GATE_POKEMON_CENTER",
+      "id": "LAYOUT_GS_SAFARI_ZONE_GATE_POKEMON_CENTER",
       "name": "SafariZoneGate_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -11888,7 +11888,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
+      "id": "LAYOUT_GS_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
       "name": "SafariZoneGate_SafariZoneGate_SafariZoneEntrance_Layout",
       "width": 19,
       "height": 15,
@@ -11899,7 +11899,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_ENTERANCE",
+      "id": "LAYOUT_GS_SAFARI_ZONE_ENTERANCE",
       "name": "SafariZone_Enterance_Layout",
       "width": 36,
       "height": 16,
@@ -11910,7 +11910,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_LOW_LEFT",
+      "id": "LAYOUT_GS_SAFARI_ZONE_LOW_LEFT",
       "name": "SafariZone_Low_Left_Layout",
       "width": 36,
       "height": 32,
@@ -11921,7 +11921,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_LOW_MID",
+      "id": "LAYOUT_GS_SAFARI_ZONE_LOW_MID",
       "name": "SafariZone_Low_Mid_Layout",
       "width": 38,
       "height": 30,
@@ -11932,7 +11932,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_LOW_RIGHT",
+      "id": "LAYOUT_GS_SAFARI_ZONE_LOW_RIGHT",
       "name": "SafariZone_Low_Right_Layout",
       "width": 34,
       "height": 38,
@@ -11943,7 +11943,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_TOP_LEFT",
+      "id": "LAYOUT_GS_SAFARI_ZONE_TOP_LEFT",
       "name": "SafariZone_Top_Left_Layout",
       "width": 30,
       "height": 30,
@@ -11954,7 +11954,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_TOP_MID",
+      "id": "LAYOUT_GS_SAFARI_ZONE_TOP_MID",
       "name": "SafariZone_Top_Mid_Layout",
       "width": 38,
       "height": 30,
@@ -11965,7 +11965,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFARI_ZONE_TOP_RIGHT",
+      "id": "LAYOUT_GS_SAFARI_ZONE_TOP_RIGHT",
       "name": "SafariZone_Top_Right_Layout",
       "width": 30,
       "height": 32,
@@ -12053,7 +12053,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MOON_OUTSIDE",
+      "id": "LAYOUT_GS_MT_MOON_OUTSIDE",
       "name": "MtMoon_Outside_Layout",
       "width": 49,
       "height": 29,
@@ -12350,7 +12350,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE21",
+      "id": "LAYOUT_GS_ROUTE21",
       "name": "Route21_Layout",
       "width": 24,
       "height": 100,
@@ -12361,7 +12361,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PALLET_TOWN_REDS_HOUSE_1F",
+      "id": "LAYOUT_GS_PALLET_TOWN_REDS_HOUSE_1F",
       "name": "PalletTown_RedsHouse_1F_Layout",
       "width": 13,
       "height": 10,
@@ -12372,7 +12372,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PALLET_TOWN_REDS_HOUSE_2F",
+      "id": "LAYOUT_GS_PALLET_TOWN_REDS_HOUSE_2F",
       "name": "PalletTownHouseRedsHouse2_Layout",
       "width": 11,
       "height": 9,
@@ -12383,7 +12383,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PALLET_TOWN_LAB",
+      "id": "LAYOUT_GS_PALLET_TOWN_LAB",
       "name": "PalletTown_Lab_Layout",
       "width": 32,
       "height": 28,
@@ -12394,7 +12394,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PALLET_TOWN_HOUSE2",
+      "id": "LAYOUT_GS_PALLET_TOWN_HOUSE2",
       "name": "PalletTown_House2_Layout",
       "width": 13,
       "height": 10,
@@ -12405,7 +12405,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIRIDIAN_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_VIRIDIAN_CITY_POKEMON_CENTER",
       "name": "ViridianCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -12416,7 +12416,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIRIDIAN_CITY_MART",
+      "id": "LAYOUT_GS_VIRIDIAN_CITY_MART",
       "name": "ViridianCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -12438,7 +12438,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIRIDIAN_CITY_HOUSE1",
+      "id": "LAYOUT_GS_VIRIDIAN_CITY_HOUSE1",
       "name": "ViridianCity_House1_Layout",
       "width": 17,
       "height": 14,
@@ -12449,7 +12449,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VIRIDIAN_CITY_HOUSE2",
+      "id": "LAYOUT_GS_VIRIDIAN_CITY_HOUSE2",
       "name": "ViridianCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -12460,7 +12460,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE2_HOUSE",
+      "id": "LAYOUT_GS_ROUTE2_HOUSE",
       "name": "Route2_House_Layout",
       "width": 13,
       "height": 10,
@@ -12471,7 +12471,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ROUTE2",
+      "id": "LAYOUT_GS_GATE_ROUTE2",
       "name": "Gate_Route2_Layout",
       "width": 15,
       "height": 12,
@@ -12482,7 +12482,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_ROUTE2_VIRIDIAN_FOREST",
+      "id": "LAYOUT_GS_GATE_ROUTE2_VIRIDIAN_FOREST",
       "name": "Gate_Route2_ViridianForest_Layout",
       "width": 15,
       "height": 12,
@@ -12493,7 +12493,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_VIRIDIAN_FOREST_ROUTE2",
+      "id": "LAYOUT_GS_GATE_VIRIDIAN_FOREST_ROUTE2",
       "name": "Gate_ViridianForest_Route2_Layout",
       "width": 15,
       "height": 12,
@@ -12504,7 +12504,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE25_BILLS_HOUSE",
+      "id": "LAYOUT_GS_ROUTE25_BILLS_HOUSE",
       "name": "Route25_BillsHouse_Layout",
       "width": 15,
       "height": 11,
@@ -12515,7 +12515,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE9_POKEMON_CENTER",
+      "id": "LAYOUT_GS_ROUTE9_POKEMON_CENTER",
       "name": "Route9_PokemonCenter_Layout",
       "width": 16,
       "height": 10,
@@ -12526,7 +12526,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE10_POWER_PLANT_ENTRANCE",
+      "id": "LAYOUT_GS_ROUTE10_POWER_PLANT_ENTRANCE",
       "name": "Route10_PowerPlantEntrance_Layout",
       "width": 23,
       "height": 24,
@@ -12537,7 +12537,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE10_POWER_PLANT_BACK_ROOM",
+      "id": "LAYOUT_GS_ROUTE10_POWER_PLANT_BACK_ROOM",
       "name": "Route10_PowerPlantBackRoom_Layout",
       "width": 18,
       "height": 14,
@@ -12548,7 +12548,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MOON_SHOP",
+      "id": "LAYOUT_GS_MT_MOON_SHOP",
       "name": "MtMoon_Shop_Layout",
       "width": 10,
       "height": 13,
@@ -12559,7 +12559,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE5_HOUSE",
+      "id": "LAYOUT_GS_ROUTE5_HOUSE",
       "name": "Route5_House_Layout",
       "width": 13,
       "height": 10,
@@ -12570,7 +12570,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE5_TUNNEL_ENTRANCE",
+      "id": "LAYOUT_GS_ROUTE5_TUNNEL_ENTRANCE",
       "name": "Route5_TunnelEntrance_Layout",
       "width": 27,
       "height": 18,
@@ -12581,7 +12581,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE6_TUNNEL_ENTRANCE",
+      "id": "LAYOUT_GS_ROUTE6_TUNNEL_ENTRANCE",
       "name": "Route6_TunnelEntrance_Layout",
       "width": 27,
       "height": 18,
@@ -12592,7 +12592,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE7_TUNNEL_ENTRANCE",
+      "id": "LAYOUT_GS_ROUTE7_TUNNEL_ENTRANCE",
       "name": "Route7_TunnelEntrance_Layout",
       "width": 27,
       "height": 18,
@@ -12603,7 +12603,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE8_TUNNEL_ENTRANCE",
+      "id": "LAYOUT_GS_ROUTE8_TUNNEL_ENTRANCE",
       "name": "Route8_TunnelEntrance_Layout",
       "width": 27,
       "height": 18,
@@ -12614,7 +12614,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_SAFFRON_CITY_ROUTE5",
+      "id": "LAYOUT_GS_GATE_SAFFRON_CITY_ROUTE5",
       "name": "Gate_SaffronCity_Route5_Layout",
       "width": 15,
       "height": 12,
@@ -12625,7 +12625,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_SAFFRON_CITY_ROUTE6",
+      "id": "LAYOUT_GS_GATE_SAFFRON_CITY_ROUTE6",
       "name": "Gate_SaffronCity_Route6_Layout",
       "width": 15,
       "height": 12,
@@ -12636,7 +12636,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_SAFFRON_CITY_ROUTE7",
+      "id": "LAYOUT_GS_GATE_SAFFRON_CITY_ROUTE7",
       "name": "Gate_SaffronCity_Route7_Layout",
       "width": 13,
       "height": 9,
@@ -12647,7 +12647,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_SAFFRON_CITY_ROUTE8",
+      "id": "LAYOUT_GS_GATE_SAFFRON_CITY_ROUTE8",
       "name": "Gate_SaffronCity_Route8_Layout",
       "width": 13,
       "height": 9,
@@ -12658,7 +12658,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE12_HOUSE",
+      "id": "LAYOUT_GS_ROUTE12_HOUSE",
       "name": "Route12_House_Layout",
       "width": 13,
       "height": 10,
@@ -12669,7 +12669,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_ROUTE16_HOUSE",
+      "id": "LAYOUT_GS_ROUTE16_HOUSE",
       "name": "Route16_House_Layout",
       "width": 13,
       "height": 10,
@@ -12680,7 +12680,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_CELADON_CITY_ROUTE16",
+      "id": "LAYOUT_GS_GATE_CELADON_CITY_ROUTE16",
       "name": "Gate_CeladonCity_Route16_Layout",
       "width": 13,
       "height": 9,
@@ -12691,7 +12691,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_FUCHSIA_ROUTE15GATE",
+      "id": "LAYOUT_GS_FUCHSIA_ROUTE15GATE",
       "name": "FuchsiaCity_Route15_Gate_Layout",
       "width": 13,
       "height": 9,
@@ -12702,7 +12702,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_FUCHSIA_ROUTE19GATE",
+      "id": "LAYOUT_GS_FUCHSIA_ROUTE19GATE",
       "name": "FuchsiaCity_Route19_Gate_Layout",
       "width": 15,
       "height": 12,
@@ -12713,7 +12713,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_GATE_FUCHSIA_CITY_ROUTE18",
+      "id": "LAYOUT_GS_GATE_FUCHSIA_CITY_ROUTE18",
       "name": "Gate_FuchsiaCity_Route18_Layout",
       "width": 13,
       "height": 9,
@@ -12724,7 +12724,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CINNABAR_ISLAND_POKEMON_CENTER",
+      "id": "LAYOUT_GS_CINNABAR_ISLAND_POKEMON_CENTER",
       "name": "CinnabarIsland_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -12746,7 +12746,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH",
+      "id": "LAYOUT_GS_DIGLETTS_CAVE_ENTRANCE_NORTH",
       "name": "DiglettsCave_EntranceNorth_Layout",
       "width": 10,
       "height": 8,
@@ -12757,7 +12757,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DIGLETTS_CAVE_TUNNEL",
+      "id": "LAYOUT_GS_DIGLETTS_CAVE_TUNNEL",
       "name": "DiglettsCave_Tunnel_Layout",
       "width": 85,
       "height": 80,
@@ -12768,7 +12768,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH",
+      "id": "LAYOUT_GS_DIGLETTS_CAVE_ENTRANCE_SOUTH",
       "name": "DiglettsCave_EntranceSouth_Layout",
       "width": 10,
       "height": 8,
@@ -12779,7 +12779,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_MT_MOON_CAVE",
+      "id": "LAYOUT_GS_MT_MOON_CAVE",
       "name": "MtMoon_Cave_Layout",
       "width": 50,
       "height": 40,
@@ -12812,7 +12812,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CERULEAN_CAVE_B2F",
+      "id": "LAYOUT_GS_CERULEAN_CAVE_B2F",
       "name": "CeruleanCave_B2F_Layout",
       "width": 42,
       "height": 25,
@@ -12845,7 +12845,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_TUNNEL_NS",
+      "id": "LAYOUT_GS_SAFFRON_CITY_TUNNEL_NS",
       "name": "SaffronCity_Tunnel_NS_Layout",
       "width": 8,
       "height": 41,
@@ -12856,7 +12856,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_TUNNEL_SW",
+      "id": "LAYOUT_GS_SAFFRON_CITY_TUNNEL_SW",
       "name": "SaffronCity_Tunnel_SW_Layout",
       "width": 80,
       "height": 7,
@@ -12889,7 +12889,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SEAFOAM_ISLANDS_GYM",
+      "id": "LAYOUT_GS_SEAFOAM_ISLANDS_GYM",
       "name": "SeafoamIslands_Gym_Layout",
       "width": 39,
       "height": 39,
@@ -12900,7 +12900,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PEWTER_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_PEWTER_CITY_POKEMON_CENTER",
       "name": "PewterCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -12911,7 +12911,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PEWTER_CITY_MART",
+      "id": "LAYOUT_GS_PEWTER_CITY_MART",
       "name": "PewterCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -12955,7 +12955,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PEWTER_CITY_HOUSE1",
+      "id": "LAYOUT_GS_PEWTER_CITY_HOUSE1",
       "name": "PewterCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -12966,7 +12966,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_PEWTER_CITY_HOUSE2",
+      "id": "LAYOUT_GS_PEWTER_CITY_HOUSE2",
       "name": "PewterCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -12977,7 +12977,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CERULEAN_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_CERULEAN_CITY_POKEMON_CENTER",
       "name": "CeruleanCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -12988,7 +12988,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CERULEAN_CITY_MART",
+      "id": "LAYOUT_GS_CERULEAN_CITY_MART",
       "name": "CeruleanCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -13043,7 +13043,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CERULEAN_CITY_HOUSE3",
+      "id": "LAYOUT_GS_CERULEAN_CITY_HOUSE3",
       "name": "CeruleanCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -13054,7 +13054,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_POKEMON_CENTER",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_POKEMON_CENTER",
       "name": "LavenderTown_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -13065,7 +13065,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_MART",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_MART",
       "name": "LavenderTown_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -13076,7 +13076,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_RADIO_STATION",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_RADIO_STATION",
       "name": "LavenderTown_RadioStation_Layout",
       "width": 21,
       "height": 11,
@@ -13087,7 +13087,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_SOUL_HOUSE",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_SOUL_HOUSE",
       "name": "LavenderTown_SoulHouse_Layout",
       "width": 24,
       "height": 20,
@@ -13098,7 +13098,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_HOUSE1",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_HOUSE1",
       "name": "LavenderTown_House1_Layout",
       "width": 12,
       "height": 9,
@@ -13109,7 +13109,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_HOUSE2",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_HOUSE2",
       "name": "LavenderTown_House2_Layout",
       "width": 13,
       "height": 10,
@@ -13120,7 +13120,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_LAVENDER_TOWN_HOUSE3",
+      "id": "LAYOUT_GS_LAVENDER_TOWN_HOUSE3",
       "name": "LavenderTown_House3_Layout",
       "width": 13,
       "height": 10,
@@ -13131,7 +13131,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_SAFFRON_CITY_POKEMON_CENTER",
       "name": "SaffronCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -13142,7 +13142,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_MART",
+      "id": "LAYOUT_GS_SAFFRON_CITY_MART",
       "name": "SaffronCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -13164,7 +13164,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_FIGHTING_DOJO",
+      "id": "LAYOUT_GS_SAFFRON_CITY_FIGHTING_DOJO",
       "name": "SaffronCity_FightingDojo_Layout",
       "width": 29,
       "height": 16,
@@ -13175,7 +13175,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_SILPH_CO",
+      "id": "LAYOUT_GS_SAFFRON_CITY_SILPH_CO",
       "name": "SaffronCity_SilphCo_Layout",
       "width": 36,
       "height": 22,
@@ -13186,7 +13186,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_TRAIN_STATION",
+      "id": "LAYOUT_GS_SAFFRON_CITY_TRAIN_STATION",
       "name": "SaffronCity_TrainStation_Layout",
       "width": 154,
       "height": 28,
@@ -13197,7 +13197,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_COPY_CATS_HOUSE_1F",
+      "id": "LAYOUT_GS_SAFFRON_CITY_COPY_CATS_HOUSE_1F",
       "name": "SaffronCity_CopyCatsHouse_1F_Layout",
       "width": 13,
       "height": 10,
@@ -13208,7 +13208,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
+      "id": "LAYOUT_GS_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
       "name": "SaffronCity_CopyCatsHouse_2F_Layout",
       "width": 11,
       "height": 9,
@@ -13219,7 +13219,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SAFFRON_CITY_HOUSE1",
+      "id": "LAYOUT_GS_SAFFRON_CITY_HOUSE1",
       "name": "SaffronCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -13230,7 +13230,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_VERMILION_CITY_POKEMON_CENTER",
       "name": "VermilionCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -13241,7 +13241,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_MART",
+      "id": "LAYOUT_GS_VERMILION_CITY_MART",
       "name": "VermilionCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -13263,7 +13263,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_FAN_CLUB",
+      "id": "LAYOUT_GS_VERMILION_CITY_FAN_CLUB",
       "name": "VermilionCity_FanClub_Layout",
       "width": 12,
       "height": 12,
@@ -13274,7 +13274,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_PORT_INSIDE",
+      "id": "LAYOUT_GS_VERMILION_CITY_PORT_INSIDE",
       "name": "VermilionCity_PortInside_Layout",
       "width": 18,
       "height": 28,
@@ -13285,7 +13285,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_PORT_OUTSIDE",
+      "id": "LAYOUT_GS_VERMILION_CITY_PORT_OUTSIDE",
       "name": "VermilionCity_PortOutside_Layout",
       "width": 52,
       "height": 23,
@@ -13296,7 +13296,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_HOUSE1",
+      "id": "LAYOUT_GS_VERMILION_CITY_HOUSE1",
       "name": "VermilionCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -13307,7 +13307,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_HOUSE2",
+      "id": "LAYOUT_GS_VERMILION_CITY_HOUSE2",
       "name": "VermilionCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -13318,7 +13318,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_HOUSE3",
+      "id": "LAYOUT_GS_VERMILION_CITY_HOUSE3",
       "name": "VermilionCity_House3_Layout",
       "width": 13,
       "height": 10,
@@ -13329,7 +13329,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_CELADON_CITY_POKEMON_CENTER",
       "name": "CeladonCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -13417,7 +13417,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY",
+      "id": "LAYOUT_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_DAY",
       "name": "CeladonCity_DepartmentStore_RoofDay_Layout",
       "width": 19,
       "height": 14,
@@ -13428,7 +13428,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT",
+      "id": "LAYOUT_GS_CELADON_CITY_DEPARTMENT_STORE_ROOF_NIGHT",
       "name": "CeladonCity_DepartmentStore_RoofNight_Layout",
       "width": 19,
       "height": 14,
@@ -13439,7 +13439,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_1F",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_1F",
       "name": "CeladonCity_Apartments_1F_Layout",
       "width": 15,
       "height": 20,
@@ -13450,7 +13450,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_2F",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_2F",
       "name": "CeladonCity_Apartments_2F_Layout",
       "width": 15,
       "height": 20,
@@ -13461,7 +13461,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_3F",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_3F",
       "name": "CeladonCity_Apartments_3F_Layout",
       "width": 16,
       "height": 20,
@@ -13472,7 +13472,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_ROOF_DAY",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_ROOF_DAY",
       "name": "CeladonCity_Apartments_RoofDay_Layout",
       "width": 14,
       "height": 23,
@@ -13483,7 +13483,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_ROOF_NIGHT",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_ROOF_NIGHT",
       "name": "CeladonCity_Apartments_RoofNight_Layout",
       "width": 14,
       "height": 23,
@@ -13494,7 +13494,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_APARTMENTS_ROOF_HOUSE",
+      "id": "LAYOUT_GS_CELADON_CITY_APARTMENTS_ROOF_HOUSE",
       "name": "CeladonCity_Apartments_RoofHouse_Layout",
       "width": 12,
       "height": 12,
@@ -13505,7 +13505,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_HOUSE1",
+      "id": "LAYOUT_GS_CELADON_CITY_HOUSE1",
       "name": "CeladonCity_House1_Layout",
       "width": 13,
       "height": 10,
@@ -13516,7 +13516,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_CELADON_CITY_HOUSE2",
+      "id": "LAYOUT_GS_CELADON_CITY_HOUSE2",
       "name": "CeladonCity_House2_Layout",
       "width": 13,
       "height": 10,
@@ -13527,7 +13527,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_1F",
+      "id": "LAYOUT_GS_SSAQUA_1F",
       "name": "SSAqua_1F_Layout",
       "width": 38,
       "height": 21,
@@ -13538,7 +13538,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_B1F",
+      "id": "LAYOUT_GS_SSAQUA_B1F",
       "name": "SSAqua_B1F_Layout",
       "width": 34,
       "height": 16,
@@ -13549,7 +13549,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_CAPTAINS_ROOM",
+      "id": "LAYOUT_GS_SSAQUA_CAPTAINS_ROOM",
       "name": "SSAqua_CaptainsRoom_Layout",
       "width": 16,
       "height": 14,
@@ -13560,7 +13560,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_PLAYERS_ROOM",
+      "id": "LAYOUT_GS_SSAQUA_PLAYERS_ROOM",
       "name": "SSAqua_PlayersRoom_Layout",
       "width": 8,
       "height": 10,
@@ -13571,7 +13571,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_NE",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_NE",
       "name": "SSAqua_RoomNE_Layout",
       "width": 8,
       "height": 10,
@@ -13582,7 +13582,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_NNE",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_NNE",
       "name": "SSAqua_RoomNNE_Layout",
       "width": 8,
       "height": 10,
@@ -13593,7 +13593,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_NW",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_NW",
       "name": "SSAqua_Room_NW_Layout",
       "width": 8,
       "height": 10,
@@ -13604,7 +13604,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_SE",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_SE",
       "name": "SSAqua_RoomSE_Layout",
       "width": 8,
       "height": 11,
@@ -13615,7 +13615,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_SSE",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_SSE",
       "name": "SSAqua_RoomSSE_Layout",
       "width": 8,
       "height": 11,
@@ -13626,7 +13626,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_SSW",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_SSW",
       "name": "SSAqua_RoomSSW_Layout",
       "width": 8,
       "height": 11,
@@ -13637,7 +13637,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_SSAQUA_ROOM_SW",
+      "id": "LAYOUT_GS_SSAQUA_ROOM_SW",
       "name": "SSAqua_RoomSW_Layout",
       "width": 8,
       "height": 11,
@@ -13648,7 +13648,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_FUCHSIA_CITY_POKEMON_CENTER",
+      "id": "LAYOUT_GS_FUCHSIA_CITY_POKEMON_CENTER",
       "name": "FuchsiaCity_PokemonCenter_Layout",
       "width": 15,
       "height": 10,
@@ -13659,7 +13659,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_FUCHSIA_CITY_MART",
+      "id": "LAYOUT_GS_FUCHSIA_CITY_MART",
       "name": "FuchsiaCity_Mart_Layout",
       "width": 11,
       "height": 9,
@@ -13681,7 +13681,7 @@
       "layout_version": "gs"
     },
     {
-      "id": "LAYOUT_FUCHSIA_CITY_HOUSE1",
+      "id": "LAYOUT_GS_FUCHSIA_CITY_HOUSE1",
       "name": "FuchsiaCity_House1_Layout",
       "width": 13,
       "height": 10,

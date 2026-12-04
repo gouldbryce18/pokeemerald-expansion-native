@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "region_save.h"
+#include "regions.h"
 #include "constants/trainers.h"
 #include "pokedex.h"
 
@@ -51,15 +52,34 @@ const u16 gBadgeFlags[NUM_BADGES] =
 };
 
 #if !IS_FRLG
-STATIC_ASSERT(KANTO_FLAGS_START % 8 == 0, KantoFlagsStartOnAByte);
-STATIC_ASSERT(KANTO_FLAGS_END < SPECIAL_FLAGS_START, KantoFlagsBelowSpecialFlags);
-STATIC_ASSERT(KANTO_VARS_START > VARS_END && KANTO_VARS_END < SPECIAL_VARS_START, KantoVarsBetweenSaveAndSpecialVars);
-STATIC_ASSERT(JOHTO_FLAGS_START % 8 == 0 && JOHTO_FLAGS_START > KANTO_FLAGS_END, JohtoFlagsStartOnAByteAfterKanto);
-STATIC_ASSERT(JOHTO_FLAGS_END < SPECIAL_FLAGS_START, JohtoFlagsBelowSpecialFlags);
-STATIC_ASSERT(JOHTO_VARS_START > KANTO_VARS_END && JOHTO_VARS_END < SPECIAL_VARS_START, JohtoVarsAfterKantoBelowSpecialVars);
-STATIC_ASSERT(JOHTO_TRAINER_FLAGS_START % 8 == 0 && JOHTO_TRAINER_FLAGS_START > JOHTO_FLAGS_END, JohtoTrainerFlagsStartOnAByteAfterJohto);
-STATIC_ASSERT(JOHTO_TRAINER_FLAGS_END < SPECIAL_FLAGS_START, JohtoTrainerFlagsBelowSpecialFlags);
-STATIC_ASSERT(JOHTO_TRAINERS_START > TRAINER_PARTNER(PARTNER_COUNT) && JOHTO_TRAINERS_START + JOHTO_TRAINERS_COUNT <= TRAINER_SECRET_BASE, JohtoTrainerIdsClashWithNoOthers);
+// Pokémon Universe: each region's flags, vars and trainers in its slots (docs/REGION_TEMPLATE.md).
+STATIC_ASSERT(REGION_FLAGS_BASE > SPECIAL_FLAGS_END, RegionFlagsAboveSpecialFlags);
+STATIC_ASSERT(KANTO_FLAGS_START == REGION_FLAGS_START(REGION_KANTO)
+           && KANTO_FLAGS_END < REGION_FLAGS_START(REGION_KANTO) + REGION_STORY_FLAGS_COUNT, KantoFlagsInItsSlot);
+STATIC_ASSERT(KANTO_VARS_START == REGION_VARS_START(REGION_KANTO) && KANTO_VARS_START > VARS_END
+           && KANTO_VARS_END < REGION_VARS_START(REGION_KANTO) + REGION_VARS_SIZE, KantoVarsInItsSlot);
+STATIC_ASSERT(sizeof(struct KantoSaveData) <= REGION_SAVE_SIZE - REGION_COMMON_SIZE
+           && sizeof(struct JohtoSaveData) <= REGION_SAVE_SIZE - REGION_COMMON_SIZE
+           && sizeof(struct RegionCommonSave) <= REGION_COMMON_SIZE, RegionsOwnDataClearOfCommonPart);
+// The common part's systemFlags are SYSTEM_FLAGS + 0x00..0x0F, on a byte so FlagSet's id & 7 holds.
+STATIC_ASSERT(SYSTEM_FLAGS % 8 == 0 && FLAG_SYS_POKEMON_GET - SYSTEM_FLAGS < 16
+           && FLAG_BADGE08_GET - SYSTEM_FLAGS < 16, RegionSystemFlagsFit);
+STATIC_ASSERT(KANTO_TRAINER_FLAGS_START == REGION_TRAINER_FLAGS_START(REGION_KANTO)
+           && KANTO_TRAINERS_COUNT <= REGION_TRAINERS_MAX, KantoTrainerFlagsInItsSlot);
+STATIC_ASSERT(KANTO_TRAINERS_START == REGION_TRAINERS_START(REGION_KANTO)
+           && REGION_TRAINERS_START(REGION_KANTO) > TRAINER_PARTNER(PARTNER_COUNT), KantoTrainerIdsClashWithNoOthers);
+STATIC_ASSERT(JOHTO_FLAGS_START == REGION_FLAGS_START(REGION_JOHTO)
+           && JOHTO_FLAGS_END < REGION_FLAGS_START(REGION_JOHTO) + REGION_STORY_FLAGS_COUNT, JohtoFlagsInItsSlot);
+STATIC_ASSERT(JOHTO_VARS_START == REGION_VARS_START(REGION_JOHTO)
+           && JOHTO_VARS_END < REGION_VARS_START(REGION_JOHTO) + REGION_VARS_SIZE, JohtoVarsInItsSlot);
+STATIC_ASSERT(JOHTO_TRAINER_FLAGS_START == REGION_TRAINER_FLAGS_START(REGION_JOHTO)
+           && JOHTO_TRAINERS_COUNT <= REGION_TRAINERS_MAX, JohtoTrainerFlagsInItsSlot);
+STATIC_ASSERT(JOHTO_TRAINERS_START == REGION_TRAINERS_START(REGION_JOHTO)
+           && REGION_TRAINERS_START(REGION_JOHTO) > TRAINER_PARTNER(PARTNER_COUNT)
+           && REGION_TRAINERS_START(REGIONS_COUNT) <= TRAINER_SECRET_BASE, RegionTrainerIdsClashWithNoOthers);
+#if TESTING
+STATIC_ASSERT(REGION_FLAGS_BASE > TESTING_FLAGS_START + 8, RegionFlagsAboveTestingFlags);
+#endif
 #endif
 
 void InitEventData(void)
@@ -185,6 +205,9 @@ u16 *GetVarPointer(u16 id)
     if (id < VARS_START)
         return NULL;
 #if !IS_FRLG
+    // Pokémon Universe: the starter of the region the player is in (docs/REGION_TEMPLATE.md)
+    else if (id == VAR_STARTER_MON && RegionKeepsOwnStory(GetCurrentRegion()))
+        return &GetRegionCommonSave(GetCurrentRegion())->starter;
     else if (id >= KANTO_VARS_START && id <= KANTO_VARS_END)
         return &gKantoSave.vars[id - KANTO_VARS_START];
     else if (id >= JOHTO_VARS_START && id <= JOHTO_VARS_END)
@@ -230,27 +253,83 @@ u16 VarGetObjectEventGraphicsId(u8 id)
     return VarGet(VAR_OBJ_GFX_ID_0 + id);
 }
 
+#if !IS_FRLG
+// Pokémon Universe: the storage of a flag in a region's block (docs/REGION_TEMPLATE.md): its story
+// flags, then its trainers' "beaten" flags from REGION_STORY_FLAGS_COUNT on.
+static u8 *GetRegionFlagPointer(u16 id)
+{
+    u32 region = REGION_KANTO + (id - REGION_FLAGS_BASE) / REGION_FLAGS_SIZE;
+    u32 offset = (id - REGION_FLAGS_BASE) % REGION_FLAGS_SIZE;
+
+    switch (region)
+    {
+    case REGION_KANTO:
+        if (offset <= KANTO_FLAGS_END - KANTO_FLAGS_START)
+            return &gKantoSave.flags[offset / 8];
+        offset -= REGION_STORY_FLAGS_COUNT;
+        if (offset < KANTO_TRAINERS_COUNT) // also false below REGION_STORY_FLAGS_COUNT (wraps)
+            return &gKantoSave.trainerFlags[offset / 8];
+        break;
+    case REGION_JOHTO:
+        if (offset <= JOHTO_FLAGS_END - JOHTO_FLAGS_START)
+            return &gJohtoSave.flags[offset / 8];
+        offset -= REGION_STORY_FLAGS_COUNT;
+        if (offset < JOHTO_TRAINERS_COUNT) // also false below REGION_STORY_FLAGS_COUNT (wraps)
+            return &gJohtoSave.trainerFlags[offset / 8];
+        break;
+    }
+    return NULL;
+}
+
+// Pokémon Universe: the flags every region keeps its own of (docs/REGION_TEMPLATE.md): its
+// 8 badges and "got a Pokémon", so a gym, obedience, HM use and the trainer card go by the
+// region the player is in, and Elm gives a starter to a player who already has Pokémon.
+static inline bool32 IsRegionCommonFlag(u16 id)
+{
+    return id == FLAG_SYS_POKEMON_GET || (id >= FLAG_BADGE01_GET && id <= FLAG_BADGE08_GET);
+}
+#endif
+
+// Pokémon Universe: whether the player has got a Pokémon in any region (the start menu's
+// POKéMON entry: the party goes with the player from region to region).
+bool32 PlayerHasGotAPokemon(void)
+{
+    if (gSaveBlock1Ptr->flags[FLAG_SYS_POKEMON_GET / 8] & (1 << (FLAG_SYS_POKEMON_GET & 7)))
+        return TRUE;
+#if !IS_FRLG
+    for (u32 region = REGION_NONE + 1; region < REGIONS_COUNT; region++)
+    {
+        if (RegionKeepsOwnStory(region)
+         && GetRegionCommonSave(region)->systemFlags[(FLAG_SYS_POKEMON_GET - SYSTEM_FLAGS) / 8] & (1 << (FLAG_SYS_POKEMON_GET & 7)))
+            return TRUE;
+    }
+#endif
+    return FALSE;
+}
+
 u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
 #if !IS_FRLG
-    // Kanto's block starts on a byte (asserted below), so FlagSet's id & 7 picks the right bit.
-    else if (id >= KANTO_FLAGS_START && id <= KANTO_FLAGS_END)
-        return &gKantoSave.flags[(id - KANTO_FLAGS_START) / 8];
-    else if (id >= JOHTO_FLAGS_START && id <= JOHTO_FLAGS_END)
-        return &gJohtoSave.flags[(id - JOHTO_FLAGS_START) / 8];
-    else if (id >= JOHTO_TRAINER_FLAGS_START && id <= JOHTO_TRAINER_FLAGS_END)
-        return &gJohtoSave.trainerFlags[(id - JOHTO_TRAINER_FLAGS_START) / 8];
+    // Pokémon Universe: a region's block (docs/REGION_TEMPLATE.md). Blocks start on a byte
+    // (asserted above), so FlagSet's id & 7 picks the right bit. A number in a block that the
+    // region does not use has no storage.
+    else if (id >= REGION_FLAGS_BASE)
+        return GetRegionFlagPointer(id);
+    else if (IsRegionCommonFlag(id) && RegionKeepsOwnStory(GetCurrentRegion()))
+        return &GetRegionCommonSave(GetCurrentRegion())->systemFlags[(id - SYSTEM_FLAGS) / 8];
 #endif
     else if (id < SPECIAL_FLAGS_START)
-        return &gSaveBlock1Ptr->flags[id / 8];
+        return id < FLAGS_COUNT ? &gSaveBlock1Ptr->flags[id / 8] : NULL; // Pokémon Universe: NULL past Emerald's
 #if TESTING
     else if (id >= TESTING_FLAGS_START)
         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];
 #endif // TESTING
-    else
+    else if (id <= SPECIAL_FLAGS_END) // Pokémon Universe: NULL past the special flags
         return &sSpecialFlags[(id - SPECIAL_FLAGS_START) / 8];
+    else
+        return NULL;
 }
 
 u8 FlagSet(u16 id)

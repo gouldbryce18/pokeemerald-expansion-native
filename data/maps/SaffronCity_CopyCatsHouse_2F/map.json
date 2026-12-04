@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
+  "id": "MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
   "name": "SaffronCity_CopyCatsHouse_2F",
-  "layout": "LAYOUT_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
+  "layout": "LAYOUT_GS_SAFFRON_CITY_COPY_CATS_HOUSE_2F",
   "music": "MUS_HG_GOLDENROD",
   "region_map_section": "MAPSEC_GS_SAFFRON_CITY",
   "requires_flash": false,
@@ -111,7 +111,7 @@
       "x": 9,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_SAFFRON_CITY_COPY_CATS_HOUSE_1F",
+      "dest_map": "MAP_GS_SAFFRON_CITY_COPY_CATS_HOUSE_1F",
       "dest_warp_id": "1"
     }
   ],

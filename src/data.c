@@ -239,6 +239,13 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #endif
 
 #if !IS_FRLG
+// Pokémon Universe: Kanto's own trainers, FRLG's (tools/universe/gen_kanto_ids.py); index
+// = id - KANTO_TRAINERS_START (trainer_rules.mk). Numbers FRLG does not use stay empty.
+const struct Trainer gKantoTrainers[DIFFICULTY_COUNT][KANTO_TRAINERS_COUNT] =
+{
+#include "data/trainers_kanto.h"
+};
+
 // Pokémon Universe: Johto's own trainers (tools/universe/gen_johto_trainers.py); index
 // = id - JOHTO_TRAINERS_START (trainer_rules.mk). Numbers Johto does not use stay empty.
 const struct Trainer gJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT] =

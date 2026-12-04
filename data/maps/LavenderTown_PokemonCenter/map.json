@@ -1,7 +1,7 @@
 {
-  "id": "MAP_LAVENDER_TOWN_POKEMON_CENTER",
+  "id": "MAP_GS_LAVENDER_TOWN_POKEMON_CENTER",
   "name": "LavenderTown_PokemonCenter",
-  "layout": "LAYOUT_LAVENDER_TOWN_POKEMON_CENTER",
+  "layout": "LAYOUT_GS_LAVENDER_TOWN_POKEMON_CENTER",
   "music": "MUS_RG_POKE_CENTER",
   "region_map_section": "MAPSEC_GS_LAVENDER_TOWN",
   "requires_flash": false,

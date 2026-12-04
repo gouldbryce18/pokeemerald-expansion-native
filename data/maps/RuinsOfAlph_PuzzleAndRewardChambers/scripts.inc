@@ -132,7 +132,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess::
 	removeobject OBJ_EVENT_ID_PLAYER
 	playse SE_FALL
 	delay 60
-	warphole MAP_RUINS_OF_ALPH_B1F
+	warphole MAP_GS_RUINS_OF_ALPH_B1F
 	release
 	end
 
@@ -177,7 +177,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess::
 	removeobject OBJ_EVENT_ID_PLAYER
 	playse SE_FALL
 	delay 60
-	warphole MAP_RUINS_OF_ALPH_B1F
+	warphole MAP_GS_RUINS_OF_ALPH_B1F
 	release
 	end
 
@@ -216,7 +216,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess::
 	removeobject OBJ_EVENT_ID_PLAYER
 	playse SE_FALL
 	delay 60
-	warphole MAP_RUINS_OF_ALPH_B1F
+	warphole MAP_GS_RUINS_OF_ALPH_B1F
 	release
 	end
 
@@ -255,7 +255,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess::
 	removeobject OBJ_EVENT_ID_PLAYER
 	playse SE_FALL
 	delay 60
-	warphole MAP_RUINS_OF_ALPH_B1F
+	warphole MAP_GS_RUINS_OF_ALPH_B1F
 	release
 	end
 

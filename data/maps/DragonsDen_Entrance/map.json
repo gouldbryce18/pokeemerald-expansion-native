@@ -1,9 +1,9 @@
 {
-  "id": "MAP_DRAGONS_DEN_ENTRANCE",
+  "id": "MAP_GS_DRAGONS_DEN_ENTRANCE",
   "name": "DragonsDen_Entrance",
-  "layout": "LAYOUT_DRAGONS_DEN_ENTRANCE",
+  "layout": "LAYOUT_GS_DRAGONS_DEN_ENTRANCE",
   "music": "MUS_HG_DRAGONS_DEN",
-  "region_map_section": "MAPSEC_DRAGONS_DEN",
+  "region_map_section": "MAPSEC_GS_DRAGONS_DEN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -19,28 +19,28 @@
       "x": 4,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY",
       "dest_warp_id": "1"
     },
     {
       "x": 5,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_ENTRANCE",
+      "dest_map": "MAP_GS_DRAGONS_DEN_ENTRANCE",
       "dest_warp_id": "2"
     },
     {
       "x": 4,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_ENTRANCE",
+      "dest_map": "MAP_GS_DRAGONS_DEN_ENTRANCE",
       "dest_warp_id": "1"
     },
     {
       "x": 5,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_CAVERN",
+      "dest_map": "MAP_GS_DRAGONS_DEN_CAVERN",
       "dest_warp_id": "0"
     }
   ],

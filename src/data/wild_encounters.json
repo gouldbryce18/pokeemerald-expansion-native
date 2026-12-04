@@ -36579,8 +36579,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE29",
-          "base_label": "gRoute29",
+          "map": "MAP_GS_ROUTE29",
+          "base_label": "gGs_Route29",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -36678,8 +36678,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE46",
-          "base_label": "gRoute46",
+          "map": "MAP_GS_ROUTE46",
+          "base_label": "gGs_Route46",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -36777,8 +36777,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE30",
-          "base_label": "gRoute30",
+          "map": "MAP_GS_ROUTE30",
+          "base_label": "gGs_Route30",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -36971,8 +36971,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE31",
-          "base_label": "gRoute31",
+          "map": "MAP_GS_ROUTE31",
+          "base_label": "gGs_Route31",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -37155,8 +37155,8 @@
           }
         },
         {
-          "map": "MAP_DARK_CAVE_SOUTH_SIDE",
-          "base_label": "gDarkCave_SouthSide",
+          "map": "MAP_GS_DARK_CAVE_SOUTH_SIDE",
+          "base_label": "gGs_DarkCave_SouthSide",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -37309,8 +37309,8 @@
           }
         },
         {
-          "map": "MAP_SPROUT_TOWER_2F",
-          "base_label": "gSproutTower_2",
+          "map": "MAP_GS_SPROUT_TOWER_2F",
+          "base_label": "gGs_SproutTower_2",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -37378,8 +37378,8 @@
           }
         },
         {
-          "map": "MAP_SPROUT_TOWER_3F",
-          "base_label": "gSproutTower_3",
+          "map": "MAP_GS_SPROUT_TOWER_3F",
+          "base_label": "gGs_SproutTower_3",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -37447,8 +37447,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE36",
-          "base_label": "gRoute36",
+          "map": "MAP_GS_ROUTE36",
+          "base_label": "gGs_Route36",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -37546,8 +37546,8 @@
           }
         },
         {
-          "map": "MAP_RUINS_OF_ALPH_B1F",
-          "base_label": "gRuinsOfAlph_1",
+          "map": "MAP_GS_RUINS_OF_ALPH_B1F",
+          "base_label": "gGs_RuinsOfAlph_1",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -37615,8 +37615,8 @@
           }
         },
         {
-          "map": "MAP_RUINS_OF_ALPH_OUTSIDE",
-          "base_label": "gRuinsOfAlph",
+          "map": "MAP_GS_RUINS_OF_ALPH_OUTSIDE",
+          "base_label": "gGs_RuinsOfAlph",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -37799,8 +37799,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE32",
-          "base_label": "gRoute32",
+          "map": "MAP_GS_ROUTE32",
+          "base_label": "gGs_Route32",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -37983,8 +37983,8 @@
           }
         },
         {
-          "map": "MAP_UNION_CAVE_1F",
-          "base_label": "gUnionCave_1F",
+          "map": "MAP_GS_UNION_CAVE_1F",
+          "base_label": "gGs_UnionCave_1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -38137,8 +38137,8 @@
           }
         },
         {
-          "map": "MAP_UNION_CAVE_B1F",
-          "base_label": "gUnionCave_B1F",
+          "map": "MAP_GS_UNION_CAVE_B1F",
+          "base_label": "gGs_UnionCave_B1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -38291,8 +38291,8 @@
           }
         },
         {
-          "map": "MAP_UNION_CAVE_B2F",
-          "base_label": "gUnionCave_B2F",
+          "map": "MAP_GS_UNION_CAVE_B2F",
+          "base_label": "gGs_UnionCave_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -38445,8 +38445,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE33",
-          "base_label": "gRoute33",
+          "map": "MAP_GS_ROUTE33",
+          "base_label": "gGs_Route33",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -38544,8 +38544,8 @@
           }
         },
         {
-          "map": "MAP_SLOWPOKE_WELL_B1F",
-          "base_label": "gSlowpokeWell",
+          "map": "MAP_GS_SLOWPOKE_WELL_B1F",
+          "base_label": "gGs_SlowpokeWell",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -38698,8 +38698,8 @@
           }
         },
         {
-          "map": "MAP_SLOWPOKE_WELL_B2F",
-          "base_label": "gSlowpokeWell_B2F",
+          "map": "MAP_GS_SLOWPOKE_WELL_B2F",
+          "base_label": "gGs_SlowpokeWell_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -38852,8 +38852,8 @@
           }
         },
         {
-          "map": "MAP_ILEX_FOREST",
-          "base_label": "gIlexForest",
+          "map": "MAP_GS_ILEX_FOREST",
+          "base_label": "gGs_IlexForest",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -39036,8 +39036,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE34",
-          "base_label": "gRoute34",
+          "map": "MAP_GS_ROUTE34",
+          "base_label": "gGs_Route34",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39135,8 +39135,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE35",
-          "base_label": "gRoute35",
+          "map": "MAP_GS_ROUTE35",
+          "base_label": "gGs_Route35",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39319,8 +39319,8 @@
           }
         },
         {
-          "map": "MAP_NATIONAL_PARK_NORMAL",
-          "base_label": "gNationalPark",
+          "map": "MAP_GS_NATIONAL_PARK_NORMAL",
+          "base_label": "gGs_NationalPark",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39388,8 +39388,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE37",
-          "base_label": "gRoute37",
+          "map": "MAP_GS_ROUTE37",
+          "base_label": "gGs_Route37",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39487,8 +39487,8 @@
           }
         },
         {
-          "map": "MAP_BURNED_TOWER_1F",
-          "base_label": "gBurnedTower_1F",
+          "map": "MAP_GS_BURNED_TOWER_1F",
+          "base_label": "gGs_BurnedTower_1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -39556,8 +39556,8 @@
           }
         },
         {
-          "map": "MAP_BURNED_TOWER_B1F",
-          "base_label": "gBurnedTower_B1F",
+          "map": "MAP_GS_BURNED_TOWER_B1F",
+          "base_label": "gGs_BurnedTower_B1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -39625,8 +39625,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE38",
-          "base_label": "gRoute38",
+          "map": "MAP_GS_ROUTE38",
+          "base_label": "gGs_Route38",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39724,8 +39724,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE39",
-          "base_label": "gRoute39",
+          "map": "MAP_GS_ROUTE39",
+          "base_label": "gGs_Route39",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -39823,8 +39823,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE40",
-          "base_label": "gRoute40",
+          "map": "MAP_GS_ROUTE40",
+          "base_label": "gGs_Route40",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -39912,8 +39912,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE41",
-          "base_label": "gRoute41",
+          "map": "MAP_GS_ROUTE41",
+          "base_label": "gGs_Route41",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -40001,8 +40001,8 @@
           }
         },
         {
-          "map": "MAP_WHIRL_ISLANDS_1F",
-          "base_label": "gWhirlIslands_1F",
+          "map": "MAP_GS_WHIRL_ISLANDS_1F",
+          "base_label": "gGs_WhirlIslands_1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -40125,8 +40125,8 @@
           }
         },
         {
-          "map": "MAP_WHIRL_ISLANDS_B1F",
-          "base_label": "gWhirlIslands_B1F",
+          "map": "MAP_GS_WHIRL_ISLANDS_B1F",
+          "base_label": "gGs_WhirlIslands_B1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -40279,8 +40279,8 @@
           }
         },
         {
-          "map": "MAP_WHIRL_ISLANDS_B2F",
-          "base_label": "gWhirlIslands_B2F",
+          "map": "MAP_GS_WHIRL_ISLANDS_B2F",
+          "base_label": "gGs_WhirlIslands_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -40433,8 +40433,8 @@
           }
         },
         {
-          "map": "MAP_CLIFF_EDGE_GATE",
-          "base_label": "gCliffEdgeGate",
+          "map": "MAP_GS_CLIFF_EDGE_GATE",
+          "base_label": "gGs_CliffEdgeGate",
           "water_mons": {
             "encounter_rate": 4,
             "mons": [
@@ -40467,8 +40467,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE47",
-          "base_label": "gRoute47",
+          "map": "MAP_GS_ROUTE47",
+          "base_label": "gGs_Route47",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -40651,8 +40651,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE48",
-          "base_label": "gRoute48",
+          "map": "MAP_GS_ROUTE48",
+          "base_label": "gGs_Route48",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -40750,8 +40750,8 @@
           }
         },
         {
-          "map": "MAP_CLIFF_EDGE_CAVE",
-          "base_label": "gCliffEdgeCave",
+          "map": "MAP_GS_CLIFF_EDGE_CAVE",
+          "base_label": "gGs_CliffEdgeCave",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -40849,8 +40849,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE42",
-          "base_label": "gRoute42",
+          "map": "MAP_GS_ROUTE42",
+          "base_label": "gGs_Route42",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -41033,8 +41033,8 @@
           }
         },
         {
-          "map": "MAP_MT_MORTAR_1F_SOUTH",
-          "base_label": "gMtMortar_1F_South",
+          "map": "MAP_GS_MT_MORTAR_1F_SOUTH",
+          "base_label": "gGs_MtMortar_1F_South",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -41187,8 +41187,8 @@
           }
         },
         {
-          "map": "MAP_MT_MORTAR_1F_NORTH",
-          "base_label": "gMtMortar_1F_North",
+          "map": "MAP_GS_MT_MORTAR_1F_NORTH",
+          "base_label": "gGs_MtMortar_1F_North",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -41341,8 +41341,8 @@
           }
         },
         {
-          "map": "MAP_MT_MORTAR_B1F",
-          "base_label": "gMtMortar_B1F",
+          "map": "MAP_GS_MT_MORTAR_B1F",
+          "base_label": "gGs_MtMortar_B1F",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -41495,8 +41495,8 @@
           }
         },
         {
-          "map": "MAP_MT_MORTAR_2F",
-          "base_label": "gMtMortar_2F",
+          "map": "MAP_GS_MT_MORTAR_2F",
+          "base_label": "gGs_MtMortar_2F",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -41649,8 +41649,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE43",
-          "base_label": "gRoute43",
+          "map": "MAP_GS_ROUTE43",
+          "base_label": "gGs_Route43",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -41833,8 +41833,8 @@
           }
         },
         {
-          "map": "MAP_LAKE_OF_RAGE",
-          "base_label": "gLakeOfRage",
+          "map": "MAP_GS_LAKE_OF_RAGE",
+          "base_label": "gGs_LakeOfRage",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -41987,8 +41987,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE44",
-          "base_label": "gRoute44",
+          "map": "MAP_GS_ROUTE44",
+          "base_label": "gGs_Route44",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -42171,8 +42171,8 @@
           }
         },
         {
-          "map": "MAP_ICE_PATH_1F",
-          "base_label": "gIcePath_1F",
+          "map": "MAP_GS_ICE_PATH_1F",
+          "base_label": "gGs_IcePath_1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -42240,8 +42240,8 @@
           }
         },
         {
-          "map": "MAP_ICE_PATH_B1F",
-          "base_label": "gIcePath_B1F",
+          "map": "MAP_GS_ICE_PATH_B1F",
+          "base_label": "gGs_IcePath_B1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -42309,8 +42309,8 @@
           }
         },
         {
-          "map": "MAP_ICE_PATH_B2F",
-          "base_label": "gIcePath_B2F",
+          "map": "MAP_GS_ICE_PATH_B2F",
+          "base_label": "gGs_IcePath_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -42378,8 +42378,8 @@
           }
         },
         {
-          "map": "MAP_ICE_PATH_B3F",
-          "base_label": "gIcePath_B3F",
+          "map": "MAP_GS_ICE_PATH_B3F",
+          "base_label": "gGs_IcePath_B3F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -42447,8 +42447,8 @@
           }
         },
         {
-          "map": "MAP_ICE_PATH_B4F",
-          "base_label": "gIcePath_B4F",
+          "map": "MAP_GS_ICE_PATH_B4F",
+          "base_label": "gGs_IcePath_B4F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -42516,8 +42516,8 @@
           }
         },
         {
-          "map": "MAP_DRAGONS_DEN_CAVERN",
-          "base_label": "gDragonsDen_Cavern",
+          "map": "MAP_GS_DRAGONS_DEN_CAVERN",
+          "base_label": "gGs_DragonsDen_Cavern",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -42605,8 +42605,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE45",
-          "base_label": "gRoute45",
+          "map": "MAP_GS_ROUTE45",
+          "base_label": "gGs_Route45",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -42824,8 +42824,8 @@
           }
         },
         {
-          "map": "MAP_DARK_CAVE_NORTH_SIDE",
-          "base_label": "gDarkCave2",
+          "map": "MAP_GS_DARK_CAVE_NORTH_SIDE",
+          "base_label": "gGs_DarkCave2",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -42978,8 +42978,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_OUTSIDE",
-          "base_label": "gMtSilver",
+          "map": "MAP_GS_MT_SILVER_OUTSIDE",
+          "base_label": "gGs_MtSilver",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -43162,8 +43162,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_1F_ITEM_ROOM",
-          "base_label": "gMtSilver_1F_ItemRoom",
+          "map": "MAP_GS_MT_SILVER_1F_ITEM_ROOM",
+          "base_label": "gGs_MtSilver_1F_ItemRoom",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -43316,8 +43316,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_1F_MOLTRES_ROOM",
-          "base_label": "gMtSilver_1F_MoltresRoom",
+          "map": "MAP_GS_MT_SILVER_1F_MOLTRES_ROOM",
+          "base_label": "gGs_MtSilver_1F_MoltresRoom",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -43470,8 +43470,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
-          "base_label": "gMtSilver_1F_WaterfallRoom",
+          "map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
+          "base_label": "gGs_MtSilver_1F_WaterfallRoom",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -43624,8 +43624,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_MOUNTAIN_SIDE",
-          "base_label": "gMtSilver_MountainSide",
+          "map": "MAP_GS_MT_SILVER_MOUNTAIN_SIDE",
+          "base_label": "gGs_MtSilver_MountainSide",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -43808,8 +43808,8 @@
           }
         },
         {
-          "map": "MAP_TOHJO_FALLS_CAVERN",
-          "base_label": "gTohjoFalls",
+          "map": "MAP_GS_TOHJO_FALLS_CAVERN",
+          "base_label": "gGs_TohjoFalls",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -43962,8 +43962,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE27",
-          "base_label": "gRoute27",
+          "map": "MAP_GS_ROUTE27",
+          "base_label": "gGs_Route27",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -44146,8 +44146,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE26",
-          "base_label": "gRoute26",
+          "map": "MAP_GS_ROUTE26",
+          "base_label": "gGs_Route26",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -44330,8 +44330,8 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_KANTO_B2F",
-          "base_label": "gVictoryRoadKanto_B2F",
+          "map": "MAP_GS_VICTORY_ROAD_KANTO_B2F",
+          "base_label": "gGs_VictoryRoadKanto_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -44484,8 +44484,8 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_KANTO_B1F",
-          "base_label": "gVictoryRoadKanto_B1F",
+          "map": "MAP_GS_VICTORY_ROAD_KANTO_B1F",
+          "base_label": "gGs_VictoryRoadKanto_B1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -44638,8 +44638,8 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_KANTO_1F",
-          "base_label": "gVictoryRoadKanto_1F",
+          "map": "MAP_GS_VICTORY_ROAD_KANTO_1F",
+          "base_label": "gGs_VictoryRoadKanto_1F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -48138,8 +48138,8 @@
           }
         },
         {
-          "map": "MAP_DIGLETTS_CAVE_TUNNEL",
-          "base_label": "gDiglettsCave_Tunnel",
+          "map": "MAP_GS_DIGLETTS_CAVE_TUNNEL",
+          "base_label": "gGs_DiglettsCave_Tunnel",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -48894,8 +48894,8 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_CAVE",
-          "base_label": "gMtMoon_Cave",
+          "map": "MAP_GS_MT_MOON_CAVE",
+          "base_label": "gGs_MtMoon_Cave",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -49485,8 +49485,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE21",
-          "base_label": "gRoute21",
+          "map": "MAP_GS_ROUTE21",
+          "base_label": "gGs_Route21",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -49863,8 +49863,8 @@
           }
         },
         {
-          "map": "MAP_ROUTE28",
-          "base_label": "gRoute28",
+          "map": "MAP_GS_ROUTE28",
+          "base_label": "gGs_Route28",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -50082,8 +50082,8 @@
           }
         },
         {
-          "map": "MAP_NEW_BARK_TOWN",
-          "base_label": "gNewBarkTown",
+          "map": "MAP_GS_NEW_BARK_TOWN",
+          "base_label": "gGs_NewBarkTown",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -50301,8 +50301,8 @@
           }
         },
         {
-          "map": "MAP_CHERRYGROVE_CITY",
-          "base_label": "gCherrygroveCity",
+          "map": "MAP_GS_CHERRYGROVE_CITY",
+          "base_label": "gGs_CherrygroveCity",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -50455,8 +50455,8 @@
           }
         },
         {
-          "map": "MAP_VIOLET_CITY",
-          "base_label": "gVioletCity",
+          "map": "MAP_GS_VIOLET_CITY",
+          "base_label": "gGs_VioletCity",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -50674,8 +50674,8 @@
           }
         },
         {
-          "map": "MAP_ECRUTEAK_CITY",
-          "base_label": "gEcruteakCity",
+          "map": "MAP_GS_ECRUTEAK_CITY",
+          "base_label": "gGs_EcruteakCity",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -50828,8 +50828,8 @@
           }
         },
         {
-          "map": "MAP_OLIVINE_CITY",
-          "base_label": "gOlivineCity",
+          "map": "MAP_GS_OLIVINE_CITY",
+          "base_label": "gGs_OlivineCity",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -51047,8 +51047,8 @@
           }
         },
         {
-          "map": "MAP_OLIVINE_CITY_PORT_OUTSIDE",
-          "base_label": "gOlivineCity_PortOutside",
+          "map": "MAP_GS_OLIVINE_CITY_PORT_OUTSIDE",
+          "base_label": "gGs_OlivineCity_PortOutside",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -51236,8 +51236,8 @@
           }
         },
         {
-          "map": "MAP_CIANWOOD_CITY",
-          "base_label": "gCianwoodCity",
+          "map": "MAP_GS_CIANWOOD_CITY",
+          "base_label": "gGs_CianwoodCity",
           "water_mons": {
             "encounter_rate": 7,
             "mons": [
@@ -51390,8 +51390,8 @@
           }
         },
         {
-          "map": "MAP_BLACKTHORN_CITY",
-          "base_label": "gBlackthornCity",
+          "map": "MAP_GS_BLACKTHORN_CITY",
+          "base_label": "gGs_BlackthornCity",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -51828,8 +51828,8 @@
           }
         },
         {
-          "map": "MAP_VERMILION_CITY_PORT_OUTSIDE",
-          "base_label": "gVermilionCity_PortOutside",
+          "map": "MAP_GS_VERMILION_CITY_PORT_OUTSIDE",
+          "base_label": "gGs_VermilionCity_PortOutside",
           "land_mons": {
             "encounter_rate": 0,
             "mons": [
@@ -52836,8 +52836,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_2F",
-          "base_label": "gMtSilver_2F",
+          "map": "MAP_GS_MT_SILVER_2F",
+          "base_label": "gGs_MtSilver_2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -52990,8 +52990,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_SNOW",
-          "base_label": "gMtSilver_SnowUnused",
+          "map": "MAP_GS_MT_SILVER_SNOW",
+          "base_label": "gGs_MtSilver_SnowUnused",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -53059,8 +53059,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_SNOW",
-          "base_label": "gMtSilver_Snow",
+          "map": "MAP_GS_MT_SILVER_SNOW",
+          "base_label": "gGs_MtSilver_Snow",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -53128,8 +53128,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_SNOW",
-          "base_label": "gMtSilver_SnowNight",
+          "map": "MAP_GS_MT_SILVER_SNOW",
+          "base_label": "gGs_MtSilver_SnowNight",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -53197,8 +53197,8 @@
           }
         },
         {
-          "map": "MAP_MT_SILVER_3F",
-          "base_label": "gMtSilver_3F",
+          "map": "MAP_GS_MT_SILVER_3F",
+          "base_label": "gGs_MtSilver_3F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -53266,8 +53266,8 @@
           }
         },
         {
-          "map": "MAP_MAHOGANYTOWN",
-          "base_label": "gMahoganytown",
+          "map": "MAP_GS_MAHOGANYTOWN",
+          "base_label": "gGs_Mahoganytown",
           "rock_smash_mons": {
             "encounter_rate": 60,
             "mons": [
@@ -53737,8 +53737,8 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_B2F",
-          "base_label": "gCeruleanCave_B2F",
+          "map": "MAP_GS_CERULEAN_CAVE_B2F",
+          "base_label": "gGs_CeruleanCave_B2F",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -53921,8 +53921,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_3F",
-          "base_label": "gTinTower_3F",
+          "map": "MAP_GS_TIN_TOWER_3F",
+          "base_label": "gGs_TinTower_3F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -53990,8 +53990,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_4F",
-          "base_label": "gTinTower_4F",
+          "map": "MAP_GS_TIN_TOWER_4F",
+          "base_label": "gGs_TinTower_4F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54059,8 +54059,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_5F",
-          "base_label": "gTinTower_5F",
+          "map": "MAP_GS_TIN_TOWER_5F",
+          "base_label": "gGs_TinTower_5F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54128,8 +54128,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_6F",
-          "base_label": "gTinTower_6F",
+          "map": "MAP_GS_TIN_TOWER_6F",
+          "base_label": "gGs_TinTower_6F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54197,8 +54197,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_7F",
-          "base_label": "gTinTower_7F",
+          "map": "MAP_GS_TIN_TOWER_7F",
+          "base_label": "gGs_TinTower_7F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54266,8 +54266,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_8F",
-          "base_label": "gTinTower_8F",
+          "map": "MAP_GS_TIN_TOWER_8F",
+          "base_label": "gGs_TinTower_8F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54335,8 +54335,8 @@
           }
         },
         {
-          "map": "MAP_TIN_TOWER_9F",
-          "base_label": "gTinTower_9F",
+          "map": "MAP_GS_TIN_TOWER_9F",
+          "base_label": "gGs_TinTower_9F",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54404,8 +54404,8 @@
           }
         },
         {
-          "map": "MAP_NATIONAL_PARK_BUG_CONTEST",
-          "base_label": "gNationalPark_BugContest",
+          "map": "MAP_GS_NATIONAL_PARK_BUG_CONTEST",
+          "base_label": "gGs_NationalPark_BugContest",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54473,8 +54473,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_TOP_MID",
-          "base_label": "gSafariZone_Top_Mid0",
+          "map": "MAP_GS_SAFARI_ZONE_TOP_MID",
+          "base_label": "gGs_SafariZone_Top_Mid0",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54627,8 +54627,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_LOW_MID",
-          "base_label": "gSafariZone_Low_Mid0",
+          "map": "MAP_GS_SAFARI_ZONE_LOW_MID",
+          "base_label": "gGs_SafariZone_Low_Mid0",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54781,8 +54781,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_LOW_LEFT",
-          "base_label": "gSafariZone_Low_Left0",
+          "map": "MAP_GS_SAFARI_ZONE_LOW_LEFT",
+          "base_label": "gGs_SafariZone_Low_Left0",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54850,8 +54850,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_TOP_LEFT",
-          "base_label": "gSafariZone_Top_Left0",
+          "map": "MAP_GS_SAFARI_ZONE_TOP_LEFT",
+          "base_label": "gGs_SafariZone_Top_Left0",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -54919,8 +54919,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_LOW_RIGHT",
-          "base_label": "gSafariZone_Low_Right0",
+          "map": "MAP_GS_SAFARI_ZONE_LOW_RIGHT",
+          "base_label": "gGs_SafariZone_Low_Right0",
           "land_mons": {
             "encounter_rate": 5,
             "mons": [
@@ -55073,8 +55073,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_TOP_RIGHT",
-          "base_label": "gSafariZone_Top_Right0",
+          "map": "MAP_GS_SAFARI_ZONE_TOP_RIGHT",
+          "base_label": "gGs_SafariZone_Top_Right0",
           "land_mons": {
             "encounter_rate": 20,
             "mons": [
@@ -55296,8 +55296,8 @@
           }
         },
         {
-          "map": "MAP_AZALEA_TOWN",
-          "base_label": "gAzaleaTown",
+          "map": "MAP_GS_AZALEA_TOWN",
+          "base_label": "gGs_AzaleaTown",
           "rock_smash_mons": {
             "encounter_rate": 60,
             "mons": [
@@ -55330,8 +55330,8 @@
           }
         },
         {
-          "map": "MAP_GOLDENROD_CITY",
-          "base_label": "gGoldenrodCity",
+          "map": "MAP_GS_GOLDENROD_CITY",
+          "base_label": "gGs_GoldenrodCity",
           "rock_smash_mons": {
             "encounter_rate": 60,
             "mons": [
@@ -55364,8 +55364,8 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_GATE",
-          "base_label": "gSafariZoneGate",
+          "map": "MAP_GS_SAFARI_ZONE_GATE",
+          "base_label": "gGs_SafariZoneGate",
           "rock_smash_mons": {
             "encounter_rate": 60,
             "mons": [

@@ -1,7 +1,7 @@
 {
-  "id": "MAP_LAVENDER_TOWN_SOUL_HOUSE",
+  "id": "MAP_GS_LAVENDER_TOWN_SOUL_HOUSE",
   "name": "LavenderTown_SoulHouse",
-  "layout": "LAYOUT_LAVENDER_TOWN_SOUL_HOUSE",
+  "layout": "LAYOUT_GS_LAVENDER_TOWN_SOUL_HOUSE",
   "music": "MUS_HG_LAVENDER",
   "region_map_section": "MAPSEC_GS_LAVENDER_TOWN",
   "requires_flash": false,

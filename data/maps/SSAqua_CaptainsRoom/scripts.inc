@@ -30,7 +30,7 @@ SSAqua_CaptainsRoom_EventScript_Granddaughter::
 	setflag FLAG_HIDE_SSAQUA_CAPTAINS_ROOM_GRANDDAUGHTER
 	setvar VAR_SSAQUA_STATE, 4
 	clearflag FLAG_HIDE_SSAQUA_ROOM_SSE_GRANDDAUGHTER
-	warp MAP_SSAQUA_ROOM_SSE, 0
+	warp MAP_GS_SSAQUA_ROOM_SSE, 0
 	release
 	end
 

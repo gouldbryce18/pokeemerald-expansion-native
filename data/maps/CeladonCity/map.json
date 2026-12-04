@@ -240,14 +240,14 @@
       "x": 30,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_APARTMENTS_1F",
+      "dest_map": "MAP_GS_CELADON_CITY_APARTMENTS_1F",
       "dest_warp_id": "3"
     },
     {
       "x": 48,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_POKEMON_CENTER",
+      "dest_map": "MAP_GS_CELADON_CITY_POKEMON_CENTER",
       "dest_warp_id": "0"
     },
     {
@@ -275,14 +275,14 @@
       "x": 41,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_HOUSE2",
+      "dest_map": "MAP_GS_CELADON_CITY_HOUSE2",
       "dest_warp_id": "0"
     },
     {
       "x": 30,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_APARTMENTS_1F",
+      "dest_map": "MAP_GS_CELADON_CITY_APARTMENTS_1F",
       "dest_warp_id": "2"
     }
   ],

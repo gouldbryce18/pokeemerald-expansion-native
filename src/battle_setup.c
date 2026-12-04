@@ -1061,6 +1061,8 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
 static u16 GetTrainerFlagId(u16 trainerId)
 {
 #if !IS_FRLG
+    if (IsKantoTrainerId(trainerId))
+        return KANTO_TRAINER_FLAGS_START + (trainerId - KANTO_TRAINERS_START);
     if (IsJohtoTrainerId(trainerId))
         return JOHTO_TRAINER_FLAGS_START + (trainerId - JOHTO_TRAINERS_START);
 #endif

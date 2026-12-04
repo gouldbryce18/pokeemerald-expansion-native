@@ -1,9 +1,9 @@
 {
-  "id": "MAP_LAKE_OF_RAGE_HOUSE2",
+  "id": "MAP_GS_LAKE_OF_RAGE_HOUSE2",
   "name": "LakeOfRage_House2",
-  "layout": "LAYOUT_LAKE_OF_RAGE_HOUSE2",
+  "layout": "LAYOUT_GS_LAKE_OF_RAGE_HOUSE2",
   "music": "MUS_HG_ROUTE42",
-  "region_map_section": "MAPSEC_LAKE_OF_RAGE",
+  "region_map_section": "MAPSEC_GS_LAKE_OF_RAGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -33,7 +33,7 @@
       "x": 4,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_LAKE_OF_RAGE",
+      "dest_map": "MAP_GS_LAKE_OF_RAGE",
       "dest_warp_id": "0"
     }
   ],

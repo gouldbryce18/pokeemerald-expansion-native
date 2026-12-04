@@ -1,9 +1,9 @@
 {
-  "id": "MAP_SAFARI_ZONE_GATE",
+  "id": "MAP_GS_SAFARI_ZONE_GATE",
   "name": "SafariZoneGate",
-  "layout": "LAYOUT_SAFARI_ZONE_GATE",
+  "layout": "LAYOUT_GS_SAFARI_ZONE_GATE",
   "music": "MUS_HG_SAFARI_ZONE_GATE",
-  "region_map_section": "MAPSEC_SAFARI_ZONE_GATE",
+  "region_map_section": "MAPSEC_GS_SAFARI_ZONE_GATE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_TOWN",
@@ -14,7 +14,7 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE48",
+      "map": "MAP_GS_ROUTE48",
       "offset": -7,
       "direction": "down"
     }
@@ -169,14 +169,14 @@
       "x": 16,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
+      "dest_map": "MAP_GS_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
       "dest_warp_id": "1"
     },
     {
       "x": 11,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_SAFARI_ZONE_GATE_POKEMON_CENTER",
+      "dest_map": "MAP_GS_SAFARI_ZONE_GATE_POKEMON_CENTER",
       "dest_warp_id": "0"
     }
   ],

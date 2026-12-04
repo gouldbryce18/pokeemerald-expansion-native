@@ -1,7 +1,7 @@
 {
-  "id": "MAP_MT_MOON_CAVE",
+  "id": "MAP_GS_MT_MOON_CAVE",
   "name": "MtMoon_Cave",
-  "layout": "LAYOUT_MT_MOON_CAVE",
+  "layout": "LAYOUT_GS_MT_MOON_CAVE",
   "music": "MUS_HG_ROCK_TUNNEL",
   "region_map_section": "MAPSEC_GS_MT_MOON",
   "requires_flash": false,
@@ -230,14 +230,14 @@
       "x": 24,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_MT_MOON_OUTSIDE",
+      "dest_map": "MAP_GS_MT_MOON_OUTSIDE",
       "dest_warp_id": "1"
     },
     {
       "x": 32,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_MT_MOON_OUTSIDE",
+      "dest_map": "MAP_GS_MT_MOON_OUTSIDE",
       "dest_warp_id": "2"
     }
   ],

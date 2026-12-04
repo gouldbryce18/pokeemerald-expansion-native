@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MT_SILVER_MOUNTAIN_SIDE",
+  "id": "MAP_GS_MT_SILVER_MOUNTAIN_SIDE",
   "name": "MtSilver_MountainSide",
-  "layout": "LAYOUT_MT_SILVER_MOUNTAIN_SIDE",
+  "layout": "LAYOUT_GS_MT_SILVER_MOUNTAIN_SIDE",
   "music": "MUS_HG_LIGHTHOUSE",
-  "region_map_section": "MAPSEC_MT_SILVER",
+  "region_map_section": "MAPSEC_GS_MT_SILVER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -306,21 +306,21 @@
       "x": 28,
       "y": 18,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "3"
     },
     {
       "x": 35,
       "y": 31,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "4"
     },
     {
       "x": 42,
       "y": 40,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "6"
     }
   ],

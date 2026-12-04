@@ -2436,11 +2436,9 @@
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        0
 #else
 // Pokémon Universe: the stubs above are replaced by flags_kanto.h, generated from them by
-// tools/universe/gen_kanto_ids.py, which gives each FRLG-only flag a number in a Kanto block.
+// tools/universe/gen_kanto_ids.py, which gives each FRLG-only flag a number in Kanto's block
+// (docs/REGION_TEMPLATE.md; src/event_data.c checks it is in its slot).
 #include "constants/flags_kanto.h"
-#if KANTO_FLAGS_START != DAILY_FLAGS_END + 1
-#error "Emerald's flags changed: run tools/universe/gen_kanto_ids.py"
-#endif
 // Pokémon Universe: Johto's flags, from the Gen 2 port (tools/universe/gen_johto_ids.py).
 #include "constants/flags_johto.h"
 #endif // KANTO_GEN

@@ -12,7 +12,7 @@ EcruteakCity_OnTransition::
 	end
 
 EcruteakCity_OnLoad::
-	setrespawn HEAL_LOCATION_ECRUTEAK_CITY
+	setrespawn HEAL_LOCATION_GS_ECRUTEAK_CITY
 	end
 
 EcruteakCity_Test_Lugia::

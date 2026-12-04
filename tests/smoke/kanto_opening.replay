@@ -1274,9 +1274,18 @@ expect party_count=1
 expect party0_species=1
 expect player_gender=MALE
 # Kanto's story is in Kanto's region space (include/region_save.h): the rival battle's flag and
-# the lab's scene var are Kanto's (flag 2968 FLAG_BEAT_RIVAL_IN_OAKS_LAB, var 16725
+# the lab's scene var are Kanto's (flag 25144 FLAG_BEAT_RIVAL_IN_OAKS_LAB, var 16725
 # VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB)
-expect flag:2968=1
+expect flag:25144=1
+# Kanto's own trainers (docs/REGION_TEMPLATE.md): the rival with Charmander,
+# TRAINER_RIVAL_OAKS_LAB_CHARMANDER (Kanto id 0x1000 + FRLG 228), is beaten: its flag is
+# KANTO_TRAINER_FLAGS_START 0x6C00 + 228 = 27876, in Kanto's save space
+# Kanto's own "got a Pokémon" (docs/REGION_TEMPLATE.md): set in Kanto's save space, not Hoenn's
+# (3) or Johto's (2), so Elm still gives a starter; no region has a badge yet
+expect got_pokemon=1:1,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0
+expect badges=1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0
+expect flag:27876=1
+expect flag:27875=0  # the Bulbasaur rival (227) was not fought
 expect var:16725=4
 
 # ---- save, cold restart, Continue: Kanto's progress comes back from the save file
@@ -1311,5 +1320,5 @@ expect player_name=JOEY
 expect map_name=MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB
 expect party_count=1
 expect party0_species=1
-expect flag:2968=1
+expect flag:25144=1
 expect var:16725=4

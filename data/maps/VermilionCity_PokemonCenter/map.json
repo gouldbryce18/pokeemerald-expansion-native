@@ -1,7 +1,7 @@
 {
-  "id": "MAP_VERMILION_CITY_POKEMON_CENTER",
+  "id": "MAP_GS_VERMILION_CITY_POKEMON_CENTER",
   "name": "VermilionCity_PokemonCenter",
-  "layout": "LAYOUT_VERMILION_CITY_POKEMON_CENTER",
+  "layout": "LAYOUT_GS_VERMILION_CITY_POKEMON_CENTER",
   "music": "MUS_RG_POKE_CENTER",
   "region_map_section": "MAPSEC_GS_VERMILION_CITY",
   "requires_flash": false,

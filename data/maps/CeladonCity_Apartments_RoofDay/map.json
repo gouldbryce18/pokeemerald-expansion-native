@@ -1,7 +1,7 @@
 {
-  "id": "MAP_CELADON_CITY_APARTMENTS_ROOF_DAY",
+  "id": "MAP_GS_CELADON_CITY_APARTMENTS_ROOF_DAY",
   "name": "CeladonCity_Apartments_RoofDay",
-  "layout": "LAYOUT_CELADON_CITY_APARTMENTS_ROOF_DAY",
+  "layout": "LAYOUT_GS_CELADON_CITY_APARTMENTS_ROOF_DAY",
   "music": "MUS_HG_CELADON",
   "region_map_section": "MAPSEC_GS_CELADON_CITY",
   "requires_flash": false,
@@ -33,21 +33,21 @@
       "x": 4,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_APARTMENTS_3F",
+      "dest_map": "MAP_GS_CELADON_CITY_APARTMENTS_3F",
       "dest_warp_id": "0"
     },
     {
       "x": 10,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_APARTMENTS_3F",
+      "dest_map": "MAP_GS_CELADON_CITY_APARTMENTS_3F",
       "dest_warp_id": "1"
     },
     {
       "x": 2,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_CELADON_CITY_APARTMENTS_ROOF_HOUSE",
+      "dest_map": "MAP_GS_CELADON_CITY_APARTMENTS_ROOF_HOUSE",
       "dest_warp_id": "0"
     }
   ],

@@ -5,7 +5,7 @@
 // The Gen 2 port's own vars, in a Johto block kept in Johto's save space.
 // From smithk200/Gold-And-Silver-Gen-3-Decomp 86e3c73dcf5d85f5f475c63ccd869dcdff26874f.
 
-#define JOHTO_VARS_START 0x4200 // after KANTO_VARS_END
+#define JOHTO_VARS_START 0x4200 // REGION_VARS_START(REGION_JOHTO)
 #define JOHTO_VARS_END   0x42ff
 #define JOHTO_VARS_COUNT (JOHTO_VARS_END - JOHTO_VARS_START + 1)
 

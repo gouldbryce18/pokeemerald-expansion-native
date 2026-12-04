@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE39",
+  "id": "MAP_GS_ROUTE39",
   "name": "Route39",
-  "layout": "LAYOUT_ROUTE39",
+  "layout": "LAYOUT_GS_ROUTE39",
   "music": "MUS_HG_ROUTE38",
-  "region_map_section": "MAPSEC_ROUTE_39",
+  "region_map_section": "MAPSEC_GS_ROUTE_39",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE38",
+      "map": "MAP_GS_ROUTE38",
       "offset": 0,
       "direction": "right"
     },
     {
-      "map": "MAP_OLIVINE_CITY",
+      "map": "MAP_GS_OLIVINE_CITY",
       "offset": 6,
       "direction": "down"
     }
@@ -291,21 +291,21 @@
       "x": 21,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE39_FARM_HOUSE",
+      "dest_map": "MAP_GS_ROUTE39_FARM_HOUSE",
       "dest_warp_id": "0"
     },
     {
       "x": 15,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE39_BARN",
+      "dest_map": "MAP_GS_ROUTE39_BARN",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE39_BARN",
+      "dest_map": "MAP_GS_ROUTE39_BARN",
       "dest_warp_id": "0"
     }
   ],

@@ -8,7 +8,7 @@ IndigoPlateau_PokemonCenter_MapScripts::
 	.byte 0
 
 IndigoPlateau_PokemonCenter_OnLoad::
-	setrespawn HEAL_LOCATION_INDIGO_PLATEAU_POKEMON_CENTER
+	setrespawn HEAL_LOCATION_GS_INDIGO_PLATEAU_POKEMON_CENTER
 	end
 
 IndigoPlateau_PokemonCenter_OnFrame::
@@ -128,7 +128,7 @@ IndigoPlateau_EventScript_PsychicTeleport::
 	applymovement LOCALID_INDIGOPLATEAU_ABRA, IndigoPLateau_Movement_Abra
 	waitmovement 0
 	fadescreen FADE_TO_WHITE
-	warpteleport MAP_NEW_BARK_TOWN, 20, 12
+	warpteleport MAP_GS_NEW_BARK_TOWN, 20, 12
 	release
 	end
 	

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_BLACKTHORN_CITY",
+  "id": "MAP_GS_BLACKTHORN_CITY",
   "name": "BlackthornCity",
-  "layout": "LAYOUT_BLACKTHORN_CITY",
+  "layout": "LAYOUT_GS_BLACKTHORN_CITY",
   "music": "MUS_HG_AZALEA",
-  "region_map_section": "MAPSEC_BLACKTHORN_CITY",
+  "region_map_section": "MAPSEC_GS_BLACKTHORN_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_CITY",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE44",
+      "map": "MAP_GS_ROUTE44",
       "offset": -9,
       "direction": "left"
     },
     {
-      "map": "MAP_ROUTE45",
+      "map": "MAP_GS_ROUTE45",
       "offset": -6,
       "direction": "down"
     }
@@ -239,56 +239,56 @@
       "x": 42,
       "y": 22,
       "elevation": 0,
-      "dest_map": "MAP_ICE_PATH_1F",
+      "dest_map": "MAP_GS_ICE_PATH_1F",
       "dest_warp_id": "3"
     },
     {
       "x": 26,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_ENTRANCE",
+      "dest_map": "MAP_GS_DRAGONS_DEN_ENTRANCE",
       "dest_warp_id": "0"
     },
     {
       "x": 24,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_GYM",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_GYM",
       "dest_warp_id": "0"
     },
     {
       "x": 21,
       "y": 39,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE1",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_HOUSE1",
       "dest_warp_id": "0"
     },
     {
       "x": 36,
       "y": 41,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE2",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_HOUSE2",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 48,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_MART",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_MART",
       "dest_warp_id": "0"
     },
     {
       "x": 27,
       "y": 48,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_POKEMON_CENTER",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_POKEMON_CENTER",
       "dest_warp_id": "0"
     },
     {
       "x": 10,
       "y": 49,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE3",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY_HOUSE3",
       "dest_warp_id": "0"
     }
   ],

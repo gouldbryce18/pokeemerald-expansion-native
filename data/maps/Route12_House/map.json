@@ -1,7 +1,7 @@
 {
-  "id": "MAP_ROUTE12_HOUSE",
+  "id": "MAP_GS_ROUTE12_HOUSE",
   "name": "Route12_House",
-  "layout": "LAYOUT_ROUTE12_HOUSE",
+  "layout": "LAYOUT_GS_ROUTE12_HOUSE",
   "music": "MUS_HG_ROUTE11",
   "region_map_section": "MAPSEC_GS_ROUTE_12",
   "requires_flash": false,

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GATE_RUINS_OF_ALPH_ROUTE32",
+  "id": "MAP_GS_GATE_RUINS_OF_ALPH_ROUTE32",
   "name": "Gate_RuinsOfAlph_Route32",
-  "layout": "LAYOUT_GATE_RUINS_OF_ALPH_ROUTE32",
+  "layout": "LAYOUT_GS_GATE_RUINS_OF_ALPH_ROUTE32",
   "music": "MUS_HG_ROUTE30",
-  "region_map_section": "MAPSEC_ROUTE_32",
+  "region_map_section": "MAPSEC_GS_ROUTE_32",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -33,14 +33,14 @@
       "x": 11,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE32",
+      "dest_map": "MAP_GS_ROUTE32",
       "dest_warp_id": "0"
     },
     {
       "x": 1,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_RUINS_OF_ALPH_OUTSIDE",
+      "dest_map": "MAP_GS_RUINS_OF_ALPH_OUTSIDE",
       "dest_warp_id": "0"
     }
   ],

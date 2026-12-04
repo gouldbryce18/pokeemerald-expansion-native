@@ -60,7 +60,7 @@ GoldenrodDeptElevator_EventScript_F0::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT, 10, 5
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_BASEMENT, 10, 5
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F1::
@@ -68,7 +68,7 @@ GoldenrodDeptElevator_EventScript_F1::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_1F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_1F, 9, 3
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F2::
@@ -76,7 +76,7 @@ GoldenrodDeptElevator_EventScript_F2::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_2F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_2F, 9, 3
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F3::
@@ -84,7 +84,7 @@ GoldenrodDeptElevator_EventScript_F3::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_3F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_3F, 9, 3
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F4::
@@ -92,7 +92,7 @@ GoldenrodDeptElevator_EventScript_F4::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_4F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_4F, 9, 3
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F5::
@@ -100,7 +100,7 @@ GoldenrodDeptElevator_EventScript_F5::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_5F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_5F, 9, 3
 	delay 60
 	end
 GoldenrodDeptElevator_EventScript_F6::
@@ -108,7 +108,7 @@ GoldenrodDeptElevator_EventScript_F6::
 	playse SE_SUCCESS
 	setvar VAR_ELEVATOR, 1
 	waitse
-	warp MAP_GOLDENROD_CITY_DEPARTMENT_STORE_6F, 9, 3
+	warp MAP_GS_GOLDENROD_CITY_DEPARTMENT_STORE_6F, 9, 3
 	delay 60
 	end
 
