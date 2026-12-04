@@ -61,5 +61,6 @@ Decided: Johto goes between Kanto and Hoenn (Kanto → Johto → Hoenn, owner's 
 
 ## How the owner likes to work
 
+- To play: `./pokemoninfinite` in the project folder (builds what changed, then starts the game).
 - Tests only at merge time: after each change, build it, commit it (noting it is untested) and let the owner try it. Before a PR/merge, run the full set: the Hoenn opening, debug-menu and Kanto replays on the plain and sanitized builds, plus `make check` (about 5 minutes). Re-record replays that are out of date.
 - Other reusable references (owner has permission): **Super Emerald** (same expansion version) as the technical model for combining regions; **Crossroads** as the model for keeping full stories.

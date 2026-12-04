@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# ./pokemoninfinite: build the game if anything changed, then play it.
+#
+#   ./pokemoninfinite              build (a couple of seconds when nothing changed), then play
+#   ./pokemoninfinite --no-build   play the last build as it is
+#   ./pokemoninfinite ARGS...      anything else is passed on to the game (docs/RUNNING.md)
+#
+# The game is build/native64/pokeemerald-native (64-bit, CLAUDE.md H1); this only starts it.
+set -eu
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+game="$here/build/native64/pokeemerald-native"
+
+build=1
+if [ "${1:-}" = "--no-build" ]; then
+    build=0
+    shift
+fi
+
+if [ "$build" = 1 ] || [ ! -x "$game" ]; then
+    echo "Building (only what changed)..."
+    if ! make -C "$here" -f Makefile.native -j"$(nproc)" native BITS=64 > "$here/build/last-build.log" 2>&1; then
+        echo "The build failed; the end of build/last-build.log:" >&2
+        tail -20 "$here/build/last-build.log" >&2
+        exit 1
+    fi
+fi
+
+exec "$game" "$@"
