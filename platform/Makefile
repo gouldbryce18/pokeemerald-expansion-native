@@ -128,6 +128,13 @@ endif
 # source that sanitizer reports and debugger backtraces stay accurate, which
 # -O2's inlining and reordering would blur, and keeps compile times short.
 OPTIMISATION := -O1 -g
+# The handheld (NATIVE_ARCH=aarch64, a Cortex-A53) needs the speed: at -O1 a
+# frame took 13.8 of its 16.7 ms there (2026-12-04). Its objects are neither
+# sanitized nor unit-tested; the x86-64 builds of the same code keep -O1 for
+# the reasons above.
+ifeq ($(NATIVE_ARCH),aarch64)
+OPTIMISATION := -O2 -g
+endif
 
 # AddressSanitizer (with LeakSanitizer, on by default on Linux) and
 # UndefinedBehaviorSanitizer on every object, tests and libplatform.a alike,

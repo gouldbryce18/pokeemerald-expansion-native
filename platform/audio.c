@@ -39,7 +39,14 @@
 /* SDL wants a power of two. 512 frames is 11 ms at 44.1 kHz. */
 #define DEVICE_BUFFER_SAMPLES 512u
 
+/* The most sound kept queued, in GBA frames: more on the handheld (64-bit
+ * ARM), where the queue must cover its slower frames (frame.h,
+ * FRAME_AUDIO_PREROLL_FRAMES): about 167 ms there, 67 ms elsewhere. */
+#if defined(__aarch64__)
+#define MAX_QUEUED_VIDEO_FRAMES 10u
+#else
 #define MAX_QUEUED_VIDEO_FRAMES 4u
+#endif
 
 static struct {
     bool initialised;

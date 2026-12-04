@@ -90,7 +90,14 @@
 
 /* Frames queued before playback starts, so the device does not start on an
  * empty queue (audio.h: the device starts paused). */
+/* The handheld (64-bit ARM, docs/BUILDING.md) gets a longer start: its ALSA
+ * driver under SDL 2.0.12 ran dry with 2 frames queued and the game's frames
+ * near the budget (the first device run, 2026-12-04). About 100 ms there. */
+#if defined(__aarch64__)
+#define FRAME_AUDIO_PREROLL_FRAMES 6u
+#else
 #define FRAME_AUDIO_PREROLL_FRAMES 2u
+#endif
 
 /* After a failed store of the save file, frames before the next attempt
  * (about one second); the image stays newer than the file meanwhile. */
