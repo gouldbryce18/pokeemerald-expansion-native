@@ -62,6 +62,9 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_ROUTE47` | `MUS_ROUTE119` | Route47, Route48, CliffEdgeGate, CliffEdgeCave, EmbeddedTower | |
 | `MUS_HG_SAFARI_ZONE` | `MUS_SAFARI_ZONE` | the Safari Zone's six areas | Emerald's Safari Zone song |
 | `MUS_HG_SAFARI_ZONE_GATE` | `MUS_RG_FUCHSIA` | SafariZoneGate, its entrance building | |
+| `MUS_HG_PALLET` | `MUS_RG_PALLET` | Gen 2 Pallet Town and its buildings | FRLG's own Pallet song |
+| `MUS_HG_ROUTE1` | `MUS_RG_ROUTE1` | Gen 2 Route 1 | |
+| `MUS_HG_ROUTE3` | `MUS_RG_ROUTE3` | Gen 2 Route 22 (HG/SS plays Route 3's song there) | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

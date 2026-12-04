@@ -334,3 +334,23 @@ const u16 gMetatiles_SafariZone_Entrance[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatileAttributes_SafariZone_Entrance[] = INCBIN_U16("data/tilesets/secondary/safari_zone_entrance/metatile_attributes.bin");
 
+
+const u16 gMetatiles_Gs_PalletTown[] = INCBIN_U16("data/tilesets/secondary/gs_pallet_town/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_PalletTown[] = INCBIN_U16("data/tilesets/secondary/gs_pallet_town/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatiles.bin");
+
+const u16 gMetatileAttributes_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatile_attributes.bin");
+
+
+const u16 gMetatiles_KantoMart[] = INCBIN_U16("data/tilesets/secondary/kanto_mart/metatiles.bin");
+
+const u16 gMetatileAttributes_KantoMart[] = INCBIN_U16("data/tilesets/secondary/kanto_mart/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ViridianCity_Gym[] = INCBIN_U16("data/tilesets/secondary/viridian_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_ViridianCity_Gym[] = INCBIN_U16("data/tilesets/secondary/viridian_city_gym/metatile_attributes.bin");
+

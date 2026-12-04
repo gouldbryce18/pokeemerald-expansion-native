@@ -803,3 +803,51 @@ const struct Tileset gTileset_SafariZone_Entrance =
     .callback = NULL,
 };
 
+
+const struct Tileset gTileset_Gs_PalletTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PalletTown,
+    .palettes = gTilesetPalettes_Gs_PalletTown,
+    .metatiles = gMetatiles_Gs_PalletTown,
+    .metatileAttributes = gMetatileAttributes_Gs_PalletTown,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Kanto_Building =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Kanto_Building,
+    .palettes = gTilesetPalettes_Kanto_Building,
+    .metatiles = gMetatiles_Kanto_Building,
+    .metatileAttributes = gMetatileAttributes_Kanto_Building,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_KantoMart =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantoMart,
+    .palettes = gTilesetPalettes_KantoMart,
+    .metatiles = gMetatiles_KantoMart,
+    .metatileAttributes = gMetatileAttributes_KantoMart,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ViridianCity_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianCity_Gym,
+    .palettes = gTilesetPalettes_ViridianCity_Gym,
+    .metatiles = gMetatiles_ViridianCity_Gym,
+    .metatileAttributes = gMetatileAttributes_ViridianCity_Gym,
+    .callback = NULL,
+};
+

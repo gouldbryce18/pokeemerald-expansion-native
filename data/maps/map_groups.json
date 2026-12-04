@@ -90,7 +90,10 @@
     "gMapGroup_Gs_IndoorMahogany",
     "gMapGroup_Gs_IndoorBlackthorn",
     "gMapGroup_Gs_IndigoPlateau",
-    "gMapGroup_Gs_SafariZone"
+    "gMapGroup_Gs_SafariZone",
+    "gMapGroup_Gs_KantoTownsAndRoutes",
+    "gMapGroup_Gs_IndoorPallet",
+    "gMapGroup_Gs_IndoorViridian"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1449,5 +1452,24 @@
     "SafariZone_Top_Left",
     "SafariZone_Top_Mid",
     "SafariZone_Top_Right"
+  ],
+  "gMapGroup_Gs_KantoTownsAndRoutes": [
+    "PalletTown",
+    "Route1",
+    "ViridianCity",
+    "Route22"
+  ],
+  "gMapGroup_Gs_IndoorPallet": [
+    "PalletTown_RedsHouse_1F",
+    "PalletTown_RedsHouse_2F",
+    "PalletTown_Lab",
+    "PalletTown_House2"
+  ],
+  "gMapGroup_Gs_IndoorViridian": [
+    "ViridianCity_PokemonCenter",
+    "ViridianCity_Mart",
+    "ViridianCity_Gym",
+    "ViridianCity_House1",
+    "ViridianCity_House2"
   ]
 }

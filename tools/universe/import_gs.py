@@ -67,8 +67,10 @@ def gs_trainer_renames():
 
 
 def script_context(src, maps):
-    """What port_script needs to know about our game: every map id it will have, and the
-    labels our own scripts define (not the imported maps')."""
+    """What port_script needs to know: the imported maps' ids (a script warp may go only to
+    those; our other regions' maps with the same id, FRLG's Celadon store or Hoenn's islands,
+    are cut as the warp events' are), and the labels our own scripts define (not the imported
+    maps')."""
     known = {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
     for m in maps:
         known.add(load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id'])
@@ -76,7 +78,6 @@ def script_context(src, maps):
     for d in os.listdir(os.path.join(ROOT, 'data/maps')):
         p = os.path.join(ROOT, 'data/maps', d, 'map.json')
         if os.path.exists(p) and d not in maps:
-            known.add(load_json(p)['id'])
             s = os.path.join(ROOT, 'data/maps', d, 'scripts.inc')
             if os.path.exists(s):
                 labels.update(re.findall(r'^(\w+):', open(s, encoding='utf-8').read(), re.M))
@@ -100,7 +101,8 @@ def port_script(src, m, renames, context, report=None):
       - Johto's trainer names (gs_trainer_renames)
       - commands in their current form (OLD_COMMAND_FORMS: pokeemerald's extra arguments dropped)
       - specials by their current names (SPECIAL_RENAMES)
-      - a warp to a map we lack goes to this map instead (as a warp event's does)
+      - a warp to a map not imported (or one of our other regions') goes to this map instead
+        (as a warp event's does)
       - a label one of our own scripts also defines gets a Gs_ prefix (the port copied some of
         Emerald's scripts, e.g. Goldenrod's flower shop is Route 104's)
       - a branch on the port's Nuzlocke check, commented out in the port while the branch was

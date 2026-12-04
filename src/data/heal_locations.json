@@ -425,6 +425,22 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_GS_PALLET_TOWN",
+      "map": "MAP_GS_PALLET_TOWN",
+      "x": 11,
+      "y": 9,
+      "respawn_map": "MAP_PALLET_TOWN_LAB",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_VIRIDIAN_CITY",
+      "map": "MAP_GS_VIRIDIAN_CITY",
+      "x": 26,
+      "y": 27,
+      "respawn_map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_MT_SILVER",
       "map": "MAP_MT_SILVER_OUTSIDE",
       "x": 25,
@@ -543,6 +559,12 @@
     {
       "id": "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER",
       "map": "MAP_VIOLET_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_VIRIDIAN_CITY_POKEMON_CENTER",
+      "map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
     }

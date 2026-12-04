@@ -1415,3 +1415,87 @@ const u16 ALIGNED(4) gTilesetPalettes_SafariZone_Entrance[][16] =
     INCGFX_U16("data/tilesets/secondary/safari_zone_entrance/palettes/12.pal", ".gbapal"),
 };
 
+
+const u32 gTilesetTiles_Gs_PalletTown[] = INCGFX_U32("data/tilesets/secondary/gs_pallet_town/tiles.png", ".4bpp.fastSmol");
+
+
+const u16 ALIGNED(4) gTilesetPalettes_Gs_PalletTown[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gs_pallet_town/palettes/12.pal", ".gbapal"),
+};
+
+
+const u32 gTilesetTiles_Kanto_Building[] = INCGFX_U32("data/tilesets/primary/kanto_building/tiles.png", ".4bpp.fastSmol");
+
+
+const u16 ALIGNED(4) gTilesetPalettes_Kanto_Building[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/kanto_building/palettes/12.pal", ".gbapal"),
+};
+
+
+const u32 gTilesetTiles_KantoMart[] = INCGFX_U32("data/tilesets/secondary/kanto_mart/tiles.png", ".4bpp.fastSmol");
+
+
+const u16 ALIGNED(4) gTilesetPalettes_KantoMart[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kanto_mart/palettes/12.pal", ".gbapal"),
+};
+
+
+const u32 gTilesetTiles_ViridianCity_Gym[] = INCGFX_U32("data/tilesets/secondary/viridian_city_gym/tiles.png", ".4bpp.fastSmol");
+
+
+const u16 ALIGNED(4) gTilesetPalettes_ViridianCity_Gym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/viridian_city_gym/palettes/12.pal", ".gbapal"),
+};
+

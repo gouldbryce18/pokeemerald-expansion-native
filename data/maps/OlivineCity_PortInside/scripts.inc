@@ -173,7 +173,7 @@ OlivinePort_EventScript_ChoseSlateport::
 	closemessage
 	delay 20
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_ROUTE109, 21, 22
+	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 21, 22
 	release
 	end
 
@@ -181,7 +181,7 @@ OlivinePort_EventScript_ChoseBattleFrontier::
 	closemessage
 	delay 20
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 20, 67
+	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 20, 67
 	release
 	end	
 
@@ -203,7 +203,7 @@ OlivinePort_EventScript_ChoseSouthernIsland::
 	bufferitemname STR_VAR_1, ITEM_EON_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_SOUTHERN_ISLAND_EXTERIOR, 13, 22
+	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 22
 	release
 	end
 
@@ -214,7 +214,7 @@ OlivinePort_EventScript_ChoseBirthIsland::
 	bufferitemname STR_VAR_1, ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_BIRTH_ISLAND_EXTERIOR, 13, 23
+	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 23
 	release
 	end
 
@@ -225,7 +225,7 @@ OlivinePort_EventScript_ChoseFarawayIsland::
 	bufferitemname STR_VAR_1, ITEM_OLD_SEA_MAP
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_FARAWAY_ISLAND_ENTRANCE, 13, 38
+	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 38
 	release
 	end	
 

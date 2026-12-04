@@ -102,15 +102,20 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     North and the reception gate → Route 22 (13b); Ecruteak's Battle Frontier door. New Bark's
     doors to the port's "world hub" and Tin Tower's roof are the port's test shortcuts, cut for
     good (`CUT_WARPS` in `import_gs.py`). The importer lists them each run.
-13b. **Johto's links into Gen 2 Kanto are cut until it is imported** (decided 2026-12-04,
-    `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 26 North and the
-    reception gate → the port's Route 22; Ecruteak's door → the port's Battle Frontier. They come
-    back by themselves when those maps are imported (the importer renames them `MAP_GS_*`).
+13b. **Johto's links into Gen 2 Kanto** come back as its maps are imported (decided 2026-12-04,
+    `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 22 is in (Route
+    26 North and the reception gate lead to it again); Ecruteak's door → the port's Battle Frontier
+    still waits.
+13d. **Gen 2 Kanto's maps are tagged `REGION_JOHTO`** (the importer's one region): they share
+    Johto's flags, vars, trainers and save block, which is what the Gen 2 story needs, but anything
+    that reads the region (the region map, the Pokédex area screen, region names) will call them
+    Johto. Decide whether Gen 2 Kanto gets a region value of its own (e.g. a Kanto subregion) when
+    those screens are done.
 13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (46 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (49 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

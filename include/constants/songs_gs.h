@@ -50,5 +50,8 @@
 #define MUS_HG_ROUTE47          MUS_ROUTE119          // Routes 47-48, Cliff Cave, Embedded Tower
 #define MUS_HG_SAFARI_ZONE      MUS_SAFARI_ZONE       // Emerald's Safari Zone
 #define MUS_HG_SAFARI_ZONE_GATE MUS_RG_FUCHSIA        // the Safari Zone gate
+#define MUS_HG_PALLET           MUS_RG_PALLET         // Gen 2 Kanto: Pallet Town
+#define MUS_HG_ROUTE1           MUS_RG_ROUTE1         // Route 1
+#define MUS_HG_ROUTE3           MUS_RG_ROUTE3         // Route 22 (HG/SS plays Route 3's song there)
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

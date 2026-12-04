@@ -1858,6 +1858,22 @@
     {
       "id": "MAPSEC_GS_SAFARI_ZONE",
       "name": "SAFARI ZONE"
+    },
+    {
+      "id": "MAPSEC_GS_PALLET_TOWN",
+      "name": "PALLET TOWN"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_1",
+      "name": "ROUTE 1"
+    },
+    {
+      "id": "MAPSEC_GS_VIRIDIAN_CITY",
+      "name": "VIRIDIAN CITY"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_22",
+      "name": "ROUTE 22"
     }
   ]
 }

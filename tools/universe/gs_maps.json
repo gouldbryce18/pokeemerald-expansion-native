@@ -269,6 +269,25 @@
       "SafariZone_Top_Left",
       "SafariZone_Top_Mid",
       "SafariZone_Top_Right"
+    ],
+    "gMapGroup_Gs_KantoTownsAndRoutes": [
+      "PalletTown",
+      "Route1",
+      "ViridianCity",
+      "Route22"
+    ],
+    "gMapGroup_Gs_IndoorPallet": [
+      "PalletTown_RedsHouse_1F",
+      "PalletTown_RedsHouse_2F",
+      "PalletTown_Lab",
+      "PalletTown_House2"
+    ],
+    "gMapGroup_Gs_IndoorViridian": [
+      "ViridianCity_PokemonCenter",
+      "ViridianCity_Mart",
+      "ViridianCity_Gym",
+      "ViridianCity_House1",
+      "ViridianCity_House2"
     ]
   },
   "_imported_layouts": [
@@ -511,7 +530,20 @@
     "LAYOUT_SAFARI_ZONE_LOW_RIGHT",
     "LAYOUT_SAFARI_ZONE_TOP_LEFT",
     "LAYOUT_SAFARI_ZONE_TOP_MID",
-    "LAYOUT_SAFARI_ZONE_TOP_RIGHT"
+    "LAYOUT_SAFARI_ZONE_TOP_RIGHT",
+    "LAYOUT_GS_PALLET_TOWN",
+    "LAYOUT_GS_ROUTE1",
+    "LAYOUT_GS_VIRIDIAN_CITY",
+    "LAYOUT_GS_ROUTE22",
+    "LAYOUT_PALLET_TOWN_REDS_HOUSE_1F",
+    "LAYOUT_PALLET_TOWN_REDS_HOUSE_2F",
+    "LAYOUT_PALLET_TOWN_LAB",
+    "LAYOUT_PALLET_TOWN_HOUSE2",
+    "LAYOUT_VIRIDIAN_CITY_POKEMON_CENTER",
+    "LAYOUT_VIRIDIAN_CITY_MART",
+    "LAYOUT_GS_VIRIDIAN_CITY_GYM",
+    "LAYOUT_VIRIDIAN_CITY_HOUSE1",
+    "LAYOUT_VIRIDIAN_CITY_HOUSE2"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
@@ -528,7 +560,10 @@
     "gMapGroup_Gs_IndoorMahogany",
     "gMapGroup_Gs_IndoorBlackthorn",
     "gMapGroup_Gs_IndigoPlateau",
-    "gMapGroup_Gs_SafariZone"
+    "gMapGroup_Gs_SafariZone",
+    "gMapGroup_Gs_KantoTownsAndRoutes",
+    "gMapGroup_Gs_IndoorPallet",
+    "gMapGroup_Gs_IndoorViridian"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
@@ -587,7 +622,11 @@
     "MAPSEC_EMBEDDED_TOWER",
     "MAPSEC_OLIVINE_LIGHTHOUSE",
     "MAPSEC_SAFARI_ZONE_GATE",
-    "MAPSEC_GS_SAFARI_ZONE"
+    "MAPSEC_GS_SAFARI_ZONE",
+    "MAPSEC_GS_PALLET_TOWN",
+    "MAPSEC_GS_ROUTE_1",
+    "MAPSEC_GS_VIRIDIAN_CITY",
+    "MAPSEC_GS_ROUTE_22"
   ],
   "_imported_heal_locations": [
     "HEAL_LOCATION_NEW_BARK_TOWN",
@@ -599,6 +638,8 @@
     "HEAL_LOCATION_CIANWOOD_CITY",
     "HEAL_LOCATION_MAHOGANYTOWN",
     "HEAL_LOCATION_BLACKTHORN_CITY",
+    "HEAL_LOCATION_GS_PALLET_TOWN",
+    "HEAL_LOCATION_GS_VIRIDIAN_CITY",
     "HEAL_LOCATION_MT_SILVER",
     "HEAL_LOCATION_LAKE_OF_RAGE",
     "HEAL_LOCATION_GS_INDIGO_PLATEAU",
@@ -616,7 +657,8 @@
     "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_MAHOGANY_TOWN_POKEMON_CENTER",
     "HEAL_LOCATION_OLIVINE_CITY_POKEMON_CENTER",
-    "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER"
+    "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER",
+    "HEAL_LOCATION_VIRIDIAN_CITY_POKEMON_CENTER"
   ],
   "_imported_wild": [
     "gRoute29",
@@ -681,6 +723,8 @@
     "gVictoryRoadKanto_B2F",
     "gVictoryRoadKanto_B1F",
     "gVictoryRoadKanto_1F",
+    "gGs_Route1",
+    "gGs_Route22",
     "gRoute28",
     "gNewBarkTown",
     "gCherrygroveCity",
@@ -690,6 +734,7 @@
     "gOlivineCity_PortOutside",
     "gCianwoodCity",
     "gBlackthornCity",
+    "gGs_ViridianCity",
     "gMtSilver_2F",
     "gMtSilver_SnowUnused",
     "gMtSilver_Snow",
@@ -713,6 +758,7 @@
     "gGs_RocketHideout",
     "gAzaleaTown",
     "gGoldenrodCity",
-    "gSafariZoneGate"
+    "gSafariZoneGate",
+    "gGs_PalletTown"
   ]
 }
