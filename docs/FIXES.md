@@ -56,10 +56,16 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   it ends when you talk to the attendant), Safari Balls (HG/SS: 20 Sport Balls), judged on max HP
   alone (HG/SS scores level, IVs, HP and species), the same three rival results every time, any day
   (HG/SS: Tuesday, Thursday, Saturday), and you may not swap a new catch for the one you hold.
-- **No Whirlpool**: the field move Whirlpool and its HM don't exist in our game (Lance, in the
-  Rocket hideout, says he gives HM Whirlpool but gives nothing: a patch), and the port never wrote
-  the whirlpools' script (`EventScript_Whirlpool`). Route 41's 30 whirlpools are just obstacles, so
-  the Whirl Islands' inner parts (and Lugia) can't be reached by walking yet.
+- **No Whirlpool**: the field move Whirlpool and its HM don't exist in our game (Emerald's 8 HMs
+  have no Whirlpool), so Lance, in the Rocket hideout, says he gives HM Whirlpool but gives nothing
+  (a patch). The port has it all: Whirlpool as a 9th HM (`ITEM_HM09`, in `FOREACH_HM` between
+  Waterfall and Dive) and `EventScript_Whirlpool` in its `data/scripts/field_move_scripts.inc`
+  (bump into a whirlpool: with badge 7 and a Pokémon that knows Whirlpool, you slide 3 tiles past
+  it). Our importer reported that script "defined nowhere" because it doesn't search that file, so
+  the whirlpools on Route 41 (30), in Lugia's chamber (2) and, in J8, Dragon's Den (12) are plain
+  obstacles. To add: the HM item, the HM list entry (and the learnsets regenerated), the script, and
+  the importer reading field_move_scripts.inc. The badge check uses `FLAG_BADGE07_GET`, Hoenn's
+  (item 3).
 - **The S.S. Aqua's destinations need the owner's decision.** As the port wrote it, it goes to
   Vermilion (not imported: it brings you back) and, with their tickets, Emerald's Southern,
   Birth and Faraway Islands; after beating Red, also Slateport and the Battle Frontier, which is a
