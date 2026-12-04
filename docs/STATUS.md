@@ -18,6 +18,8 @@ Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none wri
 
 Next in J2: the next batch of maps (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DECISIONS.md, "Map sections are 16 bits").
 
+**Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
+
 ## J1, done and tested (branch `feature/add-johto`)
 
 J1, the first slice of Johto, **builds and plays**: New Bark Town → Elm's lab → Route 29 → Cherrygrove City, reached with the debug menu (Utilities > Warp, group 77, map 4, warp 0: the player's bedroom). `tests/smoke/johto_j1.replay` plays it from the bedroom to the end of Silver's first battle (it passes; it is not part of run.sh).
