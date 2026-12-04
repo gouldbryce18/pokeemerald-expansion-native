@@ -303,6 +303,7 @@ def main(src):
                     l[key] = renamed.get(l[key], l[key])
         save_json(our_layouts_path, our_layouts)
     copy_mapsecs(src, maps, manifest, sec_renames)
+    write_subregions(manifest)
     copy_heal_locations(src, set(imported_ids), manifest, rename_ids)
     copy_wild_encounters(src, set(imported_ids), manifest, map_renames)
 
@@ -493,6 +494,28 @@ def copy_mapsecs(src, maps, manifest, sec_renames):
         sys.exit(f'{len(data["map_sections"])} map sections: more than a met location can hold')
     save_json(path, data)
     manifest['_imported_mapsecs'] = wanted
+
+
+def write_subregions(manifest):
+    """The map sections of Johto's Kanto sub-region (Gen 2 Kanto, docs/REGION_TEMPLATE.md): those
+    of the maps in gs_maps.json's subregion_kanto_groups that no other Gen 2 map uses."""
+    kanto_groups = set(manifest['subregion_kanto_groups'])
+    kanto, johto = [], set()
+    for group, ms in manifest['groups'].items():
+        for m in ms:
+            sec = load_json(os.path.join(ROOT, 'data/maps', m, 'map.json'))['region_map_section']
+            if group in kanto_groups:
+                if sec not in kanto:
+                    kanto.append(sec)
+            else:
+                johto.add(sec)
+    both = [s for s in kanto if s in johto]
+    if both:
+        print(f'  map sections in both sub-regions, counted as Johto\'s: {", ".join(both)}')
+    lines = [f'    {s},\n' for s in kanto if s not in johto]
+    with open(os.path.join(ROOT, 'src/data/region_map/subregions_gs.h'), 'w', encoding='utf-8') as f:
+        f.write(GENERATED + "// Johto's Kanto sub-region (Gen 2 Kanto): its map sections (GetSubregion, src/regions.c).\n\n"
+                'static const mapsec_u8_t sGsKantoMapsecs[] =\n{\n' + ''.join(lines) + '    MAPSEC_NONE\n};\n')
 
 
 def copy_heal_locations(src, map_ids, manifest, rename_ids):

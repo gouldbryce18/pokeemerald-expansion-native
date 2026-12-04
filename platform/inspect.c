@@ -676,6 +676,12 @@ static void fact_region(char *out, size_t size)
     (void)snprintf(out, size, "%u", (unsigned)GetCurrentRegion());
 }
 
+/* Pokémon Universe: its sub-region within that region (GetCurrentSubregion: Johto's 1 is Gen 2 Kanto). */
+static void fact_subregion(char *out, size_t size)
+{
+    (void)snprintf(out, size, "%u", (unsigned)GetCurrentSubregion());
+}
+
 static void fact_pos(char *out, size_t size)
 {
     (void)snprintf(out, size, "%d,%d", gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
@@ -794,6 +800,7 @@ static const struct inspect_fact facts[] = {
     {"map", fact_map, inspect_none_text},
     {"map_name", fact_map_name, inspect_none_text},
     {"region", fact_region, NULL},
+    {"subregion", fact_subregion, NULL},
     {"pos", fact_pos, inspect_none_text},
     {"party_count", fact_party_count, NULL},
     {"party0_species", fact_party0_species, NULL},

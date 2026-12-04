@@ -106,6 +106,7 @@ expect var:16976=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
 hold LEFT
 wait-until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
 expect region=2  # Johto
+expect subregion=0  # its Johto, not Gen 2 Kanto
 release LEFT
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600

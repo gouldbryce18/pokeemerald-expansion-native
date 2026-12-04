@@ -32,6 +32,14 @@ enum Region
 #define REGION_VARS_SIZE                0x100
 #define REGION_TRAINERS_START(r)        ((r) * 0x1000)
 
+// Pokémon Universe: Johto's sub-regions (the Gen 2 story's Johto and Kanto, docs/REGION_TEMPLATE.md)
+enum JohtoSubRegion
+{
+    JOHTO_SUBREGION_JOHTO,
+    JOHTO_SUBREGION_KANTO,
+    JOHTO_SUBREGION_COUNT
+};
+
 enum KantoSubRegion
 {
     KANTO_SUBREGION_KANTO,

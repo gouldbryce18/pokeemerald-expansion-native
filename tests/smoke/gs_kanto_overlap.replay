@@ -32,6 +32,8 @@ press A
 wait-until debug_step=2.0 max 60
 press A
 wait-until map_name=MAP_GS_PALLET_TOWN max 600
+expect region=2  # the Gen 2 story's region (docs/REGION_TEMPLATE.md)
+expect subregion=1  # its Kanto
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

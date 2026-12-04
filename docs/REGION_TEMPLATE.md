@@ -96,7 +96,7 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 |---|---|---|---|
 | Map names | expansion's | `GS` on every name: done | Emerald's |
 | Region in each map header | done | done (was Hoenn's) | done |
-| Sub-regions | done (Sevii) | Gen 2 Kanto: **to do** | — |
+| Sub-regions | done (Sevii) | Gen 2 Kanto: done | — |
 | Flags, vars in slots | done | done | Emerald's |
 | Trainers | **shares Emerald's table** | own table at 0x2000: done | Emerald's |
 | Badges, starter, got-a-Pokémon | **Hoenn's** | **Hoenn's** | Emerald's |

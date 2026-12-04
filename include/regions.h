@@ -5,6 +5,10 @@
 #include "constants/regions.h"
 
 enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
+enum JohtoSubRegion GetJohtoSubregion(u32 mapSecId);
+// Pokémon Universe: the sub-region of the map the player is in, within GetCurrentRegion()
+// (enum KantoSubRegion, enum JohtoSubRegion; 0 for a region without sub-regions).
+u32 GetCurrentSubregion(void);
 
 // The region a map section belongs to (a Pokémon's "met at", the region map's cursor).
 static inline enum Region GetRegionForSectionId(u32 sectionId)

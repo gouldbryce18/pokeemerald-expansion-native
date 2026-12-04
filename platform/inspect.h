@@ -35,6 +35,7 @@
  *   map_name          the MAP_* constant of map, for the maps the replay visits ("unknown" otherwise)
  *   region            the region of the map the player is in, its enum Region number (1 Kanto,
  *                     2 Johto, 3 Hoenn; docs/REGION_TEMPLATE.md)
+ *   subregion         its sub-region in that region (GetCurrentSubregion; Johto: 0 Johto, 1 Gen 2 Kanto)
  *   pos               gSaveBlock1Ptr->pos as "x,y" (map tiles)
  *   party_count       gPartiesCount[B_TRAINER_PLAYER]
  *   party0_species    the species number of the first party Pokemon (0: none)
