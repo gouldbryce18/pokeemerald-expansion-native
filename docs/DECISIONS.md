@@ -3571,9 +3571,10 @@ the same name that we already have is ours (no copy). Palette tags keep the port
 numbers unless one clashes with ours, which stops the tool. J1's seven hand-made sprites
 stay as they are.
 
-Movement types the port invented without code are mapped to existing ones, and each is
-listed in docs/STATUS.md's known gaps: so far `MOVEMENT_TYPE_TOWER_BEAM` (Sprout Tower's
-pillar) is `MOVEMENT_TYPE_NONE` and does not sway.
+Movement types the port invented without code are mapped to existing ones. So far
+`MOVEMENT_TYPE_TOWER_BEAM` (Sprout Tower's pillar) is `MOVEMENT_TYPE_NONE`, and the pillar
+sways by an animation of ours instead (`ANIM_OVERRIDES` in the tool,
+`object_event_anims_gs.h`): the port has the five frames but no code to play them.
 
 ## 2026-12-03: The player in Johto is JOEY
 

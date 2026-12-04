@@ -12,7 +12,7 @@ Last updated: 2026-12-03: J1 and J2a merged into main (local merge, owner's requ
 
 Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none written: Heart & Soul has none).
 
-**J2a done (2026-12-03): 15 more maps build and load**: Route 30 (its house, Mr. Pokémon's house), Route 31, the Route 31–Violet gate, Violet City (Pokémon Center, Mart, Trainer School, two houses, Falkner's Gym), Sprout Tower 1F–3F (debug warp: group 76 maps 3-5, group 79 maps 1-3, group 80 maps 0-5, group 81 maps 0-2). New: the sprite tool `tools/universe/gs_sprites.py` (5 sprites), Johto's 10 other key items, Heart & Soul's 9 in-game trades, `removenamedmon` (Kenya). Tested: `johto_j2_maps.replay` (warps into each and screenshots it), `johto_j1.replay` and `kanto_to_johto.replay` pass. **Not yet played through**: the Mr. Pokémon errand, Route 30/31 and Sprout Tower trainers, Falkner.
+**J2a done (2026-12-03): 15 more maps build and load**: Route 30 (its house, Mr. Pokémon's house), Route 31, the Route 31–Violet gate, Violet City (Pokémon Center, Mart, Trainer School, two houses, Falkner's Gym), Sprout Tower 1F–3F (debug warp: group 76 maps 3-5, group 79 maps 1-3, group 80 maps 0-5, group 81 maps 0-2). New: the sprite tool `tools/universe/gs_sprites.py` (5 sprites; Sprout Tower's pillar sways by an animation of ours, as the port wrote none), Johto's 10 other key items, Heart & Soul's 9 in-game trades, `removenamedmon` (Kenya). Tested: `johto_j2_maps.replay` (warps into each and screenshots it), `johto_j1.replay` and `kanto_to_johto.replay` pass. **Not yet played through**: the Mr. Pokémon errand, Route 30/31 and Sprout Tower trainers, Falkner.
 
 Next in J2: play the story from Elm's errand through Falkner (a replay like `johto_j1`, now without the debug-menu shortcut for Silver) and fix what breaks; then the next batch (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections will run out on the way (see Known gaps).
 
@@ -36,7 +36,6 @@ Known gaps:
 - Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`, none written yet); no rematches or Match Call yet.
 - Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 - Tileset animations are off (water, flowers do not move).
-- **Sprout Tower's central pillar does not sway** (owner asked this be noted, 2026-12-03): the port gives it `MOVEMENT_TYPE_TOWER_BEAM`, a number past the end of the movement table with no code behind it (in the port it read whatever memory followed the table). We map it to `MOVEMENT_TYPE_NONE`, so the pillar stands still. To restore: write a movement type that sways it (Heart & Soul is the reference for how it looks).
 - Map sections: only 44 free before 0xFD, and Johto needs about 54 (a J2 problem).
 - Warps to maps not imported yet lead back to themselves; connections to them are left out (now: Route 29 → Route 46, New Bark → Route 27, Violet → Routes 32 and 36, Route 31 → Dark Cave).
 - `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).

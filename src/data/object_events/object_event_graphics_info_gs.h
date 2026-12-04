@@ -91,7 +91,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TowerBeam = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_64x64,
     .subspriteTables = sOamTables_64x64,
-    .anims = sAnimTable_Rayquaza,
+    .anims = sAnimTable_GsTowerBeam,
     .images = sPicTable_TowerBeam,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
