@@ -26,6 +26,8 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J5-J8, Whirlpool, the Pokémon Center freeze fix)**, after the full test above.
 
+**Merged into main, 2026-12-04 (J9, J10, the Gen 2 Kanto overlap test, the FRLG mart fix)**, after the full test set below passed on the plain and sanitized builds.
+
 **Gen 2 Kanto overlap test (2026-12-04, branch `feature/gs-kanto-overlap` from `feature/johto-j10`; owner's request).** smithk200's first Gen 2 Kanto maps beside FRLG Kanto's of the same names: Pallet Town (Red's house 1F-2F, Oak's lab, a house), Route 1, Viridian City (Pokémon Center, Mart, Gym, two houses), Route 22 (debug warp: groups 91-93). Results:
 - Names: 7 maps, their layouts, 4 map sections and 2 heal locations clash with FRLG's and came in as `MAP_GS_*`, `LAYOUT_GS_*`, `MAPSEC_GS_*`, `HEAL_LOCATION_GS_*`; no duplicate map, layout, section or heal location anywhere; no script label clash (the build); FRLG's map files untouched.
 - Links: a check over every map found no map of one Kanto linking into the other; it found the port's scripts warping into FRLG's Celadon store (Goldenrod's elevator) and Hoenn's islands (Olivine's port), now cut by the importer. Johto's Route 26 North and reception gate lead to Gen 2 Route 22 again.
