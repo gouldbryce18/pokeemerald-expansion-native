@@ -355,6 +355,10 @@ static const struct SpriteFrameImage sPicTable_SlowpokeNoTail[] = {
     overworld_frame(gObjectEventPic_SlowpokeNoTail, 4, 4, 5),
 };
 
+static const struct SpriteFrameImage sPicTable_TrainBack[] = {
+    obj_frame_tiles(gObjectEventPic_TrainBack),
+};
+
 static const struct SpriteFrameImage sPicTable_TowerBeam[] = {
     overworld_frame(gObjectEventPic_TowerBeam, 8, 8, 0),
     overworld_frame(gObjectEventPic_TowerBeam, 8, 8, 1),

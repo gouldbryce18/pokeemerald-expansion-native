@@ -1204,6 +1204,31 @@ static const struct MenuAction sMultichoiceList_OlivineHarborRed[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sMultichoiceList_VermilionHarbor[] =
+{
+    {COMPOUND_STRING("Olivine")},
+    {gText_SouthernIsland},
+    {gText_BirthIsland},
+    {gText_FarawayIsland},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_VermilionHarborRed[] =
+{
+    {COMPOUND_STRING("Olivine")},
+    {COMPOUND_STRING("Slateport")},
+    {gText_BattleFrontier},
+    {COMPOUND_STRING("Next")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_HoennStarters[] =
+{
+    {COMPOUND_STRING("Green Stone")},
+    {COMPOUND_STRING("Red Stone")},
+    {COMPOUND_STRING("Blue Stone")},
+};
+
 static const struct MenuAction sMultichoiceList_Islands[] =
 {
     {gText_SouthernIsland},
@@ -1428,6 +1453,9 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_OLIVINE_HARBOR]                             = MULTICHOICE(sMultichoiceList_OlivineHarbor),
     [MULTI_OLIVINE_HARBOR_RED]                         = MULTICHOICE(sMultichoiceList_OlivineHarborRed),
     [MULTI_ISLANDS]                                    = MULTICHOICE(sMultichoiceList_Islands),
+    [MULTI_VERMILION_HARBOR]                           = MULTICHOICE(sMultichoiceList_VermilionHarbor),
+    [MULTI_VERMILION_HARBOR_RED]                       = MULTICHOICE(sMultichoiceList_VermilionHarborRed),
+    [MULTI_HOENN_STARTERS]                             = MULTICHOICE(sMultichoiceList_HoennStarters),
     [MULTI_ELDERQUIIZ1]                                = MULTICHOICE(sMultichoiceList_ElderQuiz1),
     [MULTI_ELDERQUIIZ2]                                = MULTICHOICE(sMultichoiceList_ElderQuiz2),
     [MULTI_ELDERQUIIZ3]                                = MULTICHOICE(sMultichoiceList_ElderQuiz3),

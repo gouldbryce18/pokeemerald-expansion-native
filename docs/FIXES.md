@@ -51,11 +51,16 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   to is untested), the Embedded Tower (Kyogre/Groudon/Rayquaza in HG/SS), Moltres in Mt. Silver
   (as in HG/SS), Red on the summit (day and night summits), Baoba's four challenges (our `BaobaCheckMon`), the Safari Zone's rules (balls,
   steps).
-- **Gen 2 Kanto (overlap slice and K2: Pallet to Lavender, 65 maps)**: every map loads and draws
+- **Gen 2 Kanto (overlap slice, K2 and K3: Pallet to Celadon and the S.S. Aqua, 136 maps)**: every map loads and draws
   (`gs_kanto_overlap.replay`, `gs_kanto_k2_maps.replay`, 2026-12-04); nothing played. Silver's
   battle in Mt. Moon starts on entry (the port's team: Ursaluna Bloodmoon Lv64; which team he
   uses follows `VAR_STARTER_MON`, item 3), Zapdos at the Power Plant (Route 10), Mewtwo's
-  Cerulean Cave, Kanto's Gym Leaders, the Power Plant's missing part, Bill's house. Worth trying:
+  Cerulean Cave, Kanto's Gym Leaders, the Power Plant's missing part, Bill's house.
+  K3: the Magnet Train (Goldenrod ↔ Saffron) and the S.S. Aqua (Olivine ↔ Vermilion) are linked
+  again but never ridden; Steven's Hoenn starter in Silph Co. (our `MULTI_HOENN_STARTERS`); the
+  Snorlax on Route 11/12 and the Poké Flute channel; Celadon's Game Corner and store. The harbor
+  menus still offer Southern/Birth/Faraway Island, Slateport and the Battle Frontier, which the
+  importer cut (Hoenn's maps): choosing one leaves you in the port. Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
 
@@ -104,10 +109,11 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     (`EcruteakCity_EventScript_Eevee`). Comes with Ecruteak.
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
     (connections). Now: Route 40 → the Battle Frontier gate (Trainer Hill); Ecruteak's Battle
-    Frontier door; Gen 2 Kanto: Cerulean → Route 5, Lavender → Routes 8 and 12, Route 10 → Route 8,
-    Diglett's Cave → Vermilion, Pallet → Route 21. New Bark's doors to the port's "world hub" and
-    Tin Tower's roof are the port's test shortcuts, cut for good (`CUT_WARPS` in `import_gs.py`).
-    The importer lists them each run.
+    Frontier door; Gen 2 Kanto: Pallet → Route 21, Route 12 → Route 13, Route 16 → Route 17,
+    Vermilion's north edge (the port's "MAP_TREES"), the Dojo's VIP room (13e). The ports'
+    ferry choices to Hoenn's islands, Slateport and the Battle Frontier stay in the port. New
+    Bark's doors to the port's "world hub" and Tin Tower's roof are the port's test shortcuts,
+    cut for good (`CUT_WARPS` in `import_gs.py`). The importer lists them each run.
 13b. **Johto's links into Gen 2 Kanto** come back as its maps are imported (decided 2026-12-04,
     `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 22 is in (Route
     26 North and the reception gate lead to it again); Ecruteak's door → the port's Battle Frontier
@@ -119,9 +125,14 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     those screens are done.
 13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
+13e. **Saffron's Fighting Dojo VIP room is not imported** (the port's own room, not HG/SS: a
+    move tutor paid in Battle Points, Frenzy Plant/Blast Burn/Hydro Cannon). It needs the port's
+    `givebp` command and a third Battle Frontier tutor menu (`SCROLL_MULTI_BF_MOVE_TUTOR_3`). The
+    Dojo's door to it leads back to itself. Decide whether we want it.
+
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (56 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (61 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

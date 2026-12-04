@@ -17,6 +17,16 @@
       "map": "MAP_GS_ROUTE10",
       "offset": -4,
       "direction": "up"
+    },
+    {
+      "map": "MAP_GS_ROUTE8",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_GS_ROUTE12",
+      "offset": 4,
+      "direction": "down"
     }
   ],
   "object_events": [

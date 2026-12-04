@@ -1920,6 +1920,46 @@
       "name": "LAVENDER TOWN"
     },
     {
+      "id": "MAPSEC_GS_ROUTE_5",
+      "name": "ROUTE 5"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_6",
+      "name": "ROUTE 6"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_7",
+      "name": "ROUTE 7"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_8",
+      "name": "ROUTE 8"
+    },
+    {
+      "id": "MAPSEC_GS_SAFFRON_CITY",
+      "name": "SAFFRON CITY"
+    },
+    {
+      "id": "MAPSEC_GS_VERMILION_CITY",
+      "name": "VERMILION CITY"
+    },
+    {
+      "id": "MAPSEC_GS_CELADON_CITY",
+      "name": "CELADON CITY"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_11",
+      "name": "ROUTE 11"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_12",
+      "name": "ROUTE 12"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_16",
+      "name": "ROUTE 16"
+    },
+    {
       "id": "MAPSEC_GS_POWER_PLANT",
       "name": "POWER PLANT"
     },
@@ -1938,6 +1978,10 @@
     {
       "id": "MAPSEC_GS_ROCK_TUNNEL",
       "name": "ROCK TUNNEL"
+    },
+    {
+      "id": "MAPSEC_SS_AQUA",
+      "name": "S.S. AQUA"
     }
   ]
 }

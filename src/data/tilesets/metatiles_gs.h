@@ -355,6 +355,21 @@ const u16 gMetatiles_Gs_LavenderTown[] = INCBIN_U16("data/tilesets/secondary/gs_
 const u16 gMetatileAttributes_Gs_LavenderTown[] = INCBIN_U16("data/tilesets/secondary/gs_lavender_town/metatile_attributes.bin");
 
 
+const u16 gMetatiles_Vermilion[] = INCBIN_U16("data/tilesets/secondary/vermilion/metatiles.bin");
+
+const u16 gMetatileAttributes_Vermilion[] = INCBIN_U16("data/tilesets/secondary/vermilion/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_SaffronCity[] = INCBIN_U16("data/tilesets/secondary/gs_saffron_city/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_SaffronCity[] = INCBIN_U16("data/tilesets/secondary/gs_saffron_city/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_CeladonCity[] = INCBIN_U16("data/tilesets/secondary/gs_celadon_city/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_CeladonCity[] = INCBIN_U16("data/tilesets/secondary/gs_celadon_city/metatile_attributes.bin");
+
+
 const u16 gMetatiles_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatiles.bin");
 
 const u16 gMetatileAttributes_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatile_attributes.bin");
@@ -413,4 +428,24 @@ const u16 gMetatileAttributes_CeruleanCity_Gym[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_SoulHouse[] = INCBIN_U16("data/tilesets/secondary/soul_house/metatiles.bin");
 
 const u16 gMetatileAttributes_SoulHouse[] = INCBIN_U16("data/tilesets/secondary/soul_house/metatile_attributes.bin");
+
+
+const u16 gMetatiles_SaffronCity_Gym[] = INCBIN_U16("data/tilesets/secondary/saffron_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_SaffronCity_Gym[] = INCBIN_U16("data/tilesets/secondary/saffron_city_gym/metatile_attributes.bin");
+
+
+const u16 gMetatiles_VermilionCity_Gym[] = INCBIN_U16("data/tilesets/secondary/vermilion_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_VermilionCity_Gym[] = INCBIN_U16("data/tilesets/secondary/vermilion_city_gym/metatile_attributes.bin");
+
+
+const u16 gMetatiles_CeladonApartments[] = INCBIN_U16("data/tilesets/secondary/celadon_apartments/metatiles.bin");
+
+const u16 gMetatileAttributes_CeladonApartments[] = INCBIN_U16("data/tilesets/secondary/celadon_apartments/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ssaqua[] = INCBIN_U16("data/tilesets/secondary/ssaqua/metatiles.bin");
+
+const u16 gMetatileAttributes_ssaqua[] = INCBIN_U16("data/tilesets/secondary/ssaqua/metatile_attributes.bin");
 

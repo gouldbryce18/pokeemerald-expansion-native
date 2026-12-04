@@ -19,6 +19,11 @@
       "direction": "left"
     },
     {
+      "map": "MAP_GS_ROUTE5",
+      "offset": 8,
+      "direction": "down"
+    },
+    {
       "map": "MAP_GS_ROUTE9",
       "offset": 10,
       "direction": "right"

@@ -72,6 +72,11 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_ROUTE24` | `MUS_RG_ROUTE24` | Gen 2 Routes 24-25 | |
 | `MUS_HG_ROCK_TUNNEL` | `MUS_RG_MT_MOON` | Gen 2 Rock Tunnel | FRLG's Rock Tunnel plays it too |
 | `MUS_HG_LAVENDER` | `MUS_RG_LAVENDER` | Gen 2 Lavender Town | |
+| `MUS_HG_VERMILION` | `MUS_RG_VERMILLION` | Gen 2 Vermilion City | |
+| `MUS_HG_CELADON` | `MUS_RG_CELADON` | Gen 2 Celadon City | |
+| `MUS_HG_ROUTE11` | `MUS_RG_ROUTE11` | Gen 2 Routes 11, 12, 16 | |
+| `MUS_HG_SS_AQUA` | `MUS_RG_SS_ANNE` | the S.S. Aqua | FRLG's ship |
+| `MUS_HG_RADIO_POKE_FLUTE` | `MUS_RG_POKE_FLUTE` | Route 11/12's Snorlax (in a scene) | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

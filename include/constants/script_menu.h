@@ -179,6 +179,9 @@ enum
     MULTI_OLIVINE_HARBOR,      // Olivine's S.S. Aqua
     MULTI_OLIVINE_HARBOR_RED,  // the same, after Red
     MULTI_ISLANDS,
+    MULTI_VERMILION_HARBOR,      // Vermilion's S.S. Aqua (Gen 2 Kanto)
+    MULTI_VERMILION_HARBOR_RED,  // the same, after Red
+    MULTI_HOENN_STARTERS,        // Steven's stones in Silph Co.
     MULTI_ELDERQUIIZ1,         // Dragon's Shrine: the elder's quiz (the port's spelling)
     MULTI_ELDERQUIIZ2,
     MULTI_ELDERQUIIZ3,

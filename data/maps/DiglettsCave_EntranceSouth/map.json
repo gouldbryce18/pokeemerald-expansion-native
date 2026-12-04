@@ -26,8 +26,8 @@
       "x": 3,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_DIGLETTS_CAVE_ENTRANCE_SOUTH",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_GS_VERMILION_CITY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

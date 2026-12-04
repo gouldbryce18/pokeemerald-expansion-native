@@ -84,6 +84,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eusine;
 const u16 gObjectEventPal_Slowpoke[] = INCGFX_U16("graphics/object_events/palettes/gs/slowpoke.pal", ".gbapal");
 const u32 gObjectEventPic_SlowpokeNoTail[] = INCGFX_U32("graphics/object_events/pics/gs/slowpoke_no_tail.png", ".4bpp", "-mwidth 4 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SlowpokeNoTail;
+const u32 gObjectEventPic_TrainBack[] = INCGFX_U32("graphics/object_events/pics/gs/train_back.png", ".4bpp", "-mwidth 2 -mheight 4");
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TrainBack;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LegendaryShadow;
 const u16 gObjectEventPal_TowerBeam[] = INCGFX_U16("graphics/object_events/palettes/gs/tower_beam.pal", ".gbapal");
 const u32 gObjectEventPic_TowerBeam[] = INCGFX_U32("graphics/object_events/pics/gs/tower_beam.png", ".4bpp", "-mwidth 8 -mheight 8");

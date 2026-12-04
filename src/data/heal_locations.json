@@ -457,11 +457,35 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_GS_VERMILION_CITY",
+      "map": "MAP_GS_VERMILION_CITY",
+      "x": 22,
+      "y": 5,
+      "respawn_map": "MAP_VERMILION_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_GS_LAVENDER_TOWN",
       "map": "MAP_GS_LAVENDER_TOWN",
       "x": 10,
       "y": 6,
       "respawn_map": "MAP_LAVENDER_TOWN_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_CELADON_CITY",
+      "map": "MAP_GS_CELADON_CITY",
+      "x": 48,
+      "y": 12,
+      "respawn_map": "MAP_CELADON_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_SAFFRON_CITY",
+      "map": "MAP_GS_SAFFRON_CITY",
+      "x": 16,
+      "y": 39,
+      "respawn_map": "MAP_SAFFRON_CITY_POKEMON_CENTER",
       "respawn_npc": "0"
     },
     {
@@ -551,6 +575,12 @@
       "y": 4
     },
     {
+      "id": "HEAL_LOCATION_CELADON_CITY_POKEMON_CENTER",
+      "map": "MAP_CELADON_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
       "id": "HEAL_LOCATION_CERULEAN_CITY_POKEMON_CENTER",
       "map": "MAP_CERULEAN_CITY_POKEMON_CENTER",
       "x": 7,
@@ -595,6 +625,18 @@
     {
       "id": "HEAL_LOCATION_PEWTER_CITY_POKEMON_CENTER",
       "map": "MAP_PEWTER_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SAFFRON_CITY_POKEMON_CENTER",
+      "map": "MAP_SAFFRON_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_VERMILION_CITY_POKEMON_CENTER",
+      "map": "MAP_VERMILION_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },

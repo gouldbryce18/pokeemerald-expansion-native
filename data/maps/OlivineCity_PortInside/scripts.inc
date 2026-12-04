@@ -192,7 +192,7 @@ OlivinePort_EventScript_ChoseVermilion::
 	bufferitemname STR_VAR_1, ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 8, 9
+	warpsilent MAP_VERMILION_CITY_PORT_INSIDE, 8, 9
 	release
 	end
 
@@ -239,7 +239,7 @@ OlivinePort_EventScript_Sailor_MaidenVoyage::
 	clearflag FLAG_HIDE_SSAQUA_SAILOR
 	clearflag FLAG_HIDE_SSAQUA_CAPTAINS_ROOM_GRANDDAUGHTER
 
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 29, 3
+	warpsilent MAP_SSAQUA_1F, 29, 3
 	release
 	end
 
