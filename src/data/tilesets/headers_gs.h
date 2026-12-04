@@ -888,6 +888,41 @@ const struct Tileset gTileset_Gs_CeladonCity =
 };
 
 
+const struct Tileset gTileset_Fuchsia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Fuchsia,
+    .palettes = gTilesetPalettes_Fuchsia,
+    .metatiles = gMetatiles_Fuchsia,
+    .metatileAttributes = gMetatileAttributes_Fuchsia,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_CyclingRoad =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CyclingRoad,
+    .palettes = gTilesetPalettes_CyclingRoad,
+    .metatiles = gMetatiles_CyclingRoad,
+    .metatileAttributes = gMetatileAttributes_CyclingRoad,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Lavaridge2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lavaridge2,
+    .palettes = gTilesetPalettes_Lavaridge2,
+    .metatiles = gMetatiles_Lavaridge2,
+    .metatileAttributes = gMetatileAttributes_Lavaridge2,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Kanto_Building =
 {
     .isCompressed = TRUE,
@@ -1075,6 +1110,18 @@ const struct Tileset gTileset_ssaqua =
     .palettes = gTilesetPalettes_ssaqua,
     .metatiles = gMetatiles_ssaqua,
     .metatileAttributes = gMetatileAttributes_ssaqua,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_FuchsiaCity_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FuchsiaCity_Gym,
+    .palettes = gTilesetPalettes_FuchsiaCity_Gym,
+    .metatiles = gMetatiles_FuchsiaCity_Gym,
+    .metatileAttributes = gMetatileAttributes_FuchsiaCity_Gym,
     .callback = NULL,
 };
 

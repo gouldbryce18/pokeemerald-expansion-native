@@ -108,12 +108,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 12. **The Route 34 Day-Care's Eevee does nothing**: its script is Ecruteak City's
     (`EcruteakCity_EventScript_Eevee`). Comes with Ecruteak.
 13. **Exits to maps not imported yet** lead back to themselves (warps) or are left out
-    (connections). Now: Route 40 → the Battle Frontier gate (Trainer Hill); Ecruteak's Battle
-    Frontier door; Gen 2 Kanto: Pallet → Route 21, Route 12 → Route 13, Route 16 → Route 17,
-    Vermilion's north edge (the port's "MAP_TREES"), the Dojo's VIP room (13e). The ports'
-    ferry choices to Hoenn's islands, Slateport and the Battle Frontier stay in the port. New
-    Bark's doors to the port's "world hub" and Tin Tower's roof are the port's test shortcuts,
-    cut for good (`CUT_WARPS` in `import_gs.py`). The importer lists them each run.
+    (connections). Now: Route 40 → the Battle Frontier (the port's leads to its own Trainer Hill;
+    HG/SS's Frontier is ours to build); Gen 2 Kanto: Vermilion's north edge (the port's "MAP_TREES"). The importer lists them each run. The port's
+    own additions are cut for good (`CUT_WARPS` in `import_gs.py`; decided 2026-12-04, none of
+    smithk200's own features are kept): see 13e.
 13b. **Johto's links into Gen 2 Kanto** come back as its maps are imported (decided 2026-12-04,
     `docs/DECISIONS.md`: Gen 2 Kanto is separate, nothing of ours is reused). Route 22 is in (Route
     26 North and the reception gate lead to it again); Ecruteak's door → the port's Battle Frontier
@@ -125,14 +123,21 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     those screens are done.
 13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
-13e. **Saffron's Fighting Dojo VIP room is not imported** (the port's own room, not HG/SS: a
-    move tutor paid in Battle Points, Frenzy Plant/Blast Burn/Hydro Cannon). It needs the port's
-    `givebp` command and a third Battle Frontier tutor menu (`SCROLL_MULTI_BF_MOVE_TUTOR_3`). The
-    Dojo's door to it leads back to itself. Decide whether we want it.
+13e. **smithk200's own additions are cut** (owner decision 2026-12-04, `docs/DECISIONS.md`): the
+    Fighting Dojo's VIP room, EV-training Pokémon, nurse and Ability changer; Route 4's Pokémon
+    Center; Route 19's Kyogre cave; Seafoam's Groudon cave; the Kanto Safari Zone; New Bark's
+    "world hub" and Tin Tower doors; Ecruteak's Battle Tower door; the S.S. Aqua's extra
+    destinations. Their doors lead back to themselves; the buildings still show on the maps
+    (Route 4's Pokémon Center, Fuchsia's Safari Zone gate). Redraw those tiles, or put a sign or
+    a locked-door message on them, when the maps are polished.
+13f. **Swaps inside HG/SS events, to put back**: Bill's grandfather (Route 25) asks for Spinda,
+    Roselia and Lotad where HG/SS has Lickitung, Oddish and Staryu (and has a leftover test script
+    giving all five); wild Pokémon lists add later Pokémon (Annihilape in Cerulean Cave, Spheal,
+    Snorunt in Seafoam).
 
 ## 5. Big separate jobs
 
-15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (61 map/scene songs,
+15. **Music is stand-ins**: every one is in `docs/MUSIC_PLACEHOLDERS.md` (62 map/scene songs,
     10 trainer encounter tunes, the battle music). Needs HG/SS's songs and about 760 instrument
     samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 16. **Kanto M4**: Kanto's own player sprite, trainers (FRLG Kanto's still share Emerald's table),

@@ -12251,6 +12251,116 @@
       "layout_version": "gs"
     },
     {
+      "id": "LAYOUT_GS_ROUTE13",
+      "name": "Gs_Route13_Layout",
+      "width": 76,
+      "height": 26,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_LavenderTown",
+      "border_filepath": "data/layouts/Route13/border.bin",
+      "blockdata_filepath": "data/layouts/Route13/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE14",
+      "name": "Gs_Route14_Layout",
+      "width": 24,
+      "height": 60,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_LavenderTown",
+      "border_filepath": "data/layouts/Route14/border.bin",
+      "blockdata_filepath": "data/layouts/Route14/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE15",
+      "name": "Gs_Route15_Layout",
+      "width": 72,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Fuchsia",
+      "border_filepath": "data/layouts/Route15/border.bin",
+      "blockdata_filepath": "data/layouts/Route15/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_FUCHSIA_CITY",
+      "name": "Gs_FuchsiaCity_Layout",
+      "width": 48,
+      "height": 40,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Fuchsia",
+      "border_filepath": "data/layouts/FuchsiaCity/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE17",
+      "name": "Gs_Route17_Layout",
+      "width": 24,
+      "height": 160,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_CyclingRoad",
+      "border_filepath": "data/layouts/Route17/border.bin",
+      "blockdata_filepath": "data/layouts/Route17/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE18",
+      "name": "Gs_Route18_Layout",
+      "width": 60,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_CeladonCity",
+      "border_filepath": "data/layouts/Route18/border.bin",
+      "blockdata_filepath": "data/layouts/Route18/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE19",
+      "name": "Gs_Route19_Layout",
+      "width": 24,
+      "height": 60,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Fuchsia",
+      "border_filepath": "data/layouts/Route19/border.bin",
+      "blockdata_filepath": "data/layouts/Route19/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_ROUTE20",
+      "name": "Gs_Route20_Layout",
+      "width": 120,
+      "height": 20,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Lavaridge2",
+      "border_filepath": "data/layouts/Route20/border.bin",
+      "blockdata_filepath": "data/layouts/Route20/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_CINNABAR_ISLAND",
+      "name": "Gs_CinnabarIsland_Layout",
+      "width": 72,
+      "height": 44,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Lavaridge2",
+      "border_filepath": "data/layouts/CinnabarIsland/border.bin",
+      "blockdata_filepath": "data/layouts/CinnabarIsland/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_ROUTE21",
+      "name": "Route21_Layout",
+      "width": 24,
+      "height": 100,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Gs_PalletTown",
+      "border_filepath": "data/layouts/Route21/border.bin",
+      "blockdata_filepath": "data/layouts/Route21/map.bin",
+      "layout_version": "gs"
+    },
+    {
       "id": "LAYOUT_PALLET_TOWN_REDS_HOUSE_1F",
       "name": "PalletTown_RedsHouse_1F_Layout",
       "width": 13,
@@ -12391,17 +12501,6 @@
       "secondary_tileset": "gTileset_Gate_Standard",
       "border_filepath": "data/layouts/Gate_ViridianForest_Route2/border.bin",
       "blockdata_filepath": "data/layouts/Gate_ViridianForest_Route2/map.bin",
-      "layout_version": "gs"
-    },
-    {
-      "id": "LAYOUT_ROUTE4_POKEMON_CENTER",
-      "name": "Route4_PokemonCenter_Layout",
-      "width": 15,
-      "height": 10,
-      "primary_tileset": "gTileset_Johto_Building",
-      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
-      "border_filepath": "data/layouts/Route4_PokemonCenter/border.bin",
-      "blockdata_filepath": "data/layouts/Route4_PokemonCenter/map.bin",
       "layout_version": "gs"
     },
     {
@@ -12592,6 +12691,50 @@
       "layout_version": "gs"
     },
     {
+      "id": "LAYOUT_FUCHSIA_ROUTE15GATE",
+      "name": "FuchsiaCity_Route15_Gate_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Kanto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/FuchsiaCity_Route15_Gate/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_Route15_Gate/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_FUCHSIA_ROUTE19GATE",
+      "name": "FuchsiaCity_Route19_Gate_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/FuchsiaCity_Route19_Gate/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_Route19_Gate/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GATE_FUCHSIA_CITY_ROUTE18",
+      "name": "Gate_FuchsiaCity_Route18_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Kanto_Building",
+      "secondary_tileset": "gTileset_Gate_Standard",
+      "border_filepath": "data/layouts/Gate_FuchsiaCity_Route18/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_FuchsiaCity_Route18/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_CINNABAR_ISLAND_POKEMON_CENTER",
+      "name": "CinnabarIsland_PokemonCenter_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
+      "border_filepath": "data/layouts/CinnabarIsland_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/CinnabarIsland_PokemonCenter/map.bin",
+      "layout_version": "gs"
+    },
+    {
       "id": "LAYOUT_GS_VIRIDIAN_FOREST",
       "name": "Gs_ViridianForest_Layout",
       "width": 74,
@@ -12721,6 +12864,39 @@
       "secondary_tileset": "gTileset_GoldenrodUndergroundTunnel",
       "border_filepath": "data/layouts/SaffronCity_Tunnel_SW/border.bin",
       "blockdata_filepath": "data/layouts/SaffronCity_Tunnel_SW/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_SEAFOAM_ISLANDS_1F",
+      "name": "Gs_SeafoamIslands_1F_Layout",
+      "width": 66,
+      "height": 56,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Ice",
+      "border_filepath": "data/layouts/SeafoamIslands_1F/border.bin",
+      "blockdata_filepath": "data/layouts/SeafoamIslands_1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_SEAFOAM_ISLANDS_B1F",
+      "name": "Gs_SeafoamIslands_B1F_Layout",
+      "width": 66,
+      "height": 56,
+      "primary_tileset": "gTileset_Johto_General",
+      "secondary_tileset": "gTileset_Cave_Ice",
+      "border_filepath": "data/layouts/SeafoamIslands_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/SeafoamIslands_B1F/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_SEAFOAM_ISLANDS_GYM",
+      "name": "SeafoamIslands_Gym_Layout",
+      "width": 39,
+      "height": 39,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_BlackthornGym",
+      "border_filepath": "data/layouts/SeafoamIslands_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SeafoamIslands_Gym/map.bin",
       "layout_version": "gs"
     },
     {
@@ -13469,6 +13645,61 @@
       "secondary_tileset": "gTileset_ssaqua",
       "border_filepath": "data/layouts/SSAqua_RoomSW/border.bin",
       "blockdata_filepath": "data/layouts/SSAqua_RoomSW/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_FUCHSIA_CITY_POKEMON_CENTER",
+      "name": "FuchsiaCity_PokemonCenter_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter",
+      "border_filepath": "data/layouts/FuchsiaCity_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_PokemonCenter/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_FUCHSIA_CITY_MART",
+      "name": "FuchsiaCity_Mart_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Kanto_Building",
+      "secondary_tileset": "gTileset_KantoMart",
+      "border_filepath": "data/layouts/FuchsiaCity_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_Mart/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_FUCHSIA_CITY_GYM",
+      "name": "Gs_FuchsiaCity_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_FuchsiaCity_Gym",
+      "border_filepath": "data/layouts/FuchsiaCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_Gym/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_FUCHSIA_CITY_HOUSE1",
+      "name": "FuchsiaCity_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/FuchsiaCity_House1/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_House1/map.bin",
+      "layout_version": "gs"
+    },
+    {
+      "id": "LAYOUT_GS_FUCHSIA_CITY_HOUSE2",
+      "name": "Gs_FuchsiaCity_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building",
+      "secondary_tileset": "gTileset_House_Lab",
+      "border_filepath": "data/layouts/FuchsiaCity_House2/border.bin",
+      "blockdata_filepath": "data/layouts/FuchsiaCity_House2/map.bin",
       "layout_version": "gs"
     }
   ]

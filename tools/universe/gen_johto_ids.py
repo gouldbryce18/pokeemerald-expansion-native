@@ -30,6 +30,8 @@ FLAGS_OUT = 'include/constants/flags_johto.h'
 VARS_OUT = 'include/constants/vars_johto.h'
 PORT_FLAGS_FIRST, PORT_FLAGS_LAST = 0x20, 0x95F
 PORT_VARS_FIRST, PORT_VARS_LAST = 0x4020, 0x40FF
+UNDEFINED_FLAGS = ['FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ULTRA_BALL', 'FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ICE_HEAL',
+                   'FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_RARE_CANDY']
 DEFINE = re.compile(r'\s*#define\s+((?:FLAG|VAR)_\w+)\s+\S')
 
 
@@ -83,7 +85,15 @@ def gen_flags(src):
     shared = ours('FLAG_')
     port = [n for n in names(os.path.join(src, 'include/constants/flags.h'))
             if n not in shared and not n.startswith('FLAG_UNUSED')]
-    values = evaluate(src, port, 'constants/flags.h')
+    unused = [n for n in names(os.path.join(src, 'include/constants/flags.h')) if n.startswith('FLAG_UNUSED')]
+    values = evaluate(src, port + unused, 'constants/flags.h')
+    # Flags the port's maps use but never define (its Seafoam Islands' hidden items): each
+    # takes one of the port's unused flag numbers, in the same Johto block.
+    spare = sorted(v for n, v in values.items() if n in unused and PORT_FLAGS_FIRST <= v <= PORT_FLAGS_LAST
+                   and v not in {values[m] for m in port})
+    for n, v in zip(UNDEFINED_FLAGS, spare):
+        port.append(n)
+        values[n] = v
     lines = ['// Plain numbers: scripts pass flags to macros without commas.',
              f'#define JOHTO_FLAGS_START {start:#06x} // after KANTO_FLAGS_END, on a byte',
              f'#define JOHTO_FLAGS_END   {start + PORT_FLAGS_LAST - PORT_FLAGS_FIRST:#06x}', '']

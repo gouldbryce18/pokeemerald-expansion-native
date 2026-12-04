@@ -489,6 +489,22 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_GS_FUCHSIA_CITY",
+      "map": "MAP_GS_FUCHSIA_CITY",
+      "x": 25,
+      "y": 32,
+      "respawn_map": "MAP_FUCHSIA_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_GS_CINNABAR_ISLAND",
+      "map": "MAP_GS_CINNABAR_ISLAND",
+      "x": 45,
+      "y": 30,
+      "respawn_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_MT_SILVER",
       "map": "MAP_MT_SILVER_OUTSIDE",
       "x": 25,
@@ -593,8 +609,20 @@
       "y": 4
     },
     {
+      "id": "HEAL_LOCATION_CINNABAR_ISLAND_POKEMON_CENTER",
+      "map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
       "id": "HEAL_LOCATION_ECRUTEAK_CITY_POKEMON_CENTER",
       "map": "MAP_ECRUTEAK_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_FUCHSIA_CITY_POKEMON_CENTER",
+      "map": "MAP_FUCHSIA_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },

@@ -61,6 +61,7 @@
 #define MUS_HG_ROCK_TUNNEL      MUS_RG_MT_MOON        // FRLG's Rock Tunnel plays it too
 #define MUS_HG_LAVENDER         MUS_RG_LAVENDER
 #define MUS_HG_VERMILION        MUS_RG_VERMILLION
+#define MUS_HG_CINNABAR         MUS_RG_CINNABAR
 #define MUS_HG_CELADON          MUS_RG_CELADON
 #define MUS_HG_ROUTE11          MUS_RG_ROUTE11
 #define MUS_HG_SS_AQUA          MUS_RG_SS_ANNE        // FRLG's ship

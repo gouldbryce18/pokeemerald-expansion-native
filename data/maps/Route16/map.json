@@ -17,6 +17,11 @@
       "map": "MAP_GS_CELADON_CITY",
       "offset": -10,
       "direction": "right"
+    },
+    {
+      "map": "MAP_GS_ROUTE17",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

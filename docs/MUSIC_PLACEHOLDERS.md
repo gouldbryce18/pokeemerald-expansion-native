@@ -73,6 +73,7 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_ROCK_TUNNEL` | `MUS_RG_MT_MOON` | Gen 2 Rock Tunnel | FRLG's Rock Tunnel plays it too |
 | `MUS_HG_LAVENDER` | `MUS_RG_LAVENDER` | Gen 2 Lavender Town | |
 | `MUS_HG_VERMILION` | `MUS_RG_VERMILLION` | Gen 2 Vermilion City | |
+| `MUS_HG_CINNABAR` | `MUS_RG_CINNABAR` | Gen 2 Cinnabar Island | |
 | `MUS_HG_CELADON` | `MUS_RG_CELADON` | Gen 2 Celadon City | |
 | `MUS_HG_ROUTE11` | `MUS_RG_ROUTE11` | Gen 2 Routes 11, 12, 16 | |
 | `MUS_HG_SS_AQUA` | `MUS_RG_SS_ANNE` | the S.S. Aqua | FRLG's ship |

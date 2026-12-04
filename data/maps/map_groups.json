@@ -102,7 +102,8 @@
     "gMapGroup_Gs_IndoorSaffron",
     "gMapGroup_Gs_IndoorVermilion",
     "gMapGroup_Gs_IndoorCeladon",
-    "gMapGroup_Gs_SSAqua"
+    "gMapGroup_Gs_SSAqua",
+    "gMapGroup_Gs_IndoorFuchsia"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1487,7 +1488,17 @@
     "CeladonCity",
     "Route11",
     "Route12",
-    "Route16"
+    "Route16",
+    "Route13",
+    "Route14",
+    "Route15",
+    "FuchsiaCity",
+    "Route17",
+    "Route18",
+    "Route19",
+    "Route20",
+    "CinnabarIsland",
+    "Route21"
   ],
   "gMapGroup_Gs_IndoorPallet": [
     "PalletTown_RedsHouse_1F",
@@ -1507,7 +1518,6 @@
     "Gate_Route2",
     "Gate_Route2_ViridianForest",
     "Gate_ViridianForest_Route2",
-    "Route4_PokemonCenter",
     "Route25_BillsHouse",
     "Route9_PokemonCenter",
     "Route10_PowerPlantEntrance",
@@ -1524,7 +1534,11 @@
     "Gate_SaffronCity_Route8",
     "Route12_House",
     "Route16_House",
-    "Gate_CeladonCity_Route16"
+    "Gate_CeladonCity_Route16",
+    "FuchsiaCity_Route15_Gate",
+    "FuchsiaCity_Route19_Gate",
+    "Gate_FuchsiaCity_Route18",
+    "CinnabarIsland_PokemonCenter"
   ],
   "gMapGroup_Gs_KantoDungeons": [
     "ViridianForest",
@@ -1538,7 +1552,10 @@
     "RockTunnel_1F",
     "RockTunnel_B1F",
     "SaffronCity_Tunnel_NS",
-    "SaffronCity_Tunnel_SW"
+    "SaffronCity_Tunnel_SW",
+    "SeafoamIslands_1F",
+    "SeafoamIslands_B1F",
+    "SeafoamIslands_Gym"
   ],
   "gMapGroup_Gs_IndoorPewter": [
     "PewterCity_PokemonCenter",
@@ -1621,5 +1638,12 @@
     "SSAqua_RoomSSE",
     "SSAqua_RoomSSW",
     "SSAqua_RoomSW"
+  ],
+  "gMapGroup_Gs_IndoorFuchsia": [
+    "FuchsiaCity_PokemonCenter",
+    "FuchsiaCity_Mart",
+    "FuchsiaCity_Gym",
+    "FuchsiaCity_House1",
+    "FuchsiaCity_House2"
   ]
 }

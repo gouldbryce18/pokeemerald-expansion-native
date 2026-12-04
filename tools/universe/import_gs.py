@@ -228,9 +228,13 @@ def main(src):
         j = load_json(os.path.join(sdir, 'map.json'))
         j['region'] = REGION
         j.setdefault('floor_number', 0)
+        cut = [o for o in j.get('object_events') or [] if (m, o.get('script')) in CUT_OBJECTS]
+        if cut:
+            print(f'  {m}: {len(cut)} of the port\'s own people/Pokémon left out')
+            j['object_events'] = [o for o in j['object_events'] if o not in cut]
         for i, w in enumerate(j.get('warp_events') or []):
             if (m, i) in CUT_WARPS:
-                print(f'  {m}: warp {i} to {w["dest_map"]} (the port\'s shortcut) leads back to itself')
+                print(f'  {m}: warp {i} to {w["dest_map"]} (the port\'s own, cut) leads back to itself')
                 w['dest_map'] = j['id']
                 w['dest_warp_id'] = str(i)
             elif w['dest_map'] not in known:
@@ -501,9 +505,27 @@ def copy_heal_locations(src, map_ids, manifest, rename_ids):
     manifest['_imported_heal_locations'] = [h['id'] for h in new]
 
 
-# The port's own test shortcuts, not HG/SS's: cut like warps to maps not imported.
+# The port's own test shortcuts and additions, not HG/SS's (owner decision 2026-12-04: none of
+# smithk200's own features are kept): cut like warps to maps not imported.
 CUT_WARPS = {
     ('NewBarkTown', 5),  # behind Elm's lab, to Tin Tower's roof
+    ('Route4', 2),       # a Pokémon Center by Mt. Moon (HG/SS has none)
+    ('SaffronCity_FightingDojo', 1),  # the port's VIP room: a Battle Point move tutor
+    ('NewBarkTown', 4), ('NewBarkTown', 7),  # the port's "world hub"
+    ('EcruteakCity', 14),  # a Battle Tower door (HG/SS's Battle Frontier is off Route 40)
+    ('FuchsiaCity', 0),    # the port's Safari Zone (HG/SS's Kanto Safari Zone is closed)
+    ('Route19', 0),        # the port's Kyogre cave
+    ('SeafoamIslands_Gym', 1),  # the port's Groudon cave
+}
+
+# The port's own people and Pokémon on imported maps, by (map, script): left out.
+CUT_OBJECTS = {
+    # Saffron's Fighting Dojo: six Pokémon to battle for EVs, a nurse, an Ability changer.
+    *(('SaffronCity_FightingDojo', f'SaffronCity_FightingDojo_EventScript_{s}') for s in (
+        'Lickilicky_EV_HP', 'Machamp_EV_Attack', 'Steelix_EV_Defense', 'Alakazam_EV_SpecialAttack',
+        'Slowking_EV_SpecialDefense', 'Raichu_EV_Speed')),
+    ('SaffronCity_FightingDojo', 'BattleFrontier_Lounge9_Heal'),  # the nurse
+    ('SaffronCity_FightingDojo', 'SaffronCity_FightingDojo_Ability_Man'),
 }
 
 TIME_SUFFIXES = ('_Morning', '_Day', '_Evening', '_Night')
