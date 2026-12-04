@@ -1,9 +1,9 @@
 {
-  "id": "MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
+  "id": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
   "name": "GoldenrodCity_UndergroundTunnel",
-  "layout": "LAYOUT_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
+  "layout": "LAYOUT_GS_GOLDENROD_CITY_UNDERGROUND_TUNNEL",
   "music": "MUS_HG_GOLDENROD",
-  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "region_map_section": "MAPSEC_GS_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -176,21 +176,21 @@
       "x": 3,
       "y": 33,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
       "dest_warp_id": "1"
     },
     {
       "x": 2,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_ENTRANCE",
       "dest_warp_id": "0"
     },
     {
       "x": 12,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
+      "dest_map": "MAP_GS_GOLDENROD_CITY_UNDERGROUND_SWITCHES",
       "dest_warp_id": "1"
     }
   ],

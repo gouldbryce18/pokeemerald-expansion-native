@@ -3,7 +3,7 @@ CianwoodPokecenter_MapScripts::
 	.byte 0
 
 CianwoodPokecenter_OnTransition::
-	setrespawn HEAL_LOCATION_CIANWOOD_CITY
+	setrespawn HEAL_LOCATION_GS_CIANWOOD_CITY
 	end
 
 CianwoodPokemoncenter_EventScript_Fisher::

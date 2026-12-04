@@ -1,9 +1,9 @@
 {
-  "id": "MAP_CIANWOOD_GYM",
+  "id": "MAP_GS_CIANWOOD_GYM",
   "name": "CianwoodGym",
-  "layout": "LAYOUT_CIANWOOD_GYM",
+  "layout": "LAYOUT_GS_CIANWOOD_GYM",
   "music": "MUS_HG_GYM",
-  "region_map_section": "MAPSEC_CIANWOOD_CITY",
+  "region_map_section": "MAPSEC_GS_CIANWOOD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -150,7 +150,7 @@
       "x": 10,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_CIANWOOD_CITY",
+      "dest_map": "MAP_GS_CIANWOOD_CITY",
       "dest_warp_id": "4"
     }
   ],

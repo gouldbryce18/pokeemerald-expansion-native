@@ -5,7 +5,7 @@ MahoganyTown_PokemonCenter_MapScripts::
 	.byte 0
 
 MahoganyTown_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_MAHOGANYTOWN
+	setrespawn HEAL_LOCATION_GS_MAHOGANYTOWN
 	end
 
 MahoganyTown_PokemonCenter_EventScript_Hiker::

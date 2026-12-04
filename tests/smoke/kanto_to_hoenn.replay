@@ -62,7 +62,7 @@ dump t03_ready_to_go
 screenshot t03_ready_to_go
 press A  # YES, the first choice
 # her last lines, then New Bark Town's bedroom, in bed (1,6)
-mash A until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
+mash A until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
 wait 20  # settle
@@ -104,7 +104,7 @@ expect var:16976=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
 
 # ---- 6. Downstairs (as johto_j1.replay): Mom's intro trigger at (10,3) ------
 hold LEFT
-wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
+wait-until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
 expect region=2  # Johto
 release LEFT
 wait-until callback2=CB2_Overworld max 600

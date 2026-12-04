@@ -44,7 +44,7 @@ PalletTown_PlayersHouse_1F_EventScript_MomMoveToJohto::
 	goto_if_eq VAR_RESULT, NO, PalletTown_PlayersHouse_1F_EventScript_MomNotReady
 	msgbox PalletTown_PlayersHouse_1F_Text_SeeYouInNewBarkTown
 	closemessage
-	warp MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F, 1, 6
+	warp MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F, 1, 6
 	waitstate
 	release
 	end

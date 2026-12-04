@@ -8,7 +8,7 @@ OlivineCity_MapScripts::
 	.byte 0
 
 OlivineCity_OnLoad::
-	setrespawn HEAL_LOCATION_OLIVINE_CITY
+	setrespawn HEAL_LOCATION_GS_OLIVINE_CITY
 	end
 
 OlivineCity_MapScript_OnTransition::

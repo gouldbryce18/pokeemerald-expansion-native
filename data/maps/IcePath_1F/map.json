@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ICE_PATH_1F",
+  "id": "MAP_GS_ICE_PATH_1F",
   "name": "IcePath_1F",
-  "layout": "LAYOUT_ICE_PATH_1F",
+  "layout": "LAYOUT_GS_ICE_PATH_1F",
   "music": "MUS_HG_ICE_PATH",
-  "region_map_section": "MAPSEC_ICE_PATH",
+  "region_map_section": "MAPSEC_GS_ICE_PATH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -164,28 +164,28 @@
       "x": 14,
       "y": 24,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE44",
+      "dest_map": "MAP_GS_ROUTE44",
       "dest_warp_id": "0"
     },
     {
       "x": 50,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_ICE_PATH_B1F",
+      "dest_map": "MAP_GS_ICE_PATH_B1F",
       "dest_warp_id": "0"
     },
     {
       "x": 50,
       "y": 18,
       "elevation": 0,
-      "dest_map": "MAP_ICE_PATH_B1F",
+      "dest_map": "MAP_GS_ICE_PATH_B1F",
       "dest_warp_id": "3"
     },
     {
       "x": 49,
       "y": 32,
       "elevation": 0,
-      "dest_map": "MAP_BLACKTHORN_CITY",
+      "dest_map": "MAP_GS_BLACKTHORN_CITY",
       "dest_warp_id": "0"
     }
   ],

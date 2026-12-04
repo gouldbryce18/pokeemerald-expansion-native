@@ -1,9 +1,9 @@
 {
-  "id": "MAP_TIN_TOWER_9F",
+  "id": "MAP_GS_TIN_TOWER_9F",
   "name": "TinTower_9F",
-  "layout": "LAYOUT_TIN_TOWER_9F",
+  "layout": "LAYOUT_GS_TIN_TOWER_9F",
   "music": "MUS_HG_BELL_TOWER",
-  "region_map_section": "MAPSEC_TIN_TOWER",
+  "region_map_section": "MAPSEC_GS_TIN_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -59,42 +59,42 @@
       "x": 9,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_8F",
+      "dest_map": "MAP_GS_TIN_TOWER_8F",
       "dest_warp_id": "2"
     },
     {
       "x": 1,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_7F",
+      "dest_map": "MAP_GS_TIN_TOWER_7F",
       "dest_warp_id": "4"
     },
     {
       "x": 15,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_8F",
+      "dest_map": "MAP_GS_TIN_TOWER_8F",
       "dest_warp_id": "1"
     },
     {
       "x": 5,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_8F",
+      "dest_map": "MAP_GS_TIN_TOWER_8F",
       "dest_warp_id": "6"
     },
     {
       "x": 1,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_8F",
+      "dest_map": "MAP_GS_TIN_TOWER_8F",
       "dest_warp_id": "0"
     },
     {
       "x": 13,
       "y": 17,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_8F",
+      "dest_map": "MAP_GS_TIN_TOWER_8F",
       "dest_warp_id": "5"
     }
   ],

@@ -1,7 +1,7 @@
 {
-  "id": "MAP_ROUTE25_BILLS_HOUSE",
+  "id": "MAP_GS_ROUTE25_BILLS_HOUSE",
   "name": "Route25_BillsHouse",
-  "layout": "LAYOUT_ROUTE25_BILLS_HOUSE",
+  "layout": "LAYOUT_GS_ROUTE25_BILLS_HOUSE",
   "music": "MUS_HG_ROUTE24",
   "region_map_section": "MAPSEC_GS_ROUTE_25",
   "requires_flash": false,

@@ -70,7 +70,7 @@ SlowpokeWell_B1F_EventScript_ProtonDefeated::
 	clearflag FLAG_HIDE_KURT_2
 	clearflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE
 	setvar VAR_AZALEA_TOWN_STATE, 3
-	warp MAP_AZALEA_TOWN_KURTS_HOUSE, 15, 4
+	warp MAP_GS_AZALEA_TOWN_KURTS_HOUSE, 15, 4
 	release
 	end
 

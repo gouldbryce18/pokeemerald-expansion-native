@@ -6,7 +6,7 @@ EcruteakCity_PokemonCenter_MapScripts::
 	.byte 0
 
 EcruteakCity_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_ECRUTEAK_CITY
+	setrespawn HEAL_LOCATION_GS_ECRUTEAK_CITY
 	end
 
 EcruteakCity_PokemonCenter_EventScript_Bill::

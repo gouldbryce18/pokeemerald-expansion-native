@@ -1,7 +1,7 @@
 {
-  "id": "MAP_INDIGO_PLATEAU_POKEMON_CENTER",
+  "id": "MAP_GS_INDIGO_PLATEAU_POKEMON_CENTER",
   "name": "IndigoPlateau_PokemonCenter",
-  "layout": "LAYOUT_INDIGO_PLATEAU_POKEMON_CENTER",
+  "layout": "LAYOUT_GS_INDIGO_PLATEAU_POKEMON_CENTER",
   "music": "MUS_HG_POKE_CENTER",
   "region_map_section": "MAPSEC_GS_INDIGO_PLATEAU",
   "requires_flash": false,
@@ -138,14 +138,14 @@
       "x": 19,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_INDIGO_PLATEAU",
+      "dest_map": "MAP_GS_INDIGO_PLATEAU",
       "dest_warp_id": "0"
     },
     {
       "x": 32,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_POKEMON_LEAGUE_WILLS_ROOM",
+      "dest_map": "MAP_GS_POKEMON_LEAGUE_WILLS_ROOM",
       "dest_warp_id": "0"
     }
   ],

@@ -5,7 +5,7 @@ AzaleaTown_MapScripts::
 	.byte 0
 
 AzaleaTown_OnLoad::
-	setrespawn HEAL_LOCATION_AZALEA_TOWN
+	setrespawn HEAL_LOCATION_GS_AZALEA_TOWN
 	end
 
 AzaleaTown_OnTransition::

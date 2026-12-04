@@ -1,9 +1,9 @@
 {
-  "id": "MAP_SPROUT_TOWER_2F",
+  "id": "MAP_GS_SPROUT_TOWER_2F",
   "name": "SproutTower_2F",
-  "layout": "LAYOUT_SPROUT_TOWER_2F",
+  "layout": "LAYOUT_GS_SPROUT_TOWER_2F",
   "music": "MUS_HG_SPROUT_TOWER",
-  "region_map_section": "MAPSEC_SPROUT_TOWER",
+  "region_map_section": "MAPSEC_GS_SPROUT_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -111,28 +111,28 @@
       "x": 1,
       "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_SPROUT_TOWER_1F",
+      "dest_map": "MAP_GS_SPROUT_TOWER_1F",
       "dest_warp_id": "2"
     },
     {
       "x": 6,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_SPROUT_TOWER_1F",
+      "dest_map": "MAP_GS_SPROUT_TOWER_1F",
       "dest_warp_id": "1"
     },
     {
       "x": 19,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_SPROUT_TOWER_1F",
+      "dest_map": "MAP_GS_SPROUT_TOWER_1F",
       "dest_warp_id": "3"
     },
     {
       "x": 10,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_SPROUT_TOWER_3F",
+      "dest_map": "MAP_GS_SPROUT_TOWER_3F",
       "dest_warp_id": "0"
     }
   ],

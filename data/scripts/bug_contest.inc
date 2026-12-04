@@ -29,7 +29,7 @@ BugContest_EventScript_TimesUp::
 	special ValidateBugContestSelectedMon
 	goto_if_eq VAR_RESULT, FALSE, BugContest_EventScript_WrongChoiceMon
 	fadescreen FADE_TO_BLACK
-	warp MAP_NATIONAL_PARK_BUG_CONTEST, 5
+	warp MAP_GS_NATIONAL_PARK_BUG_CONTEST, 5
 	delay 90
 	end
 
@@ -110,12 +110,12 @@ BugContest_EventScript_End::
 	setvar VAR_BUG_CONTEST_STATE, 0
 	special RemoveSafariBalls
 	goto_if_eq VAR_TEMP_1, 1, BugContest_EventScript_SideEnd
-	warp MAP_GATE_NATIONAL_PARK, 7, 2
+	warp MAP_GS_GATE_NATIONAL_PARK, 7, 2
 	releaseall
 	end
 
 BugContest_EventScript_SideEnd::
-	warp MAP_GATE_NATIONAL_PARK, 35, 7
+	warp MAP_GS_GATE_NATIONAL_PARK, 35, 7
 	releaseall
 	end
 

@@ -1,7 +1,7 @@
 {
-  "id": "MAP_POKEMON_LEAGUE_KOGAS_ROOM",
+  "id": "MAP_GS_POKEMON_LEAGUE_KOGAS_ROOM",
   "name": "PokemonLeague_KogasRoom",
-  "layout": "LAYOUT_POKEMON_LEAGUE_KOGAS_ROOM",
+  "layout": "LAYOUT_GS_POKEMON_LEAGUE_KOGAS_ROOM",
   "music": "MUS_HG_POKEMON_LEAGUE",
   "region_map_section": "MAPSEC_GS_INDIGO_PLATEAU",
   "requires_flash": false,
@@ -40,7 +40,7 @@
       "x": 6,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_POKEMON_LEAGUE_WILLS_ROOM",
+      "dest_map": "MAP_GS_POKEMON_LEAGUE_WILLS_ROOM",
       "dest_warp_id": "1"
     }
   ],

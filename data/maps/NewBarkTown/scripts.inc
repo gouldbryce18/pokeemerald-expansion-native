@@ -10,7 +10,7 @@ NewBarkTown_MapScripts::
 	.byte 0
 
 NewBarkTown_OnLoad::
-	setrespawn HEAL_LOCATION_NEW_BARK_TOWN
+	setrespawn HEAL_LOCATION_GS_NEW_BARK_TOWN
 	end
 
 NewBarkTown_OnFrame::

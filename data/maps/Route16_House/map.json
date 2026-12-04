@@ -1,7 +1,7 @@
 {
   "id": "MAP_GS_ROUTE16_HOUSE",
   "name": "Route16_House",
-  "layout": "LAYOUT_ROUTE16_HOUSE",
+  "layout": "LAYOUT_GS_ROUTE16_HOUSE",
   "music": "MUS_HG_ROUTE11",
   "region_map_section": "MAPSEC_GS_ROUTE_16",
   "requires_flash": false,

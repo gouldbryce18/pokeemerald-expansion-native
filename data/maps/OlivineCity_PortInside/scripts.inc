@@ -168,7 +168,7 @@ OlivinePort_EventScript_ChoseSlateport::
 	closemessage
 	delay 20
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 21, 22
+	warpsilent MAP_GS_OLIVINE_CITY_PORT_INSIDE, 21, 22
 	release
 	end
 
@@ -176,7 +176,7 @@ OlivinePort_EventScript_ChoseBattleFrontier::
 	closemessage
 	delay 20
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 20, 67
+	warpsilent MAP_GS_OLIVINE_CITY_PORT_INSIDE, 20, 67
 	release
 	end	
 
@@ -187,7 +187,7 @@ OlivinePort_EventScript_ChoseVermilion::
 	bufferitemname STR_VAR_1, ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_VERMILION_CITY_PORT_INSIDE, 8, 9
+	warpsilent MAP_GS_VERMILION_CITY_PORT_INSIDE, 8, 9
 	release
 	end
 
@@ -198,7 +198,7 @@ OlivinePort_EventScript_ChoseSouthernIsland::
 	bufferitemname STR_VAR_1, ITEM_EON_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 22
+	warpsilent MAP_GS_OLIVINE_CITY_PORT_INSIDE, 13, 22
 	release
 	end
 
@@ -209,7 +209,7 @@ OlivinePort_EventScript_ChoseBirthIsland::
 	bufferitemname STR_VAR_1, ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 23
+	warpsilent MAP_GS_OLIVINE_CITY_PORT_INSIDE, 13, 23
 	release
 	end
 
@@ -220,7 +220,7 @@ OlivinePort_EventScript_ChoseFarawayIsland::
 	bufferitemname STR_VAR_1, ITEM_OLD_SEA_MAP
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_NoCredentials
 	call OlivinePort_EventScript_EnterShip
-	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 13, 38
+	warpsilent MAP_GS_OLIVINE_CITY_PORT_INSIDE, 13, 38
 	release
 	end	
 
@@ -234,7 +234,7 @@ OlivinePort_EventScript_Sailor_MaidenVoyage::
 	clearflag FLAG_HIDE_SSAQUA_SAILOR
 	clearflag FLAG_HIDE_SSAQUA_CAPTAINS_ROOM_GRANDDAUGHTER
 
-	warpsilent MAP_SSAQUA_1F, 29, 3
+	warpsilent MAP_GS_SSAQUA_1F, 29, 3
 	release
 	end
 
@@ -254,7 +254,7 @@ OlivinePort_EventScript_EnterShip::
 	applymovement LOCALID_OLIVINEPORT_SAILOR, OlivinePort_Movement_BoatLeave
 	applymovement LOCALID_OLIVINEPORT_BOAT, OlivinePort_Movement_BoatLeave
 	waitmovement LOCALID_OLIVINEPORT_BOAT
-	setrespawn HEAL_LOCATION_OLIVINE_CITY
+	setrespawn HEAL_LOCATION_GS_OLIVINE_CITY
 	return
 
 OlivinePort_EventScript_Sailor_Refused::

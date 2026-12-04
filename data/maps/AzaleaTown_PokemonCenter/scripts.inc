@@ -5,7 +5,7 @@ AzaleaTown_PokemonCenter_MapScripts::
 	.byte 0
 
 AzaleaTown_Pokecenter_OnTransition::
-	setrespawn HEAL_LOCATION_AZALEA_TOWN
+	setrespawn HEAL_LOCATION_GS_AZALEA_TOWN
 	end
 
 AzaleaPokeCenter_EventScript_Gentleman::

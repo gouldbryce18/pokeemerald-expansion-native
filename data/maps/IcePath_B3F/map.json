@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ICE_PATH_B3F",
+  "id": "MAP_GS_ICE_PATH_B3F",
   "name": "IcePath_B3F",
-  "layout": "LAYOUT_ICE_PATH_B3F",
+  "layout": "LAYOUT_GS_ICE_PATH_B3F",
   "music": "MUS_HG_ICE_PATH",
-  "region_map_section": "MAPSEC_ICE_PATH",
+  "region_map_section": "MAPSEC_GS_ICE_PATH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -101,14 +101,14 @@
       "x": 14,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_ICE_PATH_B4F",
+      "dest_map": "MAP_GS_ICE_PATH_B4F",
       "dest_warp_id": "1"
     },
     {
       "x": 14,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ICE_PATH_B1F",
+      "dest_map": "MAP_GS_ICE_PATH_B1F",
       "dest_warp_id": "1"
     }
   ],

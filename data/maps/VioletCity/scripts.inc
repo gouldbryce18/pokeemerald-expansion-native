@@ -18,7 +18,7 @@ VioletCity_OnTransition::
 	end
 
 VioletCity_OnLoad::
-	setrespawn HEAL_LOCATION_VIOLET_CITY
+	setrespawn HEAL_LOCATION_GS_VIOLET_CITY
 	setflag FLAG_VISITED_VIOLET_CITY
 	end
 

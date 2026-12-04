@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MT_SILVER_1F_MOLTRES_ROOM",
+  "id": "MAP_GS_MT_SILVER_1F_MOLTRES_ROOM",
   "name": "MtSilver_1F_MoltresRoom",
-  "layout": "LAYOUT_MT_SILVER_1F_MOLTRES_ROOM",
+  "layout": "LAYOUT_GS_MT_SILVER_1F_MOLTRES_ROOM",
   "music": "MUS_HG_LIGHTHOUSE",
-  "region_map_section": "MAPSEC_MT_SILVER",
+  "region_map_section": "MAPSEC_GS_MT_SILVER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -33,7 +33,7 @@
       "x": 17,
       "y": 32,
       "elevation": 0,
-      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_map": "MAP_GS_MT_SILVER_1F_WATERFALL_ROOM",
       "dest_warp_id": "1"
     }
   ],

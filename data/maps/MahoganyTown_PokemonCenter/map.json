@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MAHOGANY_TOWN_POKEMON_CENTER",
+  "id": "MAP_GS_MAHOGANY_TOWN_POKEMON_CENTER",
   "name": "MahoganyTown_PokemonCenter",
-  "layout": "LAYOUT_MAHOGANY_TOWN_POKEMON_CENTER",
+  "layout": "LAYOUT_GS_MAHOGANY_TOWN_POKEMON_CENTER",
   "music": "MUS_HG_POKE_CENTER",
-  "region_map_section": "MAPSEC_MAHOGANY_TOWN",
+  "region_map_section": "MAPSEC_GS_MAHOGANY_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -86,7 +86,7 @@
       "x": 7,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_MAHOGANYTOWN",
+      "dest_map": "MAP_GS_MAHOGANYTOWN",
       "dest_warp_id": "4"
     }
   ],

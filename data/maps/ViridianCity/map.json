@@ -101,7 +101,7 @@
       "x": 25,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_VIRIDIAN_CITY_HOUSE1",
+      "dest_map": "MAP_GS_VIRIDIAN_CITY_HOUSE1",
       "dest_warp_id": "0"
     },
     {
@@ -115,7 +115,7 @@
       "x": 25,
       "y": 18,
       "elevation": 0,
-      "dest_map": "MAP_VIRIDIAN_CITY_HOUSE2",
+      "dest_map": "MAP_GS_VIRIDIAN_CITY_HOUSE2",
       "dest_warp_id": "0"
     },
     {
@@ -129,7 +129,7 @@
       "x": 26,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER",
+      "dest_map": "MAP_GS_VIRIDIAN_CITY_POKEMON_CENTER",
       "dest_warp_id": "0"
     }
   ],

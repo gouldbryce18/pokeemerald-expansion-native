@@ -117,7 +117,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m04
-# MAP_PALLET_TOWN_REDS_HOUSE_1F (group 92, map 0)
+# MAP_GS_PALLET_TOWN_REDS_HOUSE_1F (group 92, map 0)
 hold R
 press START
 release R
@@ -138,7 +138,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_PALLET_TOWN_REDS_HOUSE_1F max 600
+wait-until map_name=MAP_GS_PALLET_TOWN_REDS_HOUSE_1F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -151,7 +151,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m05_out
-# MAP_PALLET_TOWN_REDS_HOUSE_2F (group 92, map 1)
+# MAP_GS_PALLET_TOWN_REDS_HOUSE_2F (group 92, map 1)
 hold R
 press START
 release R
@@ -173,12 +173,12 @@ expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_PALLET_TOWN_REDS_HOUSE_2F max 600
+wait-until map_name=MAP_GS_PALLET_TOWN_REDS_HOUSE_2F max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m06
-# MAP_PALLET_TOWN_LAB (group 92, map 2)
+# MAP_GS_PALLET_TOWN_LAB (group 92, map 2)
 hold R
 press START
 release R
@@ -200,7 +200,7 @@ expect debug_input=2
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_PALLET_TOWN_LAB max 600
+wait-until map_name=MAP_GS_PALLET_TOWN_LAB max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -213,7 +213,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m07_out
-# MAP_PALLET_TOWN_HOUSE2 (group 92, map 3)
+# MAP_GS_PALLET_TOWN_HOUSE2 (group 92, map 3)
 hold R
 press START
 release R
@@ -235,12 +235,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_PALLET_TOWN_HOUSE2 max 600
+wait-until map_name=MAP_GS_PALLET_TOWN_HOUSE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m08
-# MAP_VIRIDIAN_CITY_POKEMON_CENTER (group 93, map 0)
+# MAP_GS_VIRIDIAN_CITY_POKEMON_CENTER (group 93, map 0)
 hold R
 press START
 release R
@@ -261,7 +261,7 @@ expect debug_input=0
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIRIDIAN_CITY_POKEMON_CENTER max 600
+wait-until map_name=MAP_GS_VIRIDIAN_CITY_POKEMON_CENTER max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
@@ -344,7 +344,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11_out
-# MAP_VIRIDIAN_CITY_HOUSE1 (group 93, map 3)
+# MAP_GS_VIRIDIAN_CITY_HOUSE1 (group 93, map 3)
 hold R
 press START
 release R
@@ -366,12 +366,12 @@ expect debug_input=3
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIRIDIAN_CITY_HOUSE1 max 600
+wait-until map_name=MAP_GS_VIRIDIAN_CITY_HOUSE1 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_VIRIDIAN_CITY_HOUSE2 (group 93, map 4)
+# MAP_GS_VIRIDIAN_CITY_HOUSE2 (group 93, map 4)
 hold R
 press START
 release R
@@ -393,7 +393,7 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_VIRIDIAN_CITY_HOUSE2 max 600
+wait-until map_name=MAP_GS_VIRIDIAN_CITY_HOUSE2 max 600
 wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle

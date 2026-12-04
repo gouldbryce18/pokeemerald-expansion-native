@@ -1,9 +1,9 @@
 {
-  "id": "MAP_CIANWOOD_POKECENTER",
+  "id": "MAP_GS_CIANWOOD_POKECENTER",
   "name": "CianwoodPokecenter",
-  "layout": "LAYOUT_CIANWOOD_POKECENTER",
+  "layout": "LAYOUT_GS_CIANWOOD_POKECENTER",
   "music": "MUS_HG_POKE_CENTER",
-  "region_map_section": "MAPSEC_CIANWOOD_CITY",
+  "region_map_section": "MAPSEC_GS_CIANWOOD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -99,7 +99,7 @@
       "x": 7,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_CIANWOOD_CITY",
+      "dest_map": "MAP_GS_CIANWOOD_CITY",
       "dest_warp_id": "5"
     }
   ],

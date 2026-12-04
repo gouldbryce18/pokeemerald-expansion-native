@@ -6,7 +6,7 @@ BlackthornCity_PokemonCenter_MapScripts::
 	.byte 0
 
 BlackthornCity_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_BLACKTHORN_CITY
+	setrespawn HEAL_LOCATION_GS_BLACKTHORN_CITY
 	end
 
 BlackthornCity_PokemonCenter_EventScript_Gent::

@@ -1,7 +1,7 @@
 {
-  "id": "MAP_ROUTE10_POWER_PLANT_BACK_ROOM",
+  "id": "MAP_GS_ROUTE10_POWER_PLANT_BACK_ROOM",
   "name": "Route10_PowerPlantBackRoom",
-  "layout": "LAYOUT_ROUTE10_POWER_PLANT_BACK_ROOM",
+  "layout": "LAYOUT_GS_ROUTE10_POWER_PLANT_BACK_ROOM",
   "music": "MUS_HG_ROUTE3",
   "region_map_section": "MAPSEC_GS_POWER_PLANT",
   "requires_flash": false,
@@ -46,7 +46,7 @@
       "x": 12,
       "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE10_POWER_PLANT_ENTRANCE",
+      "dest_map": "MAP_GS_ROUTE10_POWER_PLANT_ENTRANCE",
       "dest_warp_id": "1"
     },
     {

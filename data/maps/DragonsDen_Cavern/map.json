@@ -1,9 +1,9 @@
 {
-  "id": "MAP_DRAGONS_DEN_CAVERN",
+  "id": "MAP_GS_DRAGONS_DEN_CAVERN",
   "name": "DragonsDen_Cavern",
-  "layout": "LAYOUT_DRAGONS_DEN_CAVERN",
+  "layout": "LAYOUT_GS_DRAGONS_DEN_CAVERN",
   "music": "MUS_HG_DRAGONS_DEN",
-  "region_map_section": "MAPSEC_DRAGONS_DEN",
+  "region_map_section": "MAPSEC_GS_DRAGONS_DEN",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -491,14 +491,14 @@
       "x": 31,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_ENTRANCE",
+      "dest_map": "MAP_GS_DRAGONS_DEN_ENTRANCE",
       "dest_warp_id": "3"
     },
     {
       "x": 31,
       "y": 46,
       "elevation": 0,
-      "dest_map": "MAP_DRAGONS_DEN_SHRINE",
+      "dest_map": "MAP_GS_DRAGONS_DEN_SHRINE",
       "dest_warp_id": "0"
     }
   ],

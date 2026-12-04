@@ -28,7 +28,7 @@ SafariZoneGate_SafariZoneEntrance_EventScript_ReenterSafari::
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, SafariZoneGate_SafariZoneEntrance_Movement_EnterSafariZone
 	waitmovement 0
-	warp MAP_SAFARI_ZONE_ENTERANCE, 0
+	warp MAP_GS_SAFARI_ZONE_ENTERANCE, 0
 	delay 120
 	end
 
@@ -285,7 +285,7 @@ SafariZoneGate_SafariZoneEntrance_EventScript_TryEnterSafariZone::
 	special EnterSafariMode
 	setvar VAR_SAFARI_ZONE_STATE, 2
 	clearflag FLAG_GOOD_LUCK_SAFARI_ZONE
-	warp MAP_SAFARI_ZONE_ENTERANCE, 0
+	warp MAP_GS_SAFARI_ZONE_ENTERANCE, 0
 	@waitstate
 	end
 

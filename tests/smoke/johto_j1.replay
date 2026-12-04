@@ -32,7 +32,7 @@ expect debug_input=4
 press A
 wait-until debug_step=2.0 max 60
 press A
-wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 600
+wait-until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 600
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
 wait 20  # settle
@@ -58,7 +58,7 @@ screenshot j02_clock_set
 expect var:16976=1  # VAR_NEWBARK_TOWN_STATE (0x4250)
 # Downstairs: the stairs at (9,2), then Mom's intro trigger at (10,3)
 hold LEFT
-wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
+wait-until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
 release LEFT
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
@@ -83,7 +83,7 @@ wait-until pos=9,7 max 200
 release LEFT
 wait 20  # step finishes
 hold DOWN
-wait-until map_name=MAP_NEW_BARK_TOWN max 300
+wait-until map_name=MAP_GS_NEW_BARK_TOWN max 300
 release DOWN
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
@@ -104,7 +104,7 @@ mash A until controls_locked=0 max 3000
 wait 20  # settle
 screenshot j06b_vs_seeker
 hold UP
-wait-until map_name=MAP_NEW_BARK_TOWN_LAB max 300
+wait-until map_name=MAP_GS_NEW_BARK_TOWN_LAB max 300
 release UP
 wait-until callback2=CB2_Overworld max 600
 wait 30  # settle
@@ -160,7 +160,7 @@ wait 20  # settle
 screenshot j10_potion
 dump j10
 hold DOWN
-wait-until map_name=MAP_NEW_BARK_TOWN max 300
+wait-until map_name=MAP_GS_NEW_BARK_TOWN max 300
 release DOWN
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
@@ -205,7 +205,7 @@ wait-until pos=10,13 max 200
 release DOWN
 wait 20  # step finishes
 hold LEFT
-wait-until map_name=MAP_ROUTE29 max 600
+wait-until map_name=MAP_GS_ROUTE29 max 600
 release LEFT
 wait 20  # step finishes
 wait-until controls_locked=0 max 600
@@ -269,7 +269,7 @@ wait-until pos=20,15 max 400
 release DOWN
 wait 20  # step finishes
 hold LEFT
-wait-until map_name=MAP_CHERRYGROVE_CITY max 400
+wait-until map_name=MAP_GS_CHERRYGROVE_CITY max 400
 release LEFT
 wait 20  # step finishes
 hold LEFT

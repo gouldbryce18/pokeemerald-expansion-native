@@ -140,10 +140,10 @@ def port_script(src, m, renames, context, report=None):
 
 
 def id_renames(src, maps, manifest):
-    """A port map whose id we already have (Mahogany's Rocket hideout and FRLG Kanto's are both
-    MAP_ROCKET_HIDEOUT_B1F...) comes in as MAP_GS_<name>, with its layout as LAYOUT_GS_<name>
-    (layout name Gs_<name>); any imported map's section or heal location we have too comes in as
-    MAPSEC_GS_<name> or HEAL_LOCATION_GS_<name>.
+    """Every imported map comes in as MAP_GS_<name>, its layout as LAYOUT_GS_<name> (layout name
+    Gs_<name> where its labels would clash), its map section as MAPSEC_GS_<name> and its heal
+    location as HEAL_LOCATION_GS_<name> (docs/REGION_TEMPLATE.md: every name a region adds
+    carries its prefix; owner decision 2026-12-04).
     Returns the three renamings and a function applying them all to a text."""
     previously = set(manifest.get('_imported_layouts', []))
     imported_ids = {load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id']: m for m in maps}
@@ -153,30 +153,31 @@ def id_renames(src, maps, manifest):
         if os.path.exists(p) and d not in maps:
             our_map_ids.add(load_json(p)['id'])
     clash = sorted(set(imported_ids) & our_map_ids)
-    map_renames = {i: 'MAP_GS_' + i[len('MAP_'):] for i in clash}
+    map_renames = {i: 'MAP_GS_' + i[len('MAP_'):] for i in sorted(imported_ids)}
     our_layout_ids = {l.get('id') for l in load_json(os.path.join(ROOT, 'data/layouts/layouts.json'))['layouts']
                       if l.get('id') not in previously}
     layout_renames, sec_renames = {}, {}
     prev_secs = set(manifest.get('_imported_mapsecs', []))
     our_secs = {s['id'] for s in load_json(os.path.join(ROOT, 'src/data/region_map/region_map_sections.json'))['map_sections']
                 if s['id'] not in prev_secs}
-    for i in clash:
+    clashing_layouts = set()
+    for i in imported_ids:
         j = load_json(os.path.join(src, 'data/maps', imported_ids[i], 'map.json'))
-        if j['layout'] in our_layout_ids:
-            layout_renames[j['layout']] = 'LAYOUT_GS_' + j['layout'][len('LAYOUT_'):]
-    # Any imported map's section we have too (Victory Road, Indigo Plateau: FRLG's) gets a Johto
-    # copy: the region comes from the map section, and these maps are the Johto story's.
+        layout_renames[j['layout']] = 'LAYOUT_GS_' + j['layout'][len('LAYOUT_'):]
+        if i in clash and j['layout'] in our_layout_ids:
+            clashing_layouts.add(j['layout'])
+    # Every imported map's section is a Johto copy, even where we have the same place (Victory
+    # Road, Indigo Plateau: FRLG's): these maps are the Gen 2 story's.
     for m in maps:
         sec = load_json(os.path.join(src, 'data/maps', m, 'map.json'))['region_map_section']
-        if sec in our_secs:
-            sec_renames[sec] = 'MAPSEC_GS_' + sec[len('MAPSEC_'):]
+        sec_renames[sec] = 'MAPSEC_GS_' + sec[len('MAPSEC_'):]
     # A heal location we have too (FRLG's Indigo Plateau) comes in as HEAL_LOCATION_GS_<name>.
     prev_heals = set(manifest.get('_imported_heal_locations', []))
     our_heals = {h['id'] for h in load_json(os.path.join(ROOT, 'src/data/heal_locations.json'))['heal_locations']
                  if h['id'] not in prev_heals}
     heal_renames = {h['id']: 'HEAL_LOCATION_GS_' + h['id'][len('HEAL_LOCATION_'):]
                     for h in load_json(os.path.join(src, 'src/data/heal_locations.json'))['heal_locations']
-                    if h['map'] in imported_ids and h['id'] in our_heals}
+                    if h['map'] in imported_ids}
     all_renames = {**map_renames, **layout_renames, **sec_renames, **heal_renames}
 
     def rename_ids(text):
@@ -184,6 +185,7 @@ def id_renames(src, maps, manifest):
             return text
         return re.sub(r'\b(' + '|'.join(map(re.escape, all_renames)) + r')\b', lambda mo: all_renames[mo.group(1)], text)
 
+    rename_ids.clashing_layouts = clashing_layouts
     return map_renames, layout_renames, sec_renames, rename_ids
 
 
@@ -206,8 +208,7 @@ def main(src):
         if os.path.exists(p) and d not in maps:
             our_map_ids.add(load_json(p)['id'])
     map_renames, layout_renames, sec_renames, rename_ids = id_renames(src, maps, manifest)
-    for i, new in map_renames.items():
-        print(f'  {imported_ids[i]}: {i} is ours too: imported as {new}')
+    print(f'  {len(map_renames)} maps imported as MAP_GS_* (the region template\'s prefix)')
     # Only Johto's own maps: a link into one of our other regions' maps with the same id (FRLG's
     # Route 22, Hoenn's Battle Frontier) would cross regions, which is ours to design
     # (docs/FIXES.md), and the two maps do not fit (FRLG's Route 22 does not link back).
@@ -266,7 +267,8 @@ def main(src):
             f.write(texts[m])
         if j['layout'] not in layouts_needed:
             layouts_needed.append(j['layout'])
-    src_layouts.update({new: dict(src_layouts[old], id=new, name='Gs_' + src_layouts[old]['name'])
+    src_layouts.update({new: dict(src_layouts[old], id=new,
+                             name=('Gs_' if old in rename_ids.clashing_layouts else '') + src_layouts[old]['name'])
                         for old, new in layout_renames.items()})
 
     # Layouts: drop our earlier copies, append the current ones (same order every run).
@@ -483,7 +485,7 @@ def copy_mapsecs(src, maps, manifest, sec_renames):
         if sec not in ours and sec not in wanted:
             wanted.append(sec)
     # JOHTO_MAPSEC_START (region_map_sections.constants.json.txt) is the first of the block
-    first = 'MAPSEC_NEW_BARK_TOWN'
+    first = 'MAPSEC_GS_NEW_BARK_TOWN'
     wanted.sort(key=lambda sec: sec != first)
     new = [{'id': sec, 'name': src_secs[sec]['name']} for sec in wanted]
     data['map_sections'] = replace_imported(data['map_sections'], 'id', previously, new, 'map section')

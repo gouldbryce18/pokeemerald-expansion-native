@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SAFFRON_CITY_TUNNEL_SW",
+  "id": "MAP_GS_SAFFRON_CITY_TUNNEL_SW",
   "name": "SaffronCity_Tunnel_SW",
-  "layout": "LAYOUT_SAFFRON_CITY_TUNNEL_SW",
+  "layout": "LAYOUT_GS_SAFFRON_CITY_TUNNEL_SW",
   "music": "MUS_HG_ROUTE1",
   "region_map_section": "MAPSEC_GS_ROUTE_7",
   "requires_flash": false,
@@ -19,14 +19,14 @@
       "x": 3,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE7_TUNNEL_ENTRANCE",
+      "dest_map": "MAP_GS_ROUTE7_TUNNEL_ENTRANCE",
       "dest_warp_id": "1"
     },
     {
       "x": 76,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE8_TUNNEL_ENTRANCE",
+      "dest_map": "MAP_GS_ROUTE8_TUNNEL_ENTRANCE",
       "dest_warp_id": "0"
     }
   ],

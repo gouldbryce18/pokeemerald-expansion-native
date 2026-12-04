@@ -1,9 +1,9 @@
 {
-  "id": "MAP_VIOLET_CITY",
+  "id": "MAP_GS_VIOLET_CITY",
   "name": "VioletCity",
-  "layout": "LAYOUT_VIOLET_CITY",
+  "layout": "LAYOUT_GS_VIOLET_CITY",
   "music": "MUS_HG_VIOLET",
-  "region_map_section": "MAPSEC_VIOLET_CITY",
+  "region_map_section": "MAPSEC_GS_VIOLET_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_CITY",
@@ -14,17 +14,17 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE31",
+      "map": "MAP_GS_ROUTE31",
       "offset": 36,
       "direction": "right"
     },
     {
-      "map": "MAP_ROUTE32",
+      "map": "MAP_GS_ROUTE32",
       "offset": -4,
       "direction": "down"
     },
     {
-      "map": "MAP_ROUTE36",
+      "map": "MAP_GS_ROUTE36",
       "offset": -2,
       "direction": "left"
     }
@@ -439,56 +439,56 @@
       "x": 49,
       "y": 46,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ROUTE31_VIOLET_CITY",
+      "dest_map": "MAP_GS_GATE_ROUTE31_VIOLET_CITY",
       "dest_warp_id": "1"
     },
     {
       "x": 30,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_SPROUT_TOWER_1F",
+      "dest_map": "MAP_GS_SPROUT_TOWER_1F",
       "dest_warp_id": "0"
     },
     {
       "x": 39,
       "y": 45,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_POKEMON_CENTER",
+      "dest_map": "MAP_GS_VIOLET_CITY_POKEMON_CENTER",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 35,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_MART",
+      "dest_map": "MAP_GS_VIOLET_CITY_MART",
       "dest_warp_id": "0"
     },
     {
       "x": 29,
       "y": 47,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_HOUSE1",
+      "dest_map": "MAP_GS_VIOLET_CITY_HOUSE1",
       "dest_warp_id": "0"
     },
     {
       "x": 6,
       "y": 32,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_HOUSE2",
+      "dest_map": "MAP_GS_VIOLET_CITY_HOUSE2",
       "dest_warp_id": "0"
     },
     {
       "x": 39,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_TRAINER_SCHOOL",
+      "dest_map": "MAP_GS_VIOLET_CITY_TRAINER_SCHOOL",
       "dest_warp_id": "0"
     },
     {
       "x": 23,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY_GYM",
+      "dest_map": "MAP_GS_VIOLET_CITY_GYM",
       "dest_warp_id": "0"
     }
   ],

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_SSAQUA_CAPTAINS_ROOM",
+  "id": "MAP_GS_SSAQUA_CAPTAINS_ROOM",
   "name": "SSAqua_CaptainsRoom",
-  "layout": "LAYOUT_SSAQUA_CAPTAINS_ROOM",
+  "layout": "LAYOUT_GS_SSAQUA_CAPTAINS_ROOM",
   "music": "MUS_HG_SS_AQUA",
-  "region_map_section": "MAPSEC_SS_AQUA",
+  "region_map_section": "MAPSEC_GS_SS_AQUA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -46,7 +46,7 @@
       "x": 5,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_SSAQUA_1F",
+      "dest_map": "MAP_GS_SSAQUA_1F",
       "dest_warp_id": "11"
     }
   ],

@@ -5,7 +5,7 @@ GoldenrodCity_PokemonCenter_MapScripts::
 	.byte 0
 
 GoldenrodCity_PokemonCenter_OnTransition::
-	setrespawn HEAL_LOCATION_GOLDENROD_CITY
+	setrespawn HEAL_LOCATION_GS_GOLDENROD_CITY
 	end
 
 GoldenrodCity_PokemonCenter_EventScript_GbaKid1::

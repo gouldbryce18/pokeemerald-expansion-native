@@ -1,7 +1,7 @@
 {
-  "id": "MAP_MT_MOON_SHOP",
+  "id": "MAP_GS_MT_MOON_SHOP",
   "name": "MtMoon_Shop",
-  "layout": "LAYOUT_MT_MOON_SHOP",
+  "layout": "LAYOUT_GS_MT_MOON_SHOP",
   "music": "MUS_HG_MT_MOON_SQUARE",
   "region_map_section": "MAPSEC_GS_MT_MOON",
   "requires_flash": false,
@@ -46,7 +46,7 @@
       "x": 5,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_MT_MOON_OUTSIDE",
+      "dest_map": "MAP_GS_MT_MOON_OUTSIDE",
       "dest_warp_id": "0"
     }
   ],

@@ -60,7 +60,7 @@ dump t03_ready_to_go
 screenshot t03_ready_to_go
 press A  # YES, the first choice
 # her last lines, then the bedroom
-mash A until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
+mash A until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
 wait-until callback2=CB2_Overworld max 600
 wait-until controls_locked=0 max 600
 wait 20  # settle

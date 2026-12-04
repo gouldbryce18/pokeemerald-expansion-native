@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE45",
+  "id": "MAP_GS_ROUTE45",
   "name": "Route45",
-  "layout": "LAYOUT_ROUTE45",
+  "layout": "LAYOUT_GS_ROUTE45",
   "music": "MUS_HG_ROUTE42",
-  "region_map_section": "MAPSEC_ROUTE_45",
+  "region_map_section": "MAPSEC_GS_ROUTE_45",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_BLACKTHORN_CITY",
+      "map": "MAP_GS_BLACKTHORN_CITY",
       "offset": 6,
       "direction": "up"
     },
     {
-      "map": "MAP_ROUTE46",
+      "map": "MAP_GS_ROUTE46",
       "offset": 75,
       "direction": "left"
     }
@@ -343,7 +343,7 @@
       "x": 14,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_DARK_CAVE_NORTH_SIDE",
+      "dest_map": "MAP_GS_DARK_CAVE_NORTH_SIDE",
       "dest_warp_id": "0"
     }
   ],

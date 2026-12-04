@@ -1,9 +1,9 @@
 {
-  "id": "MAP_LAKE_OF_RAGE_LOW_TIDE",
+  "id": "MAP_GS_LAKE_OF_RAGE_LOW_TIDE",
   "name": "LakeOfRageLowTide",
-  "layout": "LAYOUT_LAKE_OF_RAGE_LOW_TIDE",
+  "layout": "LAYOUT_GS_LAKE_OF_RAGE_LOW_TIDE",
   "music": "MUS_HG_ROUTE42",
-  "region_map_section": "MAPSEC_LAKE_OF_RAGE",
+  "region_map_section": "MAPSEC_GS_LAKE_OF_RAGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,7 +14,7 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE43",
+      "map": "MAP_GS_ROUTE43",
       "offset": 16,
       "direction": "down"
     }

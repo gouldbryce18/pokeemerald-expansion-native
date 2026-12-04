@@ -1,7 +1,7 @@
 {
-  "id": "MAP_LAVENDER_TOWN_RADIO_STATION",
+  "id": "MAP_GS_LAVENDER_TOWN_RADIO_STATION",
   "name": "LavenderTown_RadioStation",
-  "layout": "LAYOUT_LAVENDER_TOWN_RADIO_STATION",
+  "layout": "LAYOUT_GS_LAVENDER_TOWN_RADIO_STATION",
   "music": "MUS_HG_LAVENDER",
   "region_map_section": "MAPSEC_GS_LAVENDER_TOWN",
   "requires_flash": false,

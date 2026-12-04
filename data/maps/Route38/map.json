@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ROUTE38",
+  "id": "MAP_GS_ROUTE38",
   "name": "Route38",
-  "layout": "LAYOUT_ROUTE38",
+  "layout": "LAYOUT_GS_ROUTE38",
   "music": "MUS_HG_ROUTE38",
-  "region_map_section": "MAPSEC_ROUTE_38",
+  "region_map_section": "MAPSEC_GS_ROUTE_38",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,12 +14,12 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE39",
+      "map": "MAP_GS_ROUTE39",
       "offset": 0,
       "direction": "left"
     },
     {
-      "map": "MAP_ECRUTEAK_CITY",
+      "map": "MAP_GS_ECRUTEAK_CITY",
       "offset": -19,
       "direction": "right"
     }
@@ -278,7 +278,7 @@
       "x": 43,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ECRUTEAK_CITY_ROUTE38",
+      "dest_map": "MAP_GS_GATE_ECRUTEAK_CITY_ROUTE38",
       "dest_warp_id": "1"
     }
   ],

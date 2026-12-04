@@ -5,7 +5,7 @@ CherrygroveCity_PokemonCenter_MapScripts::
 	.byte 0
 
 CherryGrove_Pokecenter_OnTransition::
-	setrespawn HEAL_LOCATION_CHERRYGROVE_CITY
+	setrespawn HEAL_LOCATION_GS_CHERRYGROVE_CITY
 	end
 
 CherryGrove_Pokecenter_EventScript_Fisher::

@@ -1,9 +1,9 @@
 {
-  "id": "MAP_TIN_TOWER_6F",
+  "id": "MAP_GS_TIN_TOWER_6F",
   "name": "TinTower_6F",
-  "layout": "LAYOUT_TIN_TOWER_6F",
+  "layout": "LAYOUT_GS_TIN_TOWER_6F",
   "music": "MUS_HG_BELL_TOWER",
-  "region_map_section": "MAPSEC_TIN_TOWER",
+  "region_map_section": "MAPSEC_GS_TIN_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -46,14 +46,14 @@
       "x": 10,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_5F",
+      "dest_map": "MAP_GS_TIN_TOWER_5F",
       "dest_warp_id": "2"
     },
     {
       "x": 2,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_TIN_TOWER_7F",
+      "dest_map": "MAP_GS_TIN_TOWER_7F",
       "dest_warp_id": "2"
     }
   ],

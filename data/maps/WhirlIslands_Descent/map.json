@@ -1,9 +1,9 @@
 {
-  "id": "MAP_WHIRL_ISLANDS_DESCENT",
+  "id": "MAP_GS_WHIRL_ISLANDS_DESCENT",
   "name": "WhirlIslands_Descent",
-  "layout": "LAYOUT_WHIRL_ISLANDS_DESCENT",
+  "layout": "LAYOUT_GS_WHIRL_ISLANDS_DESCENT",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_WHIRL_ISLANDS",
+  "region_map_section": "MAPSEC_GS_WHIRL_ISLANDS",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -631,28 +631,28 @@
       "x": 30,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_WHIRL_ISLANDS_B1F",
+      "dest_map": "MAP_GS_WHIRL_ISLANDS_B1F",
       "dest_warp_id": "4"
     },
     {
       "x": 44,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_WHIRL_ISLANDS_B1F",
+      "dest_map": "MAP_GS_WHIRL_ISLANDS_B1F",
       "dest_warp_id": "12"
     },
     {
       "x": 57,
       "y": 93,
       "elevation": 0,
-      "dest_map": "MAP_WHIRL_ISLANDS_B3F",
+      "dest_map": "MAP_GS_WHIRL_ISLANDS_B3F",
       "dest_warp_id": "1"
     },
     {
       "x": 35,
       "y": 85,
       "elevation": 0,
-      "dest_map": "MAP_WHIRL_ISLANDS_LUGIA_CHAMBER",
+      "dest_map": "MAP_GS_WHIRL_ISLANDS_LUGIA_CHAMBER",
       "dest_warp_id": "0"
     }
   ],

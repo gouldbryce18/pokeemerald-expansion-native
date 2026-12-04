@@ -1,7 +1,7 @@
 {
-  "id": "MAP_CERULEAN_CITY_POKEMON_CENTER",
+  "id": "MAP_GS_CERULEAN_CITY_POKEMON_CENTER",
   "name": "CeruleanCity_PokemonCenter",
-  "layout": "LAYOUT_CERULEAN_CITY_POKEMON_CENTER",
+  "layout": "LAYOUT_GS_CERULEAN_CITY_POKEMON_CENTER",
   "music": "MUS_RG_POKE_CENTER",
   "region_map_section": "MAPSEC_GS_CERULEAN_CITY",
   "requires_flash": false,

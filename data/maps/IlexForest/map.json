@@ -1,9 +1,9 @@
 {
-  "id": "MAP_ILEX_FOREST",
+  "id": "MAP_GS_ILEX_FOREST",
   "name": "IlexForest",
-  "layout": "LAYOUT_ILEX_FOREST",
+  "layout": "LAYOUT_GS_ILEX_FOREST",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_ILEX_FOREST",
+  "region_map_section": "MAPSEC_GS_ILEX_FOREST",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
   "map_type": "MAP_TYPE_ROUTE",
@@ -14,7 +14,7 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE34",
+      "map": "MAP_GS_ROUTE34",
       "offset": -39,
       "direction": "up"
     }
@@ -520,21 +520,21 @@
       "x": 22,
       "y": 63,
       "elevation": 0,
-      "dest_map": "MAP_GATE_AZALEA_TOWN_ILEX_FOREST",
+      "dest_map": "MAP_GS_GATE_AZALEA_TOWN_ILEX_FOREST",
       "dest_warp_id": "1"
     },
     {
       "x": 19,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ILEX_FOREST_ROUTE34",
+      "dest_map": "MAP_GS_GATE_ILEX_FOREST_ROUTE34",
       "dest_warp_id": "0"
     },
     {
       "x": 20,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_GATE_ILEX_FOREST_ROUTE34",
+      "dest_map": "MAP_GS_GATE_ILEX_FOREST_ROUTE34",
       "dest_warp_id": "0"
     }
   ],

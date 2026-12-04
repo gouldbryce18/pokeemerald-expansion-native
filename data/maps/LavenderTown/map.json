@@ -212,14 +212,14 @@
       "x": 10,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_LAVENDER_TOWN_POKEMON_CENTER",
+      "dest_map": "MAP_GS_LAVENDER_TOWN_POKEMON_CENTER",
       "dest_warp_id": "0"
     },
     {
       "x": 22,
       "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_LAVENDER_TOWN_RADIO_STATION",
+      "dest_map": "MAP_GS_LAVENDER_TOWN_RADIO_STATION",
       "dest_warp_id": "0"
     },
     {
@@ -233,7 +233,7 @@
       "x": 23,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_LAVENDER_TOWN_SOUL_HOUSE",
+      "dest_map": "MAP_GS_LAVENDER_TOWN_SOUL_HOUSE",
       "dest_warp_id": "0"
     },
     {
@@ -247,7 +247,7 @@
       "x": 12,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_LAVENDER_TOWN_HOUSE3",
+      "dest_map": "MAP_GS_LAVENDER_TOWN_HOUSE3",
       "dest_warp_id": "0"
     }
   ],

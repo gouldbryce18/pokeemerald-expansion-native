@@ -22,7 +22,7 @@ AzaleaTown_Gym_EventScript_Trigger_1::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	addobject LOCALID_AZALEA_ARIADOS_LEFT1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_LEFT1, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_LEFT1, DIR_NORTH
@@ -50,7 +50,7 @@ AzaleaTown_Gym_EventScript_Trigger_1::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	removeobject LOCALID_AZALEA_ARIADOS_LEFT1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -59,7 +59,7 @@ AzaleaTown_Gym_EventScript_Trigger_5::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	addobject LOCALID_AZALEA_ARIADOS_MID1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_MID1, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_MID1, DIR_SOUTH
@@ -90,7 +90,7 @@ AzaleaTown_Gym_EventScript_Trigger_5::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	removeobject LOCALID_AZALEA_ARIADOS_MID1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -100,7 +100,7 @@ AzaleaTown_Gym_EventScript_Trigger_2::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	addobject LOCALID_AZALEA_ARIADOS_MID1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_MID1, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_MID1, DIR_NORTH
@@ -129,7 +129,7 @@ AzaleaTown_Gym_EventScript_Trigger_2::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	removeobject LOCALID_AZALEA_ARIADOS_MID1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -138,7 +138,7 @@ AzaleaTown_Gym_EventScript_Trigger_6::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	addobject LOCALID_AZALEA_ARIADOS_RIGHT1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_RIGHT1, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_RIGHT1, DIR_SOUTH
@@ -169,7 +169,7 @@ AzaleaTown_Gym_EventScript_Trigger_6::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	removeobject LOCALID_AZALEA_ARIADOS_RIGHT1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -179,7 +179,7 @@ AzaleaTown_Gym_EventScript_Trigger_3::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	addobject LOCALID_AZALEA_ARIADOS_RIGHT1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_RIGHT1, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_RIGHT1, DIR_NORTH
@@ -212,7 +212,7 @@ AzaleaTown_Gym_EventScript_Trigger_3::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	removeobject LOCALID_AZALEA_ARIADOS_RIGHT1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -221,7 +221,7 @@ AzaleaTown_Gym_EventScript_Trigger_4::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	addobject LOCALID_AZALEA_ARIADOS_LEFT1
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_LEFT1, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_LEFT1, DIR_SOUTH
@@ -256,7 +256,7 @@ AzaleaTown_Gym_EventScript_Trigger_4::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	removeobject LOCALID_AZALEA_ARIADOS_LEFT1
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -266,7 +266,7 @@ AzaleaTown_Gym_EventScript_Trigger_7::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	addobject LOCALID_AZALEA_ARIADOS_LEFT2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_LEFT2, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_LEFT2, DIR_NORTH
@@ -289,7 +289,7 @@ AzaleaTown_Gym_EventScript_Trigger_7::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	removeobject LOCALID_AZALEA_ARIADOS_LEFT2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -298,7 +298,7 @@ AzaleaTown_Gym_EventScript_Trigger_10::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	addobject LOCALID_AZALEA_ARIADOS_LEFT2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_LEFT2, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_LEFT2, DIR_SOUTH
@@ -323,7 +323,7 @@ AzaleaTown_Gym_EventScript_Trigger_10::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_LEFT
 	removeobject LOCALID_AZALEA_ARIADOS_LEFT2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -334,7 +334,7 @@ AzaleaTown_Gym_EventScript_Trigger_8::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	addobject LOCALID_AZALEA_ARIADOS_MID2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_MID2, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_MID2, DIR_NORTH
@@ -363,7 +363,7 @@ AzaleaTown_Gym_EventScript_Trigger_8::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	removeobject LOCALID_AZALEA_ARIADOS_MID2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -372,7 +372,7 @@ AzaleaTown_Gym_EventScript_Trigger_12::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	addobject LOCALID_AZALEA_ARIADOS_RIGHT2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_RIGHT2, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_RIGHT2, DIR_SOUTH
@@ -403,7 +403,7 @@ AzaleaTown_Gym_EventScript_Trigger_12::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	removeobject LOCALID_AZALEA_ARIADOS_RIGHT2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -413,7 +413,7 @@ AzaleaTown_Gym_EventScript_Trigger_9::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	addobject LOCALID_AZALEA_ARIADOS_RIGHT2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_RIGHT2, AzaleaTown_Gym_Movement_Ariados_Down
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_RIGHT2, DIR_NORTH
@@ -442,7 +442,7 @@ AzaleaTown_Gym_EventScript_Trigger_9::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_RIGHT
 	removeobject LOCALID_AZALEA_ARIADOS_RIGHT2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 
@@ -451,7 +451,7 @@ AzaleaTown_Gym_EventScript_Trigger_11::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	clearflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	addobject LOCALID_AZALEA_ARIADOS_MID2
-	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM, 0
+	SetObjectSubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM, 0
 	applymovement LOCALID_AZALEA_ARIADOS_MID2, AzaleaTown_Gym_Movement_Ariados_Up
 	waitmovement 0
 	turnobject LOCALID_AZALEA_ARIADOS_MID2, DIR_SOUTH
@@ -482,7 +482,7 @@ AzaleaTown_Gym_EventScript_Trigger_11::
 	waitmovement 0
 	setflag FLAG_HIDE_AZALEA_ARIADOS_MID
 	removeobject LOCALID_AZALEA_ARIADOS_MID2
-	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_AZALEA_TOWN_GYM
+	resetobjectsubpriority OBJ_EVENT_ID_PLAYER, MAP_GS_AZALEA_TOWN_GYM
 	release
 	end
 

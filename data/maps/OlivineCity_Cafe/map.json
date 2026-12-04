@@ -1,9 +1,9 @@
 {
-  "id": "MAP_OLIVINE_CITY_CAFE",
+  "id": "MAP_GS_OLIVINE_CITY_CAFE",
   "name": "OlivineCity_Cafe",
-  "layout": "LAYOUT_OLIVINE_CITY_CAFE",
+  "layout": "LAYOUT_GS_OLIVINE_CITY_CAFE",
   "music": "MUS_HG_CHERRYGROVE",
-  "region_map_section": "MAPSEC_OLIVINE_CITY",
+  "region_map_section": "MAPSEC_GS_OLIVINE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -72,7 +72,7 @@
       "x": 3,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_OLIVINE_CITY",
+      "dest_map": "MAP_GS_OLIVINE_CITY",
       "dest_warp_id": "2"
     }
   ],

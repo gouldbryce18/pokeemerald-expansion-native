@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SAFFRON_CITY_HOUSE1",
+  "id": "MAP_GS_SAFFRON_CITY_HOUSE1",
   "name": "SaffronCity_House1",
-  "layout": "LAYOUT_SAFFRON_CITY_HOUSE1",
+  "layout": "LAYOUT_GS_SAFFRON_CITY_HOUSE1",
   "music": "MUS_HG_GOLDENROD",
   "region_map_section": "MAPSEC_GS_SAFFRON_CITY",
   "requires_flash": false,

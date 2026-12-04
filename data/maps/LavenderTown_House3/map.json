@@ -1,7 +1,7 @@
 {
-  "id": "MAP_LAVENDER_TOWN_HOUSE3",
+  "id": "MAP_GS_LAVENDER_TOWN_HOUSE3",
   "name": "LavenderTown_House3",
-  "layout": "LAYOUT_LAVENDER_TOWN_HOUSE3",
+  "layout": "LAYOUT_GS_LAVENDER_TOWN_HOUSE3",
   "music": "MUS_HG_LAVENDER",
   "region_map_section": "MAPSEC_GS_LAVENDER_TOWN",
   "requires_flash": false,

@@ -12,7 +12,7 @@ CherrygroveCity_OnTransition::
 	end
 
 CherrygroveCity_OnLoad::
-	setrespawn HEAL_LOCATION_CHERRYGROVE_CITY
+	setrespawn HEAL_LOCATION_GS_CHERRYGROVE_CITY
 	end
 
 CherryGroveCity_EventScript_TriggerGent_Top::

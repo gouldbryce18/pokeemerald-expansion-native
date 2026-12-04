@@ -1,9 +1,9 @@
 {
-  "id": "MAP_MAHOGANY_TOWN_SHOP",
+  "id": "MAP_GS_MAHOGANY_TOWN_SHOP",
   "name": "MahoganyTown_Shop",
-  "layout": "LAYOUT_MAHOGANY_TOWN_SHOP",
+  "layout": "LAYOUT_GS_MAHOGANY_TOWN_SHOP",
   "music": "MUS_HG_AZALEA",
-  "region_map_section": "MAPSEC_MAHOGANY_TOWN",
+  "region_map_section": "MAPSEC_GS_MAHOGANY_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -72,7 +72,7 @@
       "x": 5,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_MAHOGANYTOWN",
+      "dest_map": "MAP_GS_MAHOGANYTOWN",
       "dest_warp_id": "1"
     },
     {

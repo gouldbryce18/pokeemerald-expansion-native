@@ -1,7 +1,7 @@
 {
-  "id": "MAP_SAFFRON_CITY_FIGHTING_DOJO",
+  "id": "MAP_GS_SAFFRON_CITY_FIGHTING_DOJO",
   "name": "SaffronCity_FightingDojo",
-  "layout": "LAYOUT_SAFFRON_CITY_FIGHTING_DOJO",
+  "layout": "LAYOUT_GS_SAFFRON_CITY_FIGHTING_DOJO",
   "music": "MUS_HG_GYM",
   "region_map_section": "MAPSEC_GS_SAFFRON_CITY",
   "requires_flash": false,
@@ -53,7 +53,7 @@
       "x": 14,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_SAFFRON_CITY_FIGHTING_DOJO",
+      "dest_map": "MAP_GS_SAFFRON_CITY_FIGHTING_DOJO",
       "dest_warp_id": "1"
     }
   ],

@@ -14,7 +14,7 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE21",
+      "map": "MAP_GS_ROUTE21",
       "offset": 4,
       "direction": "up"
     },
@@ -187,14 +187,14 @@
       "x": 41,
       "y": 1,
       "elevation": 0,
-      "dest_map": "MAP_NEW_BARK_TOWN",
+      "dest_map": "MAP_GS_NEW_BARK_TOWN",
       "dest_warp_id": "0"
     },
     {
       "x": 45,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER",
+      "dest_map": "MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER",
       "dest_warp_id": "0"
     }
   ],

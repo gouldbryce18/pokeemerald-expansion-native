@@ -1,9 +1,9 @@
 {
-  "id": "MAP_VIOLET_CITY_GYM",
+  "id": "MAP_GS_VIOLET_CITY_GYM",
   "name": "VioletCity_Gym",
-  "layout": "LAYOUT_VIOLET_CITY_GYM",
+  "layout": "LAYOUT_GS_VIOLET_CITY_GYM",
   "music": "MUS_HG_GYM",
-  "region_map_section": "MAPSEC_VIOLET_CITY",
+  "region_map_section": "MAPSEC_GS_VIOLET_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -72,7 +72,7 @@
       "x": 9,
       "y": 19,
       "elevation": 0,
-      "dest_map": "MAP_VIOLET_CITY",
+      "dest_map": "MAP_GS_VIOLET_CITY",
       "dest_warp_id": "7"
     }
   ],
