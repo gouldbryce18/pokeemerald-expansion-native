@@ -61,7 +61,8 @@
     F(FLASH) \
     F(ROCK_SMASH) \
     F(WATERFALL) \
-    F(DIVE)
+    F(DIVE) \
+    F(WHIRLPOOL) /* Pokémon Universe: Johto's HM, HM09 (last, so HM01-08 keep their numbers) */
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

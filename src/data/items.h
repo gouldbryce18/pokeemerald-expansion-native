@@ -13723,6 +13723,21 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    // Pokémon Universe: Johto's HM (Lance gives it after Mahogany's Rocket hideout)
+    [ITEM_HM_WHIRLPOOL] =
+    {
+        .name = ITEM_NAME("HM09"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Traps the foe in a\n"
+            "whirlpool. Can cross\n"
+            "whirlpools at sea."),
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
 // Charms
 
     [ITEM_OVAL_CHARM] =

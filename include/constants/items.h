@@ -821,6 +821,9 @@ enum __attribute__((packed)) Item
     ITEM_HM06 = 687,
     ITEM_HM07 = 688,
     ITEM_HM08 = 689,
+    // Pokémon Universe: HM09 Whirlpool (Johto; ITEM_HM_WHIRLPOOL, constants/tms_hms.h). A new id
+    // after the last item (ITEM_RADIO), so every older item keeps its number.
+    ITEM_HM09 = 885,
 
 
     /* Expands to:
@@ -1064,8 +1067,9 @@ enum __attribute__((packed)) Item
     ITEM_CLEAR_BELL = 882,
     ITEM_TIDAL_BELL = 883,
     ITEM_RADIO = 884,
+    // 885: ITEM_HM09 (above, with the other HMs)
 
-    ITEMS_COUNT,
+    ITEMS_COUNT = ITEM_HM09 + 1,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
 

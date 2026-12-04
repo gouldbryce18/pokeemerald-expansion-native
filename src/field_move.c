@@ -190,4 +190,15 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
         .hideIfLocked = TRUE,
     },
+
+    // Pokémon Universe: Johto's HM09. Unlocked by the 7th badge, as in HG/SS (for now Hoenn's
+    // badge flag, which every region shares: docs/FIXES.md).
+    [FIELD_MOVE_WHIRLPOOL] =
+    {
+        .fieldMoveFunc = SetUpFieldMove_Whirlpool,
+        .unlockType = BADGE_UNLOCK,
+        .moveID = MOVE_WHIRLPOOL,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .arg = FLAG_TO_BADGE(FLAG_BADGE07_GET),
+    },
 };

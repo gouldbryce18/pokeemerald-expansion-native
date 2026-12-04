@@ -101,3 +101,93 @@ EventScript_RockSmashHeartscale::
 BattleTowerOutsideText_Closed::
 	.string "The TRAINER HILL is currently\n"
 	.string "closed for repairs.$"
+
+@ A whirlpool at sea (OBJ_EVENT_GFX_WHIRLPOOL; Route 41, the Whirl Islands, Dragon's Den). Ours,
+@ after the port's EventScript_Whirlpool: with the 7th badge and a Pokémon that knows Whirlpool
+@ (HM09; FIELD_MOVE_WHIRLPOOL), the player may use it and slides past, 3 tiles in the direction
+@ they face. Also from the party menu: EventScript_UseWhirlpool.
+EventScript_Whirlpool::
+	lockall
+	checkfieldmove FIELD_MOVE_WHIRLPOOL, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWhirlpool
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	msgbox Text_WantToUseWhirlpool, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_WhirlpoolEnd
+	goto EventScript_WhirlpoolSlide
+
+@ From the party menu (src/fldeff_whirlpool.c): VAR_RESULT is the Pokémon's party slot.
+EventScript_UseWhirlpool::
+	lockall
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+EventScript_WhirlpoolSlide::
+	msgbox Text_MonUsedWhirlpool, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_WATERFALL
+	call_if_eq VAR_FACING, DIR_NORTH, EventScript_WhirlpoolGoNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, EventScript_WhirlpoolGoSouth
+	call_if_eq VAR_FACING, DIR_EAST, EventScript_WhirlpoolGoEast
+	call_if_eq VAR_FACING, DIR_WEST, EventScript_WhirlpoolGoWest
+EventScript_WhirlpoolEnd::
+	releaseall
+	end
+
+EventScript_WhirlpoolGoNorth::
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_WhirlpoolNorth
+	waitmovement 0
+	return
+
+EventScript_WhirlpoolGoSouth::
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_WhirlpoolSouth
+	waitmovement 0
+	return
+
+EventScript_WhirlpoolGoEast::
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_WhirlpoolEast
+	waitmovement 0
+	return
+
+EventScript_WhirlpoolGoWest::
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_WhirlpoolWest
+	waitmovement 0
+	return
+
+EventScript_CantWhirlpool::
+	msgbox Text_CantWhirlpool, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+Movement_WhirlpoolNorth:
+	slide_up
+	slide_up
+	slide_up
+	step_end
+
+Movement_WhirlpoolSouth:
+	slide_down
+	slide_down
+	slide_down
+	step_end
+
+Movement_WhirlpoolEast:
+	slide_right
+	slide_right
+	slide_right
+	step_end
+
+Movement_WhirlpoolWest:
+	slide_left
+	slide_left
+	slide_left
+	step_end
+
+Text_CantWhirlpool:
+	.string "The water is swirling and spinning\n"
+	.string "around with a mighty roar.$"
+
+Text_WantToUseWhirlpool:
+	.string "It's a vicious whirlpool!\p"
+	.string "Would you like to use WHIRLPOOL?$"
+
+Text_MonUsedWhirlpool:
+	.string "{STR_VAR_1} used WHIRLPOOL!$"
