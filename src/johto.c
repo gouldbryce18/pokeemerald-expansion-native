@@ -91,3 +91,15 @@ void RemoveNamedMon(struct ScriptContext *ctx)
         return;
     }
 }
+
+// specials CheckHooh, CheckAerodactyl, CheckKabuto, CheckOmanyte: Ruins of Alph's wall chambers
+// open when the lead Pokémon is the one pictured (as the port's braille_puzzles.c does it).
+static bool8 LeadMonIs(enum Species species)
+{
+    return GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES_OR_EGG) == species;
+}
+
+bool8 CheckHooh(void)       { return LeadMonIs(SPECIES_HO_OH); }
+bool8 CheckAerodactyl(void) { return LeadMonIs(SPECIES_AERODACTYL); }
+bool8 CheckKabuto(void)     { return LeadMonIs(SPECIES_KABUTO); }
+bool8 CheckOmanyte(void)    { return LeadMonIs(SPECIES_OMANYTE); }

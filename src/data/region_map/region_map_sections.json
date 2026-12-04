@@ -1656,8 +1656,32 @@
       "name": "VIOLET CITY"
     },
     {
+      "id": "MAPSEC_ROUTE_32",
+      "name": "ROUTE 32"
+    },
+    {
+      "id": "MAPSEC_ROUTE_46",
+      "name": "ROUTE 46"
+    },
+    {
+      "id": "MAPSEC_ROUTE_36",
+      "name": "ROUTE 36"
+    },
+    {
+      "id": "MAPSEC_RUINS_OF_ALPH",
+      "name": "Ruins of Alph"
+    },
+    {
       "id": "MAPSEC_SPROUT_TOWER",
       "name": "SPROUT TOWER"
+    },
+    {
+      "id": "MAPSEC_UNION_CAVE",
+      "name": "UNION CAVE"
+    },
+    {
+      "id": "MAPSEC_DARK_CAVE",
+      "name": "DARK CAVE"
     }
   ]
 }

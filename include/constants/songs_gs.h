@@ -18,5 +18,9 @@
 #define MUS_HG_OAK              MUS_RG_OAK
 #define MUS_HG_KIMONO_GIRL      MUS_ENCOUNTER_FEMALE
 #define MUS_HG_GYM              MUS_GYM
+#define MUS_HG_ROUTE42          MUS_ROUTE113       // Route 46
+#define MUS_HG_ROUTE34          MUS_ROUTE110       // the Ruins' gate to Route 36
+#define MUS_HG_RUINS_OF_ALPH    MUS_SEALED_CHAMBER
+#define MUS_HG_UNION_CAVE       MUS_RG_MT_MOON     // Union Cave and Dark Cave
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

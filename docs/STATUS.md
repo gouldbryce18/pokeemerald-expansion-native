@@ -16,7 +16,11 @@ Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none wri
 
 **Shelved (owner's decision, 2026-12-03):** a replay that plays the story through these maps (Elm's errand to Falkner). Come back to it later; until then the story through J2a is untested past each map loading.
 
-Next in J2: the next batch of maps (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DECISIONS.md, "Map sections are 16 bits").
+Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DECISIONS.md, "Map sections are 16 bits").
+
+**J2b done (2026-12-03, untested beyond the checks below): 18 more maps build and load**: Route 32 (its Pokémon Center, the Ruins of Alph gate), Route 46, Ruins of Alph (outside, lab, B1F, the puzzle and reward chambers, words rooms 1-4, the Route 36 gate), Union Cave 1F-B2F, Dark Cave south and north (debug warp: group 76 maps 6-7, group 79 maps 4-7, group 81 maps 3-14). New: the Ruins' sliding puzzle (`src/sliding_puzzle.c`, from the port, graphics in expansion's compression), the wall-chamber checks (`CheckHooh` etc., the lead Pokémon's species), 2 sprites, 6 tilesets, `Common_Movement_WalkLeft1`/`Right1`, 4 music stand-ins. Fixed from the port: the puzzle chamber's 16 commented-out `waitstate`s (a solved puzzle never opened the wall), and the Ruins lab's 8 Nuzlocke branches that read a stale answer. Checked: `johto_j2b_maps.replay` (warps into each, screenshots m01-m18), `johto_j2_maps.replay` pass; the Kabuto puzzle opens, moves, rotates and quits back to the field. Exits to maps not imported yet (Routes 33, 36, 45) lead nowhere.
+
+Next in J2: Azalea Town (Route 33, Slowpoke Well, Bugsy) or the shelved story replay; the full test set before the next merge.
 
 **Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 

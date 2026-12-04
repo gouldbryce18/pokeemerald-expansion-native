@@ -1,0 +1,140 @@
+diff --git a/data/maps/RuinsOfAlph_PuzzleAndRewardChambers/scripts.inc b/data/maps/RuinsOfAlph_PuzzleAndRewardChambers/scripts.inc
+index 4e0de63c61..daa4f0ddfa 100644
+--- a/data/maps/RuinsOfAlph_PuzzleAndRewardChambers/scripts.inc
++++ b/data/maps/RuinsOfAlph_PuzzleAndRewardChambers/scripts.inc
+@@ -103,13 +103,13 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzle::
+ 	goto_if_set FLAG_COMPLETED_KABUTO_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzleCompleted
+ 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_KabutoPuzzleCompleted::
+ 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess::
+ 	setflag FLAG_COMPLETED_KABUTO_PUZZLE
+@@ -118,7 +118,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_KabutoSuccess::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	setmetatile 20, 5, 0x302, FALSE
+ 	setmetatile 21, 5, 0x303, FALSE
+ 	playse SE_CLICK
+@@ -149,13 +149,13 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzle::
+ 	goto_if_set FLAG_COMPLETED_OMANYTE_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzleCompleted
+ 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OmanytePuzzleCompleted::
+ 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess::
+ 	setflag FLAG_COMPLETED_OMANYTE_PUZZLE
+@@ -164,7 +164,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_OmanyteSuccess::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	setmetatile 4, 22, 0x302, FALSE
+ 	setmetatile 5, 22, 0x303, FALSE
+ 	playse SE_CLICK
+@@ -188,13 +188,13 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzle::
+ 	goto_if_set FLAG_COMPLETED_AERODACTYL_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzleCompleted
+ 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_AerodactylPuzzleCompleted::
+ 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess::
+ 	setflag FLAG_COMPLETED_AERODACTYL_PUZZLE
+@@ -203,7 +203,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_AerodactylSuccess::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	setmetatile 20, 22, 0x302, FALSE
+ 	setmetatile 21, 22, 0x303, FALSE
+ 	playse SE_CLICK
+@@ -227,13 +227,13 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HooHPuzzle::
+ 	goto_if_set FLAG_COMPLETED_HOOH_PUZZLE, RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HoohPuzzleCompleted
+ 	setvar VAR_0x8005, FALSE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	goto_if_eq VAR_RESULT, TRUE, RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HoohPuzzleCompleted::
+ 	setvar VAR_0x8005, TRUE // or TRUE if you want to display the solved puzzle
+ 	special DoSlidingPuzzle
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	end
+ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess::
+ 	setflag FLAG_COMPLETED_HOOH_PUZZLE
+@@ -242,7 +242,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_MapScript_HoohSuccess::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	setmetatile 4, 5, 0x302, FALSE
+ 	setmetatile 5, 5, 0x303, FALSE
+ 	playse SE_CLICK
+@@ -274,7 +274,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_RewardHooh::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	msgbox RuinsOfAlph_PuzzleAndRewardChambers_Text_Reward, MSGBOX_DEFAULT
+ 	closemessage
+ 	playse SE_CLICK
+@@ -299,7 +299,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_RewardAerodactyl::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	msgbox RuinsOfAlph_PuzzleAndRewardChambers_Text_Reward, MSGBOX_DEFAULT
+ 	closemessage
+ 	playse SE_CLICK
+@@ -324,7 +324,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_RewardKabuto::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	msgbox RuinsOfAlph_PuzzleAndRewardChambers_Text_Reward, MSGBOX_DEFAULT
+ 	closemessage
+ 	playse SE_CLICK
+@@ -349,7 +349,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_EventScript_RewardOmanyte::
+ 	setvar VAR_0x8006, 20  @ num shakes
+ 	setvar VAR_0x8007, 6  @ shake delay
+ 	special ShakeCamera
+-	@waitstate
++	waitstate  @ Pokémon Universe: the port had this commented out (the script ran on without the result)
+ 	msgbox RuinsOfAlph_PuzzleAndRewardChambers_Text_Reward, MSGBOX_DEFAULT
+ 	closemessage
+ 	playse SE_CLICK

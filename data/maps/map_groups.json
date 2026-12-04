@@ -1177,7 +1177,9 @@
     "CherrygroveCity",
     "Route30",
     "Route31",
-    "VioletCity"
+    "VioletCity",
+    "Route32",
+    "Route46"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1197,7 +1199,11 @@
     "Gate_Route29_Route46",
     "Gate_Route31_VioletCity",
     "Route30_House",
-    "Route30_MrPokemonsHouse"
+    "Route30_MrPokemonsHouse",
+    "Route32_PokemonCenter",
+    "Gate_RuinsOfAlph_Route32",
+    "Gate_RuinsOfAlph_Route36",
+    "RuinsOfAlph_Lab"
   ],
   "gMapGroup_Gs_IndoorViolet": [
     "VioletCity_PokemonCenter",
@@ -1210,6 +1216,18 @@
   "gMapGroup_Gs_Dungeons": [
     "SproutTower_1F",
     "SproutTower_2F",
-    "SproutTower_3F"
+    "SproutTower_3F",
+    "RuinsOfAlph_Outside",
+    "RuinsOfAlph_B1F",
+    "RuinsOfAlph_PuzzleAndRewardChambers",
+    "RuinsOfAlph_WordsRoom1",
+    "RuinsOfAlph_WordsRoom2",
+    "RuinsOfAlph_WordsRoom3",
+    "RuinsOfAlph_WordsRoom4",
+    "UnionCave_1F",
+    "UnionCave_B1F",
+    "UnionCave_B2F",
+    "DarkCave_SouthSide",
+    "DarkCave_NorthSide"
   ]
 }
