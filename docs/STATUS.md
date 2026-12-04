@@ -26,6 +26,12 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J5-J8, Whirlpool, the Pokémon Center freeze fix)**, after the full test above.
 
+**Gen 2 Kanto K2 (2026-12-04, branch `feature/gs-kanto-k2`): Route 2 to Lavender. Every map loads and draws; events NOT TESTED.** 52 maps: Route 2 (house, the two Viridian Forest gates, the Pewter-side gate), Viridian Forest, Diglett's Cave, Pewter City (Pokémon Center, Mart, Gym, Museum 1F-2F, two houses), Route 3, Mt. Moon (outside, cave, shop), Route 4 and its Pokémon Center, Cerulean City (Pokémon Center, Mart, Gym, Bike Shop, three houses), Routes 24-25 and Bill's house, Cerulean Cave 1F-B2F, Routes 9-10 (Route 9's Pokémon Center, the Power Plant), Rock Tunnel 1F-B1F, Lavender Town (Pokémon Center, Mart, Radio Tower, Soul House, three houses). Debug warp: group 91 maps 4-14, groups 94-98.
+- Overlap: FRLG's and the port's Cerulean both name objects `LOCALID_CERULEAN_WOMAN`/`_SLOWBRO`; the importer now prefixes such `.set` names (`Gs_`). The link check over every map is clean (only our Kanto→Johto test transition crosses), no duplicate names.
+- Music stand-ins (FRLG's songs for the same places); Zapdos's cry line (the port borrowed Seafoam's).
+- Test: new `tests/smoke/gs_kanto_k2_maps.replay` and `gs_kanto_overlap` pass on the plain and sanitized builds, no sanitizer reports; all 52 screenshots checked by eye; `kanto_opening`, `kanto_to_johto`, `johto_j1` still pass. Mt. Moon's cave starts Silver's battle on entry (a quickstart game has no Pokémon), so the replay visits it last.
+- Seen: Johto's and Gen 2 Kanto's rival scripts pick Silver's team by `VAR_STARTER_MON`, Hoenn's starter (FIXES item 3, already listed).
+
 **Merged into main, 2026-12-04 (J9, J10, the Gen 2 Kanto overlap test, the FRLG mart fix)**, after the full test set below passed on the plain and sanitized builds.
 
 **Gen 2 Kanto overlap test (2026-12-04, branch `feature/gs-kanto-overlap` from `feature/johto-j10`; owner's request).** smithk200's first Gen 2 Kanto maps beside FRLG Kanto's of the same names: Pallet Town (Red's house 1F-2F, Oak's lab, a house), Route 1, Viridian City (Pokémon Center, Mart, Gym, two houses), Route 22 (debug warp: groups 91-93). Results:

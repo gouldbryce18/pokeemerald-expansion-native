@@ -340,6 +340,21 @@ const u16 gMetatiles_Gs_PalletTown[] = INCBIN_U16("data/tilesets/secondary/gs_pa
 const u16 gMetatileAttributes_Gs_PalletTown[] = INCBIN_U16("data/tilesets/secondary/gs_pallet_town/metatile_attributes.bin");
 
 
+const u16 gMetatiles_Gs_PewterCity[] = INCBIN_U16("data/tilesets/secondary/gs_pewter_city/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_PewterCity[] = INCBIN_U16("data/tilesets/secondary/gs_pewter_city/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_CeruleanCity[] = INCBIN_U16("data/tilesets/secondary/gs_cerulean_city/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_CeruleanCity[] = INCBIN_U16("data/tilesets/secondary/gs_cerulean_city/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_LavenderTown[] = INCBIN_U16("data/tilesets/secondary/gs_lavender_town/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_LavenderTown[] = INCBIN_U16("data/tilesets/secondary/gs_lavender_town/metatile_attributes.bin");
+
+
 const u16 gMetatiles_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatiles.bin");
 
 const u16 gMetatileAttributes_Kanto_Building[] = INCBIN_U16("data/tilesets/primary/kanto_building/metatile_attributes.bin");
@@ -353,4 +368,49 @@ const u16 gMetatileAttributes_KantoMart[] = INCBIN_U16("data/tilesets/secondary/
 const u16 gMetatiles_ViridianCity_Gym[] = INCBIN_U16("data/tilesets/secondary/viridian_city_gym/metatiles.bin");
 
 const u16 gMetatileAttributes_ViridianCity_Gym[] = INCBIN_U16("data/tilesets/secondary/viridian_city_gym/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_SeaCottage[] = INCBIN_U16("data/tilesets/secondary/gs_sea_cottage/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_SeaCottage[] = INCBIN_U16("data/tilesets/secondary/gs_sea_cottage/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_SilphCo[] = INCBIN_U16("data/tilesets/secondary/gs_silph_co/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_SilphCo[] = INCBIN_U16("data/tilesets/secondary/gs_silph_co/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/gs_viridian_forest/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_ViridianForest[] = INCBIN_U16("data/tilesets/secondary/gs_viridian_forest/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Cave_Sandy[] = INCBIN_U16("data/tilesets/secondary/cave_sandy/metatiles.bin");
+
+const u16 gMetatileAttributes_Cave_Sandy[] = INCBIN_U16("data/tilesets/secondary/cave_sandy/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Cave_MtMoon[] = INCBIN_U16("data/tilesets/secondary/cave_mt_moon/metatiles.bin");
+
+const u16 gMetatileAttributes_Cave_MtMoon[] = INCBIN_U16("data/tilesets/secondary/cave_mt_moon/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Cave_Green[] = INCBIN_U16("data/tilesets/secondary/cave_green/metatiles.bin");
+
+const u16 gMetatileAttributes_Cave_Green[] = INCBIN_U16("data/tilesets/secondary/cave_green/metatile_attributes.bin");
+
+
+const u16 gMetatiles_Gs_Museum[] = INCBIN_U16("data/tilesets/secondary/gs_museum/metatiles.bin");
+
+const u16 gMetatileAttributes_Gs_Museum[] = INCBIN_U16("data/tilesets/secondary/gs_museum/metatile_attributes.bin");
+
+
+const u16 gMetatiles_CeruleanCity_Gym[] = INCBIN_U16("data/tilesets/secondary/cerulean_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_CeruleanCity_Gym[] = INCBIN_U16("data/tilesets/secondary/cerulean_city_gym/metatile_attributes.bin");
+
+
+const u16 gMetatiles_SoulHouse[] = INCBIN_U16("data/tilesets/secondary/soul_house/metatiles.bin");
+
+const u16 gMetatileAttributes_SoulHouse[] = INCBIN_U16("data/tilesets/secondary/soul_house/metatile_attributes.bin");
 

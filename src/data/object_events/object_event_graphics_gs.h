@@ -9,6 +9,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Firebreathe
 const u16 gObjectEventPal_Sage[] = INCGFX_U16("graphics/object_events/palettes/gs/sage.pal", ".gbapal");
 const u32 gObjectEventPic_Sage[] = INCGFX_U32("graphics/object_events/pics/gs/sage.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sage;
+const u32 gObjectEventPic_Surge[] = INCGFX_U32("graphics/object_events/pics/gs/surge.png", ".4bpp", "-mwidth 2 -mheight 4");
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Surge;
 const u16 gObjectEventPal_Janine[] = INCGFX_U16("graphics/object_events/palettes/gs/janine.pal", ".gbapal");
 const u32 gObjectEventPic_Janine[] = INCGFX_U32("graphics/object_events/pics/gs/janine.png", ".4bpp", "-mwidth 2 -mheight 4");
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine;

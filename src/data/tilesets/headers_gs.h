@@ -816,6 +816,42 @@ const struct Tileset gTileset_Gs_PalletTown =
 };
 
 
+const struct Tileset gTileset_Gs_PewterCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_PewterCity,
+    .palettes = gTilesetPalettes_Gs_PewterCity,
+    .metatiles = gMetatiles_Gs_PewterCity,
+    .metatileAttributes = gMetatileAttributes_Gs_PewterCity,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_CeruleanCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_CeruleanCity,
+    .palettes = gTilesetPalettes_Gs_CeruleanCity,
+    .metatiles = gMetatiles_Gs_CeruleanCity,
+    .metatileAttributes = gMetatileAttributes_Gs_CeruleanCity,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_LavenderTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_LavenderTown,
+    .palettes = gTilesetPalettes_Gs_LavenderTown,
+    .metatiles = gMetatiles_Gs_LavenderTown,
+    .metatileAttributes = gMetatileAttributes_Gs_LavenderTown,
+    .callback = NULL,
+};
+
+
 const struct Tileset gTileset_Kanto_Building =
 {
     .isCompressed = TRUE,
@@ -848,6 +884,113 @@ const struct Tileset gTileset_ViridianCity_Gym =
     .palettes = gTilesetPalettes_ViridianCity_Gym,
     .metatiles = gMetatiles_ViridianCity_Gym,
     .metatileAttributes = gMetatileAttributes_ViridianCity_Gym,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_SeaCottage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_SeaCottage,
+    .palettes = gTilesetPalettes_Gs_SeaCottage,
+    .metatiles = gMetatiles_Gs_SeaCottage,
+    .metatileAttributes = gMetatileAttributes_Gs_SeaCottage,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Gs_SilphCo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_SilphCo,
+    .palettes = gTilesetPalettes_Gs_SilphCo,
+    .metatiles = gMetatiles_Gs_SilphCo,
+    .metatileAttributes = gMetatileAttributes_Gs_SilphCo,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_ViridianForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_ViridianForest,
+    .palettes = gTilesetPalettes_Gs_ViridianForest,
+    .metatiles = gMetatiles_Gs_ViridianForest,
+    .metatileAttributes = gMetatileAttributes_Gs_ViridianForest,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Cave_Sandy =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Sandy,
+    .palettes = gTilesetPalettes_Cave_Sandy,
+    .metatiles = gMetatiles_Cave_Sandy,
+    .metatileAttributes = gMetatileAttributes_Cave_Sandy,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Cave_MtMoon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_MtMoon,
+    .palettes = gTilesetPalettes_Cave_MtMoon,
+    .metatiles = gMetatiles_Cave_MtMoon,
+    .metatileAttributes = gMetatileAttributes_Cave_MtMoon,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Cave_Green =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Green,
+    .palettes = gTilesetPalettes_Cave_Green,
+    .metatiles = gMetatiles_Cave_Green,
+    .metatileAttributes = gMetatileAttributes_Cave_Green,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_Gs_Museum =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gs_Museum,
+    .palettes = gTilesetPalettes_Gs_Museum,
+    .metatiles = gMetatiles_Gs_Museum,
+    .metatileAttributes = gMetatileAttributes_Gs_Museum,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_CeruleanCity_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeruleanCity_Gym,
+    .palettes = gTilesetPalettes_CeruleanCity_Gym,
+    .metatiles = gMetatiles_CeruleanCity_Gym,
+    .metatileAttributes = gMetatileAttributes_CeruleanCity_Gym,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_SoulHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SoulHouse,
+    .palettes = gTilesetPalettes_SoulHouse,
+    .metatiles = gMetatiles_SoulHouse,
+    .metatileAttributes = gMetatileAttributes_SoulHouse,
     .callback = NULL,
 };
 

@@ -1874,6 +1874,70 @@
     {
       "id": "MAPSEC_GS_ROUTE_22",
       "name": "ROUTE 22"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_2",
+      "name": "ROUTE 2"
+    },
+    {
+      "id": "MAPSEC_GS_PEWTER_CITY",
+      "name": "PEWTER CITY"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_3",
+      "name": "ROUTE 3"
+    },
+    {
+      "id": "MAPSEC_GS_MT_MOON",
+      "name": "MT. MOON"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_4",
+      "name": "ROUTE 4"
+    },
+    {
+      "id": "MAPSEC_GS_CERULEAN_CITY",
+      "name": "CERULEAN CITY"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_24",
+      "name": "ROUTE 24"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_25",
+      "name": "ROUTE 25"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_9",
+      "name": "ROUTE 9"
+    },
+    {
+      "id": "MAPSEC_GS_ROUTE_10",
+      "name": "ROUTE 10"
+    },
+    {
+      "id": "MAPSEC_GS_LAVENDER_TOWN",
+      "name": "LAVENDER TOWN"
+    },
+    {
+      "id": "MAPSEC_GS_POWER_PLANT",
+      "name": "POWER PLANT"
+    },
+    {
+      "id": "MAPSEC_GS_VIRIDIAN_FOREST",
+      "name": "VIRIDIAN FOREST"
+    },
+    {
+      "id": "MAPSEC_GS_DIGLETTS_CAVE",
+      "name": "DIGLETT'S CAVE"
+    },
+    {
+      "id": "MAPSEC_GS_CERULEAN_CAVE",
+      "name": "CERULEAN CAVE"
+    },
+    {
+      "id": "MAPSEC_GS_ROCK_TUNNEL",
+      "name": "ROCK TUNNEL"
     }
   ]
 }

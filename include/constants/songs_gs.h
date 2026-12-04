@@ -53,5 +53,12 @@
 #define MUS_HG_PALLET           MUS_RG_PALLET         // Gen 2 Kanto: Pallet Town
 #define MUS_HG_ROUTE1           MUS_RG_ROUTE1         // Route 1
 #define MUS_HG_ROUTE3           MUS_RG_ROUTE3         // Route 22 (HG/SS plays Route 3's song there)
+#define MUS_HG_VIRIDIAN_FOREST  MUS_RG_VIRIDIAN_FOREST
+#define MUS_HG_PEWTER           MUS_RG_PEWTER
+#define MUS_HG_MT_MOON_SQUARE   MUS_RG_MT_MOON
+#define MUS_HG_CERULEAN         MUS_RG_FUCHSIA        // FRLG's Cerulean plays it too
+#define MUS_HG_ROUTE24          MUS_RG_ROUTE24
+#define MUS_HG_ROCK_TUNNEL      MUS_RG_MT_MOON        // FRLG's Rock Tunnel plays it too
+#define MUS_HG_LAVENDER         MUS_RG_LAVENDER
 
 #endif // GUARD_CONSTANTS_SONGS_GS_H

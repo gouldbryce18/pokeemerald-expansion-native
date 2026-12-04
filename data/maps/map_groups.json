@@ -93,7 +93,12 @@
     "gMapGroup_Gs_SafariZone",
     "gMapGroup_Gs_KantoTownsAndRoutes",
     "gMapGroup_Gs_IndoorPallet",
-    "gMapGroup_Gs_IndoorViridian"
+    "gMapGroup_Gs_IndoorViridian",
+    "gMapGroup_Gs_KantoIndoorRoutes",
+    "gMapGroup_Gs_KantoDungeons",
+    "gMapGroup_Gs_IndoorPewter",
+    "gMapGroup_Gs_IndoorCerulean",
+    "gMapGroup_Gs_IndoorLavender"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1457,7 +1462,18 @@
     "PalletTown",
     "Route1",
     "ViridianCity",
-    "Route22"
+    "Route22",
+    "Route2",
+    "PewterCity",
+    "Route3",
+    "MtMoon_Outside",
+    "Route4",
+    "CeruleanCity",
+    "Route24",
+    "Route25",
+    "Route9",
+    "Route10",
+    "LavenderTown"
   ],
   "gMapGroup_Gs_IndoorPallet": [
     "PalletTown_RedsHouse_1F",
@@ -1471,5 +1487,56 @@
     "ViridianCity_Gym",
     "ViridianCity_House1",
     "ViridianCity_House2"
+  ],
+  "gMapGroup_Gs_KantoIndoorRoutes": [
+    "Route2_House",
+    "Gate_Route2",
+    "Gate_Route2_ViridianForest",
+    "Gate_ViridianForest_Route2",
+    "Route4_PokemonCenter",
+    "Route25_BillsHouse",
+    "Route9_PokemonCenter",
+    "Route10_PowerPlantEntrance",
+    "Route10_PowerPlantBackRoom",
+    "MtMoon_Shop"
+  ],
+  "gMapGroup_Gs_KantoDungeons": [
+    "ViridianForest",
+    "DiglettsCave_EntranceNorth",
+    "DiglettsCave_Tunnel",
+    "DiglettsCave_EntranceSouth",
+    "MtMoon_Cave",
+    "CeruleanCave_1F",
+    "CeruleanCave_B1F",
+    "CeruleanCave_B2F",
+    "RockTunnel_1F",
+    "RockTunnel_B1F"
+  ],
+  "gMapGroup_Gs_IndoorPewter": [
+    "PewterCity_PokemonCenter",
+    "PewterCity_Mart",
+    "PewterCity_Gym",
+    "PewterCity_Museum_1F",
+    "PewterCity_Museum_2F",
+    "PewterCity_House1",
+    "PewterCity_House2"
+  ],
+  "gMapGroup_Gs_IndoorCerulean": [
+    "CeruleanCity_PokemonCenter",
+    "CeruleanCity_Mart",
+    "CeruleanCity_Gym",
+    "CeruleanCity_BikeShop",
+    "CeruleanCity_House1",
+    "CeruleanCity_House2",
+    "CeruleanCity_House3"
+  ],
+  "gMapGroup_Gs_IndoorLavender": [
+    "LavenderTown_PokemonCenter",
+    "LavenderTown_Mart",
+    "LavenderTown_RadioStation",
+    "LavenderTown_SoulHouse",
+    "LavenderTown_House1",
+    "LavenderTown_House2",
+    "LavenderTown_House3"
   ]
 }

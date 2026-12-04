@@ -4,6 +4,7 @@
     [OBJ_EVENT_GFX_WILL] = &gObjectEventGraphicsInfo_Will,
     [OBJ_EVENT_GFX_FIREBREATHER] = &gObjectEventGraphicsInfo_Firebreather,
     [OBJ_EVENT_GFX_SAGE] = &gObjectEventGraphicsInfo_Sage,
+    [OBJ_EVENT_GFX_SURGE] = &gObjectEventGraphicsInfo_Surge,
     [OBJ_EVENT_GFX_JANINE] = &gObjectEventGraphicsInfo_Janine,
     [OBJ_EVENT_GFX_SHINY_GYARADOS] = &gObjectEventGraphicsInfo_ShinyGyarados,
     [OBJ_EVENT_GFX_KAREN] = &gObjectEventGraphicsInfo_Karen,
