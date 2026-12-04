@@ -62,6 +62,7 @@
 #include "crt0.h"
 #include "data_dir.h"
 #include "debug_channel.h"
+#include "device_report.h"
 #include "dma.h"
 #include "controller.h"
 #include "fastforward.h"
@@ -76,6 +77,7 @@
 #include "interrupt.h"
 #include "options.h"
 #include "overlay.h"
+#include "perf.h"
 #include "player.h"
 #include "ppu.h"
 #include "psg.h"
@@ -237,6 +239,18 @@ static int start_rtc(const struct options *o)
 static int start_frame_pacer(const struct options *o)
 {
     return frame_pacer_init(frame_pacer_mode_for(o->unthrottled));
+}
+
+static int start_device_report(const struct options *o)
+{
+    return o->device_report && !o->headless ? device_report_init() : 0;
+}
+
+static int start_perf(const struct options *o)
+{
+    if (o->perf)
+        perf_init();
+    return 0;
 }
 
 static void run_frame(void);
@@ -416,11 +430,13 @@ static const struct module_step module_steps[] = {
     {"fullscreen", start_fullscreen, fullscreen_shutdown},
     {"video", start_video, video_shutdown},
     {"input", start_input, input_shutdown},
+    {"device_report", start_device_report, device_report_shutdown},
     {"rtc", start_rtc, rtc_shutdown},
     {"flash", start_flash, flash_shutdown},
     {"save_file", start_save_file, save_file_shutdown},
     {"frame", start_frame, frame_shutdown},
     {"frame_pacer", start_frame_pacer, frame_pacer_shutdown},
+    {"perf", start_perf, perf_shutdown},
     {"replay", start_replay, replay_session_stop},
 };
 #define MODULE_STEP_COUNT (sizeof module_steps / sizeof module_steps[0])

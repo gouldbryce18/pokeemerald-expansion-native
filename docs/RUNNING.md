@@ -448,6 +448,8 @@ output wins if they differ):
 usage: pokeemerald-native [options]
   --headless         no window (input reads no keys, no settings file is read); the frames still run
   --silent           no audio device
+  --perf             every ~10 s, print how long frames take and the peak memory (the handheld's limits)
+  --device-report    print SDL's version, drivers, display and joysticks, and log key and joystick presses
   --data-dir DIR     where the save, the clock's file and settings.ini are (made if missing); default:
                      the executable's directory if settings.ini is there (portable), else the
                      per-user directory (--keys prints it)

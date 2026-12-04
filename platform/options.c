@@ -32,6 +32,8 @@ void options_print_usage(FILE *out)
         "usage: pokeemerald-native [options]\n"
         "  --headless         no window (input reads no keys, no settings file is read); the frames still run\n"
         "  --silent           no audio device\n"
+        "  --perf             every ~10 s, print how long frames take and the peak memory (the handheld's limits)\n"
+        "  --device-report    print SDL's version, drivers, display and joysticks, and log key and joystick presses\n"
         "  --data-dir DIR     where the save, the clock's file and %s are (made if missing); default:\n"
         "                     the executable's directory if %s is there (portable), else the\n"
         "                     per-user directory (--keys prints it)\n"
@@ -96,6 +98,10 @@ static bool parse_flag(const char *arg, struct options *out)
         out->headless = true;
     else if (strcmp(arg, "--silent") == 0)
         out->silent = true;
+    else if (strcmp(arg, "--perf") == 0)
+        out->perf = true;
+    else if (strcmp(arg, "--device-report") == 0)
+        out->device_report = true;
     else if (strcmp(arg, "--unthrottled") == 0)
         out->unthrottled = true;
     else if (strcmp(arg, "--help") == 0)

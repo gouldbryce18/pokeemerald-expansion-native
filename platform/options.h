@@ -39,6 +39,8 @@
 struct options {
     bool headless;
     bool silent;
+    bool perf; /* --perf: report frame time and memory (perf.c) */
+    bool device_report; /* --device-report: SDL, drivers, joysticks, presses (device_report.c) */
     bool unthrottled;
     bool help;
     bool keys;    /* --keys: print the keys, the files and the version, and exit */

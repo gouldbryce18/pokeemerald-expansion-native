@@ -413,6 +413,29 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 cat pokemonuniverse/log.txt      # ends "=== exit status 0"
 ```
 
+
+**The RG35XXSP's stock firmware (from `DeviceProbe`, 2026-12-04):** Ubuntu 22.04,
+kernel 4.9, glibc 2.35 (the game needs 2.34), 973 MB of memory. Ports run with
+`LD_LIBRARY_PATH=/usr/lib32:/usr/lib:/mnt/vendor/lib`, so the game gets
+`/usr/lib/libSDL2-2.0.so.0`, SDL 2.0.12 (the game needs 2.0.9). No `/dev/dri`:
+the screen is the framebuffer, 640x480 (640x960 double-buffered), 32 bits. Sound:
+ALSA, card 0 `audiocodec`. The buttons are the joystick `ANBERNIC-keys`
+(evdev bus 0x19, vendor 1, product 1, version 0x100). The card's games
+partition is `/mnt/mmc`. PortMaster is installed at `/roms/ports/PortMaster`.
+The stock ports in `Roms/PORTS` are all RetroArch cores: ours is the first
+native SDL program there.
+
+**What the launcher does on the device.** It uses the first controller mapping
+it finds: `pokemonuniverse/gamecontrollerdb.txt`, else the firmware's or
+PortMaster's (`/mnt/mod/ctrl`, `/roms/ports/PortMaster`), and says which in
+`log.txt`. It runs the game with `--perf` (frame time and peak memory every ~10
+s) and `--device-report` (SDL's version and drivers, the renderer, each
+joystick and whether SDL takes it for a game controller, and the first 300
+presses of keys and unmapped joysticks). If the buttons do nothing, press each
+one once in a known order, quit (power off if nothing works), and read
+`log.txt`: the `device_report: joystick ... button N` lines give the mapping
+line for `pokemonuniverse/gamecontrollerdb.txt`.
+
 ## Windows (cross-build from Linux)
 
 The Windows executable is x86-64 only and is built on Linux with MinGW-w64

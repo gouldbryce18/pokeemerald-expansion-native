@@ -32,6 +32,7 @@
 #include <wchar.h>
 
 #include <windows.h>
+#include <psapi.h>
 
 #include "host_file.h"
 #include "host_image.h"
@@ -533,6 +534,14 @@ bool host_file_path_is_absolute(const char *path)
 }
 
 /* --- host_process ------------------------------------------------------------------ */
+
+long host_process_peak_memory_kib(void)
+{
+    PROCESS_MEMORY_COUNTERS counters;
+    if (!K32GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof counters))
+        return -1;
+    return (long)(counters.PeakWorkingSetSize / 1024u); /* bytes to KiB */
+}
 
 int host_process_executable_path(char *out, size_t size)
 {

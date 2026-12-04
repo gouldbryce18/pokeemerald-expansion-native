@@ -16,6 +16,7 @@
 #include "audio.h"
 #include "audio_dump.h"
 #include "controller.h"
+#include "device_report.h"
 #include "dma.h"
 #include "fastforward.h"
 #include "flash.h"
@@ -29,6 +30,7 @@
 #include "lcd_status.h"
 #include "m4a_output.h"
 #include "overlay.h"
+#include "perf.h"
 #include "ppu.h"
 #include "psg.h"
 #include "save_file.h"
@@ -284,6 +286,7 @@ static void on_sdl_event(const union SDL_Event *event, void *context)
 {
     (void)context;
     (void)input_handle_event(event);
+    device_report_handle_event(event);
     const struct controller_edge edge = controller_handle_event(event);
     if (overlay_handle_event(event) == OVERLAY_QUIT || overlay_handle_controller(&edge) == OVERLAY_QUIT)
         frame.exit_requested = true;
@@ -391,7 +394,9 @@ enum frame_result frame_run(void)
     mix_sound();
     present_and_read_keys();
     persist_save();
+    perf_frame_work_done();
     frame_pacer_wait();
+    perf_frame_wait_done();
     finish_frame();
     return frame.exit_requested ? FRAME_EXIT : FRAME_CONTINUE;
 }

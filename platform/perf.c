@@ -1,0 +1,106 @@
+/*
+ * perf.c: the --perf report, for the handheld (CLAUDE.md H8: memory well
+ * under 512 MB, watch frame time).
+ *
+ * Real hardware: nothing; the GBA's CPU always had a whole frame, 280896
+ * cycles (GBATEK "LCD Dimensions and Timings"). Here a frame's work (the
+ * game, the picture, the sound) must fit in the same 1/59.7275 s, or the
+ * game runs slow. Every PERF_REPORT_FRAMES frames one line goes to stderr
+ * (the handheld launcher's log.txt): the frames' average and longest work,
+ * how many went over the frame's time, and the most memory the process has
+ * held (host_process_peak_memory_kib).
+ */
+#include "perf.h"
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+
+#include <SDL.h>
+
+#include "gba_timing.h"
+#include "host_process.h"
+
+#define MODULE "perf"
+/* About ten seconds of frames between reports. */
+#define PERF_REPORT_FRAMES 600u
+#define US_PER_SECOND UINT64_C(1000000)
+#define US_PER_MS 1000.0
+#define KIB_PER_MIB 1024
+
+struct perf_state {
+    bool on;
+    uint64_t counter_hz;
+    uint64_t budget_ticks; /* one GBA frame */
+    uint64_t wait_end;     /* 0: no wait has ended yet */
+    uint64_t frame_count;  /* frames in the reports so far */
+    uint32_t frames;
+    uint32_t over_budget;
+    uint64_t work_sum;
+    uint64_t work_max;
+};
+
+static struct perf_state state;
+
+void perf_init(void)
+{
+    uint64_t hz = SDL_GetPerformanceFrequency();
+    state = (struct perf_state){0};
+    if (hz == 0u)
+        return;
+    state.on = true;
+    state.counter_hz = hz;
+    state.budget_ticks = hz * GBA_CYCLES_PER_FRAME / GBA_CPU_HZ;
+    (void)fprintf(stderr, MODULE ": a frame has %.2f ms; a report every %u frames\n",
+                  (double)(state.budget_ticks * US_PER_SECOND / hz) / US_PER_MS, PERF_REPORT_FRAMES);
+}
+
+static double ticks_to_ms(uint64_t ticks)
+{
+    return (double)(ticks * US_PER_SECOND / state.counter_hz) / US_PER_MS;
+}
+
+static void report(void)
+{
+    long peak_kib = host_process_peak_memory_kib();
+    (void)fprintf(stderr, MODULE ": frames %llu-%llu: work average %.2f ms, longest %.2f ms, %u over the frame's time; ",
+                  (unsigned long long)(state.frame_count + 1u),
+                  (unsigned long long)(state.frame_count + state.frames), ticks_to_ms(state.work_sum / state.frames),
+                  ticks_to_ms(state.work_max), (unsigned)state.over_budget);
+    if (peak_kib < 0)
+        (void)fprintf(stderr, "peak memory unknown\n");
+    else
+        (void)fprintf(stderr, "peak memory %ld MiB\n", peak_kib / KIB_PER_MIB);
+    state.frame_count += state.frames;
+    state.frames = 0;
+    state.over_budget = 0;
+    state.work_sum = 0;
+    state.work_max = 0;
+}
+
+void perf_frame_work_done(void)
+{
+    if (!state.on || state.wait_end == 0u)
+        return;
+    uint64_t work = SDL_GetPerformanceCounter() - state.wait_end;
+    state.work_sum += work;
+    if (work > state.work_max)
+        state.work_max = work;
+    if (work > state.budget_ticks)
+        state.over_budget++;
+    if (++state.frames == PERF_REPORT_FRAMES)
+        report();
+}
+
+void perf_frame_wait_done(void)
+{
+    if (state.on)
+        state.wait_end = SDL_GetPerformanceCounter();
+}
+
+void perf_shutdown(void)
+{
+    if (state.on && state.frames > 0u)
+        report();
+    state.on = false;
+}
