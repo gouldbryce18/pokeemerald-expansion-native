@@ -2,9 +2,9 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-03, on branch `feature/add-johto` (J1 done).
+Last updated: 2026-12-03, on branch `feature/add-johto` (J1 done and tested; PR to main next).
 
-## Right now: Johto, step J1 done (branch `feature/add-johto`, not merged)
+## Right now: Johto, step J1 done and tested (branch `feature/add-johto`, PR to main)
 
 J1, the first slice of Johto, **builds and plays**: New Bark Town → Elm's lab → Route 29 → Cherrygrove City, reached with the debug menu (Utilities > Warp, group 77, map 4, warp 0: the player's bedroom). `tests/smoke/johto_j1.replay` plays it from the bedroom to the end of Silver's first battle (it passes; it is not part of run.sh).
 
@@ -14,12 +14,13 @@ What it took (details in `docs/GAME_CHANGES.md` and `docs/DECISIONS.md`, "Johto 
 - 7 sprites, Silver's battle picture, 3 rival trainers in Emerald's spare trainer slots 855-857 (stopgap), 38 berry tree ids (90-127).
 - The debug menu's Set Flag / Set Var now reach Kanto's and Johto's flags and vars.
 
-**The journey's order, Kanto → Johto → Hoenn (2026-12-03, `MOM_MOVES_TO_NEXT_REGION`):** in a game begun in Kanto, Mom in Red's house offers the move to Johto (YES: in bed in New Bark Town, where Heart & Soul starts). In New Bark Town, Mom offers the move to Hoenn (YES: Emerald's moving truck). For now both happen at any point of the story. **Built, not tested:** `kanto_to_johto.replay` (the Kanto menu is now YES/NO) and `kanto_to_hoenn.replay` (which must now go through Johto) are out of date and need re-recording before merge.
+**The journey's order, Kanto → Johto → Hoenn (2026-12-03, `MOM_MOVES_TO_NEXT_REGION`):** in a game begun in Kanto, Mom in Red's house offers the move to Johto (YES: in bed in New Bark Town, where Heart & Soul starts). In New Bark Town, Mom offers the move to Hoenn (YES: Emerald's moving truck). For now both happen at any point of the story. Both replays are re-recorded: `kanto_to_johto.replay` (YES/NO) and `kanto_to_hoenn.replay`, which now plays the whole journey Kanto → Johto → Hoenn.
 
-Next, the owner's call:
-- Try it: build, New Game (Kanto, as JOEY), go downstairs, talk to Mom, YES (to Johto). In New Bark Town, go downstairs (Mom gives the PokéGear first), talk to Mom again, YES (to Hoenn). (Or from a quickstart Hoenn game: R+START, Utilities > Warp to map warp, group 77, map 4, warp 0.)
-- Before merging: the full test set (smoke + sanitized + `make check`), as for every merge.
-- Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...).
+**Merge test set, 2026-12-03 (64-bit):** all pass on the plain and sanitized builds, with no sanitizer reports: `run.sh`, `run_debug_menu.sh`, `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`. `make check`: 5437 passed, 9 assumption failures, of 5893 (the same as before Johto).
+
+Next:
+- Merge J1 into main (PR).
+- Then J2: more of Johto in batches (Route 30, Mr. Pokémon, Violet City, ...). J2's trainers first need each region's own trainer table (see Known gaps).
 
 Known gaps:
 - Shared names (badges, `VAR_STARTER_MON`, `FLAG_SYS_POKEMON_GET`) are Hoenn's, as with Kanto (M3).
@@ -41,8 +42,7 @@ Known gaps:
 - Size of the job: 413 Gen 2 maps (Johto + HGSS Kanto), 77 new tilesets, 51 HG songs, about 320 object sprites, 575 flags, 63 vars, 287 trainers, about 15 new specials, plus bug_contest.inc, pokegear.c and sliding_puzzle.c. smithk200 changed about 170 of expansion's src files.
 - Plan: J1 slice first, then the rest in batches.
 
-Still for the owner to decide:
-- Where Johto goes in the journey (Mom's truck currently links Kanto to Hoenn).
+Decided: Johto goes between Kanto and Hoenn (Kanto → Johto → Hoenn, owner's choice, 2026-12-03).
 
 ## Finished and merged to main
 

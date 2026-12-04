@@ -1,7 +1,8 @@
-# From Kanto to Hoenn (MOM_MOVES_TO_NEXT_REGION, include/config/general.h): power-on,
-# New Game (no Oak's speech: NEW_GAME_SKIP_OAK; the boy JOEY in Red's bedroom), downstairs,
-# talk to Mom, HOENN as where to move, Emerald's moving truck and its scene, Littleroot's arrival
-# and Mom's house in Hoenn. Same rules as opening.replay: every step waits for a fact,
+# From Kanto through Johto to Hoenn (MOM_MOVES_TO_NEXT_REGION, include/config/general.h):
+# power-on, New Game (no Oak's speech: NEW_GAME_SKIP_OAK; the boy JOEY in Red's bedroom),
+# downstairs, Mom, YES to the move to Johto; New Bark Town's bedroom, the clock, Mom's intro
+# downstairs, Mom again, YES to the move to Hoenn; Emerald's moving truck and its scene,
+# Littleroot's arrival and Mom's house in Hoenn, still JOEY. Same rules as opening.replay: every step waits for a fact,
 # except the `wait N` lines with their reasons.
 # Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
 #   --replay tests/smoke/kanto_to_hoenn.replay --out OUT --save OUT/s.sav \
@@ -54,19 +55,91 @@ press LEFT
 wait 10  # turn on the spot
 press A
 wait-until script_running=1 max 300
-mash A until task_last=Task_HandleMultichoiceInput max 3000
+mash A until task_last=Task_HandleYesNoInput max 3000
 wait 20  # settle
 dump t03_ready_to_go
 screenshot t03_ready_to_go
-press A  # HOENN, the first choice
+press A  # YES, the first choice
+# her last lines, then New Bark Town's bedroom, in bed (1,6)
+mash A until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+expect player_name=JOEY
+expect pos=1,6
+expect var:16976=0  # VAR_NEWBARK_TOWN_STATE: Johto's story not begun
+dump t04_new_bark_bedroom
+screenshot t04_new_bark_bedroom
+
+# ---- 5. Out of bed (right: the way up is blocked) to the clock trigger (9,3) ----
+hold RIGHT
+wait-until pos=2,6 max 200
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until pos=2,4 max 200
+release UP
+wait 20  # step finishes
+hold RIGHT
+wait-until pos=9,4 max 400
+release RIGHT
+wait 20  # step finishes
+hold UP
+wait-until script_running=1 max 120
+release UP
+mash A until callback2=CB2_WallClock max 900
+wait-until task_first=Task_SetClock_HandleInput max 300
+wait 20  # settle
+press A
+wait-until task_first=Task_SetClock_HandleConfirmInput max 300
+wait 20  # settle
+press UP
+wait 6  # turn on the spot
+press A
+wait-until callback2=CB2_Overworld max 600
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+expect var:16976=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
+
+# ---- 6. Downstairs (as johto_j1.replay): Mom's intro trigger at (10,3) ------
+hold LEFT
+wait-until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
+release LEFT
+wait-until callback2=CB2_Overworld max 600
+wait-until controls_locked=0 max 600
+wait 20  # settle
+hold DOWN
+wait-until script_running=1 max 120
+release DOWN
+mash A until controls_locked=0 max 6000
+wait 20  # settle
+expect pos=10,4
+expect var:16976=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
+dump t05_new_bark_mom
+screenshot t05_new_bark_mom
+
+# ---- 7. Mom, now at the table (8,4): stand at (9,4), face her, A, YES -------
+hold LEFT
+wait-until pos=9,4 max 200
+release LEFT
+wait 20  # step finishes
+press LEFT
+wait 10  # turn on the spot
+press A
+wait-until script_running=1 max 300
+mash A until task_last=Task_HandleYesNoInput max 3000
+wait 20  # settle
+dump t06_ready_for_hoenn
+screenshot t06_ready_for_hoenn
+press A  # YES, the first choice
 # her last lines, then the truck
 mash A until map_name=MAP_INSIDE_OF_TRUCK max 3000
 wait-until callback2=CB2_Overworld max 600
 expect player_name=JOEY
-dump t04_truck
-screenshot t04_truck
+dump t07_truck
+screenshot t07_truck
 
-# ---- 5. The truck's scene, then out into Littleroot (as opening_start.replay) --
+# ---- 8. The truck's scene, then out into Littleroot (as opening_start.replay) --
 wait-until controls_locked=0 max 3000
 hold RIGHT
 wait-until map_name=MAP_LITTLEROOT_TOWN max 600
@@ -78,5 +151,5 @@ mash A until controls_locked=0 max 3000
 wait 20  # settle
 expect player_name=JOEY
 expect player_gender=MALE
-dump t05_hoenn_house
-screenshot t05_hoenn_house
+dump t08_hoenn_house
+screenshot t08_hoenn_house

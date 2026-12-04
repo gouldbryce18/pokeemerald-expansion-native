@@ -1,6 +1,6 @@
 # From Kanto to Johto (MOM_MOVES_TO_NEXT_REGION, include/config/general.h): power-on,
 # New Game (no Oak's speech: NEW_GAME_SKIP_OAK; the boy JOEY in Red's bedroom), downstairs,
-# talk to Mom, JOHTO as where to move, the bedroom in New Bark Town (Heart & Soul's start,
+# talk to Mom, YES to the move to Johto, the bedroom in New Bark Town (Heart & Soul's start,
 # 1,6), and Johto's story starting there: the clock trigger by the stairs. Same rules as opening.replay: every step waits for a fact,
 # except the `wait N` lines with their reasons.
 # Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
@@ -54,13 +54,11 @@ press LEFT
 wait 10  # turn on the spot
 press A
 wait-until script_running=1 max 300
-mash A until task_last=Task_HandleMultichoiceInput max 3000
+mash A until task_last=Task_HandleYesNoInput max 3000
 wait 20  # settle
 dump t03_ready_to_go
 screenshot t03_ready_to_go
-press DOWN
-wait 6  # the cursor moves
-press A  # JOHTO, the second choice
+press A  # YES, the first choice
 # her last lines, then the bedroom
 mash A until map_name=MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F max 3000
 wait-until callback2=CB2_Overworld max 600

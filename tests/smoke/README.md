@@ -390,9 +390,11 @@ tests/smoke/run_cross_os.sh back build/native64/pokeemerald-native out/save/work
 | `load`, `again/` | Windows, `cross_width_save.replay` | as `again/`, with the layout tag still {64,1} and nothing said about the save |
 | `back`, `back/` | Linux, `cross_os_back.replay`: Continue on the save `again/` wrote | the replay's `expect`s (two saves); `player_name`, `map`, `party0_species`, `party_count` and `save_counter` of `30_continued_back` equal to Windows' `28_saved_again`; the scene of `27_continued`; nothing said about the save; the file unchanged |
 
-# Kanto's replays
+# Kanto's and Johto's replays
 
-Two replays play Kanto. They are run on their own (the command is in each file's header; exit 0 when every `expect` held), plain and sanitized; no expected dumps are kept for them yet.
+Four replays play Kanto and Johto. They are run on their own (the command is in each file's header; exit 0 when every `expect` held), plain and sanitized; no expected dumps are kept for them yet.
 
 - `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end, then a save, a cold restart and Continue: Kanto's story flag and var (kept in Kanto's region space, `include/region_save.h`) come back from the save file.
-- `kanto_to_hoenn.replay`: New Game, downstairs, Mom's talk of the move to Hoenn (`KANTO_MOM_MOVES_TO_HOENN`), YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.
+- `kanto_to_johto.replay`: New Game, downstairs, Mom's talk of the move to Johto (`MOM_MOVES_TO_NEXT_REGION`), YES, and JOEY in bed in New Bark Town's bedroom with Johto's story not begun.
+- `kanto_to_hoenn.replay`: the whole journey so far, Kanto → Johto → Hoenn: as `kanto_to_johto.replay`, then New Bark Town's clock, Mom's intro downstairs, Mom's talk of the move to Hoenn, YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.
+- `johto_j1.replay`: Johto's first slice, from a quickstart Hoenn game and the debug menu's warp to New Bark Town, to the end of Silver's first battle (its header says what it does).
