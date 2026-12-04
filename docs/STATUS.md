@@ -16,7 +16,7 @@ Done:
 Left for J1, in order:
 1. 7 object sprites: BATTLE_GIRL, FR_LASS, NURSE_CHANSEY, PROF_ELM, SCIENTIST_F, SCIENTIST_M, SILVER. smithk200 uses its own palette tags, so each needs adapting.
 2. 3 rival trainer battles and Silver's battle picture. Johto/Kanto trainer ids clash with Emerald's (the same problem as Kanto step M4), so a stopgap may be needed.
-3. Build-fix loop: `tools/build-native.sh --os linux` until it builds.
+3. Build-fix loop: `tools/build-native.sh --os linux` until it builds. Started: the duplicate `ITEM_MYSTERY_EGG` is removed and its icon declared in `include/graphics.h`. The next error is `src/johto.c`: `EOS` undeclared.
 4. A replay test through New Bark Town.
 5. Docs (`docs/GAME_CHANGES.md`; credit HnS and smithk200 in `docs/DECISIONS.md`), then commit.
 

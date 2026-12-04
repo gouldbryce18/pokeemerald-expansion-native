@@ -1055,9 +1055,6 @@ enum __attribute__((packed)) Item
     // Pokémon Universe: Johto's key items (from the Gen 2 port)
     ITEM_MYSTERY_EGG = 874,
 
-    // Pokémon Universe: Johto's key items (from the Gen 2 port)
-    ITEM_MYSTERY_EGG = 874,
-
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
