@@ -1651,3 +1651,6 @@ static const union AnimCmd *const sAnimTable_RedGreenVSSeeker[] = {
 static const union AnimCmd *const sAnimTable_RedGreenVSSeekerBike[] = {
     sAnim_VSSeekerBike,
 };
+
+// Pokémon Universe: Johto's (hand-written, not generated).
+#include "object_event_anims_gs.h"

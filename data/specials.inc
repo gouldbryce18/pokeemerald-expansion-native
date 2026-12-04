@@ -652,3 +652,10 @@ gSpecials::
 	def_special CheckAddCoins
 	@ Pokémon Universe: Johto (src/johto.c)
 	def_special NameRival
+	def_special DoSlidingPuzzle       @ src/sliding_puzzle.c, Ruins of Alph
+	def_special CheckHooh             @ the lead Pokémon is Ho-Oh (Ruins of Alph's wall chambers)
+	def_special CheckAerodactyl
+	def_special CheckKabuto
+	def_special CheckOmanyte
+	def_special HaircutBrother1       @ Goldenrod Underground's haircut
+	def_special HaircutBrother2

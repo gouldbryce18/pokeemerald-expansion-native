@@ -94,8 +94,8 @@
 #define NUM_MOVEMENT_TYPES                             0x59
 
 // Pokémon Universe: Sprout Tower's central pillar (Johto, the Gen 2 port). The port numbers it
-// 0xB6, past the end of the movement table, with no code behind it; here it stands still
-// (docs/STATUS.md, Known gaps: it does not sway).
+// 0xB6, past the end of the movement table, with no code behind it. Here it does not walk;
+// its sway is its animation (sAnimTable_GsTowerBeam, object_event_anims_gs.h).
 #define MOVEMENT_TYPE_TOWER_BEAM                       MOVEMENT_TYPE_NONE
 
 #define MOVEMENT_ACTION_FACE_DOWN                       0x0

@@ -171,6 +171,10 @@ enum
     MULTI_HOF_EGGS_VICTORIES_QUIT,
     // Pokémon Universe: Johto's (from the Gen 2 port)
     MULTI_DAYS_OF_WEEK,
+    MULTI_KURT_BALLS,      // Kurt's balls from Apricorns
+    MULTI_PRIZE_MONS,      // Goldenrod Game Corner's prize Pokémon
+    MULTI_7FLOORS,         // Goldenrod Department Store's elevator
+    MULTI_5FLOORS,
 };
 
 #define MULTI_NONE 255

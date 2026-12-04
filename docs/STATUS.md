@@ -2,7 +2,7 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-03: J1 and J2a merged into main (local merge, owner's request); J2 continues on `feature/johto-j2`.
+Last updated: 2026-12-04: J2b, J3 (Azalea) and J4 (Goldenrod) tested and merged into main; Johto continues on `feature/johto-j2`.
 
 ## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
@@ -12,9 +12,25 @@ Last updated: 2026-12-03: J1 and J2a merged into main (local merge, owner's requ
 
 Johto's trainers can also have mid-battle lines (`sJohtoTrainerSlides`, none written: Heart & Soul has none).
 
-**J2a done (2026-12-03): 15 more maps build and load**: Route 30 (its house, Mr. Pokémon's house), Route 31, the Route 31–Violet gate, Violet City (Pokémon Center, Mart, Trainer School, two houses, Falkner's Gym), Sprout Tower 1F–3F (debug warp: group 76 maps 3-5, group 79 maps 1-3, group 80 maps 0-5, group 81 maps 0-2). New: the sprite tool `tools/universe/gs_sprites.py` (5 sprites), Johto's 10 other key items, Heart & Soul's 9 in-game trades, `removenamedmon` (Kenya). Tested: `johto_j2_maps.replay` (warps into each and screenshots it), `johto_j1.replay` and `kanto_to_johto.replay` pass. **Not yet played through**: the Mr. Pokémon errand, Route 30/31 and Sprout Tower trainers, Falkner.
+**J2a done (2026-12-03): 15 more maps build and load**: Route 30 (its house, Mr. Pokémon's house), Route 31, the Route 31–Violet gate, Violet City (Pokémon Center, Mart, Trainer School, two houses, Falkner's Gym), Sprout Tower 1F–3F (debug warp: group 76 maps 3-5, group 79 maps 1-3, group 80 maps 0-5, group 81 maps 0-2). New: the sprite tool `tools/universe/gs_sprites.py` (5 sprites; Sprout Tower's pillar sways by an animation of ours, as the port wrote none), Johto's 10 other key items, Heart & Soul's 9 in-game trades, `removenamedmon` (Kenya). Tested: `johto_j2_maps.replay` (warps into each and screenshots it), `johto_j1.replay` and `kanto_to_johto.replay` pass. **Not yet played through**: the Mr. Pokémon errand, Route 30/31 and Sprout Tower trainers, Falkner.
 
-Next in J2: play the story from Elm's errand through Falkner (a replay like `johto_j1`, now without the debug-menu shortcut for Silver) and fix what breaks; then the next batch (Route 32, Ruins of Alph, Union Cave, Route 46, Dark Cave). Map sections will run out on the way (see Known gaps).
+**Shelved (owner's decision, 2026-12-03):** a replay that plays the story through these maps (Elm's errand to Falkner). Come back to it later; until then the story through J2a is untested past each map loading.
+
+Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DECISIONS.md, "Map sections are 16 bits").
+
+**J2b done (2026-12-03, untested beyond the checks below): 18 more maps build and load**: Route 32 (its Pokémon Center, the Ruins of Alph gate), Route 46, Ruins of Alph (outside, lab, B1F, the puzzle and reward chambers, words rooms 1-4, the Route 36 gate), Union Cave 1F-B2F, Dark Cave south and north (debug warp: group 76 maps 6-7, group 79 maps 4-7, group 81 maps 3-14). New: the Ruins' sliding puzzle (`src/sliding_puzzle.c`, from the port, graphics in expansion's compression), the wall-chamber checks (`CheckHooh` etc., the lead Pokémon's species), 2 sprites, 6 tilesets, `Common_Movement_WalkLeft1`/`Right1`, 4 music stand-ins. Fixed from the port: the puzzle chamber's 16 commented-out `waitstate`s (a solved puzzle never opened the wall), and the Ruins lab's 8 Nuzlocke branches that read a stale answer. Checked: `johto_j2b_maps.replay` (warps into each, screenshots m01-m18), `johto_j2_maps.replay` pass; the Kabuto puzzle opens, moves, rotates and quits back to the field. Exits to maps not imported yet (Routes 33, 36, 45) lead nowhere.
+
+**Merged into main, 2026-12-04 (J2b, J3, J4 and the map-section change).** Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Testing found and fixed two bugs: every boot crashed once the game's data passed 0x42000000 (the wireless library's EWRAM test; port fix in `src/librfu_rfu.c`), and Goldenrod's Day-Care, flower shop, Game Corner and Department Store used the port's changed versions of four Emerald tilesets (now imported as `gTileset_Gs_*`).
+
+**J3 (Azalea) and J4 (Goldenrod) (2026-12-03; tested 2026-12-04 with `johto_j3j4_maps.replay`, each map draws).** 44 maps:
+- Azalea: Route 33, Azalea Town (Pokémon Center, Mart, Kurt's house, a house, Bugsy's Gym), Slowpoke Well B1F-B2F, Ilex Forest, its two gates (debug warp: group 76 maps 8-9, group 79 maps 8-9, group 81 maps 15-17, group 82 maps 0-4).
+- Goldenrod: Route 34 and its Day-Care, Goldenrod City and its 29 buildings (Department Store B1F-7F and elevator, Radio Tower 1F-5F, Underground, Game Corner, train station, Bill's house, bike and flower shops, Whitney's Gym, houses) (group 76 maps 10-11, group 79 map 10, group 83 maps 0-28).
+- New: `givenamedmon` (Kenya, Shuckie, Bill's Eevee, Dratini, Voltorb) and `giveoddegg` (the Odd Egg, 14% shiny) as ours in `src/johto.c`; the haircut specials (friendship +3 / +5, our amounts); 4 menus (Kurt's balls, prize Pokémon, the store's floors); common scripts in `gs_common.inc`; 14 sprites; 4 music stand-ins. The importer now fixes, for every map: pokeemerald's old command forms, script warps to maps we lack, labels that clash with Emerald's (Goldenrod's flower shop is a copy of Route 104's), the port's stale Nuzlocke branches, map events whose script is defined nowhere, short palettes.
+- Known gaps: the Route 34 Day-Care uses the same Day-Care data as Hoenn's (Route 117); the Magnet Train goes nowhere (Saffron's station is not in our Kanto); the Game Corner's coin clerk, the Day-Care's Eevee and a Route 34 door had scripts the port never wrote (they do nothing).
+
+Next: Route 35, National Park (Bug-Catching Contest), Routes 36-37, Ecruteak City (Morty, Burned Tower, the theater). Still shelved: the story replay (Elm's errand through Whitney).
+
+**Map-section change fully tested (2026-12-03, 8483e977ff), 64-bit, plain and sanitized, no sanitizer reports:** run.sh (26 dumps, 25 screenshots, save round trip), run_debug_menu.sh (38 dumps, 48 screenshots, save round trip), the kanto_opening, kanto_to_johto, kanto_to_hoenn, johto_j1 and johto_j2_maps replays, platform tests; `make check` 5438 passed, 9 assumption failures, of 5894 (the baseline plus the new met-location test).
 
 ## J1, done and tested (branch `feature/add-johto`)
 
@@ -36,8 +52,6 @@ Known gaps:
 - Trainers: Johto's have their own table now (J2 step 1); FRLG Kanto's still share Emerald's (M4). Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`, none written yet); no rematches or Match Call yet.
 - Music is stand-ins: about 760 samples; smithk200's HQ-Mixer is GPLv3 and must not be taken.
 - Tileset animations are off (water, flowers do not move).
-- **Sprout Tower's central pillar does not sway** (owner asked this be noted, 2026-12-03): the port gives it `MOVEMENT_TYPE_TOWER_BEAM`, a number past the end of the movement table with no code behind it (in the port it read whatever memory followed the table). We map it to `MOVEMENT_TYPE_NONE`, so the pillar stands still. To restore: write a movement type that sways it (Heart & Soul is the reference for how it looks).
-- Map sections: only 44 free before 0xFD, and Johto needs about 54 (a J2 problem).
 - Warps to maps not imported yet lead back to themselves; connections to them are left out (now: Route 29 → Route 46, New Bark → Route 27, Violet → Routes 32 and 36, Route 31 → Dark Cave).
 - `data/maps/NewBarkTown/scripts.inc` has no newline at its end (a harmless assembler warning, from the source).
 

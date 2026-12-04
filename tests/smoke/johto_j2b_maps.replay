@@ -1,0 +1,504 @@
+# Johto J2b's maps (tools/universe/gs_maps.json): from a quickstart Hoenn game, the debug
+# menu's warp (warp 0) into each new map in turn; each draws and its scripts run without a crash.
+# Run: build/native64/pokeemerald-native --headless --silent --unthrottled \
+#   --replay tests/smoke/johto_j2b_maps.replay --out OUT --save OUT/s.sav \
+#   --rtc-offset OUT/s.rtc --rtc-fixed 1700000000      (exit 0: every expect held)
+# Not part of run.sh. Screenshots m01..m18 are to look at, not compared.
+include opening_start.replay
+wait-until controls_locked=0 max 600
+wait 10  # settle
+# MAP_ROUTE32 (group 76, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE32 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m01
+# MAP_ROUTE46 (group 76, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 6
+press RIGHT
+press UP times 7
+expect debug_input=76
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE46 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m02
+# MAP_ROUTE32_POKEMON_CENTER (group 79, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_ROUTE32_POKEMON_CENTER max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m03
+# MAP_GATE_RUINS_OF_ALPH_ROUTE32 (group 79, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GATE_RUINS_OF_ALPH_ROUTE32 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m04
+# MAP_GATE_RUINS_OF_ALPH_ROUTE36 (group 79, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_GATE_RUINS_OF_ALPH_ROUTE36 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m05
+# MAP_RUINS_OF_ALPH_LAB (group 79, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 9
+press RIGHT
+press UP times 7
+expect debug_input=79
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_LAB max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m06
+# MAP_RUINS_OF_ALPH_OUTSIDE (group 81, map 3)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+expect debug_input=3
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_OUTSIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m07
+# MAP_RUINS_OF_ALPH_B1F (group 81, map 4)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+expect debug_input=4
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_B1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m08
+# MAP_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS (group 81, map 5)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 5
+expect debug_input=5
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m09
+# MAP_RUINS_OF_ALPH_WORDS_ROOM1 (group 81, map 6)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 6
+expect debug_input=6
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_WORDS_ROOM1 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m10
+# MAP_RUINS_OF_ALPH_WORDS_ROOM2 (group 81, map 7)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 7
+expect debug_input=7
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_WORDS_ROOM2 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m11
+# MAP_RUINS_OF_ALPH_WORDS_ROOM3 (group 81, map 8)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 8
+expect debug_input=8
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_WORDS_ROOM3 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m12
+# MAP_RUINS_OF_ALPH_WORDS_ROOM4 (group 81, map 9)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 9
+expect debug_input=9
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_RUINS_OF_ALPH_WORDS_ROOM4 max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m13
+# MAP_UNION_CAVE_1F (group 81, map 10)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press RIGHT
+press UP times 1
+expect debug_input=10
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_UNION_CAVE_1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m14
+# MAP_UNION_CAVE_B1F (group 81, map 11)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 1
+press RIGHT
+press UP times 1
+expect debug_input=11
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_UNION_CAVE_B1F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m15
+# MAP_UNION_CAVE_B2F (group 81, map 12)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 2
+press RIGHT
+press UP times 1
+expect debug_input=12
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_UNION_CAVE_B2F max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m16
+# MAP_DARK_CAVE_SOUTH_SIDE (group 81, map 13)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 3
+press RIGHT
+press UP times 1
+expect debug_input=13
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_DARK_CAVE_SOUTH_SIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m17
+# MAP_DARK_CAVE_NORTH_SIDE (group 81, map 14)
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+wait 10
+press A # Utilities
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+press DOWN # Warp to map warp
+press A
+wait-until debug_step=0.0 max 60
+press UP times 1
+press RIGHT
+press UP times 8
+expect debug_input=81
+press A
+wait-until debug_step=1.0 max 60
+press UP times 4
+press RIGHT
+press UP times 1
+expect debug_input=14
+press A
+wait-until debug_step=2.0 max 60
+press A
+wait-until map_name=MAP_DARK_CAVE_NORTH_SIDE max 600
+wait-until callback2=CB2_Overworld max 600
+mash B until controls_locked=0 max 3000
+wait 30  # settle
+screenshot m18

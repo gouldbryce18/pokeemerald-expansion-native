@@ -75,6 +75,23 @@ Common_Movement_WalkInPlaceRight:
 Common_Movement_FollowerSafeEnd::
 	step_end
 	
+@ Pokémon Universe: Johto's scripts use these (Route 32, Union Cave); the Gen 2 port has none.
+Common_Movement_WalkLeft1::
+	walk_left
+	step_end
+
+Common_Movement_WalkRight1::
+	walk_right
+	step_end
+
+Common_Movement_JumpUp1::
+	jump_up
+	step_end
+
+Common_Movement_JumpDown1::
+	jump_down
+	step_end
+
 Common_Movement_WalkUp5::
 	walk_up
 	walk_up

@@ -137,8 +137,18 @@ u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p
     u16 buffByteSizeMax;
 
     // is in EWRAM?
+#if PLATFORM_NATIVE
+    // The mask test reads any address whose bits 24-27 are 2 as EWRAM; natively the game's own
+    // data lies above 0x40000000 and, once it passes 0x42000000, matched it, so the API refused to
+    // start and gSTWIStatus stayed NULL. The emulated EWRAM is exactly EWRAM_START..EWRAM_END.
+    if ((uintptr_t)APIBuffer >= EWRAM_START && (uintptr_t)APIBuffer < EWRAM_END && copyInterruptToRam)
+        return ERR_RFU_API_BUFF_ADR;
+#else
+#line 140
     if (((uintptr_t)APIBuffer & 0xF000000) == EWRAM_START && copyInterruptToRam)
         return ERR_RFU_API_BUFF_ADR;
+#endif
+#line 142
     // is not 4-byte aligned?
 #if PLATFORM_NATIVE
 #if __SIZEOF_POINTER__ != 8

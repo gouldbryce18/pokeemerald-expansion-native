@@ -1810,7 +1810,7 @@
 	.macro setmonmetlocation slot:req, location:req
 	.byte SCR_OP_SETMONMETLOCATION
 	.2byte \slot
-	.byte \location
+	.2byte \location @ Pokémon Universe: a met location is 2 bytes
 	.endm
 
 	@ For the rotating tile puzzles in Mossdeep Gym / Trick House Room 7. Moves the objects one rotation
@@ -2688,6 +2688,20 @@
 	.macro removenamedmon giftId:req
 	callnative RemoveNamedMon
 	.2byte \giftId
+	.endm
+
+	@ Pokémon Universe (Johto): gives a gift Pokémon with its own nickname or trainer: 1 KENYA,
+	@ 2 SHUCKIE, 3 Bill's Eevee, 4 Dratini, 5 Voltorb. VAR_RESULT as givemon (GiveNamedMon, src/johto.c).
+	.macro givenamedmon giftId:req
+	callnative GiveNamedMon
+	.2byte \giftId
+	.endm
+
+	@ Pokémon Universe (Johto): the Day-Care's Odd Egg; number (a value or a VAR) 1-7 picks the
+	@ baby Pokémon. VAR_RESULT as givemon (GiveOddEgg, src/johto.c).
+	.macro giveoddegg number:req
+	callnative GiveOddEgg
+	.2byte \number
 	.endm
 
 	.macro ingame_trade tradeId:req wantTradeMsg:req, declineTradeJump:req, wrongMonJump:req, tradeCompleteMsg:req

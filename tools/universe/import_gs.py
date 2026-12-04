@@ -65,10 +65,70 @@ def gs_trainer_renames():
     return {port: ours for ours, port in pairs if ours != port}
 
 
-def port_script(src, m, renames):
-    """A map's scripts.inc as the port has it, with Johto's trainer names."""
+def script_context(src, maps):
+    """What port_script needs to know about our game: every map id it will have, and the
+    labels our own scripts define (not the imported maps')."""
+    known = {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
+    for m in maps:
+        known.add(load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id'])
+    labels = set()
+    for d in os.listdir(os.path.join(ROOT, 'data/maps')):
+        p = os.path.join(ROOT, 'data/maps', d, 'map.json')
+        if os.path.exists(p) and d not in maps:
+            known.add(load_json(p)['id'])
+            s = os.path.join(ROOT, 'data/maps', d, 'scripts.inc')
+            if os.path.exists(s):
+                labels.update(re.findall(r'^(\w+):', open(s, encoding='utf-8').read(), re.M))
+    labels.update(re.findall(r'^(\w+):', open(os.path.join(ROOT, 'data/event_scripts.s'), encoding='utf-8').read(), re.M))
+    for root, _, files in os.walk(os.path.join(ROOT, 'data/scripts')):
+        for f in files:
+            if f.endswith('.inc'):
+                labels.update(re.findall(r'^(\w+):', open(os.path.join(root, f), encoding='utf-8').read(), re.M))
+    return known, labels
+
+
+# The port's scripts use some commands in pokeemerald's older form: (command, arguments kept).
+# Specials the port calls by pokeemerald's older names.
+SPECIAL_RENAMES = {'GetDaycareCost': 'GetDaycareCostAndPrepareString'}
+OLD_COMMAND_FORMS = (('checkmoney', 1), ('addmoney', 1), ('removemoney', 1),
+                     ('hidemoneybox', 0), ('updatemoneybox', 0), ('hidecoinsbox', 0), ('updatecoinsbox', 0))
+
+
+def port_script(src, m, renames, context, report=None):
+    """A map's scripts.inc as the port has it, made to build here:
+      - Johto's trainer names (gs_trainer_renames)
+      - commands in their current form (OLD_COMMAND_FORMS: pokeemerald's extra arguments dropped)
+      - specials by their current names (SPECIAL_RENAMES)
+      - a warp to a map we lack goes to this map instead (as a warp event's does)
+      - a label one of our own scripts also defines gets a Gs_ prefix (the port copied some of
+        Emerald's scripts, e.g. Goldenrod's flower shop is Route 104's)
+      - a branch on the port's Nuzlocke check, commented out in the port while the branch was
+        not, is commented out too (it read a stale VAR_RESULT)"""
+    known, our_labels = context
     text = open(os.path.join(src, 'data/maps', m, 'scripts.inc'), encoding='utf-8').read()
-    return re.sub(r'\bTRAINER_\w+\b', lambda mo: renames.get(mo.group(0), mo.group(0)), text)
+    text = re.sub(r'\bTRAINER_\w+\b', lambda mo: renames.get(mo.group(0), mo.group(0)), text)
+    for command, keep in OLD_COMMAND_FORMS:
+        def shorten(mo, keep=keep):
+            args = [a.strip() for a in mo.group(3).split(',')] if mo.group(3).strip() else []
+            return mo.group(1) + mo.group(2) + (' ' + ', '.join(args[:keep]) if keep and args else '') + mo.group(4)
+        text = re.sub(r'^(\s*)(' + command + r')\b[ \t]*([^@\n]*?)([ \t]*(?:@.*)?)$', shorten, text, flags=re.M)
+    for old, new in SPECIAL_RENAMES.items():
+        text = re.sub(r'^(\s*special(?:var \w+,)?\s+)' + old + r'\b', r'\g<1>' + new, text, flags=re.M)
+    own_id = load_json(os.path.join(src, 'data/maps', m, 'map.json'))['id']
+
+    def retarget(mo):
+        if mo.group(2) in known:
+            return mo.group(0)
+        if report is not None:
+            report.append(f'  {m}: script warp to {mo.group(2)} (not imported) goes to {own_id}')
+        return mo.group(1) + own_id
+    text = re.sub(r'^(\s*\w*warp\w*\s+)(MAP_\w+)', retarget, text, flags=re.M)
+    defined = set(re.findall(r'^(\w+):', text, re.M))
+    for label in sorted(defined & our_labels):
+        text = re.sub(r'\b' + label + r'\b', 'Gs_' + label, text)
+    text = re.sub(r'^(\t@specialvar VAR_RESULT, IsNuzlockeNicknamingActive\n)\t(goto_if_eq VAR_RESULT, TRUE, \w+)\n',
+                  r'\1\t@\2  @ Pokémon Universe: off with the check above (it read a stale VAR_RESULT)\n', text, flags=re.M)
+    return text
 
 
 def main(src):
@@ -93,6 +153,13 @@ def main(src):
     if clash:
         sys.exit(f'map ids already in our game: {clash}; give them a suffix in gs_maps.json')
     known = our_map_ids | set(imported_ids) | {'MAP_DYNAMIC', 'MAP_NONE', 'MAP_UNDEFINED'}
+    context = script_context(src, maps)
+    report = []
+
+    texts = {m: port_script(src, m, renames, context, report) for m in maps}
+    defined = set(context[1])
+    for text in texts.values():
+        defined.update(re.findall(r'^(\w+):', text, re.M))
 
     layouts_needed = []
     for m in maps:
@@ -113,9 +180,17 @@ def main(src):
             if c not in kept:
                 print(f'  {m}: connection {c["direction"]} to {c["map"]} (not imported) left out')
         j['connections'] = kept or None
+        # An event whose script neither game defines (the port's points some at maps it never
+        # finished, or at Kanto's or another city's) gets none: it does nothing when used.
+        for kind in ('object_events', 'bg_events', 'coord_events'):
+            for i, e in enumerate(j.get(kind) or []):
+                s = e.get('script')
+                if s and s not in ('0x0', 'NULL', '0') and not s.startswith('0x') and s not in defined:
+                    print(f'  {m}: {kind} {i} script {s} (defined nowhere) left out')
+                    e['script'] = '0x0'
         save_json(os.path.join(ddir, 'map.json'), j)
         with open(os.path.join(ddir, 'scripts.inc'), 'w', encoding='utf-8') as f:
-            f.write(port_script(src, m, renames))
+            f.write(texts[m])
         if j['layout'] not in layouts_needed:
             layouts_needed.append(j['layout'])
 
@@ -141,7 +216,15 @@ def main(src):
                 tilesets.append(t)
     save_json(our_layouts_path, our_layouts)
 
-    copy_tilesets(src, tilesets)
+    for line in report:
+        print(line)
+    renamed = copy_tilesets(src, tilesets)
+    if renamed:
+        for l in our_layouts['layouts']:
+            if l.get('id') in layouts_needed:
+                for key in ('primary_tileset', 'secondary_tileset'):
+                    l[key] = renamed.get(l[key], l[key])
+        save_json(our_layouts_path, our_layouts)
     copy_mapsecs(src, maps, manifest)
     copy_heal_locations(src, set(imported_ids), manifest)
     copy_wild_encounters(src, set(imported_ids), manifest)
@@ -183,6 +266,26 @@ def c_blocks(path):
     return blocks
 
 
+def pad_palettes(tilesets_dir):
+    """A few of the port's palettes have fewer than 16 colours; ours are all 16 (the build's
+    palette check): pad them with black."""
+    for root, _, files in os.walk(tilesets_dir):
+        for f in files:
+            if not f.endswith('.pal'):
+                continue
+            path = os.path.join(root, f)
+            raw = open(path, 'rb').read()
+            if not raw.startswith(b'JASC-PAL'):
+                continue                                   # a binary palette, not one the build reads
+            lines = raw.decode('utf-8').splitlines()
+            if len(lines) < 3 or lines[0] != 'JASC-PAL' or not lines[2].isdigit() or int(lines[2]) >= 16:
+                continue
+            colours = [l for l in lines[3:] if l.strip()]
+            colours += ['0 0 0'] * (16 - len(colours))
+            with open(path, 'w', encoding='utf-8', newline='') as out:
+                out.write('\r\n'.join(['JASC-PAL', '0100', '16'] + colours) + '\r\n')
+
+
 def copy_tilesets(src, tilesets):
     ours = ''.join(open(os.path.join(ROOT, 'src/data/tilesets', f), encoding='utf-8').read()
                    for f in ('headers.h',))
@@ -191,36 +294,52 @@ def copy_tilesets(src, tilesets):
     s_metatiles = c_blocks(os.path.join(src, 'src/data/tilesets/metatiles.h'))
     out = {'graphics': [], 'metatiles': [], 'headers': []}
     new = []
+    renamed = {}
     for t in tilesets:
-        if re.search(r'\b' + re.escape(t) + r'\b', ours):
-            continue                                   # one of ours (Emerald's or FRLG's)
-        new.append(t)
         header = s_headers[t]
+        if re.search(r'\b' + re.escape(t) + r'\b', ours):
+            # One of ours by name (Emerald's or FRLG's), but the port changed it for its maps
+            # (more metatiles, three layers): its version comes in as gTileset_Gs_<name>, its
+            # files under data/tilesets/<kind>/gs_<dir>/, and the imported layouts use that.
+            base = t[len('gTileset_'):]
+            renamed[t] = 'gTileset_Gs_' + base
+
+            def rename(text, base=base):
+                text = re.sub(r'\b(g\w*?)_' + base + r'\b', r'\1_Gs_' + base, text)
+                return re.sub(r'data/tilesets/(primary|secondary)/(\w+)/', r'data/tilesets/\1/gs_\2/', text)
+        else:
+            def rename(text):
+                return text
+        new.append(renamed.get(t, t))
         fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', header))
         for sym in (fields['tiles'], fields['palettes']):
-            out['graphics'].append(s_graphics[sym])
+            out['graphics'].append(rename(s_graphics[sym]))
         for sym in (fields['metatiles'], fields['metatileAttributes']):
-            out['metatiles'].append(s_metatiles[sym])
+            out['metatiles'].append(rename(s_metatiles[sym]))
         # Their animations are smithk200's code, not imported yet: none for now.
         header = re.sub(r'\.callback\s*=\s*\w+', '.callback = NULL', header)
-        out['headers'].append(header)
-        for block in out['graphics'][-2:] + out['metatiles'][-2:]:
+        out['headers'].append(rename(header))
+        for block in [s_graphics[fields['tiles']], s_graphics[fields['palettes']],
+                      s_metatiles[fields['metatiles']], s_metatiles[fields['metatileAttributes']]]:
             for p in re.findall(r'"(data/tilesets/[^"]+)"', block):
                 d = os.path.dirname(p)
                 if os.path.isdir(os.path.join(src, d)):
-                    shutil.copytree(os.path.join(src, d), os.path.join(ROOT, d), dirs_exist_ok=True,
-                                    ignore=shutil.ignore_patterns('anim'))
-    for t in new:
-        fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', s_headers[t]))
+                    shutil.copytree(os.path.join(src, d), os.path.join(ROOT, os.path.dirname(rename(p))),
+                                    dirs_exist_ok=True, ignore=shutil.ignore_patterns('anim'))
+    pad_palettes(os.path.join(ROOT, 'data/tilesets'))
+    blocks = '\n'.join(out['metatiles'])
+    for header in out['headers']:
+        fields = dict(re.findall(r'\.(\w+)\s*=\s*([^,]+),', header))
         paths = {}
         for sym in (fields['metatiles'], fields['metatileAttributes']):
-            paths[sym] = re.search(r'"(data/tilesets/[^"]+)"', s_metatiles[sym]).group(1)
+            paths[sym] = re.search(sym + r'\[\]\s*=\s*INCBIN_U16\("(data/tilesets/[^"]+)"', blocks).group(1)
         to_two_layers(os.path.join(ROOT, paths[fields['metatiles']]),
                       os.path.join(ROOT, paths[fields['metatileAttributes']]))
     for kind, blocks in out.items():
         with open(os.path.join(ROOT, f'src/data/tilesets/{kind}_gs.h'), 'w', encoding='utf-8') as f:
             f.write(GENERATED + '\n' + '\n\n'.join(blocks) + '\n')
     print(f'tilesets imported: {" ".join(new)}')
+    return renamed
 
 
 # Metatile layer types (include/global.fieldmap.h) and where each draws its two layers:
@@ -355,13 +474,14 @@ def save_patches(src):
     os.makedirs(PATCHES, exist_ok=True)
     maps = [m for g in load_json(MANIFEST)['groups'].values() for m in g]
     renames = gs_trainer_renames()
+    context = script_context(src, maps)
     for m in maps:
         rel = f'data/maps/{m}/scripts.inc'
         # Against the port's script as main() copies it (trainers renamed), not its file.
         with tempfile.TemporaryDirectory() as tmp:
             port = os.path.join(tmp, 'scripts.inc')
             with open(port, 'w', encoding='utf-8') as f:
-                f.write(port_script(src, m, renames))
+                f.write(port_script(src, m, renames, context))
             r = subprocess.run(['git', 'diff', '--no-index', '--no-prefix', '-U3',
                                 port, os.path.join(ROOT, rel)], capture_output=True, text=True)
         p = os.path.join(PATCHES, f'{m}.patch')
