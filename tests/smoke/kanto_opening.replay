@@ -1277,6 +1277,11 @@ expect player_gender=MALE
 # the lab's scene var are Kanto's (flag 25144 FLAG_BEAT_RIVAL_IN_OAKS_LAB, var 16725
 # VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB)
 expect flag:25144=1
+# Kanto's own trainers (docs/REGION_TEMPLATE.md): the rival with Charmander,
+# TRAINER_RIVAL_OAKS_LAB_CHARMANDER (Kanto id 0x1000 + FRLG 228), is beaten: its flag is
+# KANTO_TRAINER_FLAGS_START 0x6C00 + 228 = 27876, in Kanto's save space
+expect flag:27876=1
+expect flag:27875=0  # the Bulbasaur rival (227) was not fought
 expect var:16725=4
 
 # ---- save, cold restart, Continue: Kanto's progress comes back from the save file

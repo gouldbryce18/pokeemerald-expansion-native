@@ -29,6 +29,8 @@ struct KantoSaveData
 {
     u8 flags[ROUND_BITS_TO_BYTES(KANTO_FLAGS_END - KANTO_FLAGS_START + 1)];
     u16 vars[KANTO_VARS_COUNT];
+    // Added after the rest (docs/REGION_TEMPLATE.md), so an older save reads them as zero.
+    u8 trainerFlags[ROUND_BITS_TO_BYTES(KANTO_TRAINERS_COUNT)]; // KANTO_TRAINER_FLAGS_START..END
 };
 
 // Johto: the Gen 2 port's own flags and vars (constants/flags_johto.h, vars_johto.h),

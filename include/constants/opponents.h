@@ -2,7 +2,12 @@
 #define GUARD_CONSTANTS_OPPONENTS_H
 
 #include "constants/battle_partner.h"
+#if IS_FRLG
 #include "constants/opponents_frlg.h"
+#else
+// Pokémon Universe: FRLG's trainers are Kanto's own in the Emerald build (docs/REGION_TEMPLATE.md)
+#include "constants/opponents_kanto.h"
+#endif
 
 #define TRAINER_NONE                          0
 #define TRAINER_SAWYER_1                      1
