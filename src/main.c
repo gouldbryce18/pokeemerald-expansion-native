@@ -448,6 +448,14 @@ static void WaitForVBlank(void)
 {
     gMain.intrCheck &= ~INTR_FLAG_VBLANK;
 
+#if PLATFORM_NATIVE
+    // Natively a frame passes (and the V-Blank handler runs) only in VBlankIntrWait, so the
+    // wireless branch's busy wait never ended: entering a Pokémon Center whose map runs
+    // CableClub_OnResume (the Union Room check sets gWirelessCommType) hung the game. There is
+    // no wireless adapter to desynchronise.
+    VBlankIntrWait();
+#else
+#line 451
     if (gWirelessCommType != 0)
     {
         // Desynchronization may occur if wireless adapter is connected
@@ -459,6 +467,8 @@ static void WaitForVBlank(void)
     {
         VBlankIntrWait();
     }
+#endif
+#line 462
 }
 
 void SetTrainerHillVBlankCounter(u32 *counter)

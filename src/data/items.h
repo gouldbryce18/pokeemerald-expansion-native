@@ -13733,7 +13733,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .description = COMPOUND_STRING(
             "Traps the foe in a\n"
-            "whirlpool. Can cross\n"
+            "whirlpool. Crosses\n"
             "whirlpools at sea."),
         .importance = 1,
         .pocket = POCKET_TM_HM,

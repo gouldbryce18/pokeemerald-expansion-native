@@ -397,6 +397,7 @@ Four replays play Kanto and Johto. They are run on their own (the command is in 
 - `kanto_opening.replay`: New Game (no Oak's speech, `NEW_GAME_SKIP_OAK`: the boy JOEY in Red's bedroom), Pallet Town, Oak's lab, Bulbasaur, the rival battle to its end, then a save, a cold restart and Continue: Kanto's story flag and var (kept in Kanto's region space, `include/region_save.h`) come back from the save file.
 - `kanto_to_johto.replay`: New Game, downstairs, Mom's talk of the move to Johto (`MOM_MOVES_TO_NEXT_REGION`), YES, and JOEY in bed in New Bark Town's bedroom with Johto's story not begun.
 - `kanto_to_hoenn.replay`: the whole journey so far, Kanto → Johto → Hoenn: as `kanto_to_johto.replay`, then New Bark Town's clock, Mom's intro downstairs, Mom's talk of the move to Hoenn, YES, Emerald's moving truck, and Littleroot's arrival up to Mom's house in Hoenn, still JOEY.
+- `johto_j5j8_maps_1.replay`, `johto_j5j8_maps_2.replay`: the same for J5-J8's 88 maps (Route 35 to Blackthorn; m01-m44 and m45-m88; two files because one replay may hold at most 2,048 commands, REPLAY_MAX_COMMANDS).
 - `johto_j3j4_maps.replay`: the same for J3/J4's 44 maps (Azalea and Goldenrod; m01-m44).
 - `johto_j2b_maps.replay`: the same for J2b's 18 maps (Route 32, Route 46, Ruins of Alph, Union Cave, Dark Cave; m01-m18).
 - `johto_j2_maps.replay`: Johto J2a's 15 new maps, each reached with the debug menu's warp and screenshotted (m01-m15), to see that each draws and its scripts start without a crash.

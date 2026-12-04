@@ -28,18 +28,18 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
 7. **The story through J2a-J4**: Elm's errand through Whitney (trainers, Gyms, Team Rocket in
    Slowpoke Well and Goldenrod). The story replay is shelved; the biggest unknown.
 
-- **J5 (Route 35 to Ecruteak) and the Bug-Catching Contest**: built, never run. Check a full contest:
+- **J5 (Route 35 to Ecruteak) and the Bug-Catching Contest**: every map loads and draws (`johto_j5j8_maps_*.replay`, 2026-12-04); the contest itself never run. Check a full contest:
   enter with 6 Pokémon, save during it, catch, retire, get judged, and the party comes back; and a
   white-out during it.
 
-- **J6 (Routes 38-41, Olivine, Cianwood, Whirl Islands)**: built, never run. Worth trying: the
+- **J6 (Routes 38-41, Olivine, Cianwood, Whirl Islands)**: every map loads and draws (2026-12-04); events never run. Worth trying: the
   Tentacool gift in Cianwood's Pokémon Center (`Common_EventScript_GiftMon`), Baoba's Gold/Silver
   choice on Route 39, the lighthouse, and the S.S. Aqua's menu.
 
-- **J7 (Mahogany, Lake of Rage, the Rocket hideout)**: built, never run. Worth trying: the red
+- **J7 (Mahogany, Lake of Rage, the Rocket hideout)**: every map loads and draws (2026-12-04); events never run. Worth trying: the red
   Gyarados, the hideout with Lance (the first map imported under a new name), the Magikarp fisherman.
 
-- **J8 (Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45)**: built, never run. Worth trying:
+- **J8 (Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45)**: every map loads and draws (2026-12-04); events never run. Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
 

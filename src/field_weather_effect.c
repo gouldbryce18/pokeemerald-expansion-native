@@ -564,7 +564,15 @@ static void StartRainSpriteFall(struct Sprite *sprite)
     if (sprite->tRandom == 0)
         sprite->tRandom = 361;
 
+#if PLATFORM_NATIVE
+    // tRandom is an s16, so the multiply was in int and overflowed (undefined behaviour; UBSan);
+    // in u32 it wraps as the GBA's multiply did.
+    rand = ISO_RANDOMIZE2((u32)sprite->tRandom);
+#else
+#line 567
     rand = ISO_RANDOMIZE2(sprite->tRandom);
+#endif
+#line 568
     sprite->tRandom = ((rand & 0x7FFF0000) >> 16) % 600;
 
     numFallingFrames = sRainSpriteFallingDurations[gWeatherPtr->isDownpour][0];

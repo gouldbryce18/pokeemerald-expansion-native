@@ -2,7 +2,7 @@
 
 This file is the shared "memory" between computers. Claude Code reads it at the start of a session and updates it whenever work is committed. **Pull before you start, push before you switch computers.**
 
-Last updated: 2026-12-04: J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) J7 (Mahogany, Lake of Rage), Whirlpool and J8 (Blackthorn) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
+Last updated: 2026-12-04: J5-J8 and Whirlpool pass the full test set (not merged yet); J5 (Route 35 to Ecruteak) and J6 (Routes 38-41, Olivine, Cianwood) J7 (Mahogany, Lake of Rage), Whirlpool and J8 (Blackthorn) built, not tested; J2b-J4 tested and merged into main earlier the same day. Johto continues on `feature/johto-j2`.
 
 ## Right now: Johto J2 (branch `feature/johto-j2`, made from `feature/add-johto`)
 
@@ -22,6 +22,8 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 
 **Merged into main, 2026-12-04 (J2b, J3, J4 and the map-section change).** Merge test set (64-bit), all pass on the plain and sanitized builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`; platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Testing found and fixed two bugs: every boot crashed once the game's data passed 0x42000000 (the wireless library's EWRAM test; port fix in `src/librfu_rfu.c`), and Goldenrod's Day-Care, flower shop, Game Corner and Department Store used the port's changed versions of four Emerald tilesets (now imported as `gTileset_Gs_*`).
 
+**Full test, 2026-12-04 (J5-J8 and Whirlpool; owner's request, not a merge).** All pass on the plain and sanitized 64-bit builds, no sanitizer reports: `run.sh` (26 dumps, 25 screenshots), `run_debug_menu.sh` (38 dumps, 48 screenshots), `kanto_opening`, `kanto_to_johto`, `kanto_to_hoenn`, `johto_j1`, `johto_j2_maps`, `johto_j2b_maps`, `johto_j3j4_maps`, and the new `johto_j5j8_maps_1`/`_2` (all 88 J5-J8 maps draw; checked by eye); platform tests pass; `make check` 5438 passed, 9 assumption failures, of 5894 (unchanged). Found and fixed: **entering a Pokémon Center froze the game** (most of Hoenn's too: the Union Room check switched `WaitForVBlank` to a busy wait that never ends natively; port fix in `src/main.c`), an integer overflow in the rain (`src/field_weather_effect.c`, port fix), and HM09's description was 1 pixel too wide. The batch counts were corrected: J5 is 20 maps, J6 31.
+
 **J8 done (2026-12-04): Route 44, Ice Path, Blackthorn, Dragon's Den, Route 45. Builds; NOT TESTED (owner's rule: test at merge).** 17 maps:
 - Route 44, Blackthorn City, Route 45 (debug warp: group 76 maps 27-29); Ice Path 1F, B1F-B4F, Dragon's Den entrance, cavern and shrine (group 81 maps 36-43); Blackthorn's Pokémon Center, Mart, 3 houses, Clair's Gym (new group 88, maps 0-5). Route 45 also completes Dark Cave's north exit.
 - New: TM51 Avalanche (the Ice Path; the empty TM51 slot, 112 Pokémon families can learn it), the elder's quiz menus in Dragon's Shrine, Silver as a battle partner (Dragon's Den's double battle with him against Lance and Clair: 3 partners by starter, and his back picture), music stand-ins for the Ice Path and Dragon's Den.
@@ -33,12 +35,12 @@ Map sections no longer run out: they are 2 bytes now, room for 8189 (was 256; DE
 - **The Rocket hideout is renamed**: its map names were FRLG Kanto's hideout's (`MAP_ROCKET_HIDEOUT_B1F`...), so it is `MAP_GS_ROCKET_HIDEOUT_B1F`-`B3F`, with `LAYOUT_GS_*` and its own map section `MAPSEC_GS_ROCKET_HIDEOUT` (Johto's, not Kanto's). The importer now does this for any clashing map.
 - Ours: `removegenericmon` (Lake of Rage's Magikarp fisherman; the port's took party slot 1 whichever Pokémon you chose). Lance doesn't give HM Whirlpool (we have none; a patch). Music stand-in for the hideout.
 
-**J6 done (2026-12-04): Routes 38-41, Olivine, Cianwood, Whirl Islands. Builds; NOT TESTED (owner's rule: test at merge).** 32 maps:
+**J6 done (2026-12-04): Routes 38-41, Olivine, Cianwood, Whirl Islands. Builds; NOT TESTED (owner's rule: test at merge).** 31 maps:
 - Routes 38, 39, 40, 41, Olivine City, Cianwood City (debug warp: group 76 maps 16-21); Moomoo Farm's barn and house (group 79 maps 15-16); Whirl Islands 1F, B1F, B1F inner, B2F, B3F, the descent and Lugia's chamber (group 81 maps 22-28); Olivine's Pokémon Center, Mart, café, 3 houses, Jasmine's Gym, the lighthouse, the port inside and outside (new group 85, maps 0-9); Cianwood's Pokémon Center, shop, 3 houses, Chuck's Gym (new group 86, maps 0-5).
 - Left out: the gate from Route 40 to the Battle Frontier / Trainer Hill (a man by it says it is closed).
 - New: 4 menus (Baoba's Gold/Silver choice on Route 39; the S.S. Aqua's destinations), `Common_EventScript_GiftMon` (the port's gift script: Cianwood's Tentacool), the Heart Scale from Cianwood's rocks, 6 music stand-ins. The sprite tool reuses a picture we already have (the Lugia shadow is Emerald's submarine shadow).
 
-**J5 done (2026-12-04): Route 35, National Park, Routes 36-37, Ecruteak. Builds; NOT TESTED (owner's rule: test at merge).** 22 maps:
+**J5 done (2026-12-04): Route 35, National Park, Routes 36-37, Ecruteak. Builds; NOT TESTED (owner's rule: test at merge).** 20 maps:
 - Route 35, Route 36, Route 37, Ecruteak City (debug warp: group 76 maps 12-15); the gates Goldenrod-Route 35, National Park, Ecruteak-Route 38, Ecruteak-Route 42 (group 79 maps 11-14); National Park (normal and contest), Burned Tower 1F and B1F (group 81 maps 18-21); Ecruteak's Pokémon Center, Mart, two houses, two sage offices, theater, Morty's Gym (new group 84, maps 0-7).
 - Tin Tower (11 maps) is left for later: in HG/SS it opens much later in the story.
 - **The Bug-Catching Contest** is ours, after the port's (`src/bug_contest.c`, `data/scripts/bug_contest.inc`): the attendant keeps party slots 2-6 in `gJohtoSave` (safe to save during the contest; a white-out ends it and gives them back), you catch with 30 Safari Balls, end it by talking to the park's attendant, choose one bug to be judged (by max HP; it goes to the PC) and the rest are released.
