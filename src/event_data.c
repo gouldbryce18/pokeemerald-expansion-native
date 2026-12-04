@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "region_save.h"
+#include "constants/trainers.h"
 #include "pokedex.h"
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
@@ -56,6 +57,9 @@ STATIC_ASSERT(KANTO_VARS_START > VARS_END && KANTO_VARS_END < SPECIAL_VARS_START
 STATIC_ASSERT(JOHTO_FLAGS_START % 8 == 0 && JOHTO_FLAGS_START > KANTO_FLAGS_END, JohtoFlagsStartOnAByteAfterKanto);
 STATIC_ASSERT(JOHTO_FLAGS_END < SPECIAL_FLAGS_START, JohtoFlagsBelowSpecialFlags);
 STATIC_ASSERT(JOHTO_VARS_START > KANTO_VARS_END && JOHTO_VARS_END < SPECIAL_VARS_START, JohtoVarsAfterKantoBelowSpecialVars);
+STATIC_ASSERT(JOHTO_TRAINER_FLAGS_START % 8 == 0 && JOHTO_TRAINER_FLAGS_START > JOHTO_FLAGS_END, JohtoTrainerFlagsStartOnAByteAfterJohto);
+STATIC_ASSERT(JOHTO_TRAINER_FLAGS_END < SPECIAL_FLAGS_START, JohtoTrainerFlagsBelowSpecialFlags);
+STATIC_ASSERT(JOHTO_TRAINERS_START > TRAINER_PARTNER(PARTNER_COUNT) && JOHTO_TRAINERS_START + JOHTO_TRAINERS_COUNT <= TRAINER_SECRET_BASE, JohtoTrainerIdsClashWithNoOthers);
 #endif
 
 void InitEventData(void)
@@ -236,6 +240,8 @@ u8 *GetFlagPointer(u16 id)
         return &gKantoSave.flags[(id - KANTO_FLAGS_START) / 8];
     else if (id >= JOHTO_FLAGS_START && id <= JOHTO_FLAGS_END)
         return &gJohtoSave.flags[(id - JOHTO_FLAGS_START) / 8];
+    else if (id >= JOHTO_TRAINER_FLAGS_START && id <= JOHTO_TRAINER_FLAGS_END)
+        return &gJohtoSave.trainerFlags[(id - JOHTO_TRAINER_FLAGS_START) / 8];
 #endif
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];

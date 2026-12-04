@@ -37,7 +37,9 @@
 _Static_assert(KANTO_FLAGS_START == FLAGS_COUNT && KANTO_VARS_START == VARS_END + 1, "Kanto's blocks follow Emerald's");
 /* and Johto's right after Kanto's (constants/flags_johto.h, vars_johto.h) */
 _Static_assert(JOHTO_FLAGS_START == KANTO_FLAGS_END + 1 && JOHTO_VARS_START == KANTO_VARS_END + 1, "Johto's blocks follow Kanto's");
-#define LAST_SAVED_FLAG JOHTO_FLAGS_END
+/* and Johto's trainer flags right after Johto's (constants/opponents_johto.h) */
+_Static_assert(JOHTO_TRAINER_FLAGS_START == JOHTO_FLAGS_END + 1, "Johto's trainer flags follow Johto's flags");
+#define LAST_SAVED_FLAG JOHTO_TRAINER_FLAGS_END
 #define LAST_SAVED_VAR JOHTO_VARS_END
 #endif
 

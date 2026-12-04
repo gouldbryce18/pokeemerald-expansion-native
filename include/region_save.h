@@ -13,6 +13,7 @@
 #include "global.h"
 #include "save.h"
 #include "constants/regions.h"
+#include "constants/opponents.h"
 
 #define REGION_SAVE_SECTORS 2
 #define REGION_SAVE_SIZE    (REGION_SAVE_SECTORS * SECTOR_DATA_SIZE)
@@ -36,6 +37,7 @@ struct JohtoSaveData
     u8 flags[ROUND_BITS_TO_BYTES(JOHTO_FLAGS_END - JOHTO_FLAGS_START + 1)];
     u16 vars[JOHTO_VARS_COUNT];
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
+    u8 trainerFlags[ROUND_BITS_TO_BYTES(JOHTO_TRAINERS_COUNT)]; // JOHTO_TRAINER_FLAGS_START..END
 };
 #endif
 

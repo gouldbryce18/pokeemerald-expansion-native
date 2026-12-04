@@ -366,4 +366,4 @@ screenshot j15_after_rival
 dump j15
 expect var:16979=4  # VAR_CHERRYGROVE_CITY_STATE: Silver has left
 expect flag:5523=1  # FLAG_HIDE_SILVER_CHERRYGROVE
-expect flag:2137=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (857): Chikorita's rival
+expect flag:7598=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (Johto id 0x122e: JOHTO_TRAINER_FLAGS_START 0x1b80 + 558): Chikorita's rival

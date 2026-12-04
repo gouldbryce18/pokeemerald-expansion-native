@@ -141,6 +141,7 @@ STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKM
 STATIC_ASSERT(sizeof(struct SaveRegions) == SECTOR_DATA_SIZE * (SECTOR_ID_REGIONS_END - SECTOR_ID_REGIONS_START + 1), SaveRegionsFillTheirSectors);
 #if !IS_FRLG
 STATIC_ASSERT(sizeof(struct KantoSaveData) <= REGION_SAVE_SIZE, KantoSaveDataFreeSpace);
+STATIC_ASSERT(sizeof(struct JohtoSaveData) <= REGION_SAVE_SIZE, JohtoSaveDataFreeSpace);
 #endif
 STATIC_ASSERT(NUM_SECTORS_PER_SLOT <= 64, ValidSectorFlagsHoldEverySectorOfASlot);
 STATIC_ASSERT(SECTOR_ID_RECORDED_BATTLE <= SECTOR_ID_SPECIAL_END && SECTOR_ID_SPECIAL_END < SECTORS_COUNT, SpecialSectorsOnTheChip);

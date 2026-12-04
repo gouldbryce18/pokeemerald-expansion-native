@@ -120,6 +120,10 @@ static u32 GetPartyMonCount(u32 lastId, struct Pokemon *party, bool32 onlyAlive)
     return count;
 }
 
+#if !TESTING
+static const u8* const sNoTrainerSlides[TRAINER_SLIDE_COUNT] = {0};
+#endif
+
 static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
 #if TESTING
@@ -127,6 +131,10 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #else
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
+    // Pokémon Universe: a region's own trainers (Johto's) have no slides; their ids are past
+    // the end of sTrainerSlides.
+    else if (trainerId >= ARRAY_COUNT(sTrainerSlides[0]))
+        return sNoTrainerSlides;
     else
         return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING

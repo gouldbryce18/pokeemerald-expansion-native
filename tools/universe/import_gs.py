@@ -13,6 +13,8 @@ What it copies, for the maps listed in tools/universe/gs_maps.json:
   - their heal locations and wild Pokémon (the all-day tables: time-of-day ones wait
     for OW_TIME_OF_DAY_ENCOUNTERS)
   - the metatile labels their scripts use, into include/constants/metatile_labels_gs.h
+Trainer names the scripts use are Johto's own (gen_johto_trainers.py must run first): a
+name Emerald also has becomes TRAINER_GS_<name>.
 It writes data/maps/gs_scripts.inc, the list of the maps' scripts, which
 data/event_scripts.s includes.
 
@@ -35,6 +37,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MANIFEST = os.path.join(ROOT, 'tools/universe/gs_maps.json')
@@ -54,8 +57,23 @@ def save_json(path, data):
         f.write('\n')
 
 
+def gs_trainer_renames():
+    """The port's trainer names that Johto's table renames (gen_johto_trainers.py):
+    {port's name: ours}, read from include/constants/opponents_johto.h."""
+    path = os.path.join(ROOT, 'include/constants/opponents_johto.h')
+    pairs = re.findall(r'#define (TRAINER_\w+)\s+\S+ // port (TRAINER_\w+) ', open(path, encoding='utf-8').read())
+    return {port: ours for ours, port in pairs if ours != port}
+
+
+def port_script(src, m, renames):
+    """A map's scripts.inc as the port has it, with Johto's trainer names."""
+    text = open(os.path.join(src, 'data/maps', m, 'scripts.inc'), encoding='utf-8').read()
+    return re.sub(r'\bTRAINER_\w+\b', lambda mo: renames.get(mo.group(0), mo.group(0)), text)
+
+
 def main(src):
     manifest = load_json(MANIFEST)
+    renames = gs_trainer_renames()
     groups = manifest['groups']
     maps = [m for g in groups.values() for m in g]
 
@@ -96,7 +114,8 @@ def main(src):
                 print(f'  {m}: connection {c["direction"]} to {c["map"]} (not imported) left out')
         j['connections'] = kept or None
         save_json(os.path.join(ddir, 'map.json'), j)
-        shutil.copyfile(os.path.join(sdir, 'scripts.inc'), os.path.join(ddir, 'scripts.inc'))
+        with open(os.path.join(ddir, 'scripts.inc'), 'w', encoding='utf-8') as f:
+            f.write(port_script(src, m, renames))
         if j['layout'] not in layouts_needed:
             layouts_needed.append(j['layout'])
 
@@ -335,10 +354,16 @@ def apply_patches(maps):
 def save_patches(src):
     os.makedirs(PATCHES, exist_ok=True)
     maps = [m for g in load_json(MANIFEST)['groups'].values() for m in g]
+    renames = gs_trainer_renames()
     for m in maps:
         rel = f'data/maps/{m}/scripts.inc'
-        r = subprocess.run(['git', 'diff', '--no-index', '--no-prefix', '-U3',
-                            os.path.join(src, rel), os.path.join(ROOT, rel)], capture_output=True, text=True)
+        # Against the port's script as main() copies it (trainers renamed), not its file.
+        with tempfile.TemporaryDirectory() as tmp:
+            port = os.path.join(tmp, 'scripts.inc')
+            with open(port, 'w', encoding='utf-8') as f:
+                f.write(port_script(src, m, renames))
+            r = subprocess.run(['git', 'diff', '--no-index', '--no-prefix', '-U3',
+                                port, os.path.join(ROOT, rel)], capture_output=True, text=True)
         p = os.path.join(PATCHES, f'{m}.patch')
         if r.returncode == 0:
             if os.path.exists(p):

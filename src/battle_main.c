@@ -414,6 +414,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    // Pokémon Universe: Johto's (tools/universe/gen_johto_trainers.py).
+#include "data/trainer_classes_gs.h"
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
