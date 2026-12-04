@@ -65,3 +65,39 @@ MoveTutor_EventScript_CanOnlyBeLearnedOnceFinite::
 MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnceFinite:
 	.string "This move can be learned only\n"
 	.string "once. Is that okay?$"
+
+@ A gift Pokémon from givemon (the port's Common_EventScript_GiftMon): the fanfare, a nickname
+@ if wanted, and the PC message when the party was full.
+Common_EventScript_GiftMon::
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Common_EventScript_GiftMonParty
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Common_EventScript_GiftMonPC
+	call_if_eq VAR_RESULT, MON_CANT_GIVE, Common_EventScript_PartyIsFull
+	return
+
+Common_EventScript_GiftMonParty::
+	call Common_EventScript_ReceiveMonNamed
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Common_EventScript_GiftMonNicknameParty
+	return
+
+Common_EventScript_GiftMonNicknameParty::
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	return
+
+Common_EventScript_GiftMonPC::
+	call Common_EventScript_ReceiveMonNamed
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Common_EventScript_NameReceivedBoxMon
+	call Common_EventScript_TransferredToPC
+	return
+
+@ Cianwood's rocks: a Heart Scale from Rock Smash.
+EventScript_RockSmashHeartscale::
+	giveitem ITEM_HEART_SCALE
+	return
+
+@ Route 40's man by the Battle Frontier gate (the gate isn't imported).
+BattleTowerOutsideText_Closed::
+	.string "The TRAINER HILL is currently\n"
+	.string "closed for repairs.$"

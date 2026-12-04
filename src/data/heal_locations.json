@@ -393,6 +393,22 @@
       "respawn_npc": "0"
     },
     {
+      "id": "HEAL_LOCATION_OLIVINE_CITY",
+      "map": "MAP_OLIVINE_CITY",
+      "x": 15,
+      "y": 44,
+      "respawn_map": "MAP_OLIVINE_CITY_POKEMON_CENTER",
+      "respawn_npc": "0"
+    },
+    {
+      "id": "HEAL_LOCATION_CIANWOOD_CITY",
+      "map": "MAP_CIANWOOD_CITY",
+      "x": 31,
+      "y": 46,
+      "respawn_map": "MAP_CIANWOOD_POKECENTER",
+      "respawn_npc": "0"
+    },
+    {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
       "map": "MAP_CHERRYGROVE_CITY",
       "x": 47,
@@ -443,6 +459,12 @@
     {
       "id": "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
       "map": "MAP_GOLDENROD_CITY_POKEMON_CENTER",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_OLIVINE_CITY_POKEMON_CENTER",
+      "map": "MAP_OLIVINE_CITY_POKEMON_CENTER",
       "x": 7,
       "y": 4
     },

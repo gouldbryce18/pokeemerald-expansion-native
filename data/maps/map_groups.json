@@ -84,7 +84,9 @@
     "gMapGroup_Gs_Dungeons",
     "gMapGroup_Gs_IndoorAzalea",
     "gMapGroup_Gs_IndoorGoldenrod",
-    "gMapGroup_Gs_IndoorEcruteak"
+    "gMapGroup_Gs_IndoorEcruteak",
+    "gMapGroup_Gs_IndoorOlivine",
+    "gMapGroup_Gs_IndoorCianwood"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1190,7 +1192,13 @@
     "Route35",
     "Route36",
     "Route37",
-    "EcruteakCity"
+    "EcruteakCity",
+    "Route38",
+    "Route39",
+    "OlivineCity",
+    "Route40",
+    "Route41",
+    "CianwoodCity"
   ],
   "gMapGroup_Gs_IndoorNewBark": [
     "NewBarkTown_Lab",
@@ -1221,7 +1229,9 @@
     "Gate_GoldenrodCity_Route35",
     "Gate_NationalPark",
     "Gate_EcruteakCity_Route38",
-    "Gate_EcruteakCity_Route42"
+    "Gate_EcruteakCity_Route42",
+    "Route39_Barn",
+    "Route39_FarmHouse"
   ],
   "gMapGroup_Gs_IndoorViolet": [
     "VioletCity_PokemonCenter",
@@ -1253,7 +1263,14 @@
     "NationalPark_Normal",
     "NationalPark_BugContest",
     "BurnedTower_1F",
-    "BurnedTower_B1F"
+    "BurnedTower_B1F",
+    "WhirlIslands_1F",
+    "WhirlIslands_B1F",
+    "WhirlIslands_B1F_Inner",
+    "WhirlIslands_B2F",
+    "WhirlIslands_B3F",
+    "WhirlIslands_Descent",
+    "WhirlIslands_LugiaChamber"
   ],
   "gMapGroup_Gs_IndoorAzalea": [
     "AzaleaTown_PokemonCenter",
@@ -1302,5 +1319,25 @@
     "EcruteakCity_SageOffice2",
     "EcruteakCity_Theater",
     "EcruteakCity_Gym"
+  ],
+  "gMapGroup_Gs_IndoorOlivine": [
+    "OlivineCity_PokemonCenter",
+    "OlivineCity_Mart",
+    "OlivineCity_Cafe",
+    "OlivineCity_House1",
+    "OlivineCity_House2",
+    "OlivineCity_House3",
+    "OlivineCity_Gym",
+    "OlivineCity_Lighthouse",
+    "OlivineCity_PortInside",
+    "OlivineCity_PortOutside"
+  ],
+  "gMapGroup_Gs_IndoorCianwood": [
+    "CianwoodPokecenter",
+    "CianwoodShop",
+    "CianwoodHouse1",
+    "CianwoodHouse2",
+    "CianwoodHouse3",
+    "CianwoodGym"
   ]
 }

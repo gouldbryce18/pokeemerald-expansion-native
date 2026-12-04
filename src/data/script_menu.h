@@ -1180,6 +1180,38 @@ static const struct MenuAction sMultichoiceList_5Floors[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sMultichoiceList_GoldSilver[] =
+{
+    {gText_Gold},
+    {gText_Silver},
+};
+
+static const struct MenuAction sMultichoiceList_OlivineHarbor[] =
+{
+    {COMPOUND_STRING("Vermilion")},
+    {gText_SouthernIsland},
+    {gText_BirthIsland},
+    {gText_FarawayIsland},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_OlivineHarborRed[] =
+{
+    {COMPOUND_STRING("Vermilion")},
+    {COMPOUND_STRING("Slateport")},
+    {gText_BattleFrontier},
+    {COMPOUND_STRING("Next")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_Islands[] =
+{
+    {gText_SouthernIsland},
+    {gText_BirthIsland},
+    {gText_FarawayIsland},
+    {COMPOUND_STRING("Return")},
+};
+
 static const struct MenuAction MultichoiceList_Exit[] =
 {
     {gText_Exit},
@@ -1357,6 +1389,10 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_PRIZE_MONS]                                 = MULTICHOICE(sMultichoiceList_PrizeMons),
     [MULTI_7FLOORS]                                    = MULTICHOICE(sMultichoiceList_7Floors),
     [MULTI_5FLOORS]                                    = MULTICHOICE(sMultichoiceList_5Floors),
+    [MULTI_GOLDSILVER]                                 = MULTICHOICE(sMultichoiceList_GoldSilver),
+    [MULTI_OLIVINE_HARBOR]                             = MULTICHOICE(sMultichoiceList_OlivineHarbor),
+    [MULTI_OLIVINE_HARBOR_RED]                         = MULTICHOICE(sMultichoiceList_OlivineHarborRed),
+    [MULTI_ISLANDS]                                    = MULTICHOICE(sMultichoiceList_Islands),
 };
 
 const u8 *const gStdStrings[] =

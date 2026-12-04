@@ -32,6 +32,10 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   enter with 6 Pokémon, save during it, catch, retire, get judged, and the party comes back; and a
   white-out during it.
 
+- **J6 (Routes 38-41, Olivine, Cianwood, Whirl Islands)**: built, never run. Worth trying: the
+  Tentacool gift in Cianwood's Pokémon Center (`Common_EventScript_GiftMon`), Baoba's Gold/Silver
+  choice on Route 39, the lighthouse, and the S.S. Aqua's menu.
+
 ## 3. Accuracy and polish (check against Heart & Soul)
 
 8. **Tileset animations are off** for every Johto tileset (water, flowers, Ilex Forest, Slowpoke
@@ -49,6 +53,13 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   it ends when you talk to the attendant), Safari Balls (HG/SS: 20 Sport Balls), judged on max HP
   alone (HG/SS scores level, IVs, HP and species), the same three rival results every time, any day
   (HG/SS: Tuesday, Thursday, Saturday), and you may not swap a new catch for the one you hold.
+- **No Whirlpool**: the field move Whirlpool doesn't exist in our game, and the port never wrote
+  the whirlpools' script (`EventScript_Whirlpool`). Route 41's 30 whirlpools are just obstacles, so
+  the Whirl Islands' inner parts (and Lugia) can't be reached by walking yet.
+- **The S.S. Aqua's destinations need the owner's decision.** As the port wrote it, it goes to
+  Vermilion (not imported: it brings you back) and, with their tickets, Emerald's Southern,
+  Birth and Faraway Islands; after beating Red, also Slateport and the Battle Frontier, which is a
+  way from Johto into Hoenn. Does that fit the one-journey plan (Kanto → Johto → Hoenn)?
 11. **Nuzlocke mode**: the port's is not in our game (its checks are off). Owner to decide whether
     to have one at all.
 - Johto's trainers can have mid-battle lines (`sJohtoTrainerSlides`); none are written yet.
@@ -61,7 +72,8 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     (connections). Now: New Bark → Route 27; Violet and the Ruins of Alph (and its gate) →
     Route 36; Goldenrod → Route 35 (north edge and both gate doors); Route 46 and Dark Cave's north
     side → Route 45; Ecruteak → Route 38, Route 42, Tin Tower and the Bell Tower path (Bellchime
-    Trail, also from the second sage office). The importer lists them each run.
+    Trail, also from the second sage office); Route 40 → the Battle Frontier gate (Trainer Hill);
+    Cianwood → Cliff Edge Gate (Route 47). The importer lists them each run.
 14. **The Magnet Train goes nowhere**: Goldenrod's station warps back to itself. Saffron's station
     comes with HnS's HGSS Kanto.
 

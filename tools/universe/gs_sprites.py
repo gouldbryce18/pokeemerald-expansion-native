@@ -112,7 +112,11 @@ def main(src):
     os.makedirs(PAL_DIR, exist_ok=True)
 
     enum, new_tags, graphics, pic_tables, infos, pointers, palettes = [], {}, [], [], [], [], []
-    copied = set()
+    # Picture tables and pictures we already have under the same name (the port's Lugia shadow
+    # uses Emerald's submarine shadow): ours are used, not copied again.
+    our_defined = set(re.findall(r'\b(sPicTable_\w+)\[\]\s*=', read('src/data/object_events/object_event_pic_tables.h')))
+    our_defined |= set(re.findall(r'\b(gObjectEvent(?:Pic|Pal)_\w+)\[\]\s*=', read('src/data/object_events/object_event_graphics.h')))
+    copied = set(our_defined)
 
     def copy_asset(array, kind):
         """Copies a port picture/palette array's file; returns our declaration of it."""
@@ -143,17 +147,23 @@ def main(src):
             pm = re.search(r'\{\s*(\w+),\s*' + tag + r'\s*\}', s_movement)
             if not pm:
                 sys.exit(f'the port has no palette for {tag}')
-            graphics.append(copy_asset(pm.group(1), 'pal'))
-            palettes.append(f'    {{{pm.group(1)}, {tag}}},\n')
-        table = info['images']
-        tm = re.search(r'static const struct SpriteFrameImage ' + table + r'\[\] = \{.*?\n\};\n', s_pics, re.S)
-        if not tm:
-            sys.exit(f'the port has no {table}')
-        pic_tables.append(tm.group(0) + '\n')
-        for array in sorted(set(re.findall(r'\b(gObjectEventPic_\w+)', tm.group(0)))):
-            decl = copy_asset(array, 'pic')
+            decl = copy_asset(pm.group(1), 'pal')
             if decl:
                 graphics.append(decl)
+            palettes.append(f'    {{{pm.group(1)}, {tag}}},\n')
+        table = info['images']
+        if table in our_defined:
+            tm = None
+        else:
+            tm = re.search(r'static const struct SpriteFrameImage ' + table + r'\[\] = \{.*?\n\};\n', s_pics, re.S)
+        if table not in our_defined:
+            if not tm:
+                sys.exit(f'the port has no {table}')
+            pic_tables.append(tm.group(0) + '\n')
+            for array in sorted(set(re.findall(r'\b(gObjectEventPic_\w+)', tm.group(0)))):
+                decl = copy_asset(array, 'pic')
+                if decl:
+                    graphics.append(decl)
         if info_name in ANIM_OVERRIDES:
             info['anims'] = ANIM_OVERRIDES[info_name]
         slot = info['paletteSlot']

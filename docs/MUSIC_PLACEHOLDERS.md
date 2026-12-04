@@ -44,6 +44,12 @@ Each `MUS_HG_*` name is a `#define` to the stand-in. "In a scene": a script play
 | `MUS_HG_NATIONAL_PARK` | `MUS_VERDANTURF` | NationalPark_Normal, NationalPark_BugContest | |
 | `MUS_HG_BURNED_TOWER` | `MUS_RG_POKE_TOWER` | BurnedTower_1F, BurnedTower_B1F | |
 | `MUS_HG_DANCE_THEATER` | `MUS_CONTEST_LOBBY` | EcruteakCity_Theater | |
+| `MUS_HG_CIANWOOD` | `MUS_DEWFORD` | CianwoodCity and its buildings | |
+| `MUS_HG_LIGHTHOUSE` | `MUS_ABANDONED_SHIP` | OlivineCity_Lighthouse | |
+| `MUS_HG_POKEGEAR_REGISTERED` | `MUS_REGISTER_MATCH_CALL` | Route39 (in a scene: Baoba registers his number) | |
+| `MUS_HG_EUSINE` | `MUS_ENCOUNTER_MALE` | CianwoodCity (in a scene) | |
+| `MUS_HG_KIMONO_GIRL_DANCE` | `MUS_SOOTOPOLIS` | WhirlIslands_LugiaChamber (in a scene) | |
+| `MUS_HG_VS_LUGIA` | `MUS_RG_VS_LEGEND` | WhirlIslands_LugiaChamber (in a scene) | |
 
 Not stand-ins yet but will be: HG/SS's Bug-Catching Contest songs (the preparation tune and the
 1st/2nd/3rd place fanfares); the contest scripts play Emerald's item and badge fanfares.

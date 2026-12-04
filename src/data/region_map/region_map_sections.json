@@ -1696,16 +1696,36 @@
       "name": "ECRUTEAK CITY"
     },
     {
+      "id": "MAPSEC_ROUTE_38",
+      "name": "ROUTE 38"
+    },
+    {
+      "id": "MAPSEC_ROUTE_39",
+      "name": "ROUTE 39"
+    },
+    {
+      "id": "MAPSEC_OLIVINE_CITY",
+      "name": "OLIVINE CITY"
+    },
+    {
+      "id": "MAPSEC_ROUTE_40",
+      "name": "ROUTE 40"
+    },
+    {
+      "id": "MAPSEC_ROUTE_41",
+      "name": "ROUTE 41"
+    },
+    {
+      "id": "MAPSEC_CIANWOOD_CITY",
+      "name": "CIANWOOD CITY"
+    },
+    {
       "id": "MAPSEC_RUINS_OF_ALPH",
       "name": "Ruins of Alph"
     },
     {
       "id": "MAPSEC_NATIONAL_PARK",
       "name": "NATIONAL PARK"
-    },
-    {
-      "id": "MAPSEC_ROUTE_38",
-      "name": "ROUTE 38"
     },
     {
       "id": "MAPSEC_ROUTE_42",
@@ -1734,6 +1754,14 @@
     {
       "id": "MAPSEC_BURNED_TOWER",
       "name": "BURNED TOWER"
+    },
+    {
+      "id": "MAPSEC_WHIRL_ISLANDS",
+      "name": "WHIRL ISLANDS"
+    },
+    {
+      "id": "MAPSEC_OLIVINE_LIGHTHOUSE",
+      "name": "LIGHTHOUSE"
     }
   ]
 }

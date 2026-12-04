@@ -17,6 +17,11 @@
       "map": "MAP_ROUTE37",
       "offset": 16,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE38",
+      "offset": 19,
+      "direction": "left"
     }
   ],
   "object_events": [

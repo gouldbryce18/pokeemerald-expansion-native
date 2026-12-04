@@ -16,7 +16,13 @@
       "Route35",
       "Route36",
       "Route37",
-      "EcruteakCity"
+      "EcruteakCity",
+      "Route38",
+      "Route39",
+      "OlivineCity",
+      "Route40",
+      "Route41",
+      "CianwoodCity"
     ],
     "gMapGroup_Gs_IndoorNewBark": [
       "NewBarkTown_Lab",
@@ -47,7 +53,9 @@
       "Gate_GoldenrodCity_Route35",
       "Gate_NationalPark",
       "Gate_EcruteakCity_Route38",
-      "Gate_EcruteakCity_Route42"
+      "Gate_EcruteakCity_Route42",
+      "Route39_Barn",
+      "Route39_FarmHouse"
     ],
     "gMapGroup_Gs_IndoorViolet": [
       "VioletCity_PokemonCenter",
@@ -79,7 +87,14 @@
       "NationalPark_Normal",
       "NationalPark_BugContest",
       "BurnedTower_1F",
-      "BurnedTower_B1F"
+      "BurnedTower_B1F",
+      "WhirlIslands_1F",
+      "WhirlIslands_B1F",
+      "WhirlIslands_B1F_Inner",
+      "WhirlIslands_B2F",
+      "WhirlIslands_B3F",
+      "WhirlIslands_Descent",
+      "WhirlIslands_LugiaChamber"
     ],
     "gMapGroup_Gs_IndoorAzalea": [
       "AzaleaTown_PokemonCenter",
@@ -128,6 +143,26 @@
       "EcruteakCity_SageOffice2",
       "EcruteakCity_Theater",
       "EcruteakCity_Gym"
+    ],
+    "gMapGroup_Gs_IndoorOlivine": [
+      "OlivineCity_PokemonCenter",
+      "OlivineCity_Mart",
+      "OlivineCity_Cafe",
+      "OlivineCity_House1",
+      "OlivineCity_House2",
+      "OlivineCity_House3",
+      "OlivineCity_Gym",
+      "OlivineCity_Lighthouse",
+      "OlivineCity_PortInside",
+      "OlivineCity_PortOutside"
+    ],
+    "gMapGroup_Gs_IndoorCianwood": [
+      "CianwoodPokecenter",
+      "CianwoodShop",
+      "CianwoodHouse1",
+      "CianwoodHouse2",
+      "CianwoodHouse3",
+      "CianwoodGym"
     ]
   },
   "_imported_layouts": [
@@ -147,6 +182,12 @@
     "LAYOUT_ROUTE36",
     "LAYOUT_ROUTE37",
     "LAYOUT_ECRUTEAK_CITY",
+    "LAYOUT_ROUTE38",
+    "LAYOUT_ROUTE39",
+    "LAYOUT_OLIVINE_CITY",
+    "LAYOUT_ROUTE40",
+    "LAYOUT_ROUTE41",
+    "LAYOUT_CIANWOOD_CITY",
     "LAYOUT_NEW_BARK_TOWN_LAB",
     "LAYOUT_NEW_BARK_TOWN_HOUSE1",
     "LAYOUT_NEW_BARK_TOWN_HOUSE2",
@@ -172,6 +213,8 @@
     "LAYOUT_GATE_NATIONAL_PARK",
     "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE38",
     "LAYOUT_GATE_ECRUTEAK_CITY_ROUTE42",
+    "LAYOUT_ROUTE39_BARN",
+    "LAYOUT_ROUTE39_FARM_HOUSE",
     "LAYOUT_VIOLET_CITY_POKEMON_CENTER",
     "LAYOUT_VIOLET_CITY_MART",
     "LAYOUT_VIOLET_CITY_TRAINER_SCHOOL",
@@ -200,6 +243,13 @@
     "LAYOUT_NATIONAL_PARK_BUG_CONTEST",
     "LAYOUT_BURNED_TOWER_1F",
     "LAYOUT_BURNED_TOWER_B1F",
+    "LAYOUT_WHIRL_ISLANDS_1F",
+    "LAYOUT_WHIRL_ISLANDS_B1F",
+    "LAYOUT_WHIRL_ISLANDS_B1F_INNER",
+    "LAYOUT_WHIRL_ISLANDS_B2F",
+    "LAYOUT_WHIRL_ISLANDS_B3F",
+    "LAYOUT_WHIRL_ISLANDS_DESCENT",
+    "LAYOUT_WHIRL_ISLANDS_LUGIA_CHAMBER",
     "LAYOUT_AZALEA_TOWN_POKEMON_CENTER",
     "LAYOUT_AZALEA_TOWN_MART",
     "LAYOUT_AZALEA_TOWN_KURTS_HOUSE",
@@ -241,7 +291,23 @@
     "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE1",
     "LAYOUT_ECRUTEAK_CITY_SAGE_OFFICE2",
     "LAYOUT_ECRUTEAK_CITY_THEATER",
-    "LAYOUT_ECRUTEAK_CITY_GYM"
+    "LAYOUT_ECRUTEAK_CITY_GYM",
+    "LAYOUT_OLIVINE_CITY_POKEMON_CENTER",
+    "LAYOUT_OLIVINE_CITY_MART",
+    "LAYOUT_OLIVINE_CITY_CAFE",
+    "LAYOUT_OLIVINE_CITY_HOUSE1",
+    "LAYOUT_OLIVINE_CITY_HOUSE2",
+    "LAYOUT_OLIVINE_CITY_HOUSE3",
+    "LAYOUT_OLIVINE_CITY_GYM",
+    "LAYOUT_OLIVINE_CITY_LIGHTHOUSE",
+    "LAYOUT_OLIVINE_CITY_PORT_INSIDE",
+    "LAYOUT_OLIVINE_CITY_PORT_OUTSIDE",
+    "LAYOUT_CIANWOOD_POKECENTER",
+    "LAYOUT_CIANWOOD_SHOP",
+    "LAYOUT_CIANWOOD_HOUSE1",
+    "LAYOUT_CIANWOOD_HOUSE2",
+    "LAYOUT_CIANWOOD_HOUSE3",
+    "LAYOUT_CIANWOOD_GYM"
   ],
   "_imported_groups": [
     "gMapGroup_Gs_TownsAndRoutes",
@@ -252,7 +318,9 @@
     "gMapGroup_Gs_Dungeons",
     "gMapGroup_Gs_IndoorAzalea",
     "gMapGroup_Gs_IndoorGoldenrod",
-    "gMapGroup_Gs_IndoorEcruteak"
+    "gMapGroup_Gs_IndoorEcruteak",
+    "gMapGroup_Gs_IndoorOlivine",
+    "gMapGroup_Gs_IndoorCianwood"
   ],
   "_imported_mapsecs": [
     "MAPSEC_NEW_BARK_TOWN",
@@ -271,16 +339,23 @@
     "MAPSEC_ROUTE_36",
     "MAPSEC_ROUTE_37",
     "MAPSEC_ECRUTEAK_CITY",
+    "MAPSEC_ROUTE_38",
+    "MAPSEC_ROUTE_39",
+    "MAPSEC_OLIVINE_CITY",
+    "MAPSEC_ROUTE_40",
+    "MAPSEC_ROUTE_41",
+    "MAPSEC_CIANWOOD_CITY",
     "MAPSEC_RUINS_OF_ALPH",
     "MAPSEC_NATIONAL_PARK",
-    "MAPSEC_ROUTE_38",
     "MAPSEC_ROUTE_42",
     "MAPSEC_SPROUT_TOWER",
     "MAPSEC_UNION_CAVE",
     "MAPSEC_DARK_CAVE",
     "MAPSEC_SLOWPOKE_WELL",
     "MAPSEC_ILEX_FOREST",
-    "MAPSEC_BURNED_TOWER"
+    "MAPSEC_BURNED_TOWER",
+    "MAPSEC_WHIRL_ISLANDS",
+    "MAPSEC_OLIVINE_LIGHTHOUSE"
   ],
   "_imported_heal_locations": [
     "HEAL_LOCATION_NEW_BARK_TOWN",
@@ -288,6 +363,8 @@
     "HEAL_LOCATION_AZALEA_TOWN",
     "HEAL_LOCATION_GOLDENROD_CITY",
     "HEAL_LOCATION_ECRUTEAK_CITY",
+    "HEAL_LOCATION_OLIVINE_CITY",
+    "HEAL_LOCATION_CIANWOOD_CITY",
     "HEAL_LOCATION_CHERRYGROVE_CITY",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
     "HEAL_LOCATION_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
@@ -296,6 +373,7 @@
     "HEAL_LOCATION_CHERRYGROVE_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_ECRUTEAK_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_GOLDENROD_CITY_POKEMON_CENTER",
+    "HEAL_LOCATION_OLIVINE_CITY_POKEMON_CENTER",
     "HEAL_LOCATION_VIOLET_CITY_POKEMON_CENTER"
   ],
   "_imported_wild": [
@@ -323,11 +401,21 @@
     "gRoute37",
     "gBurnedTower_1F",
     "gBurnedTower_B1F",
+    "gRoute38",
+    "gRoute39",
+    "gRoute40",
+    "gRoute41",
+    "gWhirlIslands_1F",
+    "gWhirlIslands_B1F",
+    "gWhirlIslands_B2F",
     "gDarkCave2",
     "gNewBarkTown",
     "gCherrygroveCity",
     "gVioletCity",
     "gEcruteakCity",
+    "gOlivineCity",
+    "gOlivineCity_PortOutside",
+    "gCianwoodCity",
     "gNationalPark_BugContest",
     "gAzaleaTown",
     "gGoldenrodCity"

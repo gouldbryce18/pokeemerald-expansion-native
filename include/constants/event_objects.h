@@ -428,8 +428,11 @@ enum
     OBJ_EVENT_GFX_BUGSY,
     OBJ_EVENT_GFX_WHITNEY,
     OBJ_EVENT_GFX_MORTY,
+    OBJ_EVENT_GFX_JASMINE,
+    OBJ_EVENT_GFX_CHUCK,
     OBJ_EVENT_GFX_PROTON,
     OBJ_EVENT_GFX_ARCHER,
+    OBJ_EVENT_GFX_WHIRLPOOL,
     OBJ_EVENT_GFX_KIMONO_GIRL,
     OBJ_EVENT_GFX_PETREL,
     OBJ_EVENT_GFX_ARIANA,
@@ -443,6 +446,7 @@ enum
     OBJ_EVENT_GFX_TRAIN_FRONT,
     OBJ_EVENT_GFX_EUSINE,
     OBJ_EVENT_GFX_SLOWPOKE_NO_TAIL,
+    OBJ_EVENT_GFX_LEGENDARY_SHADOW,
     OBJ_EVENT_GFX_TOWER_BEAM,
     // END Johto object events
     NUM_OBJ_EVENT_GFX,
@@ -611,8 +615,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_BUGSY                   0x114a
 #define OBJ_EVENT_PAL_TAG_WHITNEY                 0x114b
 #define OBJ_EVENT_PAL_TAG_MORTY                   0x114c
+#define OBJ_EVENT_PAL_TAG_JASMINE                 0x114d
+#define OBJ_EVENT_PAL_TAG_CHUCK                   0x114e
 #define OBJ_EVENT_PAL_TAG_PROTON                  0x113e
 #define OBJ_EVENT_PAL_TAG_ARCHER                  0x116b
+#define OBJ_EVENT_PAL_TAG_WHIRLPOOL               0x113a
 #define OBJ_EVENT_PAL_TAG_KIMONO                  0x113b
 #define OBJ_EVENT_PAL_TAG_ROCKET_4                0x1148
 #define OBJ_EVENT_PAL_TAG_ROCKET_3                0x1147
