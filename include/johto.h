@@ -5,13 +5,13 @@
 // call that is not in expansion.
 
 #include "global.h"
-#include "constants/map_groups.h"
+#include "constants/regions.h"
+#include "fieldmap.h"
 
-// The Gen 2 maps (Johto, and later its Kanto) are the map groups import_gs.py adds after
-// ours, the first holding New Bark Town.
-static inline bool32 IsGen2MapGroup(u8 mapGroup)
+// The Gen 2 maps (Johto and its Kanto) are Johto's: the map header's region.
+static inline bool32 IsGen2Map(void)
 {
-    return mapGroup >= MAP_GROUP(MAP_GS_NEW_BARK_TOWN);
+    return gMapHeader.region == REGION_JOHTO;
 }
 
 // The Gen 2 rival's name, kept in Johto's save space (not Kanto's rival, Blue).

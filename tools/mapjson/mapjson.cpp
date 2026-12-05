@@ -10,6 +10,7 @@ using std::string;
 using std::vector;
 
 #include <algorithm>
+#include <cctype>
 using std::sort; using std::find;
 
 #include <map>
@@ -620,7 +621,30 @@ Json parse_required_map_defines(void) {
     return json_data;
 }
 
-string generate_map_constants_text(string groups_filepath, Json groups_data, vector<string> &valid_map_ids) {
+// Pokémon Universe: every folder (map group) is gMapGroup_Shared or gMapGroup_<Region>_<Kind>[_<n>]
+// (tools/universe/map_folders.py; docs/UNIVERSE_DECISIONS.md, "Map folders: the same for every
+// region"). The kind, as a MAP_FOLDER_* number in map_groups.h, says what the folder holds.
+static string map_folder_kind(const string &group_name) {
+    static const vector<string> kinds = { "Shared", "Outdoor", "Indoor", "Dungeons", "Special" };
+    string rest = group_name.substr(string("gMapGroup_").size());
+    if (rest == "Shared")
+        return "MAP_FOLDER_SHARED";
+    size_t sep = rest.find('_');
+    if (group_name.rfind("gMapGroup_", 0) == 0 && sep != string::npos) {
+        string kind = rest.substr(sep + 1);
+        kind = kind.substr(0, kind.find('_'));
+        if (find(kinds.begin() + 1, kinds.end(), kind) != kinds.end()) {
+            for (auto &c : kind)
+                c = (char)toupper((unsigned char)c);
+            return "MAP_FOLDER_" + kind;
+        }
+    }
+    FATAL_ERROR("map group %s: not gMapGroup_Shared or gMapGroup_<Region>_<Outdoor|Indoor|Dungeons|Special>"
+                " (run tools/universe/map_folders.py)\n", group_name.c_str());
+}
+
+string generate_map_constants_text(string groups_filepath, Json groups_data, vector<string> &valid_map_ids,
+                                   const vector<string> &invalid_maps) {
     string file_dir = file_parent(groups_filepath) + sep;
 
     string guard_name = "CONSTANTS_MAP_GROUPS";
@@ -635,6 +659,12 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
 
     int group_num = 0;
     vector<int> map_count_vec; //DEBUG
+    vector<string> folder_kinds;
+    // Pokémon Universe: a map left out of the build (is_region_included) has no place in its
+    // group's table (generate_groups_text), so it takes no number either: numbering it moved
+    // every later map of its group off by one. Its id names the map that stands in for it, the
+    // one with its name less "_Frlg" (FRLG's link rooms, Birth Island and Navel Rock: Emerald's).
+    vector<std::pair<string, string>> stand_ins;
     for (auto &group : groups_data["group_order"].array_items()) {
         string groupName = json_to_string(group);
         text << "    // " << groupName << "\n";
@@ -650,12 +680,31 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
             if (map_data == Json())
                 FATAL_ERROR("%s: %s\n", map_filepath.c_str(), err_str.c_str());
             string id = json_to_string(map_data, "id", true);
+            string name = json_to_string(map_name);
+            if (find(invalid_maps.begin(), invalid_maps.end(), name) != invalid_maps.end()) {
+                string suffix = "_FRLG";
+                if (id.size() <= suffix.size() || id.compare(id.size() - suffix.size(), suffix.size(), suffix) != 0)
+                    FATAL_ERROR("map %s is left out of the build but has no Emerald map to stand in for it\n", name.c_str());
+                stand_ins.push_back({id, id.substr(0, id.size() - suffix.size())});
+                continue;
+            }
             map_ids.push_back(id);
             valid_map_ids.push_back(id);
             if (id.length() > max_length)
                 max_length = id.length();
             map_count++; //DEBUG
         }
+
+        // Pokémon Universe: map numbers and groups are bytes; 255 is MAP_UNDEFINED's, and group
+        // 127's map 127 is MAP_DYNAMIC (0x7F7F).
+        if (map_ids.size() > 254)
+            FATAL_ERROR("map group %s: %zu maps, more than 254 (tools/universe/map_folders.py splits it)\n",
+                        groupName.c_str(), map_ids.size());
+        if (group_num == 127 && map_ids.size() > 127)
+            FATAL_ERROR("map group %s: group 127 may not have a map 127 (MAP_DYNAMIC)\n", groupName.c_str());
+        if (group_num >= 255)
+            FATAL_ERROR("more than 255 map groups\n");
+        folder_kinds.push_back(map_folder_kind(groupName));
 
         int map_id_num = 0;
         for (string map_id : map_ids) {
@@ -670,6 +719,14 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
     }
 
     text << "};\n\n";
+
+    text << "// Pokémon Universe: maps left out of the build, and the map that stands in for each\n";
+    for (auto &[id, stand_in] : stand_ins) {
+        if (find(valid_map_ids.begin(), valid_map_ids.end(), stand_in) == valid_map_ids.end())
+            FATAL_ERROR("map %s is left out of the build, and %s is not a map to stand in for it\n", id.c_str(), stand_in.c_str());
+        text << "#define " << id << " " << stand_in << "\n";
+    }
+    text << "\n";
 
     text << "//Constants for unused maps\n";
     int map_id_num = 0;
@@ -686,7 +743,9 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
         } else {
             map_id_num++;
         }
-        if (it == valid_map_ids.end()) {
+        bool stands_in = find_if(stand_ins.begin(), stand_ins.end(),
+                                 [&](const std::pair<string, string> &s) { return s.first == map_id; }) != stand_ins.end();
+        if (it == valid_map_ids.end() && !stands_in) {
             filtered_map_defines[(map_id_num + 256 * current_map_group)] = map_id;
             if (map_id.length() > max_length)
                 max_length = map_id.length();
@@ -700,6 +759,14 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
     }
 
     text << "\n#define MAP_GROUPS_COUNT " << group_num << "\n\n";
+
+    // Pokémon Universe: what each folder holds (map_folder_kind), for GetMapGroupFolder.
+    text << "#define MAP_FOLDER_SHARED   0\n#define MAP_FOLDER_OUTDOOR  1\n#define MAP_FOLDER_INDOOR   2\n"
+         << "#define MAP_FOLDER_DUNGEONS 3\n#define MAP_FOLDER_SPECIAL  4\n";
+    text << "#define MAP_GROUP_FOLDERS {";
+    for (size_t i = 0; i < folder_kinds.size(); i++)
+        text << (i ? ", " : " ") << folder_kinds[i];
+    text << " }\n\n";
     text << get_include_guard_end(guard_name);
 
     char s = file_dir.back();
@@ -808,7 +875,7 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
     string connections_text = generate_connections_text(groups_data, invalid_maps, output_asm);
     string headers_text = generate_headers_text(groups_data, invalid_maps, output_asm);
     string events_text = generate_events_text(groups_data, invalid_maps, output_asm);
-    string map_header_text = generate_map_constants_text(groups_filepath, groups_data, valid_map_ids);
+    string map_header_text = generate_map_constants_text(groups_filepath, groups_data, valid_map_ids, invalid_maps);
 
     clean_heal_locations(valid_map_ids);
     write_text_file(output_asm + sep + "groups.inc", groups_text);

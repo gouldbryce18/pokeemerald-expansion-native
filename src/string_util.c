@@ -470,7 +470,7 @@ static const u8 *ExpandPlaceholder_KunChan(void)
 static const u8 *ExpandPlaceholder_RivalName(void)
 {
     // Pokémon Universe: on the Gen 2 maps, the Gen 2 rival (src/johto.c)
-    if (IsGen2MapGroup(gSaveBlock1Ptr->location.mapGroup))
+    if (IsGen2Map())
         return GetJohtoRivalName();
 
     // Pokémon Universe: a game begun in Kanto has FRLG's named rival (was #if IS_FRLG)

@@ -8,7 +8,7 @@
 include opening_start.replay
 wait-until controls_locked=0 max 600
 wait 10  # settle
-# MAP_GS_ROUTE27 (group 76, map 30)
+# MAP_GS_ROUTE27 (group 5, map 30)
 hold R
 press START
 release R
@@ -19,10 +19,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 6
-press RIGHT
-press UP times 7
-expect debug_input=76
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press RIGHT
@@ -36,7 +34,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m01
-# MAP_GS_ROUTE26 (group 76, map 31)
+# MAP_GS_ROUTE26 (group 5, map 31)
 hold R
 press START
 release R
@@ -47,13 +45,11 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 6
-press RIGHT
-press UP times 7
-expect debug_input=76
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
+press UP
 press RIGHT
 press UP times 3
 expect debug_input=31
@@ -65,7 +61,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m02
-# MAP_GS_ROUTE26NORTH (group 76, map 32)
+# MAP_GS_ROUTE26NORTH (group 5, map 32)
 hold R
 press START
 release R
@@ -76,10 +72,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 6
-press RIGHT
-press UP times 7
-expect debug_input=76
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 2
@@ -94,7 +88,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m03
-# MAP_GS_ROUTE23 (group 76, map 33)
+# MAP_GS_ROUTE23 (group 5, map 33)
 hold R
 press START
 release R
@@ -105,10 +99,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 6
-press RIGHT
-press UP times 7
-expect debug_input=76
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 3
@@ -123,7 +115,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m04
-# MAP_GS_INDIGO_PLATEAU (group 76, map 34)
+# MAP_GS_INDIGO_PLATEAU (group 5, map 34)
 hold R
 press START
 release R
@@ -134,10 +126,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 6
-press RIGHT
-press UP times 7
-expect debug_input=76
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 4
@@ -152,7 +142,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m05
-# MAP_GS_ROUTE27_HOUSE (group 79, map 21)
+# MAP_GS_ROUTE27_HOUSE (group 6, map 31)
 hold R
 press START
 release R
@@ -163,16 +153,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
-press UP times 7
-expect debug_input=79
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
+press UP
 press RIGHT
-press UP times 2
-expect debug_input=21
+press UP times 3
+expect debug_input=31
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -181,7 +169,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m06
-# MAP_GS_ROUTE26_HOUSE1 (group 79, map 22)
+# MAP_GS_ROUTE26_HOUSE1 (group 6, map 32)
 hold R
 press START
 release R
@@ -192,16 +180,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
-press UP times 7
-expect debug_input=79
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
 press UP times 2
 press RIGHT
-press UP times 2
-expect debug_input=22
+press UP times 3
+expect debug_input=32
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -210,7 +196,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m07
-# MAP_GS_ROUTE26_HOUSE2 (group 79, map 23)
+# MAP_GS_ROUTE26_HOUSE2 (group 6, map 33)
 hold R
 press START
 release R
@@ -221,16 +207,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
-press UP times 7
-expect debug_input=79
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
 press UP times 3
 press RIGHT
-press UP times 2
-expect debug_input=23
+press UP times 3
+expect debug_input=33
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -239,7 +223,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m08
-# MAP_GS_RECEPTION_GATE (group 79, map 24)
+# MAP_GS_RECEPTION_GATE (group 6, map 34)
 hold R
 press START
 release R
@@ -250,16 +234,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
-press UP times 7
-expect debug_input=79
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
 press UP times 4
 press RIGHT
-press UP times 2
-expect debug_input=24
+press UP times 3
+expect debug_input=34
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -268,7 +250,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m09
-# MAP_GS_TOHJO_FALLS_CAVERN (group 81, map 44)
+# MAP_GS_TOHJO_FALLS_CAVERN (group 7, map 44)
 hold R
 press START
 release R
@@ -279,10 +261,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 8
-expect debug_input=81
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
 press UP times 4
@@ -297,7 +277,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_GS_TOHJO_FALLS_GIOVANNI_ROOM (group 81, map 45)
+# MAP_GS_TOHJO_FALLS_GIOVANNI_ROOM (group 7, map 45)
 hold R
 press START
 release R
@@ -308,10 +288,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 8
-expect debug_input=81
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
 press UP times 5
@@ -326,7 +304,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_GS_VICTORY_ROAD_KANTO_1F (group 81, map 46)
+# MAP_GS_VICTORY_ROAD_KANTO_1F (group 7, map 46)
 hold R
 press START
 release R
@@ -337,10 +315,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 8
-expect debug_input=81
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
 press UP times 6
@@ -355,7 +331,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_GS_VICTORY_ROAD_KANTO_B1F (group 81, map 47)
+# MAP_GS_VICTORY_ROAD_KANTO_B1F (group 7, map 47)
 hold R
 press START
 release R
@@ -366,10 +342,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 8
-expect debug_input=81
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
 press UP times 7
@@ -384,7 +358,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_GS_VICTORY_ROAD_KANTO_B2F (group 81, map 48)
+# MAP_GS_VICTORY_ROAD_KANTO_B2F (group 7, map 48)
 hold R
 press START
 release R
@@ -395,10 +369,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 8
-expect debug_input=81
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
 press UP times 8
@@ -413,7 +385,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_GS_INDIGO_PLATEAU_POKEMON_CENTER (group 89, map 0)
+# MAP_GS_INDIGO_PLATEAU_POKEMON_CENTER (group 8, map 0)
 hold R
 press START
 release R
@@ -424,10 +396,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 expect debug_input=0
@@ -439,7 +409,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m15
-# MAP_GS_POKEMON_LEAGUE_WILLS_ROOM (group 89, map 1)
+# MAP_GS_POKEMON_LEAGUE_WILLS_ROOM (group 8, map 1)
 hold R
 press START
 release R
@@ -450,13 +420,11 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
+press UP
 expect debug_input=1
 press A
 wait-until debug_step=2.0 max 60
@@ -469,7 +437,7 @@ wait 120  # the room's entry scene (walk in, the door shuts)
 wait-until controls_locked=0 max 1200
 wait 30  # settle
 screenshot m16
-# MAP_GS_POKEMON_LEAGUE_KOGAS_ROOM (group 89, map 2)
+# MAP_GS_POKEMON_LEAGUE_KOGAS_ROOM (group 8, map 2)
 hold R
 press START
 release R
@@ -480,10 +448,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 press UP times 2
@@ -499,7 +465,7 @@ wait 120  # the room's entry scene (walk in, the door shuts)
 wait-until controls_locked=0 max 1200
 wait 30  # settle
 screenshot m17
-# MAP_GS_POKEMON_LEAGUE_BRUNOS_ROOM (group 89, map 3)
+# MAP_GS_POKEMON_LEAGUE_BRUNOS_ROOM (group 8, map 3)
 hold R
 press START
 release R
@@ -510,10 +476,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 press UP times 3
@@ -529,7 +493,7 @@ wait 120  # the room's entry scene (walk in, the door shuts)
 wait-until controls_locked=0 max 1200
 wait 30  # settle
 screenshot m18
-# MAP_GS_POKEMON_LEAGUE_KARENS_ROOM (group 89, map 4)
+# MAP_GS_POKEMON_LEAGUE_KARENS_ROOM (group 8, map 4)
 hold R
 press START
 release R
@@ -540,10 +504,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 press UP times 4
@@ -559,7 +521,7 @@ wait 120  # the room's entry scene (walk in, the door shuts)
 wait-until controls_locked=0 max 1200
 wait 30  # settle
 screenshot m19
-# MAP_GS_POKEMON_LEAGUE_CHAMPIONS_ROOM (group 89, map 5)
+# MAP_GS_POKEMON_LEAGUE_CHAMPIONS_ROOM (group 8, map 5)
 hold R
 press START
 release R
@@ -570,10 +532,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 press UP times 5
@@ -589,7 +549,7 @@ wait 120  # the room's entry scene (walk in, the door shuts)
 wait-until controls_locked=0 max 1200
 wait 30  # settle
 screenshot m20
-# MAP_GS_POKEMON_LEAGUE_HALL_OF_FAME (group 89, map 6)
+# MAP_GS_POKEMON_LEAGUE_HALL_OF_FAME (group 8, map 6)
 hold R
 press START
 release R
@@ -600,10 +560,8 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 9
-press RIGHT
 press UP times 8
-expect debug_input=89
+expect debug_input=8
 press A
 wait-until debug_step=1.0 max 60
 press UP times 6

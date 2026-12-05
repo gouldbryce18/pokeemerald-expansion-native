@@ -27,7 +27,7 @@ press B
 wait-until debug_menu_open=0 max 60
 wait-until controls_locked=0 max 120
 wait 10
-# MAP_GS_ROUTE13 (group 91, map 25)
+# MAP_GS_ROUTE13 (group 5, map 65)
 hold R
 press START
 release R
@@ -38,16 +38,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 5
 press RIGHT
-press UP times 2
-expect debug_input=25
+press UP times 6
+expect debug_input=65
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -56,7 +54,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m01
-# MAP_GS_ROUTE14 (group 91, map 26)
+# MAP_GS_ROUTE14 (group 5, map 66)
 hold R
 press START
 release R
@@ -67,16 +65,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 6
 press RIGHT
-press UP times 2
-expect debug_input=26
+press UP times 6
+expect debug_input=66
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -85,7 +81,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m02
-# MAP_GS_ROUTE15 (group 91, map 27)
+# MAP_GS_ROUTE15 (group 5, map 67)
 hold R
 press START
 release R
@@ -96,16 +92,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 7
 press RIGHT
-press UP times 2
-expect debug_input=27
+press UP times 6
+expect debug_input=67
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -114,7 +108,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m03
-# MAP_GS_FUCHSIA_CITY (group 91, map 28)
+# MAP_GS_FUCHSIA_CITY (group 5, map 68)
 hold R
 press START
 release R
@@ -125,16 +119,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 8
 press RIGHT
-press UP times 2
-expect debug_input=28
+press UP times 6
+expect debug_input=68
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -143,7 +135,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m04
-# MAP_GS_ROUTE17 (group 91, map 29)
+# MAP_GS_ROUTE17 (group 5, map 69)
 hold R
 press START
 release R
@@ -154,16 +146,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 9
 press RIGHT
-press UP times 2
-expect debug_input=29
+press UP times 6
+expect debug_input=69
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -172,7 +162,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m05
-# MAP_GS_ROUTE18 (group 91, map 30)
+# MAP_GS_ROUTE18 (group 5, map 70)
 hold R
 press START
 release R
@@ -183,15 +173,13 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press RIGHT
-press UP times 3
-expect debug_input=30
+press UP times 7
+expect debug_input=70
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -200,7 +188,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m06
-# MAP_GS_ROUTE19 (group 91, map 31)
+# MAP_GS_ROUTE19 (group 5, map 71)
 hold R
 press START
 release R
@@ -211,16 +199,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
+press UP
 press RIGHT
-press UP times 3
-expect debug_input=31
+press UP times 7
+expect debug_input=71
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -229,7 +215,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m07
-# MAP_GS_ROUTE20 (group 91, map 32)
+# MAP_GS_ROUTE20 (group 5, map 72)
 hold R
 press START
 release R
@@ -240,16 +226,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 2
 press RIGHT
-press UP times 3
-expect debug_input=32
+press UP times 7
+expect debug_input=72
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -258,7 +242,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m08
-# MAP_GS_CINNABAR_ISLAND (group 91, map 33)
+# MAP_GS_CINNABAR_ISLAND (group 5, map 73)
 hold R
 press START
 release R
@@ -269,16 +253,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 3
 press RIGHT
-press UP times 3
-expect debug_input=33
+press UP times 7
+expect debug_input=73
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -287,7 +269,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m09
-# MAP_GS_ROUTE21 (group 91, map 34)
+# MAP_GS_ROUTE21 (group 5, map 74)
 hold R
 press START
 release R
@@ -298,16 +280,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 1
-press RIGHT
-press UP times 9
-expect debug_input=91
+press UP times 5
+expect debug_input=5
 press A
 wait-until debug_step=1.0 max 60
 press UP times 4
 press RIGHT
-press UP times 3
-expect debug_input=34
+press UP times 7
+expect debug_input=74
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -316,7 +296,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m10
-# MAP_GS_FUCHSIA_CITY_ROUTE15_GATE (group 94, map 21)
+# MAP_GS_FUCHSIA_CITY_ROUTE15_GATE (group 6, map 142)
 hold R
 press START
 release R
@@ -327,16 +307,16 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 4
-press RIGHT
-press UP times 9
-expect debug_input=94
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
-press RIGHT
 press UP times 2
-expect debug_input=21
+press RIGHT
+press UP times 4
+press RIGHT
+press UP
+expect debug_input=142
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -348,7 +328,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m11
-# MAP_GS_FUCHSIA_ROUTE19GATE (group 94, map 22)
+# MAP_GS_FUCHSIA_ROUTE19GATE (group 6, map 143)
 hold R
 press START
 release R
@@ -359,16 +339,16 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 4
-press RIGHT
-press UP times 9
-expect debug_input=94
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 2
+press UP times 3
 press RIGHT
-press UP times 2
-expect debug_input=22
+press UP times 4
+press RIGHT
+press UP
+expect debug_input=143
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -377,7 +357,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m12
-# MAP_GS_GATE_FUCHSIA_CITY_ROUTE18 (group 94, map 23)
+# MAP_GS_GATE_FUCHSIA_CITY_ROUTE18 (group 6, map 144)
 hold R
 press START
 release R
@@ -388,16 +368,16 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 4
-press RIGHT
-press UP times 9
-expect debug_input=94
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 3
+press UP times 4
 press RIGHT
-press UP times 2
-expect debug_input=23
+press UP times 4
+press RIGHT
+press UP
+expect debug_input=144
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -406,7 +386,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m13
-# MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER (group 94, map 24)
+# MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER (group 6, map 145)
 hold R
 press START
 release R
@@ -417,16 +397,16 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 4
-press RIGHT
-press UP times 9
-expect debug_input=94
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
 press UP times 4
 press RIGHT
-press UP times 2
-expect debug_input=24
+press UP
+expect debug_input=145
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -435,7 +415,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m14
-# MAP_GS_SEAFOAM_ISLANDS_1F (group 95, map 12)
+# MAP_GS_SEAFOAM_ISLANDS_1F (group 7, map 83)
 hold R
 press START
 release R
@@ -446,16 +426,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 5
-press RIGHT
-press UP times 9
-expect debug_input=95
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
-press UP times 2
+press UP times 3
 press RIGHT
-press UP times 1
-expect debug_input=12
+press UP times 8
+expect debug_input=83
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -467,7 +445,7 @@ wait 120  # the map's entry scene
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m15
-# MAP_GS_SEAFOAM_ISLANDS_B1F (group 95, map 13)
+# MAP_GS_SEAFOAM_ISLANDS_B1F (group 7, map 84)
 hold R
 press START
 release R
@@ -478,16 +456,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 5
-press RIGHT
-press UP times 9
-expect debug_input=95
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
-press UP times 3
+press UP times 4
 press RIGHT
-press UP times 1
-expect debug_input=13
+press UP times 8
+expect debug_input=84
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -496,7 +472,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m16
-# MAP_GS_SEAFOAM_ISLANDS_GYM (group 95, map 14)
+# MAP_GS_SEAFOAM_ISLANDS_GYM (group 7, map 85)
 hold R
 press START
 release R
@@ -507,16 +483,14 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 5
-press RIGHT
-press UP times 9
-expect debug_input=95
+press UP times 7
+expect debug_input=7
 press A
 wait-until debug_step=1.0 max 60
-press UP times 4
+press UP times 5
 press RIGHT
-press UP times 1
-expect debug_input=14
+press UP times 8
+expect debug_input=85
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -525,7 +499,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m17
-# MAP_GS_FUCHSIA_CITY_POKEMON_CENTER (group 103, map 0)
+# MAP_GS_FUCHSIA_CITY_POKEMON_CENTER (group 6, map 203)
 hold R
 press START
 release R
@@ -536,13 +510,15 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 3
-press RIGHT
-press UP times 10
-expect debug_input=103
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-expect debug_input=0
+press UP times 3
+press RIGHT
+press RIGHT
+press UP times 2
+expect debug_input=203
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -551,7 +527,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m18
-# MAP_GS_FUCHSIA_CITY_MART (group 103, map 1)
+# MAP_GS_FUCHSIA_CITY_MART (group 6, map 204)
 hold R
 press START
 release R
@@ -562,14 +538,15 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 3
-press RIGHT
-press UP times 10
-expect debug_input=103
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 1
-expect debug_input=1
+press UP times 4
+press RIGHT
+press RIGHT
+press UP times 2
+expect debug_input=204
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -578,7 +555,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m19
-# MAP_GS_FUCHSIA_CITY_GYM (group 103, map 2)
+# MAP_GS_FUCHSIA_CITY_GYM (group 6, map 205)
 hold R
 press START
 release R
@@ -589,14 +566,15 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 3
-press RIGHT
-press UP times 10
-expect debug_input=103
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
+press UP times 5
+press RIGHT
+press RIGHT
 press UP times 2
-expect debug_input=2
+expect debug_input=205
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -605,7 +583,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m20
-# MAP_GS_FUCHSIA_CITY_HOUSE1 (group 103, map 3)
+# MAP_GS_FUCHSIA_CITY_HOUSE1 (group 6, map 206)
 hold R
 press START
 release R
@@ -616,14 +594,15 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 3
-press RIGHT
-press UP times 10
-expect debug_input=103
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 3
-expect debug_input=3
+press UP times 6
+press RIGHT
+press RIGHT
+press UP times 2
+expect debug_input=206
 press A
 wait-until debug_step=2.0 max 60
 press A
@@ -632,7 +611,7 @@ wait-until callback2=CB2_Overworld max 600
 mash B until controls_locked=0 max 3000
 wait 30  # settle
 screenshot m21
-# MAP_GS_FUCHSIA_CITY_HOUSE2 (group 103, map 4)
+# MAP_GS_FUCHSIA_CITY_HOUSE2 (group 6, map 207)
 hold R
 press START
 release R
@@ -643,14 +622,15 @@ wait-until task_last=DebugTask_HandleMenuInput_General max 60
 press DOWN # Warp to map warp
 press A
 wait-until debug_step=0.0 max 60
-press UP times 3
-press RIGHT
-press UP times 10
-expect debug_input=103
+press UP times 6
+expect debug_input=6
 press A
 wait-until debug_step=1.0 max 60
-press UP times 4
-expect debug_input=4
+press UP times 7
+press RIGHT
+press RIGHT
+press UP times 2
+expect debug_input=207
 press A
 wait-until debug_step=2.0 max 60
 press A
