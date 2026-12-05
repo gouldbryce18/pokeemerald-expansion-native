@@ -532,3 +532,9 @@ documentation, not its code (no license is stated). Decided:
 - **Smashed rocks and cut trees stay cleared** everywhere, every region.
 - **Trade evolutions** never by level (Legacy uses levels for four): the Linking Cord, a trade-back
   NPC, or both, still open. Open too: whether sandstorm boosts Steel and Ground as well.
+- **Our battle changes stay out of expansion's tests** (2026-12-05): expansion's test suite
+  (`make check`) checks expansion's battle engine with expansion's own moves and rules, and many
+  of its tests use a move or rule we change only as an example. So our changes are off when
+  `TESTING` is set: rule switches are `(!TESTING)` (`B_HAIL_ICE_DEF_BOOST`,
+  `B_STOCKPILE_KEEPS_DEFS`), and move changes sit in `src/data/moves_info_universe.h`, which the
+  test build leaves out. Our changes themselves are checked by playing (no battle tests, owner).

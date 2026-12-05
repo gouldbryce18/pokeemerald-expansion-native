@@ -13,12 +13,13 @@
 // the other three are the same. The test's purpose, that a save written
 // before stays loadable, is met there by the converter, which reads a
 // 32-bit build's save (platform/save_convert.h, gate h).
+// Pokémon Universe: 776 bytes more for the bigger bag (include/constants/global.h; was 15496 / 15768)
 #if __SIZEOF_POINTER__ != 8
 #line 7
-#define T_SAVEBLOCK1_SIZE 15496
+#define T_SAVEBLOCK1_SIZE 16272
 #else
 #line 7
-#define T_SAVEBLOCK1_SIZE 15768
+#define T_SAVEBLOCK1_SIZE 16544
 #endif
 #line 8
 #define T_SAVEBLOCK2_SIZE 3848
