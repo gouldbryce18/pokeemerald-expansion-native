@@ -1077,7 +1077,9 @@ static u8 SaveConfirmInputCallback(void)
             sSaveDialogCallback = SaveSavingMessageCallback;
             return SAVE_IN_PROGRESS;
         default:
-            if (SKIP_SAVE_CONFIRMATION)
+            // Pokémon Universe: the switch skips the question about the same game only, never
+            // the warning about replacing a different one
+            if (SKIP_SAVE_CONFIRMATION && gDifferentSaveFile == FALSE)
                 sSaveDialogCallback = SaveSavingMessageCallback;
             else
                 sSaveDialogCallback = SaveFileExistsCallback;
@@ -1141,6 +1143,8 @@ static u8 SaveOverwriteInputCallback(void)
 
 static u8 SaveSavingMessageCallback(void)
 {
+    if (UNIVERSE_FAST_SAVE)
+        return SaveDoSaveCallback();
     ShowSaveMessage(gText_SavingDontTurnOff, SaveDoSaveCallback);
     return SAVE_IN_PROGRESS;
 }
@@ -1184,7 +1188,7 @@ static u8 SaveSuccessCallback(void)
 
 static u8 SaveReturnSuccessCallback(void)
 {
-    if (!IsSEPlaying() && SaveSuccesTimer())
+    if (UNIVERSE_FAST_SAVE || (!IsSEPlaying() && SaveSuccesTimer()))
     {
         HideSaveInfoWindow();
         return SAVE_SUCCESS;

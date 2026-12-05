@@ -2443,6 +2443,11 @@
 #include "constants/universe.h"
 // Pokémon Universe: Johto's flags, from the Gen 2 port (tools/universe/gen_johto_ids.py).
 #include "constants/flags_johto.h"
+// Pokémon Universe: each region's flags for its breakable rocks and cuttable trees, so they stay
+// cleared (tools/universe/obstacle_flags.py)
+#include "constants/flags_kanto_obstacles.h"
+#include "constants/flags_johto_obstacles.h"
+#include "constants/flags_hoenn_obstacles.h"
 #endif // KANTO_GEN
 
 #endif

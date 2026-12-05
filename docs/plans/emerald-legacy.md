@@ -205,3 +205,7 @@ Not checked in the game: the three NPCs' places in their Centers.
 - The Pokédex's move list still shows Gen 9's.
 - The Move Reminder's list is now capped at its 60 places (expansion's could overrun with long
   lists; the merged lists are longer).
+
+## Fast Save, rocks and trees (built 2026-12-05)
+Fast Save as decided (the "different game" warning kept). Rocks and trees: a flag each from
+`tools/universe/obstacle_flags.py` (GAME_CHANGES); new regions: `docs/REGION_TEMPLATE.md`.

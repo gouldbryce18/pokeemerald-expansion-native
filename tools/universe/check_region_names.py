@@ -17,8 +17,8 @@ import sys
 
 # Each region's generated or frozen headers: names defined there are that region's.
 REGION_HEADERS = {
-    'REGION_KANTO': ['flags_kanto.h', 'vars_kanto.h', 'opponents_kanto.h'],
-    'REGION_JOHTO': ['flags_johto.h', 'vars_johto.h', 'opponents_johto.h'],
+    'REGION_KANTO': ['flags_kanto.h', 'vars_kanto.h', 'opponents_kanto.h', 'flags_kanto_obstacles.h'],
+    'REGION_JOHTO': ['flags_johto.h', 'vars_johto.h', 'opponents_johto.h', 'flags_johto_obstacles.h'],
 }
 NAME = re.compile(r'\b(?:FLAG|VAR|TRAINER)_[A-Z0-9_]+\b')
 DEFINE = re.compile(r'#define\s+((?:FLAG|VAR|TRAINER)_\w+)\s+(0x[0-9a-fA-F]+|\d+)')
