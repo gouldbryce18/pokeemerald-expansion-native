@@ -11,8 +11,8 @@
 #define RESAMPLE_CHANNELS 2u
 
 struct resample_state {
-    uint64_t step;     /* input frames per output frame, 32.32 fixed point */
-    uint64_t position; /* the next output frame's place, in input frames (32.32) from `previous` */
+    uint64_t step;                       /* input frames per output frame, 32.32 fixed point */
+    uint64_t position;                   /* the next output frame's place, in input frames (32.32) from `previous` */
     int16_t previous[RESAMPLE_CHANNELS]; /* the last input frame of the last call */
 };
 

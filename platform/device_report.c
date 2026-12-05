@@ -90,8 +90,8 @@ static void report_joysticks(void)
         const char *name = SDL_JoystickNameForIndex(i);
         SDL_JoystickGetGUIDString(SDL_JoystickGetDeviceGUID(i), guid, (int)sizeof guid);
         bool mapped = SDL_IsGameController(i) == SDL_TRUE;
-        (void)fprintf(stderr, MODULE ": joystick %d: \"%s\", GUID %s, %s\n", i, name != NULL ? name : "(no name)",
-                      guid, mapped ? "a game controller" : "NOT a game controller");
+        (void)fprintf(stderr, MODULE ": joystick %d: \"%s\", GUID %s, %s\n", i, name != NULL ? name : "(no name)", guid,
+                      mapped ? "a game controller" : "NOT a game controller");
         if (mapped) {
             char *mapping = SDL_GameControllerMappingForDeviceIndex(i);
             if (mapping != NULL) {
@@ -134,8 +134,11 @@ static void log_axis(const SDL_JoyAxisEvent *axis)
     if (pressed == ((state.axes_pressed[slot] & bit) != 0u))
         return;
     state.axes_pressed[slot] ^= bit;
-    (void)fprintf(stderr, MODULE ": joystick %d axis %u %s (%d)\n", (int)axis->which, (unsigned)axis->axis,
-                  pressed ? (axis->value < 0 ? "pressed -" : "pressed +") : "released", (int)axis->value);
+    const char *what = "released";
+    if (pressed)
+        what = axis->value < 0 ? "pressed -" : "pressed +";
+    (void)fprintf(stderr, MODULE ": joystick %d axis %u %s (%d)\n", (int)axis->which, (unsigned)axis->axis, what,
+                  (int)axis->value);
     state.events_logged++;
 }
 

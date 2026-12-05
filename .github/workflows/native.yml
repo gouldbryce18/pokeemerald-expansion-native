@@ -98,7 +98,8 @@ jobs:
 
       - name: The platform gate (format, lint, the sanitized unit tests at both widths, tools-test, glue-test)
         run: |
-          make -C platform gate
+          set -o pipefail; mkdir -p ci-logs
+          make -C platform gate 2>&1 | tee ci-logs/gate.log
 
       - name: No upload can hold the game (docs/DECISIONS.md, "No workflow uploads the game")
         run: python3 -I platform/build_glue/check_workflow_uploads.py
@@ -107,6 +108,12 @@ jobs:
         run: |
           tests/smoke/run.sh build/native64/pokeemerald-native out/open64
           tests/smoke/run_debug_menu.sh build/native64/pokeemerald-native out/dbg64
+
+      # A job's log needs a GitHub login to read; its annotations do not. So a
+      # failed step's error lines are repeated as annotations (text only).
+      - name: Say why it failed, as annotations
+        if: failure()
+        run: platform/build_glue/ci_annotate_failure.sh ci-logs
 
 
       - name: ccache statistics
@@ -157,12 +164,19 @@ jobs:
 
       - name: The handheld build and its package
         run: |
-          make -f Makefile.native -j"$(nproc)" handheld-package BITS=64 NATIVE_ARCH=aarch64
+          set -o pipefail; mkdir -p ci-logs
+          make -f Makefile.native -j"$(nproc)" handheld-package BITS=64 NATIVE_ARCH=aarch64 2>&1 | tee ci-logs/build.log
 
       - name: Gates d and e under qemu-aarch64
         run: |
           tests/smoke/run.sh build/native64-aarch64/pokeemerald-native out/open-arm
           tests/smoke/run_debug_menu.sh build/native64-aarch64/pokeemerald-native out/dbg-arm
+
+      # A job's log needs a GitHub login to read; its annotations do not. So a
+      # failed step's error lines are repeated as annotations (text only).
+      - name: Say why it failed, as annotations
+        if: failure()
+        run: platform/build_glue/ci_annotate_failure.sh ci-logs
 
       - name: ccache statistics
         if: always()

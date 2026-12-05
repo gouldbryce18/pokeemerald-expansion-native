@@ -284,7 +284,8 @@ void video_report(void)
         (void)fprintf(stderr, MODULE ": no window\n");
         return;
     }
-    if (SDL_GetRendererInfo(state.renderer, &info) != 0 || SDL_GetRendererOutputSize(state.renderer, &width, &height) != 0) {
+    if (SDL_GetRendererInfo(state.renderer, &info) != 0
+        || SDL_GetRendererOutputSize(state.renderer, &width, &height) != 0) {
         (void)sdl_error("SDL_GetRendererInfo");
         return;
     }

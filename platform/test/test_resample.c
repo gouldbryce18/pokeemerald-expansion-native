@@ -100,7 +100,7 @@ PTEST(chunks_of_any_size_give_the_same_output)
     enum { FRAMES = 5000 };
     int16_t *in = malloc(FRAMES * RESAMPLE_CHANNELS * sizeof *in);
     for (size_t i = 0; i < FRAMES * RESAMPLE_CHANNELS; i++)
-        in[i] = (int16_t)((i * 7919u) % 20000u) - 10000;
+        in[i] = (int16_t)((int)((i * 7919u) % 20000u) - 10000);
     struct resample_state whole;
     resample_init(&whole, GBA_RATE, DEVICE_RATE);
     size_t capacity = resample_max_output(&whole, FRAMES);

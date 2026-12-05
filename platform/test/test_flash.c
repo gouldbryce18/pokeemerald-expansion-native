@@ -23,7 +23,7 @@
 #include "test_support.h"
 
 #define KIB 1024u
-#define SECTOR_BYTES (4 * KIB) /* GBATEK: "Erase 4Kbyte Sector" */
+#define SECTOR_BYTES (4 * KIB)  /* GBATEK: "Erase 4Kbyte Sector" */
 #define SECTORS 256u            /* 1 MiB in 4 KiB sectors: Pokémon Universe's save (flash.h) */
 #define CHIP_BYTES (1024 * KIB) /* the GBA's was 128 KBytes, GBATEK "1Mbit Flash ROM" */
 #define CHIP_ADDRESS 0x0E000000u
