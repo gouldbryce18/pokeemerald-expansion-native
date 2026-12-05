@@ -82,7 +82,7 @@
 #define NEW_GAME_START_ROOM          TRUE    // A Hoenn new game (quickstart's, or New Game without NEW_GAME_IN_KANTO) starts in MAP_START_ROOM; its door leads into the moving truck (docs/GAME_CHANGES.md)
 #define NEW_GAME_IN_KANTO            TRUE    // New Game opens as FireRed does: Oak's speech, then Red's bedroom in Pallet Town. Quickstart (SELECT on the title screen) still starts in Hoenn.
 #define NEW_GAME_SKIP_OAK            TRUE    // A Kanto New Game skips Oak's speech and naming: quickstart's player (JOEY, config/quickstart.h) and rival BLUE wake in Red's bedroom (NEW_GAME_SKIP_FRLG_GUIDE then has nothing to skip).
-#define MOM_MOVES_TO_NEXT_REGION     TRUE    // Test of the region changes: Mom in Red's house offers the move to Johto (the bedroom in New Bark Town); Mom in New Bark Town offers the move to Hoenn (Emerald's moving truck). For now any time; later only at the end of each region's story.
+#define MOM_MOVES_TO_NEXT_REGION     TRUE    // Test of the region changes: Mom in Red's house offers the move to Johto (the bedroom in New Bark Town); Mom in New Bark Town offers the move to Hoenn (Emerald's moving truck). Only once the region's Champion is beaten (its Hall of Fame sets FLAG_REGION_CLEARED_*).
 #define NEW_GAME_SKIP_FRLG_GUIDE     TRUE    // A Kanto New Game goes straight to Oak: no controls guide, no Pikachu introduction before him (the FRLG reference build keeps them).
 #define PHONEMES_SHARED              FALSE   // If TRUE, bard phonemes all reference the same sound (sound/direct_sound_samples/phonemes/shared.bin) to save ROM space.
 

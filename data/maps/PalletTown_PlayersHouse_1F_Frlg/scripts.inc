@@ -5,8 +5,10 @@ PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
 .if MOM_MOVES_TO_NEXT_REGION && !IS_FRLG
-	@ Pokémon Universe: the move to Johto (for now at any time; later at the end of Kanto)
-	goto PalletTown_PlayersHouse_1F_EventScript_MomMoveToJohto
+	@ Pokémon Universe: the move to Johto, once Kanto's Champion is beaten (the Hall of Fame
+	@ sets FLAG_REGION_CLEARED_KANTO); before that, Mom as in FRLG
+	specialvar VAR_RESULT, IsCurrentRegionCleared
+	goto_if_eq VAR_RESULT, TRUE, PalletTown_PlayersHouse_1F_EventScript_MomMoveToJohto
 .endif
 	goto_if_set FLAG_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
 	checkplayergender

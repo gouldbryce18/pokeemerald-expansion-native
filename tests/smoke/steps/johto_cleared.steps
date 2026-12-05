@@ -1,0 +1,36 @@
+# Marks Johto cleared, as its Hall of Fame does (FLAG_REGION_CLEARED_JOHTO, 0x7012 = 28690; Mom offers the
+# move to the next region only then), through the debug menu's Set Flag. Included by the region
+# transition replays; start in the overworld with the controls free. The debug menu's number
+# starts at 1 and is typed from the ones digit up (RIGHT: the next digit; UP/DOWN: +-1 there).
+hold R
+press START
+release R
+wait-until debug_menu_open=1 max 60
+press DOWN times 8 # Flags & Vars
+press A
+wait-until task_last=DebugTask_HandleMenuInput_General max 60
+expect flag:28690=0
+press A # Set Flag XYZ
+wait-until debug_step=0.0 max 60
+expect debug_input=1
+press RIGHT # the ones digit last: 0 there would go below 1 first
+press UP times 9
+press RIGHT
+press UP times 6
+press RIGHT
+press UP times 8
+press RIGHT
+press UP times 2
+expect debug_input=28691
+press LEFT times 4
+press DOWN
+expect debug_input=28690
+press A
+wait-until flag:28690=1 max 10
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
+press B
+wait-until task_last=DebugTask_HandleMenuInput_General max 60 # Flags & Vars -> the main menu
+press B
+wait-until debug_menu_open=0 max 60
+wait-until controls_locked=0 max 60
