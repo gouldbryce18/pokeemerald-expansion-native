@@ -447,10 +447,12 @@ about it:
   (Windows: F: > Properties > Tools > Check).
 - The help overlay's text was too small to read: the package's `settings.ini`
   sets `scale = 1` (letters 2x on the screen; the game's picture is the same).
-- The sound was choppy: SDL 2.0.12 played the 65536 Hz queue at half speed
-  (`--perf`: half the samples dropped, none ran dry). On aarch64 the device
-  opens at its own rate and `platform/resample.c` converts to it; the device
-  buffer is 2048 samples and the queue up to 10 frames.
+- The sound was choppy, then low and crackly: SDL 2.0.12 said the device ran
+  at 65536, then 64000 Hz, but `--perf`'s playback-rate line showed it took
+  32000 frames a second, so half the sound was dropped. On aarch64 the
+  device is asked for 32000 Hz and `platform/resample.c` converts to it; the
+  device buffer is 2048 samples and the queue up to 10 frames. Confirmed
+  good by ear on the device (2026-12-04).
 - Speed: a frame's work was 13.8 ms of 16.7 at `-O1`, 11 ms with the platform
   at `-O2` and `-mcpu=cortex-a53` (the aarch64 build's flags). Peak memory 37 MB.
 
