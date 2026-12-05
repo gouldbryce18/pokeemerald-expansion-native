@@ -6,7 +6,7 @@ history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push b
 switch computers.**
 
 Last updated: 2026-12-05: Emerald Legacy's first batch, its moves and Hoenn's wild Pokémon are
-merged; Mom's Champion check waits on a branch (plan: `docs/plans/emerald-legacy.md`).
+merged, and Mom's Champion check: nothing on a branch (plan: `docs/plans/emerald-legacy.md`).
 
 ## In the game
 
@@ -16,7 +16,7 @@ merged; Mom's Champion check waits on a branch (plan: `docs/plans/emerald-legacy
 | Kanto, Gen 1 (expansion's FRLG maps, Sevii Islands) | expansion's | New Game starts in Red's bedroom; own trainers, badges, starter. FRLG build-time choices still Emerald's (second pass) |
 | Johto + Gen 2 Kanto (from smithk200's port of Heart & Soul) | 397, every one loads and draws | events NOT played through past the opening |
 
-Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region follows
+Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten. Every region follows
 `docs/REGION_TEMPLATE.md`. Builds: the PC (x86-64 Linux, in WSL) and the handheld (RG35XXSP,
 `make handheld-package`, docs/BUILDING.md); both pass `tools/test-merge.sh`.
 
@@ -31,9 +31,9 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
   (`feature/legacy-moves`, all 80 passed): Legacy's move changes (overrides in
   `src/data/moves_info_universe.h`) and Hoenn's wild Pokémon (51 maps; Zangoose, Lunatone,
   Beldum…). The trade-evolution NPC's plan is decided (one per region).
-- On a branch, to merge next (needs the merge test):
-  - `feature/mom-region-gate`: Mom offers the move to the next region only after the region's
-    Champion is beaten.
+- Merged 2026-12-05 (`feature/mom-region-gate`, all 80 passed): Mom offers the move to the next
+  region only after the region's Champion is beaten (its Hall of Fame); the transition replays
+  mark the region cleared through the debug menu (`tests/smoke/steps/`).
 - Planned, not built: the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod);
   abilities; Fast Save; rocks and trees staying cleared; Hoenn's story changes; learnsets that
   grow region by region (own branch).
