@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-04: the region table is merged; the unused heal locations are removed;
-the data-file split waits for the owner's own art (FIXES G3).
+Last updated: 2026-12-05: Emerald Legacy's first batch, its moves and Hoenn's wild Pokémon are
+merged; Mom's Champion check waits on a branch (plan: `docs/plans/emerald-legacy.md`).
 
 ## In the game
 
@@ -22,13 +22,21 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 
 ## In progress
 
-- Nothing on a branch. Merged into main 2026-12-04 (`feature/region-table`, all 80 merge checks
-  passed): every region uses the same flag, var and trainer numbers, which mean
-  the region the player is in; the universe's own flags and vars; one save sector a region (16
-  regions, save layout 3); the region table `gRegionInfo`; "in region X" for scripts and C; a
-  check that a region's maps name only their own (`docs/UNIVERSE_DECISIONS.md`, "The same
-  numbers in every region"). Also fixed: Continue on a map with no people crashed.
-- Earlier on 2026-12-04: GitHub's checks pass for the PC and the handheld; Johto is frozen; past 32 MB proven; the map folders (room for 16 regions).
+- **Emerald Legacy's features** (`docs/plans/emerald-legacy.md`; decisions in
+  `docs/UNIVERSE_DECISIONS.md`, 2026-12-04 and -05). Merged into main 2026-12-05
+  (`feature/legacy`, all 80 merge checks passed): IVs/EVs on the summary screen, hail boosts Ice
+  Defense, a bigger bag (save layout 4), items go to the PC when the bag is full, Fast Heal at
+  Pokémon Centers, move tutors teach again once their region is cleared (the Hall of Fame sets
+  `FLAG_REGION_CLEARED_*`). Our battle changes are off in expansion's tests. Then
+  (`feature/legacy-moves`, all 80 passed): Legacy's move changes (overrides in
+  `src/data/moves_info_universe.h`) and Hoenn's wild Pokémon (51 maps; Zangoose, Lunatone,
+  Beldum…). The trade-evolution NPC's plan is decided (one per region).
+- On a branch, to merge next (needs the merge test):
+  - `feature/mom-region-gate`: Mom offers the move to the next region only after the region's
+    Champion is beaten.
+- Planned, not built: the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod);
+  abilities; Fast Save; rocks and trees staying cleared; Hoenn's story changes; learnsets that
+  grow region by region (own branch).
 
 ## Next (in order)
 
@@ -45,7 +53,8 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 ## Open questions for the owner
 
-- None open.
+- Sandstorm: should it also boost Steel and Ground types' Sp. Def (Legacy)? For now Rock only.
+- Legacy's post-game wild Pokémon (42 maps switch after the Champion; needs new code)?
 
 ## Sources and setup
 

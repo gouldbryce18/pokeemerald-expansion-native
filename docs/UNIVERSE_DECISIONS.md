@@ -538,3 +538,6 @@ documentation, not its code (no license is stated). Decided:
   `TESTING` is set: rule switches are `(!TESTING)` (`B_HAIL_ICE_DEF_BOOST`,
   `B_STOCKPILE_KEEPS_DEFS`), and move changes sit in `src/data/moves_info_universe.h`, which the
   test build leaves out. Our changes themselves are checked by playing (no battle tests, owner).
+- **Trade evolutions: an NPC, one per region** (2026-12-05, owner): an NPC "trades" a
+  Pokémon away and back so it evolves; the Pokémon keeps its trainer and ID (it obeys and gets no
+  traded EXP bonus). Not by level, no Linking Cord. Plan: `docs/plans/emerald-legacy.md`.

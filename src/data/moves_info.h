@@ -20,6 +20,10 @@ const u8 gNotDoneYetDescription[] = _(
     "This move can't be used.\n"
     "Its effect is in development.");
 
+// Pokémon Universe: moves_info_universe.h, at the end of the table, sets single fields of entries
+// above again (Emerald Legacy's changes); GCC takes the last value and warns, hence the pragma.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Woverride-init"
 const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 {
     [MOVE_NONE] =
@@ -23793,4 +23797,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresProtect = TRUE,
         .battleAnimScript = gBattleAnimMove_GMaxRapidFlow,
     },
+
+#if !TESTING // expansion's tests check its engine with its own moves
+#include "moves_info_universe.h"
+#endif
 };
+#pragma GCC diagnostic pop
