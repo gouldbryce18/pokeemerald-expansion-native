@@ -18,18 +18,6 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
   (32000 Hz) is confirmed. Then a 15-30 minute play: memory and frame time from `--perf`. If the
   card shows "dirty" again after a menu shutdown, the firmware does not unmount it cleanly: work
   around it (e.g. sync the log and save after writing).
-- **H2 (later). Phase 0B size checks S2-S6** (only S1 is done). Less urgent: the game is far past
-  32 MB and runs on the PC and the handheld. The checks, from the original plan (each on x86-64,
-  then on AArch64 under qemu):
-
-  | # | Check | Pass when |
-  |---|-------|-----------|
-  | S1 | 64MB+ of dummy data built into the program (done) | Builds, starts, reaches the title screen |
-  | S2 | A copy of a real Emerald map (renamed, sign reads "past 32MB") **after** the padding; warp into it | Map loads, draws, sign reads correctly, can walk out |
-  | S3 | 64MB+ loaded from a separate file at runtime into low memory; a map/text read from the far end | Same as S2, for file-loaded data |
-  | S4 | Anything assuming game data fits the GBA's 32MB window (0x08000000-0x09FFFFFF, linker or memory-map limits, build-tool size limits) | Nothing found, or each finding listed with a fix |
-  | S5 | Memory use and frame time with padding in | Memory well under 512 MB; frame time unchanged |
-  | S6 | Expansion's test suite on the padded build | Same results as unpadded |
 
 ## J. Johto and Gen 2 Kanto
 
@@ -166,6 +154,8 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
 
 ## Done
 
+- ~~H2. Phase 0B size checks S2-S6~~: passed (S3 dropped), 2026-12-04; results in
+  `docs/UNIVERSE_DECISIONS.md`, "Past 32 MB is safe".
 - ~~Badges, the starter and "got a Pokémon" shared between regions~~ (was 3): each region's own,
   2026-12-04, 902b6fa63e (the region template).
 - ~~Gen 2 Kanto's maps tagged as Johto~~ (was 13d): Gen 2 Kanto is Johto's Kanto sub-region,

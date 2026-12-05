@@ -18,10 +18,11 @@
 gNumMusicPlayers = 4;
 gMaxLines = 0;
 
-/* src/debug.c's CheckROMSize reports __rom_end - ROM_START as the ROM used.
- * There is no ROM image natively, so it is the ROM's start (GBATEK "GBA
- * Memory Map": 08000000h): the debug menu shows 0 KiB used. */
-__rom_end = 0x08000000;
+/* src/debug.c's CheckROMSize reports the ROM used. Natively the ROM is the
+ * executable image (from __executable_start, PlatformAllocationSiteBase
+ * below), so its end is the end of the image's initialised data; CheckROMSize
+ * measures it from the image's start and the room left below 4 GiB. */
+__rom_end = _edata;
 
 /* src/malloc.c stores an allocation site (a __FILE__ ":" __LINE__ string,
  * which is in the image's read-only data) as its offset from this address.

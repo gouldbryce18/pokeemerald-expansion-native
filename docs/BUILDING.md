@@ -581,6 +581,10 @@ sanitizers), and so is `BITS=32`.
 
 ### Running it on Windows
 
+**Removed 2026-12-04 in this project** (docs/UNIVERSE_DECISIONS.md, "The GitHub checks: the PC
+and the handheld"): `.github/workflows/windows.yml` no longer exists here; this section describes the port's
+workflow, kept for reference should it be brought back.
+
 Nothing built this way runs on the build machine. What runs it is the Windows
 workflow, `.github/workflows/windows.yml` (nightly at 05:17 UTC, and by hand,
 `gh workflow run windows.yml`). Its `windows` job (`windows-latest`) builds
@@ -704,6 +708,10 @@ allocations below the image end near it, so the tests' fixed page is
 0x017F0000 (`test_host_memory.c`).
 
 ## The release workflow
+
+**Removed 2026-12-04 in this project** (docs/UNIVERSE_DECISIONS.md, "The GitHub checks: the PC
+and the handheld"): `.github/workflows/release.yml` no longer exists here; this section describes the port's
+workflow, kept for reference should it be brought back.
 
 `.github/workflows/release.yml` (by hand only) builds the Linux 64-bit tarball
 and the Windows 64-bit zip, with the same make commands as above (the Windows

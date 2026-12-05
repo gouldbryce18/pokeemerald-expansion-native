@@ -42,6 +42,12 @@
 # on 2026-12-03 (docs/UNIVERSE_DECISIONS.md, "CI checks only the 64-bit native game"):
 # this project ships no GBA ROM and no 32-bit build.
 #
+# The handheld (job `handheld`, every push and nightly): the AArch64 build and
+# package for the RG35XXSP and both replays under qemu-aarch64 (rule H9). The
+# Windows and release workflows (windows.yml, release.yml) were removed on
+# 2026-12-04: the game ships as the PC build and the handheld build only
+# (docs/UNIVERSE_DECISIONS.md, "The GitHub checks: the PC and the handheld").
+#
 # Upstream's build.yml (the GBA ROMs) is removed (same decision). docs.yml and
 # labels.yml are not this file's concern: they are filtered to master and
 # upcoming, which this repository does not have (UPSTREAM_MODIFICATIONS.md).
@@ -78,7 +84,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/native-setup
         with:
@@ -90,17 +96,30 @@ jobs:
         run: |
           make -f Makefile.native -j"$(nproc)" native BITS=64
 
-      - name: The platform gate (format, lint, the sanitized unit tests at both widths, tools-test, glue-test)
+      # The platform gate at 64 bits only (`make -C platform gate` without its
+      # BITS=32 lint and tests): the game ships no 32-bit build (CLAUDE.md H1;
+      # docs/UNIVERSE_DECISIONS.md, "The GitHub checks: the PC and the handheld").
+      - name: The platform gate, 64-bit (format, lint, the sanitized unit tests, tsan, tools-test, glue-test)
         run: |
-          make -C platform gate
+          set -o pipefail; mkdir -p ci-logs
+          for target in format-check "lint BITS=64" "test BITS=64" tsan tools-test glue-test; do
+            make -C platform $target 2>&1 | tee -a ci-logs/gate.log
+          done
 
       - name: No upload can hold the game (docs/DECISIONS.md, "No workflow uploads the game")
         run: python3 -I platform/build_glue/check_workflow_uploads.py
 
       - name: Gates d and e, 64-bit
         run: |
-          tests/smoke/run.sh build/native64/pokeemerald-native out/open64
-          tests/smoke/run_debug_menu.sh build/native64/pokeemerald-native out/dbg64
+          set -o pipefail; mkdir -p ci-logs
+          tests/smoke/run.sh build/native64/pokeemerald-native out/open64 2>&1 | tee ci-logs/replays.log
+          tests/smoke/run_debug_menu.sh build/native64/pokeemerald-native out/dbg64 2>&1 | tee -a ci-logs/replays.log
+
+      # A job's log needs a GitHub login to read; its annotations do not. So a
+      # failed step's error lines are repeated as annotations (text only).
+      - name: Say why it failed, as annotations
+        if: failure()
+        run: platform/build_glue/ci_annotate_failure.sh ci-logs
 
 
       - name: ccache statistics
@@ -109,9 +128,82 @@ jobs:
 
       - name: Keep the replay outputs of a failed run
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: replay-outputs-push
+          # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
+          path: |
+            out/**/*.txt
+            out/**/*.log
+            out/**/*.ppm
+            out/**/*.png
+            out/**/*.sav
+            out/**/*.rtc
+            out/**/*.diff
+            out/**/*.replay
+            out/**/*.all
+            out/**/*.known-patterns
+          if-no-files-found: ignore
+
+  handheld:
+    name: The handheld (AArch64 build and package, replays under qemu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      QEMU_LD_PREFIX: /usr/aarch64-linux-gnu
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/native-setup
+        with:
+          ccache-name: handheld
+          aarch64: true
+
+      - name: Cache SDL2 for AArch64 (built from its pinned tarball)
+        uses: actions/cache@v6
+        with:
+          path: build/sdl2-aarch64
+          key: sdl2-aarch64-${{ runner.os }}-${{ hashFiles('Makefile.native') }}
+
+      - name: SDL2 for AArch64
+        run: make -f Makefile.native sdl2-aarch64 BITS=64 NATIVE_ARCH=aarch64
+
+      - name: The handheld build and its package
+        run: |
+          set -o pipefail; mkdir -p ci-logs
+          make -f Makefile.native -j"$(nproc)" handheld-package BITS=64 NATIVE_ARCH=aarch64 2>&1 | tee ci-logs/build.log
+
+      # The package leaves out libSDL2 (the device has its own); the replays
+      # under qemu need the AArch64 copy beside the executable (`native` puts
+      # it there; without it they ended with status 127). Stop here unless an
+      # AArch64 program now runs.
+      - name: Run AArch64 programs through qemu
+        run: |
+          set -o pipefail; mkdir -p ci-logs
+          make -f Makefile.native native BITS=64 NATIVE_ARCH=aarch64 2>&1 | tail -n 3 | tee ci-logs/qemu.log
+          build/native64-aarch64/pokeemerald-native --help 2>&1 | head -n 3 | tee -a ci-logs/qemu.log
+
+      - name: Gates d and e under qemu-aarch64
+        run: |
+          set -o pipefail; mkdir -p ci-logs
+          tests/smoke/run.sh build/native64-aarch64/pokeemerald-native out/open-arm 2>&1 | tee ci-logs/replays.log
+          tests/smoke/run_debug_menu.sh build/native64-aarch64/pokeemerald-native out/dbg-arm 2>&1 | tee -a ci-logs/replays.log
+
+      # A job's log needs a GitHub login to read; its annotations do not. So a
+      # failed step's error lines are repeated as annotations (text only).
+      - name: Say why it failed, as annotations
+        if: failure()
+        run: platform/build_glue/ci_annotate_failure.sh ci-logs
+
+      - name: ccache statistics
+        if: always()
+        run: ccache -s
+
+      - name: Keep the replay outputs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: replay-outputs-handheld
           # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
           path: |
             out/**/*.txt
@@ -132,7 +224,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/native-setup
         with:
@@ -153,7 +245,7 @@ jobs:
 
       - name: Keep the replay outputs of a failed run
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: replay-outputs-native64
           # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
@@ -177,7 +269,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/native-setup
         with:
@@ -206,7 +298,7 @@ jobs:
 
       - name: Keep the replay outputs of a failed run
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: replay-outputs-native64-san
           # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.

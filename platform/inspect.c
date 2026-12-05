@@ -688,10 +688,9 @@ static void fact_subregion(char *out, size_t size)
  * common part. */
 static bool region_system_flag(u32 region, u16 flag)
 {
-    const u8 *flags = RegionKeepsOwnStory(region)
-                      ? GetRegionCommonSave(region)->systemFlags + (flag - SYSTEM_FLAGS) / 8
-                      : &gSaveBlock1Ptr->flags[flag / 8];
-    return (*flags >> (flag & 7)) & 1;
+    const u8 *flags = RegionKeepsOwnStory(region) ? GetRegionCommonSave(region)->systemFlags + (flag - SYSTEM_FLAGS) / 8
+                                                  : &gSaveBlock1Ptr->flags[flag / 8];
+    return (*flags >> (flag % 8u)) & 1;
 }
 
 /* Each region's "got a Pokémon", as region:0/1, e.g. "1:1,2:0,3:0,...". */
@@ -709,11 +708,10 @@ static void fact_badges(char *out, size_t size)
 {
     size_t n = 0;
     out[0] = '\0';
-    for (u32 r = REGION_NONE + 1; r < REGIONS_COUNT && n < size; r++)
-    {
+    for (u32 r = REGION_NONE + 1; r < REGIONS_COUNT && n < size; r++) {
         int count = 0;
-        for (u16 f = FLAG_BADGE01_GET; f <= FLAG_BADGE08_GET; f++)
-            count += region_system_flag(r, f);
+        for (u32 f = FLAG_BADGE01_GET; f <= FLAG_BADGE08_GET; f++)
+            count += region_system_flag(r, (u16)f);
         n += (size_t)snprintf(out + n, size - n, "%s%u:%d", r > 1 ? "," : "", (unsigned)r, count);
     }
 }

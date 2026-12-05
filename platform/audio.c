@@ -77,6 +77,8 @@ static struct {
     uint64_t device_frames_queued;  /* every frame handed to SDL, at the device's rate */
 } state = {.paused = true};
 
+#define MS_PER_SECOND 1000.0 /* audio_report's milliseconds */
+
 /* The rate asked of the handheld's sound device (open_device). */
 #define HANDHELD_DEVICE_RATE_HZ 32000u
 
@@ -103,12 +105,13 @@ static int open_device(void)
     SDL_AudioSpec have;
     SDL_zero(want);
     SDL_zero(have);
-    want.freq = (int)state.sample_rate_hz;
 #if defined(__aarch64__)
     /* The RG35XXSP's SDL 2.0.12 reported 64000 Hz for a 65536 Hz request but
      * its device took 32000 frames a second (2026-12-04): ask for that rate
      * outright, and convert to it here. */
     want.freq = (int)HANDHELD_DEVICE_RATE_HZ;
+#else
+    want.freq = (int)state.sample_rate_hz;
 #endif
     want.format = AUDIO_S16SYS;
     want.channels = (Uint8)CHANNELS;
@@ -125,8 +128,12 @@ static int open_device(void)
     state.device = SDL_OpenAudioDevice(NULL, 0, &want, &have, allowed_changes);
     if (state.device == 0)
         return sdl_error("SDL_OpenAudioDevice");
-    if ((allowed_changes == 0 && have.freq != want.freq) || have.freq <= 0 || have.format != want.format ||
-        have.channels != want.channels) {
+#if defined(__aarch64__)
+    const bool rate_ok = have.freq > 0; /* any rate: converted to (resample.c) */
+#else
+    const bool rate_ok = have.freq == want.freq;
+#endif
+    if (!rate_ok || have.format != want.format || have.channels != want.channels) {
         (void)fprintf(stderr, MODULE ": SDL_OpenAudioDevice returned a different spec than requested\n");
         return -1;
     }
@@ -283,11 +290,12 @@ void audio_report(void)
     }
     (void)fprintf(stderr,
                   MODULE ": the game's sound %u Hz, the device's %u Hz%s; device buffer %u samples (%.1f ms; "
-                  "asked for %u), queue up to %u frames\n",
+                         "asked for %u), queue up to %u frames\n",
                   (unsigned)state.sample_rate_hz, (unsigned)state.device_rate_hz,
                   state.device_rate_hz != state.sample_rate_hz ? " (converted here)" : "",
-                  (unsigned)state.device_buffer_samples, 1000.0 * state.device_buffer_samples / state.device_rate_hz,
-                  DEVICE_BUFFER_SAMPLES, MAX_QUEUED_VIDEO_FRAMES);
+                  (unsigned)state.device_buffer_samples,
+                  MS_PER_SECOND * state.device_buffer_samples / state.device_rate_hz, DEVICE_BUFFER_SAMPLES,
+                  MAX_QUEUED_VIDEO_FRAMES);
 }
 
 uint64_t audio_device_frames_played(void)

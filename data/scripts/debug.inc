@@ -271,8 +271,8 @@ Debug_CheckROMSpace::
 	end
 
 Debug_ROMSize::
-	.string "ROM size: {STR_VAR_1}MB/32MB.\n"
-	.string "Free space: {STR_VAR_2}MB.$"
+	.string "Game image: {STR_VAR_1}MB.\n"
+	.string "Room below 4GB: {STR_VAR_2}MB.$"
 
 Debug_HatchAnEgg::
 	lockall
