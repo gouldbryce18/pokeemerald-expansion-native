@@ -149,7 +149,7 @@ hand and new ones come with expansion upgrades:
 Learnsets that grow by region (its own plan) do not affect this: the species changes, the moves
 stay.
 
-**Where (one per region; proposed, the owner may move them).** Each in a Pokémon Center of a
+**Where (one per region; confirmed by the owner 2026-12-05).** Each in a Pokémon Center of a
 city the player reaches early, so Kadabra and Machoke can evolve soon after they're caught:
 - Hoenn: Rustboro City (Abra and Machop are near; Graveler soon after);
 - Kanto (Gen 1, FRLG maps): Cerulean City;
