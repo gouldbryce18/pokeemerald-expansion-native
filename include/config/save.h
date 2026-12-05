@@ -2,7 +2,11 @@
 #define GUARD_CONFIG_SAVE_H
 
 // Menu configs
-#define SKIP_SAVE_CONFIRMATION              FALSE   // If TRUE, skips the "There is already a saved file" confirmation when overwriting a save.
+#define SKIP_SAVE_CONFIRMATION              TRUE    // If TRUE, skips the "There is already a saved file" confirmation when overwriting a save.
+// Pokémon Universe (Emerald Legacy's Fast Save): no "SAVING... DON'T TURN OFF THE POWER" message
+// and no wait after "saved the game". With SKIP_SAVE_CONFIRMATION, only "Would you like to save
+// the game?" is asked; a new game about to replace a different saved game is still warned.
+#define UNIVERSE_FAST_SAVE                  TRUE
 
 // SaveBlock1 configs
 #define FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1    FALSE   // Free up unused Pokédex seen flags (52 bytes).

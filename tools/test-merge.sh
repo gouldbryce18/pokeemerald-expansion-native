@@ -5,7 +5,8 @@
 #   PC        x86-64 Linux: a plain and a sanitized build (H11); run.sh, run_debug_menu.sh and
 #             every region replay on both, no sanitizer reports; expansion's test suite
 #             (make check); the platform tests; every region map names only its own flags,
-#             vars and trainers (tools/universe/check_region_names.py).
+#             vars and trainers (tools/universe/check_region_names.py); every rock and tree has
+#             its own flag (tools/universe/obstacle_flags.py --check).
 #   handheld  AArch64, run under qemu-aarch64 (H9): the build and its package; run.sh,
 #             run_debug_menu.sh and every region replay, with the same frame counts as the PC;
 #             a save carried PC -> handheld -> PC.
@@ -56,6 +57,8 @@ smoke() {
 echo "== PC (x86-64 Linux); logs in $out"
 python3 -I tools/universe/check_region_names.py > "$out/region_names.log" 2>&1
 check "region names" $? "$(tail -1 "$out/region_names.log" | cut -c1-80)"
+python3 -I tools/universe/obstacle_flags.py --check > "$out/obstacle_flags.log" 2>&1
+check "rock and tree flags" $? "$(tail -1 "$out/obstacle_flags.log" | cut -c1-80)"
 tools/build-native.sh --os linux > "$out/pc_build.log" 2>&1
 check "pc build" $?
 make -f Makefile.native -j"$jobs" native BITS=64 SANITIZE=1 > "$out/san_build.log" 2>&1
