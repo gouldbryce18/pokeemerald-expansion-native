@@ -77,6 +77,9 @@ static struct {
     uint64_t device_frames_queued;  /* every frame handed to SDL, at the device's rate */
 } state = {.paused = true};
 
+/* The rate asked of the handheld's sound device (open_device). */
+#define HANDHELD_DEVICE_RATE_HZ 32000u
+
 /* The converted sound of one call to SDL_QueueAudio, at most. */
 #define RESAMPLE_BUFFER_FRAMES 4096u
 static int16_t resample_buffer[RESAMPLE_BUFFER_FRAMES * CHANNELS];
@@ -101,6 +104,12 @@ static int open_device(void)
     SDL_zero(want);
     SDL_zero(have);
     want.freq = (int)state.sample_rate_hz;
+#if defined(__aarch64__)
+    /* The RG35XXSP's SDL 2.0.12 reported 64000 Hz for a 65536 Hz request but
+     * its device took 32000 frames a second (2026-12-04): ask for that rate
+     * outright, and convert to it here. */
+    want.freq = (int)HANDHELD_DEVICE_RATE_HZ;
+#endif
     want.format = AUDIO_S16SYS;
     want.channels = (Uint8)CHANNELS;
     want.samples = (Uint16)DEVICE_BUFFER_SAMPLES;
