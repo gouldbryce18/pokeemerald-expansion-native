@@ -89,3 +89,23 @@ Not in this plan, as the owner listed them: the excluded features, and the undec
 fast travel, the medicine menu staying open, Match Call, stat buffs, earlier evolutions, species
 earlier), and the unreviewed parts (rematches, TMs, berries, legendaries, gifts, the Frontier,
 Trainer Hill).
+
+## Learnsets that grow region by region (the owner's idea, 2026-12-04; not built yet)
+
+Not an Emerald Legacy feature. Expansion has no switch for it: `P_LVL_UP_LEARNSETS` picks one
+generation's learnsets when the game is built. Its data covers every generation, though:
+`src/data/pokemon/level_up_learnsets/gen_1.h` to `gen_9.h`, 1104 learnsets each, every species
+in every file (a later species has its first game's list in the older files).
+
+Decided:
+- Each region has a generation (Kanto 1, Johto 2, Hoenn 3, ... Paldea 9). A generation unlocks
+  when the player starts that region, at its home (the mother's scene), with a universe flag
+  per region (`include/constants/universe.h`).
+- **Combined**: the player's Pokémon learn by level-up from every unlocked generation's list
+  merged (each move once, at its earliest level). The Move Reminder offers the same.
+- Only the player's Pokémon: trainers and wild Pokémon keep expansion's Gen 9 learnsets.
+- The one lookup, `GetSpeciesLevelUpLearnset()` (`src/pokemon.c`), gains a player version that
+  the player's level-ups, evolutions and Move Reminder call.
+
+Open: gifts and eggs (their first moves: the unlocked generations or Gen 9); TMs and tutors
+(unlocked region by region, or as now).
