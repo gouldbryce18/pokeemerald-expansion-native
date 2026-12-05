@@ -6,7 +6,7 @@ history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push b
 switch computers.**
 
 Last updated: 2026-12-05: Emerald Legacy's first batch, its moves and Hoenn's wild Pokémon are
-merged, and Mom's Champion check: nothing on a branch (plan: `docs/plans/emerald-legacy.md`).
+merged, Mom's Champion check, and Steven as Hoenn's Champion: nothing on a branch (plan: `docs/plans/emerald-legacy.md`).
 
 ## In the game
 
@@ -34,8 +34,10 @@ Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten
 - Merged 2026-12-05 (`feature/mom-region-gate`, all 80 passed): Mom offers the move to the next
   region only after the region's Champion is beaten (its Hall of Fame); the transition replays
   mark the region cleared through the debug menu (`tests/smoke/steps/`).
+- Merged 2026-12-05 (`feature/legacy-hoenn-league`, all 80 passed): Steven is Hoenn's Champion
+  (Legacy's team), Wallace the Sootopolis Gym Leader, Juan back in the Gym after the Hall of Fame.
 - Planned, not built: the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod);
-  abilities; Fast Save; rocks and trees staying cleared; Hoenn's story changes; learnsets that
+  abilities; Fast Save; rocks and trees staying cleared; learnsets that
   grow region by region (own branch).
 
 ## Next (in order)
@@ -54,6 +56,7 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 ## Open questions for the owner
 
 - Sandstorm: should it also boost Steel and Ground types' Sp. Def (Legacy)? For now Rock only.
+- Juan after the game: Emerald's Lv 41-46 team, or Legacy's stronger ones (55/60/65)?
 - Legacy's post-game wild Pokémon (42 maps switch after the Champion; needs new code)?
 
 ## Sources and setup

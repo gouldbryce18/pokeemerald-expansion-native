@@ -16877,3 +16877,114 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+/* Pokémon Universe (Emerald Legacy): Steven is Hoenn's Champion and Wallace the Sootopolis Gym
+ * Leader; their teams are Legacy's (its trainer documentation: levels, held items, moves). */
+=== TRAINER_STEVEN_CHAMPION ===
+Name: STEVEN
+Class: Champion
+Pic: Steven
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Yellow
+
+Skarmory @ Liechi Berry
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Toxic
+- Sky Attack
+- Steel Wing
+- Whirlwind
+
+Claydol @ Quick Claw
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Earthquake
+- Light Screen
+- Explosion
+
+Aggron @ Salac Berry
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Wave
+- Earthquake
+- Rock Slide
+- Iron Tail
+
+Cradily @ Leftovers
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ancient Power
+- Leech Seed
+- Recover
+- Curse
+
+Armaldo @ Choice Band
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Blast
+- Twineedle
+- Iron Tail
+- Facade
+
+Metagross @ Lum Berry
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Psychic
+- Meteor Mash
+- Agility
+
+=== TRAINER_WALLACE_LEADER ===
+Name: WALLACE
+Class: Leader
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+
+Tentacruel @ Petaya Berry
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Rain Dance
+- Water Pulse
+- Giga Drain
+- Ice Beam
+
+Whiscash @ Quick Claw
+Level: 48
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Earthquake
+- Surf
+- Rain Dance
+- Yawn
+
+Masquerain @ Silver Powder
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Signal Beam
+- Stun Spore
+- Blizzard
+
+Ludicolo @ Mystic Water
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Giga Drain
+- Water Pulse
+- Leech Seed
+- Double Team
+
+Milotic @ Leftovers
+Level: 51
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Recover
+- Dive
+- Ice Beam
+- Toxic
