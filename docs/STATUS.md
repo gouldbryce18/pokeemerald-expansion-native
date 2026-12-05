@@ -25,25 +25,27 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 - **Branch `ci/handheld`**: GitHub's checks made to pass (PC: 64-bit gate and replays;
   handheld: build, package, replays under qemu); current actions (Node 24); the debug menu's
   ROM size readout; the scalability review. Merge when GitHub is green.
-- **Branch `feature/freeze-johto`** (worktree `~/personal/pu-freeze`): Johto is frozen (the
-  import scripts retired; edit by hand). Merge after a build and the Johto replays.
+- **Branch `feature/map-folders`** (worktree `~/personal/pu-maps`): every region in the same
+  map folders, map numbers unsigned (the scalability review, 1a).
 
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
-2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`): map groups run out at 127
-   (signed bytes) during Sinnoh; one region table instead of six hand-edited places. Owner
-   to answer its four questions; then fix before Sinnoh.
-3. Architecture review, what is left: B1 (one command re-imports Johto, checking the pinned
-   commit), A5 (move region code into our own files as it is touched), D2 (story play-through
-   tests: review phase 2). The review: `docs/reviews/2026-12-04-architecture.md`.
+2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`). Owner, 2026-12-04: room for 16
+   regions, every region treated the same, no taking others' updates. Under way on
+   `feature/map-folders`: map numbers unsigned, every region in the same four folders.
+   Then: the region table (one row a region, in place of six hand-edited places).
+3. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
+   region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
+   The review: `docs/reviews/2026-12-04-architecture.md`.
 4. Gen 1 Kanto's second pass (`IS_FRLG` choices), then Sinnoh to test the template.
 
 Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 ## Open questions for the owner
 
-- The scalability review's four questions (end of `docs/reviews/2026-12-04-scalability.md`).
+- The scalability review's questions 2-4 (end of `docs/reviews/2026-12-04-scalability.md`);
+  1 is answered (room for 16 regions, every region the same).
 
 ## Sources and setup
 
