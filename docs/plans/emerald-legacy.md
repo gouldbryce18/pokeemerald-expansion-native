@@ -30,7 +30,7 @@ moves, learnsets, abilities as tables), read 2026-12-04. Nothing below is built 
 | Pickup | expansion's table | Legacy's table by level (10 bands, 11 items each): data |
 | Species ability changes | | the spreadsheet's species table against ours: to list |
 | Move changes | | 131 changed moves: 9 already as Legacy, 122 to do; see question 1 |
-| Learnset changes | | Legacy's are Gen 3 learnsets with moves earlier; see question 2 |
+| Learnset changes | | **not taken** (owner, 2026-12-04): expansion's learnsets stay |
 | Trade evolutions without trading, not by level | the Linking Cord exists and 12 of 30 trade evolutions take it | Legacy itself uses levels for Haunter, Kadabra, Graveler, Machoke: we do not (owner). Linking Cord for the other 18 and/or a trade-back NPC: still undecided (owner) |
 | Hoenn only: Steven Champion, Wallace Sootopolis leader, Juan after the game | | story and trainer data; Legacy's teams are in the spreadsheet's trainer table |
 
@@ -54,8 +54,8 @@ The full comparison is made by a script from the spreadsheet (to be added as
 
 ## Questions for the owner
 
-Answered 2026-12-04: 1 (b) Legacy's numbers exactly; 2 (b) Legacy's learnsets as they are for
-the Gen 1-3 Pokémon; 4: Fast Save as proposed, no Fast Surf for now; 5: every breakable rock and
+Answered 2026-12-04: 1 (b) Legacy's numbers exactly; 2: neither, changed the same day: keep
+expansion's learnsets as they are, no Legacy learnset changes; 4: Fast Save as proposed, no Fast Surf for now; 5: every breakable rock and
 cut tree in every region. Open: 3 (trade evolutions) and 6 (sandstorm).
 
 
@@ -79,12 +79,11 @@ cut tree in every region. Open: 3 (trade evolutions) and 6 (sandstorm).
 
 1. The switches and small things: IV/EV on the Summary; hail's Def boost; the bigger bag and
    items to the PC; Fast Heal; tutors after the game.
-2. Moves (after question 1), with the script and a test per changed effect.
+2. Moves, with the comparison script.
 3. Abilities and species abilities, Pickup.
-4. Learnsets (after question 2).
-5. Trade evolutions (after question 3).
-6. Fast Save, Fast Surf, rocks and trees (after questions 4 and 5).
-7. Hoenn's story: Steven, Wallace, Juan.
+4. Trade evolutions (after question 3).
+5. Fast Save, rocks and trees.
+6. Hoenn's story: Steven, Wallace, Juan.
 
 Not in this plan, as the owner listed them: the excluded features, and the undecided ones (early
 fast travel, the medicine menu staying open, Match Call, stat buffs, earlier evolutions, species

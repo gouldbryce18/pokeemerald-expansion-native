@@ -525,7 +525,9 @@ The owner listed Emerald Legacy's features to build, for every region unless mar
 documentation, not its code (no license is stated). Decided:
 - **Moves**: Legacy's power, accuracy and PP exactly, also where that is below our modern value
   (26 values); its type and effect changes. Not its Ghost-special/Dark-physical split.
-- **Learnsets**: Legacy's level-up learnsets as they are for the Gen 1-3 Pokémon (Gen 3 movepools).
+- **Learnsets**: expansion's stay as they are; no Legacy learnset changes (first answered "Legacy's
+  as they are", changed the same day).
+- No battle tests for these changes (owner).
 - **Fast Save** (no overwrite question, no waits); **no Fast Surf** for now.
 - **Smashed rocks and cut trees stay cleared** everywhere, every region.
 - **Trade evolutions** never by level (Legacy uses levels for four): the Linking Cord, a trade-back
