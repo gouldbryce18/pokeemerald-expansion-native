@@ -744,7 +744,7 @@ void clean_heal_locations(vector<string> &valid_map_ids)
 // Output paths are directories with trailing path separators
 
 // Pokémon Universe: an Emerald build holds Hoenn and Kanto (with the Sevii Islands),
-// following Super Emerald (credited in docs/DECISIONS.md), and Johto (REGION_JOHTO), from
+// following Super Emerald (credited in docs/UNIVERSE_DECISIONS.md), and Johto (REGION_JOHTO), from
 // Heart & Soul through smithk200's port (tools/universe/import_gs.py). FRLG's copies of maps the two
 // games share (the link rooms, Birth Island, Navel Rock) are left out: Emerald's are used.
 static const vector<string> kantoExcludedMaps = {

@@ -129,7 +129,7 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
     those screens are done.
 13c. ~~Two Indigo Plateaus~~: decided 2026-12-04: both stay, the Gen 2 one is the port's.
 
-13e. **smithk200's own additions are cut** (owner decision 2026-12-04, `docs/DECISIONS.md`): the
+13e. **smithk200's own additions are cut** (owner decision 2026-12-04, `docs/UNIVERSE_DECISIONS.md`): the
     Fighting Dojo's VIP room, EV-training Pokémon, nurse and Ability changer; Route 4's Pokémon
     Center; Route 19's Kyogre cave; Seafoam's Groudon cave; the Kanto Safari Zone; New Bark's
     "world hub" and Tin Tower doors; Ecruteak's Battle Tower door; the S.S. Aqua's extra

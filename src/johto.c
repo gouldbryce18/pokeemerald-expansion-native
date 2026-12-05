@@ -1,6 +1,6 @@
 // Pokémon Universe: what Johto's imported scripts call that expansion lacks. Adapted from
 // smithk200's Gold-And-Silver-Gen-3-Decomp (Heart & Soul on expansion; used with the
-// owner's permission, docs/DECISIONS.md "Johto from Heart & Soul").
+// owner's permission, docs/UNIVERSE_DECISIONS.md "Johto from Heart & Soul").
 #include "global.h"
 #include "johto.h"
 #include "naming_screen.h"

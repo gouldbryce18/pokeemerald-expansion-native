@@ -23,7 +23,7 @@ Trainers (opponents_kanto.h): each FRLG trainer is Kanto's own, id
   KANTO_TRAINER_FLAGS_START (0x6C00) + its FRLG number, in Kanto's save space.
 
 Adapted from Super Emerald's tools/sfr/gen_kanto_flags.py and gen_kanto_vars.py
-(used with permission, docs/DECISIONS.md).
+(used with permission, docs/UNIVERSE_DECISIONS.md).
 
 Usage, from the repository root: python3 tools/universe/gen_kanto_ids.py
 Needs a host gcc. Run it again when flags.h, flags_frlg.h or vars_frlg.h change.

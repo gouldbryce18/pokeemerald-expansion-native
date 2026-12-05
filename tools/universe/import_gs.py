@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Imports Gen 2 maps (Johto, and later its Kanto) from smithk200's
 Gold-And-Silver-Gen-3-Decomp, a port of Pokémon Heart & Soul to pokeemerald-expansion
-(used with the owner's permission; docs/DECISIONS.md, "Johto from Heart & Soul").
+(used with the owner's permission; docs/UNIVERSE_DECISIONS.md, "Johto from Heart & Soul").
 
 What it copies, for the maps listed in tools/universe/gs_maps.json:
   - each map's map.json (marked REGION_JOHTO) and scripts.inc, into data/maps/<name>/

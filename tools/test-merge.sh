@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tools/test-merge.sh: the merge test set (docs/DECISIONS.md, "The merge test set: the PC and the handheld").
+# tools/test-merge.sh: the merge test set (docs/UNIVERSE_DECISIONS.md, "The merge test set: the PC and the handheld").
 # Only the two builds the game ships as are tested (owner decision, 2026-12-04):
 #
 #   PC        x86-64 Linux: a plain and a sanitized build (H11); run.sh, run_debug_menu.sh and

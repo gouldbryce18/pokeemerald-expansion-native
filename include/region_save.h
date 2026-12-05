@@ -3,7 +3,7 @@
 
 // Pokémon Universe: each region's own saved data (its story flags and vars, and later
 // whatever else belongs to it), in sectors of their own in every save slot
-// (SECTOR_ID_REGIONS_START..END, include/save.h; docs/DECISIONS.md, "A save sized for
+// (SECTOR_ID_REGIONS_START..END, include/save.h; docs/UNIVERSE_DECISIONS.md, "A save sized for
 // the whole game").
 //
 // Every region of enum Region has a fixed space of REGION_SAVE_SIZE bytes, whether or

@@ -2,7 +2,7 @@
 
 Every region of Pokémon Universe is set up the same way, kept separate from the others. This
 page is the checklist: a region is "in" when every line is met. Agreed with the owner on
-2026-12-04 (`docs/DECISIONS.md`, "The region template"); the architecture review that led to it
+2026-12-04 (`docs/UNIVERSE_DECISIONS.md`, "The region template"); the architecture review that led to it
 is `docs/reviews/2026-12-04-architecture.md`.
 
 Hoenn is Emerald itself and stays as expansion has it; it is the one exception, marked below.
