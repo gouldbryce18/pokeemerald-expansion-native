@@ -369,3 +369,20 @@ not installed in WSL).
 Before this, the set lived only in a session's scratch folder and did not
 include the handheld; the save scripts still expected save layout 1 (it
 is 2 since expansion 1.17.2) and were corrected.
+
+## 2026-12-04: Johto is frozen
+
+The owner: we no longer take anything from smithk200's port. Every Johto and Gen 2 Kanto map is
+in (397), the game builds without the port, and none of the port's own features are wanted, so
+re-running the import has nothing left to give. Keeping it as the only place our changes may live
+(patches and cut lists, the rule while importing) would have meant no map could be fixed in
+Porymap and every fix had to be written as a patch.
+
+So the imported files are ours now, edited by hand. `tools/universe/import_gs.py`,
+`gs_sprites.py`, `gen_johto_ids.py` and `gen_johto_trainers.py` (with `gs_maps.json` and
+`gs_patches/`) stay as the record of how Johto came in; each refuses to run unless
+`JOHTO_REIMPORT=yes-overwrite-hand-edits` is set. The 19 files they made say "Johto is frozen
+... edit by hand" in place of "do not edit by hand". The region template now says: an imported
+region keeps its importer rule while it is being imported and is frozen once complete. This
+replaces the review's B1 (one command to re-import).
+
