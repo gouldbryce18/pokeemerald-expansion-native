@@ -56,6 +56,8 @@ smoke() {
 echo "== PC (x86-64 Linux); logs in $out"
 python3 -I tools/universe/check_region_names.py > "$out/region_names.log" 2>&1
 check "region names" $? "$(tail -1 "$out/region_names.log" | cut -c1-80)"
+python3 -I tools/universe/gen_learnset_data.py --check > "$out/learnset_data.log" 2>&1
+check "learnset data" $? "$(tail -1 "$out/learnset_data.log" | cut -c1-80)"
 tools/build-native.sh --os linux > "$out/pc_build.log" 2>&1
 check "pc build" $?
 make -f Makefile.native -j"$jobs" native BITS=64 SANITIZE=1 > "$out/san_build.log" 2>&1

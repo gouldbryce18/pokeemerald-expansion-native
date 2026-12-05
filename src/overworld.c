@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe_learnsets.h"
 #include "bug_contest.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -691,6 +692,7 @@ static void LoadCurrentMapData(void)
     sLastMapSectionId = gMapHeader.regionMapSectionId;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     SetDataRegion(REGION_NONE); // Pokémon Universe: a script's `useregion` ends when the map changes
+    MarkCurrentRegionStarted(); // Pokémon Universe: its generation's learnsets unlock (universe_learnsets.h)
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
 }

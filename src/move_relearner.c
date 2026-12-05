@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe_learnsets.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_util.h"
@@ -918,9 +919,9 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
     u32 numMoves = 0;
     do
     {
-        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+        const struct LevelUpMove *learnset = GetPlayerLevelUpLearnset(species); // Pokémon Universe: the player's
 
-        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END && numMoves < MAX_RELEARNER_MOVES; i++)
         {
             if (learnset[i].level > level)
                 break;
@@ -981,7 +982,7 @@ static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves)
         if (!IsTmAvailable(item))
             continue;
 
-        if (!CanLearnTeachableMove(species, move))
+        if (!CanLearnTeachableMove(species, move) || !CanTmTeachMoveNow(species, move)) // Pokémon Universe: TMs by region
             continue;
 
         if (!BoxMonKnowsMove(mon, move))
@@ -1040,7 +1041,7 @@ static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)
 
     do
     {
-        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+        const struct LevelUpMove *learnset = GetPlayerLevelUpLearnset(species); // Pokémon Universe: the player's
 
         for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
         {
@@ -1093,7 +1094,7 @@ static bool32 HasRelearnerTMMoves(struct BoxPokemon *boxMon)
         if (!tmAvailable)
             continue;
 
-        if (!CanLearnTeachableMove(species, move))
+        if (!CanLearnTeachableMove(species, move) || !CanTmTeachMoveNow(species, move)) // Pokémon Universe: TMs by region
             continue;
 
         if (!BoxMonKnowsMove(boxMon, move))
