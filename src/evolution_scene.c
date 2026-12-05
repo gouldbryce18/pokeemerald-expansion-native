@@ -1546,6 +1546,14 @@ static void Task_UpdateBgPalette(u8 taskId)
             {
                 tNumCycles = 0;
                 tControlStage++;
+#ifdef PLATFORM_NATIVE
+                // The last stage is done: START_PAL below would read past the table (sanitizer)
+                if (tControlStage == (int)ARRAY_COUNT(sBgAnim_PaletteControl))
+                {
+                    DestroyTask(taskId);
+                    return;
+                }
+#endif
             }
             tPalStage = START_PAL;
         }

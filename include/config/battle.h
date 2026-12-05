@@ -335,6 +335,9 @@
 
 #define B_ABILITY_WEATHER               GEN_LATEST // In Gen6+, Ability-induced weather lasts 5 turns. In Gen5 and earlier, it lasted until the battle ended or until it was changed by another weather condition.
 #define B_STOCKPILE_KEEPS_DEFS          (!TESTING) // Pokémon Universe (Emerald Legacy): Spit Up and Swallow leave the Def and Sp. Def that Stockpile raised.
+#define B_MAGMA_ARMOR_WATER             (!TESTING) // Pokémon Universe (Emerald Legacy): Magma Armor takes 1/8 damage from Water moves (Magcargo: 4x becomes 0.5x).
+#define B_STENCH_EVASION                (!TESTING) // Pokémon Universe (Emerald Legacy): Stench lowers foes' accuracy against its user (x0.8, as Sand Veil in sandstorm) instead of the 10% flinch.
+#define B_SAND_VEIL_SPDEF               (!TESTING) // Pokémon Universe (Emerald Legacy): Sand Veil gets the Rock type's Sp. Def boost in sandstorm.
 #define B_HAIL_ICE_DEF_BOOST            (!TESTING) // Pokémon Universe (Emerald Legacy): hail raises Ice types' Defense by 1.5x, as snow does.
 #define B_SANDSTORM_SPDEF_BOOST         GEN_LATEST // In Gen4+, sandstorm increases the Sp. Def of Rock-type Pokémon by 1.5x.
 #define B_SANDSTORM_SOLAR_BEAM          GEN_LATEST // In Gen3+, sandstorm decreases the power of Solar Beam.

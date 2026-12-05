@@ -95,6 +95,10 @@
 #define FLIP    0
 #define NO_FLIP 1
 
+// Pokémon Universe: species_info_universe.h, at the end of the table, sets single fields of entries
+// above again (our changes); GCC takes the last value and warns, hence the pragma.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Woverride-init"
 const struct SpeciesInfo gSpeciesInfo[] =
 {
     [SPECIES_NONE] =
@@ -246,7 +250,12 @@ const struct SpeciesInfo gSpeciesInfo[] =
         //.perfectIVCount = NUM_STATS,
     },
     */
+
+#if !TESTING // expansion's tests check its engine with its own species data
+#include "species_info_universe.h"
+#endif
 };
+#pragma GCC diagnostic pop
 
 const struct EggData gEggDatas[EGG_ID_COUNT] =
 {

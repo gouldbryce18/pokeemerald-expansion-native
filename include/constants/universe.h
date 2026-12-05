@@ -47,4 +47,10 @@
 #define VAR_LINK_WIN_BRAG_STATE                     0x4209
 #define UNIVERSE_VARS_USED_END                      0x4209
 
+// The trade-evolution NPC's answers (TradeEvolutionNpc_Check, src/universe_trade_evolution.c)
+#define TRADE_EVO_NPC_NO             0 // it does not evolve by trading
+#define TRADE_EVO_NPC_EVOLVES        1 // it evolves now (with its partner, for Karrablast/Shelmet)
+#define TRADE_EVO_NPC_NEEDS_PARTNER  2 // it evolves only traded for another species (gStringVar1)
+#define TRADE_EVO_NPC_NEEDS_ITEM     3 // it evolves by trading while holding an item it lacks
+
 #endif // GUARD_CONSTANTS_UNIVERSE_H

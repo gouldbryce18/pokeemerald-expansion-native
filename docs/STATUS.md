@@ -36,8 +36,9 @@ Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten
   mark the region cleared through the debug menu (`tests/smoke/steps/`).
 - Merged 2026-12-05 (`feature/legacy-hoenn-league`, all 80 passed): Steven is Hoenn's Champion
   (Legacy's team), Wallace the Sootopolis Gym Leader, Juan back in the Gym after the Hall of Fame.
-- Next phase (owner): the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod)
-  and Legacy's abilities, together. Later: Fast Save; rocks and trees staying cleared; learnsets that
+- Merged 2026-12-05 (merge test 80/80): the trade-evolution NPC (Rustboro, Cerulean, Goldenrod)
+  and Legacy's abilities; also a fix for a crash when choosing a move to forget after an
+  evolution or level-up (natively). Later: Fast Save; rocks and trees staying cleared; learnsets that
   grow region by region (own branch).
 
 ## Next (in order)

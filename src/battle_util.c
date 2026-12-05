@@ -4388,7 +4388,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_STENCH:
-            if (IsBattlerAlive(gBattlerTarget)
+            if (!B_STENCH_EVASION // Pokémon Universe (Emerald Legacy): Stench raises evasion instead
+             && IsBattlerAlive(gBattlerTarget)
              && !gBattleStruct->unableToUseMove
              && RandomChance(RNG_STENCH, 1, 10)
              && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
@@ -7058,6 +7059,14 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
                 RecordAbilityBattle(battlerDef, ABILITY_THICK_FAT);
         }
         break;
+    case ABILITY_MAGMA_ARMOR: // Pokémon Universe (Emerald Legacy): an 8x Water resistance
+        if (B_MAGMA_ARMOR_WATER && moveType == TYPE_WATER)
+        {
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.125));
+            if (ctx->updateFlags)
+                RecordAbilityBattle(battlerDef, ABILITY_MAGMA_ARMOR);
+        }
+        break;
     case ABILITY_PURIFYING_SALT:
         if (moveType == TYPE_GHOST)
         {
@@ -7302,7 +7311,8 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     // sandstorm sp.def boost for rock types
     if (GetConfig(B_SANDSTORM_SPDEF_BOOST) >= GEN_4
 	 && attackerWeather & B_WEATHER_SANDSTORM
-	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
+	 && (IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
+	  || (B_SAND_VEIL_SPDEF && ctx->abilities[battlerDef] == ABILITY_SAND_VEIL)) // Pokémon Universe (Emerald Legacy)
 	 && !usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
     // snow def boost for ice types; Pokémon Universe: in hail too (B_HAIL_ICE_DEF_BOOST, Emerald Legacy)
@@ -10560,6 +10570,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     case ABILITY_SAND_VEIL:
         if (attackerWeather & B_WEATHER_SANDSTORM)
             calc = (calc * 80) / 100; // 1.2 sand veil loss
+        break;
+    case ABILITY_STENCH: // Pokémon Universe (Emerald Legacy): raises evasion, as Sand Veil in sandstorm
+        if (B_STENCH_EVASION)
+            calc = (calc * 80) / 100;
         break;
     case ABILITY_SNOW_CLOAK:
         if (attackerWeather & B_WEATHER_ICY_ANY)
