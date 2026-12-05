@@ -376,14 +376,43 @@ not the Windows `.exe`.
 - `native.yml` keeps the PC's jobs (every push to main or `ci/**`: the build,
   the platform gate and both replays; nightly: the suite, plain and
   sanitized) and gains `handheld` (every push and nightly): the AArch64 build
-  and its package, both replays under qemu-aarch64. Its packages differ from
-  the PC's (`native-setup`, input `aarch64`): Ubuntu does not install the
-  32-bit `gcc-multilib` beside the AArch64 cross-compiler.
+  and its package, both replays under qemu-aarch64. Its packages (`native-setup`,
+  input `aarch64`): `gcc-13-multilib` and `libc6-dev-i386` (the plain
+  `gcc-multilib` cannot be installed beside the AArch64 cross-compiler).
+- The PC job runs the platform gate's 64-bit parts only: no 32-bit lint or
+  unit tests (no 32-bit build ships, H1). The -m32 data-layout probe stays
+  in the build (it checks the GBA struct layout, not a 32-bit game), so the
+  handheld job installs the 32-bit headers too.
 - Removed: `windows.yml` (the Windows build and its tests), `release.yml` (a
   release archive for Linux and Windows) and the two actions only they used
   (`windows-cross-setup`, `delete-run-artifacts`). The Windows and macOS code
   stays in the platform layer; `.github/release/` (the archive's README and
   launcher) is kept for a release, should one be wanted.
 - The merged branches were deleted on GitHub as well (12 of them);
-  `work/macos` and `work/spike`, the port's own unmerged work, are kept.
+  `work/macos` and `work/spike`, the port's own unmerged work, were deleted
+  later the same day (owner); their last commits are the tags `archive/macos`
+  and `archive/spike`.
+
+## 2026-12-04: Past 32 MB is safe (Phase 0B, S1-S6 done)
+
+The game had grown past the GBA's 32 MB without a test made for it. With
+`SIZE_TEST_PAD_MB=256` (256 MB of filler linked first in the read-only data,
+so every map, script, picture and song sits past 288 MB), on the PC and the
+handheld (qemu):
+
+- S2: every region replay, run.sh and run_debug_menu.sh pass with the same
+  frame counts as unpadded: every map loads past 32 MB (S2 asked for one).
+- S3: dropped (owner): everything is linked in; separate region files only
+  if optional or downloadable regions are ever wanted.
+- S4: nothing assumes 32 MB. The limits left: code below 32 MB (script tag
+  bit; `gba_regions.ld` asserts it; 3.3 MB, 26.3 MB in the sanitized test
+  build), everything below 4 GB (H12), allocation-site labels within 512 MiB
+  (malloc). The debug menu's ROM size now shows the image and the room
+  below 4 GB.
+- S5: frame time unchanged (1.2-1.4 ms of work a frame, padded or not),
+  peak memory 12 MiB either way (pages load as they are touched).
+- S6: `make check` on the padded build: 5438 passed, 9 assumptions failed,
+  as unpadded.
+
+How the sizes scale to 9 regions: `docs/reviews/2026-12-04-scalability.md`.
 
