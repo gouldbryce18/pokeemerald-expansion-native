@@ -22,6 +22,7 @@
 #include <string.h>
 #include <sys/auxv.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 #include <ucontext.h>
 #include <unistd.h>
 
@@ -128,6 +129,16 @@ uintptr_t host_fault_general_register(const struct host_fault *fault, unsigned n
     return (uintptr_t)fault->context->uc_mcontext.gregs[general_slots[number % GENERAL_SLOT_COUNT]];
 }
 #endif /* i386 or x86-64 */
+
+/* --- host_process: the peak memory ------------------------------------------------ */
+
+long host_process_peak_memory_kib(void)
+{
+    struct rusage usage;
+    if (getrusage(RUSAGE_SELF, &usage) != 0)
+        return -1;
+    return usage.ru_maxrss; /* KiB on Linux (getrusage(2)) */
+}
 
 /* --- host_process: the executable's path ------------------------------------------ */
 

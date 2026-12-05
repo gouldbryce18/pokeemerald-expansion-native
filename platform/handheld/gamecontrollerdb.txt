@@ -1,0 +1,6 @@
+# The RG35XXSP's built-in buttons (the joystick ANBERNIC-keys) for SDL, which
+# the launcher passes in SDL_GAMECONTROLLERCONFIG. PortMaster's line, with x
+# and y swapped: SDL names the face buttons by an Xbox pad's places, so its
+# line put the button labelled X where the game expects Y (seen on the
+# device, 2026-12-04). Format: https://github.com/mdqinc/SDL_GameControllerDB
+19000000010000000100000000010000,ANBERNIC-keys,a:b0,b:b1,x:b2,y:b3,back:b8,guide:b6,start:b7,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpleft:h0.8,dpdown:h0.4,dpright:h0.2,leftx:a0,lefty:a1,lefttrigger:b9,righttrigger:b10,platform:Linux,

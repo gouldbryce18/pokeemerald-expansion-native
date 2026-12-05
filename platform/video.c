@@ -275,6 +275,23 @@ bool video_poll_events(void (*on_event)(const union SDL_Event *event, void *ctx)
     return keep_running;
 }
 
+void video_report(void)
+{
+    SDL_RendererInfo info;
+    int width = 0;
+    int height = 0;
+    if (!state.initialised || state.headless || state.renderer == NULL) {
+        (void)fprintf(stderr, MODULE ": no window\n");
+        return;
+    }
+    if (SDL_GetRendererInfo(state.renderer, &info) != 0 || SDL_GetRendererOutputSize(state.renderer, &width, &height) != 0) {
+        (void)sdl_error("SDL_GetRendererInfo");
+        return;
+    }
+    (void)fprintf(stderr, MODULE ": renderer %s (%s), output %dx%d\n", info.name,
+                  (info.flags & SDL_RENDERER_ACCELERATED) != 0u ? "accelerated" : "software", width, height);
+}
+
 void video_shutdown(void)
 {
     if (state.indicator != NULL)

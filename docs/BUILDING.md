@@ -413,6 +413,49 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 cat pokemonuniverse/log.txt      # ends "=== exit status 0"
 ```
 
+
+**The RG35XXSP's stock firmware (from `DeviceProbe`, 2026-12-04):** Ubuntu 22.04,
+kernel 4.9, glibc 2.35 (the game needs 2.34), 973 MB of memory. Ports run with
+`LD_LIBRARY_PATH=/usr/lib32:/usr/lib:/mnt/vendor/lib`, so the game gets
+`/usr/lib/libSDL2-2.0.so.0`, SDL 2.0.12 (the game needs 2.0.9). No `/dev/dri`:
+the screen is the framebuffer, 640x480 (640x960 double-buffered), 32 bits. Sound:
+ALSA, card 0 `audiocodec`. The buttons are the joystick `ANBERNIC-keys`
+(evdev bus 0x19, vendor 1, product 1, version 0x100). The card's games
+partition is `/mnt/mmc`. PortMaster is installed at `/roms/ports/PortMaster`.
+The stock ports in `Roms/PORTS` are all RetroArch cores: ours is the first
+native SDL program there.
+
+**What the launcher does on the device.** It uses the first controller mapping
+it finds: `pokemonuniverse/gamecontrollerdb.txt`, else the firmware's or
+PortMaster's (`/mnt/mod/ctrl`, `/roms/ports/PortMaster`), and says which in
+`log.txt`. It runs the game with `--perf` (frame time and peak memory every ~10
+s) and `--device-report` (SDL's version and drivers, the renderer, each
+joystick and whether SDL takes it for a game controller, and the first 300
+presses of keys and unmapped joysticks). If the buttons do nothing, press each
+one once in a known order, quit (power off if nothing works), and read
+`log.txt`: the `device_report: joystick ... button N` lines give the mapping
+line for `pokemonuniverse/gamecontrollerdb.txt`.
+
+**What the first device runs found (2026-12-04)**, and what the package does
+about it:
+- The buttons work through PortMaster's mapping, but SDL names face buttons by
+  an Xbox pad's places, so X and Y came out swapped. The package ships its own
+  `pokemonuniverse/gamecontrollerdb.txt` (PortMaster's line, x and y swapped).
+- To quit: hold **Select + Start** for about 2 seconds (any controller), or
+  Y (help) then X. Then shut the handheld down from its menu: switching it off
+  while the game writes leaves the card's games partition needing a repair
+  (Windows: F: > Properties > Tools > Check).
+- The help overlay's text was too small to read: the package's `settings.ini`
+  sets `scale = 1` (letters 2x on the screen; the game's picture is the same).
+- The sound was choppy, then low and crackly: SDL 2.0.12 said the device ran
+  at 65536, then 64000 Hz, but `--perf`'s playback-rate line showed it took
+  32000 frames a second, so half the sound was dropped. On aarch64 the
+  device is asked for 32000 Hz and `platform/resample.c` converts to it; the
+  device buffer is 2048 samples and the queue up to 10 frames. Confirmed
+  good by ear on the device (2026-12-04).
+- Speed: a frame's work was 13.8 ms of 16.7 at `-O1`, 11 ms with the platform
+  at `-O2` and `-mcpu=cortex-a53` (the aarch64 build's flags). Peak memory 37 MB.
+
 ## Windows (cross-build from Linux)
 
 The Windows executable is x86-64 only and is built on Linux with MinGW-w64

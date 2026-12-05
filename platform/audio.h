@@ -62,6 +62,13 @@ size_t audio_max_queued_frames(uint32_t sample_rate_hz);
 uint32_t audio_queued_bytes(void); /* 0 in silent mode */
 uint64_t audio_dropped_frames(void);
 uint64_t audio_underruns(void);
+
+/* Prints the device's rate and the buffer SDL gave to stderr (device_report.c). */
+void audio_report(void);
+
+/* The frames the device has taken from the queue so far, at its own rate
+ * (perf.c: how fast it really plays). 0 in silent mode. */
+uint64_t audio_device_frames_played(void);
 uint64_t audio_total_frames(void); /* frames accepted for queuing, silent or not */
 
 #endif /* AUDIO_H */

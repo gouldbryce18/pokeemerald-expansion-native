@@ -1159,6 +1159,7 @@ handheld-package: $(NATIVE_EXE)
 	cp $(HANDHELD_SOURCES)/device_probe.sh $(HANDHELD_PORTS)/DeviceProbe.sh
 	cp $(NATIVE_EXE) $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
 	cp $(HANDHELD_SOURCES)/settings.ini $(HANDHELD_GAME)/settings.ini
+	cp $(HANDHELD_SOURCES)/gamecontrollerdb.txt $(HANDHELD_GAME)/gamecontrollerdb.txt
 	chmod +x $(HANDHELD_PORTS)/PokemonUniverse.sh $(HANDHELD_PORTS)/DeviceProbe.sh $(HANDHELD_GAME)/$(NATIVE_EXE_NAME)
 	@echo "handheld-package: copy the Roms folder in $(HANDHELD_DIR) onto the SD card"
 else

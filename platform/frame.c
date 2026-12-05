@@ -16,6 +16,7 @@
 #include "audio.h"
 #include "audio_dump.h"
 #include "controller.h"
+#include "device_report.h"
 #include "dma.h"
 #include "fastforward.h"
 #include "flash.h"
@@ -29,6 +30,7 @@
 #include "lcd_status.h"
 #include "m4a_output.h"
 #include "overlay.h"
+#include "perf.h"
 #include "ppu.h"
 #include "psg.h"
 #include "save_file.h"
@@ -65,6 +67,7 @@ static struct {
     /* Sound. The grid is the one count of output samples: the PSG is asked
      * for this many and the FIFOs are read at the same points. */
     uint32_t audio_frames_queued;
+    uint32_t quit_chord_frames; /* frames Select + Start have been held (controller.h) */
     struct sound_grid grid;
     struct sound_mix_state mix;
     /* Fast-forward: the speed applied last (a frame_pacer multiplier), the
@@ -275,6 +278,20 @@ static void toggle_fullscreen(void)
     (void)video_set_fullscreen(!video_is_fullscreen());
 }
 
+/* Select + Start held for CONTROLLER_QUIT_CHORD_FRAMES ends the game after
+ * this frame, as closing the window does. */
+static void check_quit_chord(void)
+{
+    if (!controller_quit_chord_held()) {
+        frame.quit_chord_frames = 0;
+        return;
+    }
+    if (++frame.quit_chord_frames == CONTROLLER_QUIT_CHORD_FRAMES) {
+        (void)fprintf(stderr, "frame: Select + Start held: quitting\n");
+        frame.exit_requested = true;
+    }
+}
+
 /* video_poll_events' callback: controller hot-plug, the help overlay's keys
  * and the controller's functions, where Q or the controller's quit ends the
  * game after this frame as closing the window does, fast-forward's, and
@@ -284,6 +301,7 @@ static void on_sdl_event(const union SDL_Event *event, void *context)
 {
     (void)context;
     (void)input_handle_event(event);
+    device_report_handle_event(event);
     const struct controller_edge edge = controller_handle_event(event);
     if (overlay_handle_event(event) == OVERLAY_QUIT || overlay_handle_controller(&edge) == OVERLAY_QUIT)
         frame.exit_requested = true;
@@ -391,7 +409,10 @@ enum frame_result frame_run(void)
     mix_sound();
     present_and_read_keys();
     persist_save();
+    check_quit_chord();
+    perf_frame_work_done();
     frame_pacer_wait();
+    perf_frame_wait_done();
     finish_frame();
     return frame.exit_requested ? FRAME_EXIT : FRAME_CONTINUE;
 }

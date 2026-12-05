@@ -63,6 +63,12 @@ Music stand-ins have their own detailed list, `docs/MUSIC_PLACEHOLDERS.md` (item
   importer cut (Hoenn's maps): choosing one leaves you in the port. Worth trying:
   the Ice Path's sliding floors, the Dragon's Shrine quiz, and the double battle in Dragon's Den with
   Silver as partner (his team depends on `VAR_STARTER_MON`, which is Hoenn's/Kanto's starter: item 3).
+8h. **The handheld fixes of 2026-12-04, not yet tried on the device** (branch `feature/handheld`,
+  docs/BUILDING.md): X and Y now match the labels (the package's own `gamecontrollerdb.txt`), the
+  help overlay's text is readable (`scale = 1`), and holding Select + Start for ~2 s quits. The
+  sound fix (32000 Hz) is confirmed. Then step 5: a 15-30 minute play, memory and frame time from
+  `--perf`. If the card shows "dirty" again after a menu shutdown, the firmware does not unmount
+  it cleanly: work around it (e.g. sync the log and save after writing).
 
 ## 3. Accuracy and polish (check against Heart & Soul)
 

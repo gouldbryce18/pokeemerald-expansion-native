@@ -89,6 +89,9 @@ CC := $(TARGET_CC)
 AR := $(CROSS_PREFIX)ar
 WIDTH_CFLAGS :=
 WIDTH_ASFLAGS :=
+# The handheld's CPU (Allwinner H700: Cortex-A53), for the game and the
+# platform layer alike; it still runs on any ARMv8-A.
+TARGET_CFLAGS := -mcpu=cortex-a53
 ARCH_DIR_SUFFIX := -aarch64
 AARCH64_SYSROOT ?= /usr/aarch64-linux-gnu
 TARGET_RUN := qemu-aarch64 -L $(AARCH64_SYSROOT)

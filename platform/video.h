@@ -79,6 +79,9 @@ bool video_is_fullscreen(void);
  * or partial init, without init, and twice. */
 void video_shutdown(void);
 
+/* Prints the renderer's name and its output size to stderr (device_report.c). */
+void video_report(void);
+
 /* Writes frame as a binary PPM (P6, 8-bit RGB). Returns 0 on success. */
 int video_write_frame_ppm(const uint16_t *frame, const char *path);
 

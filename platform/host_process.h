@@ -56,4 +56,8 @@ bool host_process_restart_is_handler_safe(void);
  * of this process). Async-signal-safe, so a crash handler may call it. */
 _Noreturn void host_process_end(unsigned status);
 
+/* The most memory the process has held at once (its peak resident set), in
+ * KiB, or -1 if the system does not say (perf.c). */
+long host_process_peak_memory_kib(void);
+
 #endif /* PLATFORM_HOST_PROCESS_H */

@@ -3661,3 +3661,26 @@ per region at `0x6000 + (R-1)*0x1000` (special flags are at 0x4000 and the test 
 0x5000); a hidden item stores its flag in 13 bits counted from Hoenn's hidden-item flags, which
 cannot reach that far, so a hidden item on a region's map counts its flag from the region's
 block instead. Each block's storage in the save is unchanged, so saves made before stay valid.
+
+## 2026-12-04: The merge test set: the PC and the handheld
+
+The owner: the game ships as two builds, the PC's (x86-64 Linux, played in
+WSL) and the handheld's (AArch64, the RG35XXSP), so a merge proves those two
+and nothing else. `tools/test-merge.sh` runs the set (about an hour):
+
+- PC: a plain and a sanitized build (H11); `run.sh`, `run_debug_menu.sh`
+  and every region replay on both, with no sanitizer reports; `make check`
+  (expansion's own tests); the platform tests.
+- Handheld, under qemu-aarch64 (H9): the build and its package; `run.sh`,
+  `run_debug_menu.sh` and every region replay, each with the same frame
+  count as on the PC; a save carried PC -> handheld -> PC (the stages of
+  `tests/smoke/run_cross_os.sh`, which was made for Windows).
+
+Not in the set: Windows, macOS, 32-bit builds (H1) and the GBA ROM (H10).
+The port's GitHub workflows (`native.yml`, `windows.yml`, `release.yml`)
+still describe the port's targets; they run on GitHub when main is pushed
+and nightly, and whether they pass there is not checked from here (`gh` is
+not installed in WSL).
+Before this, the set lived only in a session's scratch folder and did not
+include the handheld; the save scripts still expected save layout 1 (it
+is 2 since expansion 1.17.2) and were corrected.
