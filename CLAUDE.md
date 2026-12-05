@@ -1,6 +1,6 @@
 # Pokémon Universe — instructions for Claude Code
 
-This folder is **pokeemerald-expansion-native** (uehlbran): a native 64-bit PC port of pokeemerald-expansion (pinned to expansion 1.17.1). We are using it as the base of a bigger project. Planning lives in a claude.ai Project ("Pokemon Universe"); this file carries the parts you need here.
+This folder is **pokeemerald-expansion-native** (uehlbran): a native 64-bit PC port of pokeemerald-expansion (pinned to expansion 1.17.2). We are using it as the base of a bigger project. Planning lives in a claude.ai Project ("Pokemon Universe"); this file carries the parts you need here.
 
 ## The project in one paragraph
 One Pokémon game containing all 9 main regions (Kanto → Paldea) and every Pokémon, played as one continuous journey with in-game region transitions and **no reboot**. GBA look and feel, built on pokeemerald-expansion, running as a **native build** (not a GBA ROM) so there is **no 32MB size limit**. Target device: **Anbernic RG35XXSP** (Allwinner H700, 4× Cortex-A53, 1 GB RAM, 64-bit ARM Linux, 640×480 screen), installed later as a PortMaster port. Development happens on Windows + WSL (Ubuntu 24.04) in VS Code.
@@ -8,24 +8,27 @@ One Pokémon game containing all 9 main regions (Kanto → Paldea) and every Pok
 ## Where we left off (read first)
 The owner works on two computers, and Claude's local memory does not travel between them. **`docs/STATUS.md` is the shared record of progress, decisions and open questions.** Read it at the start of a session; update it (and commit it with the work) whenever work is committed or a decision is made. Keep only computer-specific notes in local memory.
 
-## Where we are (original plan; see docs/STATUS.md for current state)
-- **Phase 0A (done):** port builds with `tools/build-native.sh --os linux` and runs (`./build/native64/pokeemerald-native`).
-- **Phase 0B (now): "Can it go past 32MB?"** — a go/no-go size test. Work on branch `size-test`.
-- Later phases: make it run like the final product (controller, 640×480, ARM64 CI) → prove Emerald can be edited → a one-room test region that transitions into Emerald's Littleroot and back (region files, per-region save sections) → handheld → grow the test room into Kanto.
+## Where we are (details in docs/STATUS.md)
+- **Done:** the port builds and runs on the PC (`tools/build-native.sh --os linux`, then
+  `./build/native64/pokeemerald-native`) and on the handheld (`make -f Makefile.native
+  handheld-package BITS=64 NATIVE_ARCH=aarch64`, docs/BUILDING.md). The game is far past 32 MB.
+  Regions in: Hoenn (Emerald), Gen 1 Kanto (expansion's FRLG maps), Johto with Gen 2 Kanto
+  (imported from smithk200's port). Every region follows `docs/REGION_TEMPLATE.md`.
+- **Open:** see docs/STATUS.md ("Next") and the one list of known problems, docs/FIXES.md.
+- **Later:** Gen 1 Kanto's second pass (`IS_FRLG` choices), then Sinnoh to test the template,
+  then the other regions; story play-through tests (review phase 2).
 
-## Phase 0B checks
-Run each on x86-64 first, then on an AArch64 build under `qemu-aarch64`. Suggested order: S4, S1, S2, S5, S6, S3.
+## Documents
+`docs/INDEX.md` says which documents are ours and which are expansion's or the native port's.
+Ours: STATUS (where we are), FIXES (known problems), GAME_CHANGES, REGION_TEMPLATE,
+UNIVERSE_DECISIONS (our decisions; DECISIONS.md is the port's), JOURNAL (the history).
 
-| # | Check | Pass when |
-|---|-------|-----------|
-| S1 | Add 64MB+ of dummy data built into the program | Builds, starts, reaches the title screen |
-| S2 | Put a copy of a real Emerald map (renamed, sign reads "past 32MB") **after** the padding; warp into it | Map loads, draws, sign reads correctly, can walk out |
-| S3 | Load 64MB+ from a separate file at runtime into low memory; read a map/text from the far end | Same as S2, for file-loaded data |
-| S4 | Find anything assuming game data fits the GBA 32MB cartridge window (checks against 0x08000000–0x09FFFFFF / 0x0A000000, linker or memory-map limits, build-tool size limits) | Nothing found, or each finding listed with a fix |
-| S5 | Memory use and frame time with padding in | Memory well under 512 MB; frame time unchanged |
-| S6 | Expansion's test suite on the padded build | Same results as unpadded |
-
-Report results as a short table (check, result, evidence). Keep padding/test code behind a build option so it can be switched off.
+## Testing
+- Before a merge into main: `tools/test-merge.sh` (about an hour): the PC's plain and sanitized
+  builds and the handheld's AArch64 build under qemu (docs/UNIVERSE_DECISIONS.md, "The merge
+  test set"). A merge needs every check to pass.
+- While working: the replays a change touches (`tests/smoke/*.replay`) and `make -C platform
+  test BITS=64` for platform code.
 
 ## Handheld-safe rules (always)
 - H1: Always build 64-bit. Never `-m32`.
