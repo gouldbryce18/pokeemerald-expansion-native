@@ -92,7 +92,7 @@ fast travel, the medicine menu staying open, Match Call, stat buffs, earlier evo
 earlier), and the unreviewed parts (rematches, TMs, berries, legendaries, gifts, the Frontier,
 Trainer Hill).
 
-## Learnsets that grow region by region (the owner's idea, 2026-12-04; not built yet)
+## Learnsets that grow region by region (the owner's idea, 2026-12-04; built 2026-12-05)
 
 Not an Emerald Legacy feature. Expansion has no switch for it: `P_LVL_UP_LEARNSETS` picks one
 generation's learnsets when the game is built. Its data covers every generation, though:
@@ -195,6 +195,16 @@ Seadra with a Dragon Scale, Karrablast with Shelmet (both), Onix without its ite
 Pikachu (won't). The check found an older crash, now fixed: choosing a move to forget after any
 evolution crashed natively (the summary screen's category icon; UPSTREAM_MODIFICATIONS).
 Not checked in the game: the three NPCs' places in their Centers.
+
+### As built (2026-12-05)
+- A region is started when one of its maps loads (`FLAG_REGION_STARTED_START` + its number), or
+  once cleared; the region the player is in always counts. Galar and Hisui are both generation 8.
+- **HMs are left out of the TM rule**: Gen 1 had no Rock Smash or Waterfall, and FireRed's Kanto
+  needs them; a region must never lack a Pokémon for an HM.
+- Gifts: `givemon`, and `createmon` for the player when the script names no moves. Starters too.
+- The Pokédex's move list still shows Gen 9's.
+- The Move Reminder's list is now capped at its 60 places (expansion's could overrun with long
+  lists; the merged lists are longer).
 
 ## Fast Save, rocks and trees (built 2026-12-05)
 Fast Save as decided (the "different game" warning kept). Rocks and trees: a flag each from

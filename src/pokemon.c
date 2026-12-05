@@ -38,6 +38,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "universe_learnsets.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -481,7 +482,20 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/level_up_learnsets/gen_1.h" // Yellow
 #endif
 
+// Pokémon Universe: gen 9's learnsets as a table, in the order every generation's table has
+// (include/universe_learnsets.h; src/universe_learnsets_gen*.c have the others)
+STATIC_ASSERT(P_LVL_UP_LEARNSETS >= GEN_9, UniverseLearnsetsAreGen9);
+#define LEARNSET(name) name,
+const struct LevelUpMove *const gLevelUpLearnsetsGen9[] =
+{
+#include "data/pokemon/level_up_learnset_index.h"
+};
+#undef LEARNSET
+const u32 gLevelUpLearnsetsCount = ARRAY_COUNT(gLevelUpLearnsetsGen9);
+
 #include "data/pokemon/teachable_learnsets.h"
+// Pokémon Universe: the generations whose games let each species learn each TM (TMs by region)
+#include "data/pokemon/teachable_generations.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
 #include "data/pokemon/form_change_tables.h"
@@ -1581,14 +1595,26 @@ void GiveMonInitialMoveset(struct Pokemon *mon)
     GiveBoxMonInitialMoveset(&mon->box);
 }
 
+// Pokémon Universe: the moveset from the learnset given (the player's gifts and eggs take
+// GetPlayerLevelUpLearnset's; everything else expansion's)
+static void GiveBoxMonInitialMovesetFrom(struct BoxPokemon *boxMon, const struct LevelUpMove *learnset);
+
 void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEduardo
 {
-    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    GiveBoxMonInitialMovesetFrom(boxMon, GetSpeciesLevelUpLearnset(GetBoxMonData(boxMon, MON_DATA_SPECIES)));
+}
+
+void GiveMonPlayerInitialMoveset(struct Pokemon *mon)
+{
+    GiveBoxMonInitialMovesetFrom(&mon->box, GetPlayerLevelUpLearnset(GetMonData(mon, MON_DATA_SPECIES)));
+}
+
+static void GiveBoxMonInitialMovesetFrom(struct BoxPokemon *boxMon, const struct LevelUpMove *learnset)
+{
     s32 level = GetLevelFromBoxMonExp(boxMon);
     s32 i;
     enum Move moves[MAX_MON_MOVES] = {MOVE_NONE};
     u8 addedMoves = 0;
-    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
 
     for (i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
     {
@@ -1674,7 +1700,7 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
 {
     enum Move retVal = MOVE_NONE;
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+    const struct LevelUpMove *learnset = GetPlayerLevelUpLearnset(species); // Pokémon Universe: the player's
 
     // since you can learn more than one move per level
     // the game needs to know whether you decided to
@@ -6210,7 +6236,7 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u8 level = GetMonData(mon, MON_DATA_LEVEL);
-    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+    const struct LevelUpMove *learnset = GetPlayerLevelUpLearnset(species); // Pokémon Universe: the player's
 
     // Since you can learn more than one move per level,
     // the game needs to know whether you decided to

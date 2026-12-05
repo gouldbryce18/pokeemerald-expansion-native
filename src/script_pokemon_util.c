@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe_learnsets.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
@@ -372,7 +373,19 @@ u32 ScriptGiveMonParameterized(u8 side, u8 slot, struct PokemonTemplate *monTemp
     CreateMonFromTemplate(&mon, monTemplate);
 
     if (side == B_SIDE_PLAYER)
+    {
+        // Pokémon Universe: a gift's moves, when the script names none, are from the player's
+        // learnset (include/universe_learnsets.h)
+        bool32 defaultMoves = TRUE;
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (monTemplate->moves[i] != MOVE_DEFAULT)
+                defaultMoves = FALSE;
+        }
+        if (defaultMoves)
+            GiveMonPlayerInitialMoveset(&mon);
         return GiveScriptedMonToPlayer(&mon, slot);
+    }
 
     assertf(slot < PARTY_SIZE, "invalid slot: %d", slot)
     {
@@ -388,6 +401,7 @@ u32 ScriptGiveMon(enum Species species, u8 level, enum Item item)
     u8 heldItem[2];
 
     CreateRandomMon(&mon, species, level);
+    GiveMonPlayerInitialMoveset(&mon); // Pokémon Universe: from the player's learnset
     if (item)
     {
         heldItem[0] = item;

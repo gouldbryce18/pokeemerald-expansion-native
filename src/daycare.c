@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe_learnsets.h"
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
@@ -866,9 +867,10 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
         motherMoves[i] = GetBoxMonData(mother, MON_DATA_MOVE1 + i);
     }
 
+    // Pokémon Universe: an egg's moves from the player's learnset (include/universe_learnsets.h)
     if (P_MOVE_INHERITANCE < GEN_6)
     {
-        GiveMonInitialMoveset(egg);
+        GiveMonPlayerInitialMoveset(egg);
         GiveParentEggMoves(egg, fatherMoves, eggSpecies);
         GiveParentTmMoves(egg, fatherMoves, eggSpecies);
         GiveParentSharedLevelUpMoves(egg, fatherMoves, motherMoves, eggSpecies);
@@ -876,7 +878,7 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
     }
     else
     {
-        GiveMonInitialMoveset(egg);
+        GiveMonPlayerInitialMoveset(egg);
         GiveParentSharedLevelUpMoves(egg, fatherMoves, motherMoves, eggSpecies);
         GiveParentEggMoves(egg, fatherMoves, eggSpecies);
         GiveParentEggMoves(egg, motherMoves, eggSpecies);

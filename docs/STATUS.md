@@ -38,8 +38,11 @@ Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten
   (Legacy's team), Wallace the Sootopolis Gym Leader, Juan back in the Gym after the Hall of Fame.
 - Merged 2026-12-05 (merge test 80/80): the trade-evolution NPC (Rustboro, Cerulean, Goldenrod)
   and Legacy's abilities; also a fix for a crash when choosing a move to forget after an
-  evolution or level-up (natively). Later: Fast Save; rocks and trees staying cleared; learnsets that
-  grow region by region (own branch).
+  evolution or level-up (natively).
+- Merged 2026-12-05 (merge test 82/82, both tested together): Fast Save; every rock and tree
+  keeps a flag of its own (stays cleared); learnsets and TMs by unlocked region (HMs exempt).
+  Not yet played by hand: the save, a smashed rock after leaving the map, a starter's Gen 3
+  moves, a TM refused in a Kanto-only game.
 
 ## Next (in order)
 

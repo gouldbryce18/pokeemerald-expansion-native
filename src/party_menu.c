@@ -1,4 +1,5 @@
 #include "global.h"
+#include "universe_learnsets.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2368,6 +2369,10 @@ static enum CanMoveBeLearned CanTeachMove(struct Pokemon *mon, enum Move move)
     if (GetMonData(mon, MON_DATA_IS_EGG))
         return CANNOT_LEARN_MOVE_IS_EGG;
     else if (!CanLearnTeachableMove(GetMonData(mon, MON_DATA_SPECIES_OR_EGG), move))
+        return CANNOT_LEARN_MOVE;
+    // Pokémon Universe: a TM teaches only what an unlocked generation's games allowed; a move
+    // tutor teaches as expansion says (include/universe_learnsets.h)
+    else if (gPartyMenu.action != PARTY_ACTION_MOVE_TUTOR && !CanTmTeachMoveNow(GetMonData(mon, MON_DATA_SPECIES), move))
         return CANNOT_LEARN_MOVE;
     else if (MonKnowsMove(mon, move) == TRUE)
         return ALREADY_KNOWS_MOVE;

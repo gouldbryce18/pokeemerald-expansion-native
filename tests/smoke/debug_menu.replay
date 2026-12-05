@@ -565,7 +565,15 @@ mash A until battle_main=HandleTurnActionSelectionState max 3000 # through the i
 wait 30  # the prompt is drawn
 dump a_battle
 screenshot a_battle
-mash A until in_battle=0 max 12000 # FIGHT with the first move, text and the next Pokemon, until the grunt is beaten
+# The level-100 Treecko's moves are its player's moves (include/universe_learnsets.h): in Hoenn,
+# Gen 3's last four, Agility, Slam, Detect, Giga Drain. FIGHT, then the cursor onto Giga Drain;
+# the battle keeps the cursor there, so A from then on uses it
+press A # FIGHT
+wait 30  # the move menu
+press RIGHT
+press DOWN
+wait 10
+mash A until in_battle=0 max 12000 # Giga Drain, text and the next Pokemon, until the grunt is beaten
 wait-until callback2=CB2_Overworld max 1500
 wait-until controls_locked=0 max 1500
 wait 20  # settle

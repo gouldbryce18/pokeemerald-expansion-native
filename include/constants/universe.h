@@ -31,7 +31,12 @@
 #define FLAG_REGION_CLEARED_KANTO                   0x7011
 #define FLAG_REGION_CLEARED_JOHTO                   0x7012
 #define FLAG_REGION_CLEARED_HOENN                   0x7013
-#define UNIVERSE_FLAGS_USED_END                     0x701F
+// (regions 1..MAX_REGIONS: up to 0x7020)
+// A region the player has been in: FLAG_REGION_STARTED_START + the region's number, set when a
+// map of the region loads (src/universe_learnsets.c). Its generation's learnsets and TMs are
+// then the player's Pokémon's (docs/plans/emerald-legacy.md, "Learnsets that grow by region").
+#define FLAG_REGION_STARTED_START                   0x7030
+#define UNIVERSE_FLAGS_USED_END                     0x704F
 
 // Vars
 // The trainer card (src/trainer_card.c), shown anywhere

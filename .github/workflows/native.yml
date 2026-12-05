@@ -112,6 +112,9 @@ jobs:
       - name: Every region map names only its own flags, vars and trainers (docs/UNIVERSE_DECISIONS.md)
         run: python3 -I tools/universe/check_region_names.py
 
+      - name: The region-by-region learnset data is what expansion's data makes
+        run: python3 -I tools/universe/gen_learnset_data.py --check
+
       - name: Every breakable rock and cuttable tree has its own flag (stays cleared)
         run: python3 -I tools/universe/obstacle_flags.py --check
 
