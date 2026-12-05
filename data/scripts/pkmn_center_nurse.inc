@@ -2,6 +2,7 @@ Common_EventScript_PkmnCenterNurse::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 0
+	goto_if_set FLAG_NURSE_FAST_HEAL, EventScript_PkmnCenterNurse_FastHeal @ Pokémon Universe
 .if !IS_FRLG
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard
@@ -22,6 +23,7 @@ EventScript_PkmnCenterNurse_HealPkmn::
 	call_if_eq VAR_0x8004, 1, EventScript_PkmnCenterNurse_IllTakeYourPkmn2
 	waitmessage
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn
+	setflag FLAG_NURSE_FAST_HEAL @ Pokémon Universe: later heals are fast
 	goto_if_unset FLAG_POKERUS_EXPLAINED, EventScript_PkmnCenterNurse_CheckPokerus
 	goto EventScript_PkmnCenterNurse_CheckTrainerHillAndUnionRoom
 	end
@@ -60,11 +62,25 @@ EventScript_PkmnCenterNurse_CheckTrainerHillAndUnionRoom::
 	goto_if_eq VAR_0x8008, 1, EventScript_PkmnCenterNurse_PlayerWaitingInUnionRoom
 	end
 
-@ VAR_0x8004 is 1 when player has Gold Card
+@ VAR_0x8004 is 1 when player has Gold Card, 2 for a fast heal (Pokémon Universe)
 EventScript_PkmnCenterNurse_ReturnPkmn::
 	goto_if_eq VAR_0x8004, 1, EventScript_PkmnCenterNurse_ReturnPkmn2
+	goto_if_eq VAR_0x8004, 2, EventScript_PkmnCenterNurse_ReturnPkmnFast
 	message gText_RestoredPkmnToFullHealth
 	waitmessage
+	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Bow
+	waitmovement 0
+	message gText_WeHopeToSeeYouAgain
+	return
+
+@ Pokémon Universe (Emerald Legacy's Fast Heal): after the first heal, no question and no
+@ "I'll take your POKéMON"; the heal, a bow and one line. Pokérus and the Union Room as before.
+EventScript_PkmnCenterNurse_FastHeal::
+	setvar VAR_0x8004, 2
+	goto EventScript_PkmnCenterNurse_HealPkmn
+	end
+
+EventScript_PkmnCenterNurse_ReturnPkmnFast::
 	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Bow
 	waitmovement 0
 	message gText_WeHopeToSeeYouAgain

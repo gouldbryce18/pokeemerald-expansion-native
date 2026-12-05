@@ -59,6 +59,8 @@ Common_Text_PartyIsFull:
 	.string "Your party is full.$"
 
 MoveTutor_EventScript_CanOnlyBeLearnedOnceFinite::
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: no warning after the game
+	goto_if_eq VAR_RESULT, TRUE, MoveTutor_EventScript_ReusableAfterGame
 	msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnceFinite, MSGBOX_YESNO
 	return
 

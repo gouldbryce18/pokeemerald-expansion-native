@@ -27,11 +27,11 @@
 /* sizeof(struct SaveBlock1), which src/save.c splits into chunks of
  * SECTOR_DATA_SIZE bytes, and the end of its last member (waldaPhrase):
  * the size less the tail padding, none at 32 bits. */
-#define SAVE_LAYOUT32_SAVEBLOCK1_SIZE 15496u
-#define SAVE_LAYOUT32_SAVEBLOCK1_DATA_END 15496u
+#define SAVE_LAYOUT32_SAVEBLOCK1_SIZE 16272u
+#define SAVE_LAYOUT32_SAVEBLOCK1_DATA_END 16272u
 
 /* objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT] (include/global.h). */
-#define SAVE_LAYOUT32_OBJECT_EVENT_TEMPLATES 3144u
+#define SAVE_LAYOUT32_OBJECT_EVENT_TEMPLATES 3920u
 #define SAVE_LAYOUT32_OBJECT_EVENT_TEMPLATE_COUNT 64u
 /* struct ObjectEventTemplate (include/global.fieldmap.h, packed): its size
  * and the offsets of script (a pointer) and of flagId, which filler
@@ -42,10 +42,10 @@
 
 /* flags, the member after the templates; everything from it up to
  * enigmaBerry (vars .. roamer) has no pointer. */
-#define SAVE_LAYOUT32_FLAGS 4680u
+#define SAVE_LAYOUT32_FLAGS 5456u
 
 /* enigmaBerry, a struct EnigmaBerry (include/global.berry.h). */
-#define SAVE_LAYOUT32_ENIGMA_BERRY 12720u
+#define SAVE_LAYOUT32_ENIGMA_BERRY 13496u
 #define SAVE_LAYOUT32_ENIGMA_BERRY_SIZE 52u
 /* Within it: berry.maxYield, which one byte of bit-fields (minYield,
  * waterBonus) follows; berry.description1 and berry.description2
@@ -60,6 +60,6 @@
 
 /* mysteryGift, the member after enigmaBerry; from it to the end of the
  * block there is no pointer. */
-#define SAVE_LAYOUT32_MYSTERY_GIFT 12772u
+#define SAVE_LAYOUT32_MYSTERY_GIFT 13548u
 
 #endif /* SAVE_LAYOUT32_H */

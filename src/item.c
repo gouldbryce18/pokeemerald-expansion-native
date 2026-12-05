@@ -467,6 +467,48 @@ bool32 AddPCItem(enum Item itemId, u16 count)
     return BagPocket_AddItem(&dummyPocket, itemId, count);
 }
 
+// Pokémon Universe (Emerald Legacy): an item the player is given or finds goes to the item PC
+// when its pocket is full. Never a key item, and not in the Battle Pyramid (its own bag).
+static bool8 sItemSentToPC;
+
+static bool32 CanSendItemToPC(enum Item itemId)
+{
+    enum Pocket pocket = GetItemPocket(itemId);
+    if (pocket >= POCKETS_COUNT || pocket == POCKET_KEY_ITEMS)
+        return FALSE;
+    return CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG);
+}
+
+bool32 CheckBagOrPCHasSpace(enum Item itemId, u16 count)
+{
+    struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;
+    if (CheckBagHasSpace(itemId, count))
+        return TRUE;
+    return CanSendItemToPC(itemId) && BagPocket_GetFreeSpaceForItem(&dummyPocket, itemId) >= count;
+}
+
+bool32 AddBagItemOrSendToPC(enum Item itemId, u16 count)
+{
+    sItemSentToPC = FALSE;
+    if (AddBagItem(itemId, count))
+        return TRUE;
+    if (CanSendItemToPC(itemId) && AddPCItem(itemId, count))
+    {
+        sItemSentToPC = TRUE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// The special ItemWasSentToPC: whether the last AddBagItemOrSendToPC put the item in the PC.
+// Reading it clears it, so a later message never reports an earlier item.
+bool8 ItemWasSentToPC(void)
+{
+    bool8 sent = sItemSentToPC;
+    sItemSentToPC = FALSE;
+    return sent;
+}
+
 static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket)
 {
     struct ItemSlot tempItem;

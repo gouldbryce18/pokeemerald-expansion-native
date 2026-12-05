@@ -12,6 +12,7 @@ EventScript_AfterWhiteOutHeal_Frlg::
 	end
 
 EventScript_PkmnCenterNurse_Frlg::
+	goto_if_set FLAG_NURSE_FAST_HEAL, EventScript_PkmnCenterNurse_FastHeal_Frlg @ Pokémon Universe
 	message Text_WelcomeWantToHealPkmn_Frlg
 	waitmessage
 	multichoice 19, 8, MULTI_YESNO, FALSE | (TRUE << 1)
@@ -26,8 +27,18 @@ EventScript_PkmnCenterNurse_HealPkmn_Frlg::
 	message Text_TakeYourPkmnForFewSeconds_Frlg
 	waitmessage
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg
+	setflag FLAG_NURSE_FAST_HEAL @ Pokémon Universe: later heals are fast
 	goto EventScript_PkmnCenterNurse_CheckTrainerTowerAndUnionRoom_Frlg
 	end
+
+@ Pokémon Universe (Emerald Legacy's Fast Heal): after the first heal, the heal, a bow and one line.
+EventScript_PkmnCenterNurse_FastHeal_Frlg::
+	incrementgamestat GAME_STAT_USED_POKECENTER
+	call EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg
+	applymovement VAR_LAST_TALKED, Movement_Bow
+	waitmovement 0
+	msgbox Text_WeHopeToSeeYouAgain_Frlg
+	return
 
 EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg::
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterLeft

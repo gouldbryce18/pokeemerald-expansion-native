@@ -81,7 +81,7 @@ PTEST(the_header_of_an_erased_chip_is_pinned_byte_for_byte)
     static const uint8_t expected_header[HEADER_BYTES] = {
         'P',  'E',  'N',  'S',  'A', 'V', 'E', 0, 1, 0, 0, 0, /* version 1 */
         0,    0,    0,    0,                                  /* pointer width, filled in below */
-        3,    0,    0,    0,                                  /* layout id 3 */
+        4,    0,    0,    0,                                  /* layout id 4 */
         0x00, 0x00, 0x10, 0x00,                               /* image size 1048576 */
         0x74, 0xAC, 0x6B, 0x95,                               /* CRC-32 0x956BAC74 */
     };

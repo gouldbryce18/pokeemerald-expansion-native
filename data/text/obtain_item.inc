@@ -8,6 +8,11 @@ gText_PutItemInPocket::
 	.string "{PLAYER} put away the {STR_VAR_2}\n"
 	.string "in the {STR_VAR_3} POCKET.$"
 
+@ Pokémon Universe: the bag was full (Std_ObtainItem, Std_FindItem, hidden items).
+gText_ItemSentToPC::
+	.string "The BAG is full, so {PLAYER} sent\n"
+	.string "the {STR_VAR_2} to the PC.$"
+
 gText_PlayerFoundOneItem::
 	.string "{PLAYER} found one {STR_VAR_2}!$"
 

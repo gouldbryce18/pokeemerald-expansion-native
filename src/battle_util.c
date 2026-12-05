@@ -7305,8 +7305,8 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
 	 && !usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-    // snow def boost for ice types
-    if (attackerWeather  & B_WEATHER_SNOW
+    // snow def boost for ice types; Pokémon Universe: in hail too (B_HAIL_ICE_DEF_BOOST, Emerald Legacy)
+    if (attackerWeather & (B_HAIL_ICE_DEF_BOOST ? (B_WEATHER_SNOW | B_WEATHER_HAIL) : B_WEATHER_SNOW)
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE)
 	 && usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));

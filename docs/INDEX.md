@@ -17,6 +17,7 @@ where our work touches them.
 | `MUSIC_PLACEHOLDERS.md` | Every stand-in song and what it stands in for |
 | `JOURNAL.md` | The history of the work up to 2026-12-04 (later: the commits) |
 | `reviews/` | Reviews of the project (the architecture review, 2026-12-04) |
+| `plans/` | Plans for work not started yet (Emerald Legacy's features, 2026-12-04) |
 | `INDEX.md` | This page |
 | `../CLAUDE.md` | Instructions for Claude Code: the project, the rules (H1-H12), how to work |
 

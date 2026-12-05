@@ -517,3 +517,24 @@ flags' room), and trainer ids at 0x1000 a region would reach 0x10000 at region 1
 - Found on the way, broken before: Continue on a save made in a map with no people (171 maps,
   Johto's bedroom, Sky Pillar 4F, Route 5 among them) crashed the PC build
   (`LoadSaveblockObjEventScripts`, `docs/UPSTREAM_MODIFICATIONS.md`).
+
+## 2026-12-04: Emerald Legacy's features
+
+The owner listed Emerald Legacy's features to build, for every region unless marked Hoenn-only
+(`docs/plans/emerald-legacy.md`, with what expansion already has). Built from Legacy's
+documentation, not its code (no license is stated). Decided:
+- **Moves**: Legacy's power, accuracy and PP exactly, also where that is below our modern value
+  (26 values); its type and effect changes. Not its Ghost-special/Dark-physical split.
+- **Learnsets**: expansion's stay as they are; no Legacy learnset changes (first answered "Legacy's
+  as they are", changed the same day).
+- No battle tests for these changes (owner).
+- **Fast Save** (no overwrite question, no waits); **no Fast Surf** for now.
+- **Smashed rocks and cut trees stay cleared** everywhere, every region.
+- **Trade evolutions** never by level (Legacy uses levels for four): the Linking Cord, a trade-back
+  NPC, or both, still open. Open too: whether sandstorm boosts Steel and Ground as well.
+- **Our battle changes stay out of expansion's tests** (2026-12-05): expansion's test suite
+  (`make check`) checks expansion's battle engine with expansion's own moves and rules, and many
+  of its tests use a move or rule we change only as an example. So our changes are off when
+  `TESTING` is set: rule switches are `(!TESTING)` (`B_HAIL_ICE_DEF_BOOST`,
+  `B_STOCKPILE_KEEPS_DEFS`), and move changes sit in `src/data/moves_info_universe.h`, which the
+  test build leaves out. Our changes themselves are checked by playing (no battle tests, owner).

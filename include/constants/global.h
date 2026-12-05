@@ -110,11 +110,13 @@ enum Language
 #define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
 
 // Bag constants
-#define BAG_ITEMS_COUNT 30
-#define BAG_KEYITEMS_COUNT 30
-#define BAG_POKEBALLS_COUNT 16
-#define BAG_TMHM_COUNT 64
-#define BAG_BERRIES_COUNT 46
+// Pokémon Universe (Emerald Legacy's bigger bag): 30, 30, 16, 64, 46 in expansion. Each must stay
+// below 255: the bag screen counts a pocket's slots (and Cancel) in a u8 (numItemStacks).
+#define BAG_ITEMS_COUNT 100
+#define BAG_KEYITEMS_COUNT 60
+#define BAG_POKEBALLS_COUNT 30
+#define BAG_TMHM_COUNT 120
+#define BAG_BERRIES_COUNT 70
 
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.
