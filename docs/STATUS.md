@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-05: Emerald Legacy's first batch is merged; the moves, Hoenn's wild
-Pokémon and Mom's Champion check wait on branches (plan: `docs/plans/emerald-legacy.md`).
+Last updated: 2026-12-05: Emerald Legacy's first batch, its moves and Hoenn's wild Pokémon are
+merged; Mom's Champion check waits on a branch (plan: `docs/plans/emerald-legacy.md`).
 
 ## In the game
 
@@ -27,10 +27,11 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
   (`feature/legacy`, all 80 merge checks passed): IVs/EVs on the summary screen, hail boosts Ice
   Defense, a bigger bag (save layout 4), items go to the PC when the bag is full, Fast Heal at
   Pokémon Centers, move tutors teach again once their region is cleared (the Hall of Fame sets
-  `FLAG_REGION_CLEARED_*`). Our battle changes are off in expansion's tests.
-- On branches, to merge next (each needs the merge test):
-  - `feature/legacy-moves`: Legacy's move changes (overrides in `src/data/moves_info_universe.h`)
-    and Hoenn's wild Pokémon (51 maps; Zangoose, Lunatone, Beldum…).
+  `FLAG_REGION_CLEARED_*`). Our battle changes are off in expansion's tests. Then
+  (`feature/legacy-moves`, all 80 passed): Legacy's move changes (overrides in
+  `src/data/moves_info_universe.h`) and Hoenn's wild Pokémon (51 maps; Zangoose, Lunatone,
+  Beldum…). The trade-evolution NPC's plan is decided (one per region).
+- On a branch, to merge next (needs the merge test):
   - `feature/mom-region-gate`: Mom offers the move to the next region only after the region's
     Champion is beaten.
 - Planned, not built: the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod);
