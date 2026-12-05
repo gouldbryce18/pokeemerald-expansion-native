@@ -173,6 +173,17 @@ jobs:
           set -o pipefail; mkdir -p ci-logs
           make -f Makefile.native -j"$(nproc)" handheld-package BITS=64 NATIVE_ARCH=aarch64 2>&1 | tee ci-logs/build.log
 
+      # qemu-user-binfmt installs the rule that runs AArch64 programs through
+      # qemu, but the runner does not load it (a replay ended with status 127:
+      # the kernel looked for /lib/ld-linux-aarch64.so.1 itself). Load it, and
+      # stop here unless an AArch64 program now runs.
+      - name: Run AArch64 programs through qemu
+        run: |
+          sudo systemctl restart systemd-binfmt || true
+          [ -e /proc/sys/fs/binfmt_misc/qemu-aarch64 ] || sudo update-binfmts --enable qemu-aarch64 || true
+          cat /proc/sys/fs/binfmt_misc/qemu-aarch64
+          build/native64-aarch64/pokeemerald-native --help > /dev/null
+
       - name: Gates d and e under qemu-aarch64
         run: |
           set -o pipefail; mkdir -p ci-logs
