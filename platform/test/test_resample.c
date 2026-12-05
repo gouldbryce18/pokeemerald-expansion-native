@@ -24,6 +24,13 @@ static int16_t *steady(size_t frames, int16_t left, int16_t right)
     return in;
 }
 
+/* out holds the values of expected, count of them. */
+static void expect_frames(const int16_t *out, const int16_t *expected, size_t count)
+{
+    for (size_t i = 0; i < count; i++)
+        PT_ASSERT_EQ_INT(out[i], expected[i]);
+}
+
 PTEST(a_second_at_65536_gives_a_second_at_48000)
 {
     struct resample_state state;
@@ -68,7 +75,7 @@ PTEST(the_same_rate_is_a_copy_one_frame_late)
     size_t n = resample_run(&state, in, 4u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 4);
     int16_t expected[8] = {0, 0, 10, 11, 20, 21, 30, 31};
-    PT_ASSERT_MEM_EQ(out, expected, sizeof expected);
+    expect_frames(out, expected, sizeof expected / sizeof expected[0]);
 }
 
 PTEST(half_the_rate_takes_every_other_frame)
@@ -80,7 +87,7 @@ PTEST(half_the_rate_takes_every_other_frame)
     size_t n = resample_run(&state, in, 4u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 2);
     int16_t expected[4] = {0, 0, 20, 21};
-    PT_ASSERT_MEM_EQ(out, expected, sizeof expected);
+    expect_frames(out, expected, sizeof expected / sizeof expected[0]);
 }
 
 PTEST(twice_the_rate_draws_the_line_between)
@@ -92,7 +99,7 @@ PTEST(twice_the_rate_draws_the_line_between)
     size_t n = resample_run(&state, in, 2u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 4);
     int16_t expected[8] = {0, 0, 50, -50, 100, -100, 150, -150};
-    PT_ASSERT_MEM_EQ(out, expected, sizeof expected);
+    expect_frames(out, expected, sizeof expected / sizeof expected[0]);
 }
 
 PTEST(chunks_of_any_size_give_the_same_output)

@@ -31,7 +31,7 @@ runs:
       run: |
         packages="build-essential gcc-multilib g++-multilib libc6-dev-i386 pkg-config git python3 libpng-dev libsdl2-dev ccache python3-yaml"
         if [ "$AARCH64" = true ]; then
-          packages="build-essential pkg-config git python3 libpng-dev libsdl2-dev ccache python3-yaml gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user qemu-user-binfmt"
+          packages="build-essential gcc-13-multilib libc6-dev-i386 pkg-config git python3 libpng-dev libsdl2-dev ccache python3-yaml gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user qemu-user-binfmt"
         fi
         if [ "$LINT_TOOLS" = true ]; then
           packages="$packages clang clang-format clang-tidy cppcheck"
