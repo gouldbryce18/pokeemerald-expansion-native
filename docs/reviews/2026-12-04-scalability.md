@@ -119,4 +119,8 @@ build; do it with the region table (1b), not before.
    numbers in every region").
 3. ~~1c, 1d~~ answered: count the real heal locations first; no test tiers for now (the merge
    test is ~15 minutes; look again past ~30).
-4. ~~3~~ answered: yes, split the big data files per region, with the region table.
+4. 3: first answered yes; then put off (owner, 2026-12-04) until the owner starts on their own
+   art, because Porymap edits only the single files (`wild_encounters.json`, `layouts.json`,
+   `map_groups.json`): split files joined by the build would lose Porymap's edits. The choices
+   then: keep the single files (with a tool showing one region's part), split with a "split
+   back" tool and a build check, or split only the wild encounters (`docs/FIXES.md` G3).
