@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Imports Gen 2 maps (Johto, and later its Kanto) from smithk200's
+"""RETIRED 2026-12-04: Johto is frozen; its files are edited by hand (docs/UNIVERSE_DECISIONS.md).
+Kept as the record of how Johto was imported.
+
+Imports Gen 2 maps (Johto, and later its Kanto) from smithk200's
 Gold-And-Silver-Gen-3-Decomp, a port of Pokémon Heart & Soul to pokeemerald-expansion
 (used with the owner's permission; docs/UNIVERSE_DECISIONS.md, "Johto from Heart & Soul").
 
@@ -630,6 +633,12 @@ def save_patches(src):
 
 
 if __name__ == '__main__':
+    # Johto is frozen (docs/UNIVERSE_DECISIONS.md, "Johto is frozen"): its imported files are
+    # edited by hand now, and running this again would overwrite those edits.
+    if os.environ.get('JOHTO_REIMPORT') != 'yes-overwrite-hand-edits':
+        sys.exit(f'{os.path.basename(__file__)} is retired: Johto is frozen since 2026-12-04 and its files are edited '
+                 'by hand (docs/UNIVERSE_DECISIONS.md, "Johto is frozen"). To run it anyway, set '
+                 'JOHTO_REIMPORT=yes-overwrite-hand-edits.')
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if len(args) != 1:
         sys.exit(__doc__)

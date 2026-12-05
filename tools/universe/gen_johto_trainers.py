@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generates Johto's own trainer table: src/data/trainers_johto.party and
+"""RETIRED 2026-12-04: Johto is frozen; its files are edited by hand (docs/UNIVERSE_DECISIONS.md).
+Kept as the record of how Johto was imported.
+
+Generates Johto's own trainer table: src/data/trainers_johto.party and
 include/constants/opponents_johto.h.
 
 smithk200's Gen 2 port (see import_gs.py) keeps its trainers in Emerald's table, reusing
@@ -227,6 +230,12 @@ def main(src):
 
 
 if __name__ == '__main__':
+    # Johto is frozen (docs/UNIVERSE_DECISIONS.md, "Johto is frozen"): its imported files are
+    # edited by hand now, and running this again would overwrite those edits.
+    if os.environ.get('JOHTO_REIMPORT') != 'yes-overwrite-hand-edits':
+        sys.exit(f'{os.path.basename(__file__)} is retired: Johto is frozen since 2026-12-04 and its files are edited '
+                 'by hand (docs/UNIVERSE_DECISIONS.md, "Johto is frozen"). To run it anyway, set '
+                 'JOHTO_REIMPORT=yes-overwrite-hand-edits.')
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     main(os.path.abspath(sys.argv[1]))

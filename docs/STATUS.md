@@ -33,9 +33,9 @@ handheld → PC; `make check` 5438 passed, unchanged).
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
-2. Architecture review, what is left: B1 (one command re-imports Johto, checking the pinned
-   commit), A5 (move region code into our own files as it is touched), D2 (story play-through
-   tests: review phase 2). The review: `docs/reviews/2026-12-04-architecture.md`.
+2. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
+   region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
+   The review: `docs/reviews/2026-12-04-architecture.md`.
 3. Gen 1 Kanto's second pass (`IS_FRLG` choices), then Sinnoh to test the template.
 
 Everything known to be broken or untested: `docs/FIXES.md` (the one list).
