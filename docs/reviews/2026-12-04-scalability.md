@@ -48,7 +48,7 @@ maps 0-126 in a group**, not 255.
 
 Do it before Sinnoh: every map added in a small group now is a group spent.
 
-### 1b. Adding a region edits six shared places by hand
+### 1b. Adding a region edits six shared places by hand — done 2026-12-04
 Each region so far added `if Kanto ... else if Johto ...` branches in: the trainer table lookup
 (`include/data.h`), the trainer's "beaten" flag (`src/battle_setup.c`), vars and flags storage,
 new-game clearing and the slot checks (`src/event_data.c`), the debug menu's flag and var ranges
@@ -59,14 +59,21 @@ and count, save space, name), filled once per region; the shared code loops over
 region becomes one row plus its generated headers. Convert Kanto and Johto now, while there are
 two.
 
-### 1c. Heal locations: 90 of 255 (watch)
+### 1c. Heal locations: 90 of 255 (watch) — counted 2026-12-04
+
+Counted: 22 of Johto's 47 were named by nothing (the port's `*_POKEMON_CENTER` duplicates and
+five others) and are removed: 67 now (Hoenn and Kanto 42, Johto with Gen 2 Kanto 25). At 25 a
+region the six to come bring it to ~217 of 255: it fits; widen to `u16` if a region needs more
+than ~35.
+
 Heal location ids are `u8`. Hoenn and Kanto have 43, Johto 47: at Johto's rate the six regions
 add ~280, over the limit. **Suggestion:** count only real Pokémon Centers and homes (the
 white-out and Fly targets); if it still tops ~240, widen to `u16` (`SaveBlock1` stores the last
 one as a `WarpData`, not the id, so the save is unaffected).
 
 ### 1d. The test set's run time (watch)
-The merge set (`tools/test-merge.sh`) takes about an hour with 16 region replays; each region
+The merge set (`tools/test-merge.sh`) takes about 15 minutes with 16 region replays (first
+estimated at an hour; measured 2026-12-04); each region
 adds ~5 replays of 10-20 minutes each under the sanitizer and qemu. At 9 regions: ~3 hours.
 **Suggestion:** two tiers: a merge runs the opening, the debug menu and the replays of the
 regions the change touches; the full set runs nightly on GitHub (it runs the PC's suite there
@@ -84,8 +91,8 @@ already).
 | Story flags | 3,072 a region | Johto ~575 | fits |
 | Trainers | 1,024 a region | Johto 415 | fits |
 | Vars | 256 a region | Johto 63 | fits |
-| Region slots | 10 (flag blocks 0x6000-0xFFFF) | 3 used | exactly 10: an 11th needs a new scheme |
-| Region save space | 7,872 bytes a region (2 sectors), 3 spare sectors | Johto ~1 KB | fits; the Day-Care (J1) adds ~300 bytes |
+| Regions | 16 (`MAX_REGIONS`; the same numbers in every region, since 2026-12-04) | 3 used | 9 or 10 |
+| Region save space | 3,968 bytes a region (1 sector: 2,880 for its own data), 6 spare sectors | Johto ~1 KB | fits; the Day-Care (J1) adds ~300 bytes |
 | Map sections | 8,189 (16 bits) | 316 | ~800 |
 | Layouts | 65,535 (16 bits) | 1,183 | ~3,000 |
 | Object event graphics | 4,096 before the Pokémon bit | 430 | ~1,500 |
