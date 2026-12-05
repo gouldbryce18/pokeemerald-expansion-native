@@ -10,7 +10,7 @@
 #             a save carried PC -> handheld -> PC.
 #
 # Usage, from anywhere:  tools/test-merge.sh [OUTDIR]     (default: a new directory under /tmp)
-# Prints a line per check and a summary; exit 0 when every check passes. Takes about an hour.
+# Prints a line per check and a summary; exit 0 when every check passes. Takes about 15 minutes; longer after a clean build.
 set -u
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 2

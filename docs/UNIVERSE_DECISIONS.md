@@ -351,7 +351,7 @@ block instead. Each block's storage in the save is unchanged, so saves made befo
 
 The owner: the game ships as two builds, the PC's (x86-64 Linux, played in
 WSL) and the handheld's (AArch64, the RG35XXSP), so a merge proves those two
-and nothing else. `tools/test-merge.sh` runs the set (about an hour):
+and nothing else. `tools/test-merge.sh` runs the set (about 15 minutes; longer after a clean build):
 
 - PC: a plain and a sanitized build (H11); `run.sh`, `run_debug_menu.sh`
   and every region replay on both, with no sanitizer reports; `make check`
@@ -431,4 +431,48 @@ So the imported files are ours now, edited by hand. `tools/universe/import_gs.py
 ... edit by hand" in place of "do not edit by hand". The region template now says: an imported
 region keeps its importer rule while it is being imported and is frozen once complete. This
 replaces the review's B1 (one command to re-import).
+
+## 2026-12-04: No outside updates; every region treated the same
+
+The owner: we do not take updates from anyone else again, expansion included
+(pinned at 1.17.2 for good). And every region is treated the same, Hoenn
+included. So expansion's code is ours to change like any other; keeping
+expansion's files untouched for an easier upgrade is no longer a reason to
+leave something as it is. (Logging changes in `GAME_CHANGES.md` and
+`UPSTREAM_MODIFICATIONS.md` goes on, as the record of what differs from
+expansion; trimming `UPGRADING.md` and the like is for later.)
+
+## 2026-12-04: Map folders: the same for every region, room for 16 regions
+
+The scalability review (`docs/reviews/2026-12-04-scalability.md`, 1a): maps
+are found by folder (map group) and number, both stored as *signed* bytes
+in the saved warps and the warp functions, so only folders 0-126 worked;
+104 were in use with 3 of the 9 regions. The owner: room for 16 regions, no
+cap on a region's size, every region the same.
+
+- Folder and map numbers are unsigned bytes everywhere they are kept or
+  passed (`WarpData`, `HealLocation`, the warp functions; 29 places):
+  folders 0-254. The save's size is unchanged.
+- Every region has the same four folders, `gMapGroup_<Region>_Outdoor`
+  (towns, routes), `_Indoor` (buildings), `_Dungeons`, `_Special` (frontier,
+  safari, ships, islands), plus one `gMapGroup_Shared` (the link rooms and
+  our test room). A folder holds 254 maps, then carries on in `_2`.
+  `tools/universe/map_folders.py` files the maps; `tools/mapjson` refuses
+  other names, a folder over 254 maps and a map at `MAP_DYNAMIC`'s number.
+  104 folders became 13: about 5 a region, so 16 regions take ~80 of 253,
+  and a region can hold ~1,000 maps before it needs a second folder of a kind.
+- Append-only, as before: folders keep their places, new ones go at the end.
+- Code that read meaning into a folder now asks the folder's kind
+  (`GetMapGroupFolder`: the Pokédex area screen) or the map's region (Johto's
+  rival name, `IsGen2Map`); Hoenn's legendary weather checked "folder 0" and
+  now names Hoenn's towns folder.
+- Found on the way, broken since Kanto came in: a map left out of the build
+  (FRLG's copies of the link rooms, Birth Island and Navel Rock) was still
+  numbered, so every later map of its folder was one off: all 54 of Kanto's
+  special areas (Trainer Tower, the Sevii specials) loaded their neighbour,
+  and Kanto's Pokémon Centers' link-room doors led past their folder. Now a
+  left-out map takes no number and its name stands for Emerald's map
+  (`MAP_UNION_ROOM_FRLG` is `MAP_UNION_ROOM`): one set of link rooms.
+- `tools/universe/retarget_warp_replays.py` renumbers the debug menu's warps
+  in the test replays when numbers move.
 

@@ -11,9 +11,13 @@ no region owns (docs/UNIVERSE_DECISIONS.md, "Map folders: the same for every reg
     gMapGroup_Shared              the link rooms (reached from a menu) and our test room
 
 A folder holds at most MAX_MAPS maps; past that it carries on in <name>_2, <name>_3, ...
-Maps keep their order: within a folder they come in the order of the old folders, so the
-ranges some code checks (secret bases, the Battle Frontier, the Battle Pyramid's squares) stay
-in one piece. The build checks the result (tools/universe/check_map_folders.py).
+
+Append-only (docs/REGION_TEMPLATE.md): saves and replays hold folder and map numbers, so a
+folder that already exists keeps its place and its maps keep theirs. New maps go at the end of
+their folder, new folders (a new region's, or an overflow _2) at the end of the list. Within a
+folder maps come in the order of the folders they came from, so the ranges some code checks
+(secret bases, the Battle Frontier, the Battle Pyramid's squares) stay in one piece.
+tools/mapjson checks the names and the limits when it builds.
 
 Usage: tools/universe/map_folders.py [--check]   (--check: change nothing; exit 1 if the
 folders are not already as this script would make them)
@@ -83,19 +87,22 @@ def regroup(groups):
             else:
                 kind = kind_of_old_folder(old)
             buckets.setdefault((region_of(m), kind), []).append(m)
-    out = {'group_order': []}
+    folders = {}  # name -> maps, in the canonical order (a first run's order)
 
     def add(name, maps):
         for i in range(0, len(maps), MAX_MAPS):
-            folder = name if i == 0 else f'{name}_{i // MAX_MAPS + 1}'
-            out['group_order'].append(folder)
-            out[folder] = maps[i:i + MAX_MAPS]
+            folders[name if i == 0 else f'{name}_{i // MAX_MAPS + 1}'] = maps[i:i + MAX_MAPS]
 
     add('gMapGroup_Shared', shared)
     for region in REGIONS:
         for kind in KINDS:
             if (region, kind) in buckets:
                 add(f'gMapGroup_{region}_{kind}', buckets[(region, kind)])
+    # Folders that exist keep their place; new ones follow.
+    order = [g for g in groups['group_order'] if g in folders]
+    order += [g for g in folders if g not in order]
+    out = {'group_order': order}
+    out.update({g: folders[g] for g in order})
     return out
 
 

@@ -16,7 +16,12 @@ Gen 2 Kanto. That overstates some (Alola, Galar) and understates none by much.
 
 ## 1. Limits we will hit
 
-### 1a. Map groups: 104 of 127 used (critical)
+### 1a. Map groups: 104 of 127 used (critical) — done 2026-12-04
+
+Decided (owner: room for 16 regions, no cap on a region's size, every region the same) and done
+on `feature/map-folders`: unsigned bytes, and every region in the same four folders (104 became
+13). The record: `docs/UNIVERSE_DECISIONS.md`, "Map folders: the same for every region".
+
 A map is addressed by group and number. The saved warp data (`struct WarpData`, also the last
 heal location, the escape and dive warps) and every warp function take them as **signed** bytes
 (`s8`, 29 places): a group or map number of 128 or more becomes negative, and
@@ -101,7 +106,7 @@ build; do it with the region table (1b), not before.
 ---
 
 ## Questions for the owner
-1. 1a: widen map group and number to unsigned bytes, and cap new regions at ~8 full groups each?
+1. ~~1a~~ answered: unsigned bytes, the same four folders for every region (no cap).
 2. 1b: the region table, converting Kanto and Johto now?
 3. 1c, 1d: count real heal locations first; two-tier tests (touched regions at merge, all nightly)?
 4. 3: split the big data files per region, with the region table?

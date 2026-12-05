@@ -62,6 +62,6 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 - To play: `./pokemoninfinite` in the project folder (builds what changed, then starts the game).
 - Tests at merge time: after each change, build it, commit it (noting it is untested) and let
-  the owner try it. Before a merge into main: `tools/test-merge.sh` (about an hour). Re-record
+  the owner try it. Before a merge into main: `tools/test-merge.sh` (about 15 minutes; longer after a clean build). Re-record
   replays that are out of date.
 - Explain in plain language; the owner is new to C.
