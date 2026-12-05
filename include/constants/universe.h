@@ -22,7 +22,10 @@
 #define FLAG_OPENED_START_MENU                      0x7008
 // The trainer card
 #define FLAG_SYS_SET_TRAINER_CARD_PROFILE           0x7009
-#define UNIVERSE_FLAGS_USED_END                     0x7009
+// Fast Heal (Emerald Legacy): set by the first heal at any Pokémon Center; after it, nurses heal
+// without the question and the long lines (data/scripts/pkmn_center_nurse*.inc)
+#define FLAG_NURSE_FAST_HEAL                        0x700A
+#define UNIVERSE_FLAGS_USED_END                     0x700A
 
 // Vars
 // The trainer card (src/trainer_card.c), shown anywhere
