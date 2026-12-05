@@ -39,6 +39,8 @@ struct perf_state {
     uint32_t over_budget;
     uint64_t work_sum;
     uint64_t work_max;
+    uint64_t report_start;     /* the counter at the start of this report's frames */
+    uint64_t played_before;    /* audio_device_frames_played at that time */
     uint64_t underruns_before; /* the audio counts at the last report */
     uint64_t dropped_before;
 };
@@ -53,6 +55,7 @@ void perf_init(void)
         return;
     state.on = true;
     state.counter_hz = hz;
+    state.report_start = SDL_GetPerformanceCounter();
     state.budget_ticks = hz * GBA_CYCLES_PER_FRAME / GBA_CPU_HZ;
     (void)fprintf(stderr, MODULE ": a frame has %.2f ms; a report every %u frames\n",
                   (double)(state.budget_ticks * US_PER_SECOND / hz) / US_PER_MS, PERF_REPORT_FRAMES);
@@ -66,6 +69,17 @@ static double ticks_to_ms(uint64_t ticks)
 static void report(void)
 {
     long peak_kib = host_process_peak_memory_kib();
+    /* Real time: the frames should take frames / 59.7275 s, and the device
+     * should play its own rate's worth of sound a second. */
+    const uint64_t now = SDL_GetPerformanceCounter();
+    const uint64_t played = audio_device_frames_played();
+    const double seconds = state.report_start != 0u ? (double)(now - state.report_start) / (double)state.counter_hz : 0.0;
+    if (seconds > 0.0)
+        (void)fprintf(stderr, MODULE ": %u frames in %.2f s (%.2f a second); the sound device played %.0f samples a second\n",
+                      (unsigned)state.frames, seconds, state.frames / seconds,
+                      (double)(played - state.played_before) / seconds);
+    state.report_start = now;
+    state.played_before = played;
     (void)fprintf(stderr, MODULE ": frames %llu-%llu: work average %.2f ms, longest %.2f ms, %u over the frame's time; ",
                   (unsigned long long)(state.frame_count + 1u),
                   (unsigned long long)(state.frame_count + state.frames), ticks_to_ms(state.work_sum / state.frames),

@@ -74,6 +74,7 @@ static struct {
     uint16_t device_buffer_samples; /* what SDL gave, which may differ from DEVICE_BUFFER_SAMPLES */
     uint32_t device_rate_hz;        /* the device's rate: sample_rate_hz unless converted (above) */
     struct resample_state resample; /* used when device_rate_hz differs */
+    uint64_t device_frames_queued;  /* every frame handed to SDL, at the device's rate */
 } state = {.paused = true};
 
 /* The converted sound of one call to SDL_QueueAudio, at most. */
@@ -142,6 +143,7 @@ int audio_init(uint32_t sample_rate_hz, enum audio_output output)
     state.silent = (output == AUDIO_SILENT);
     state.paused = true;
     state.dropped_frames = 0;
+    state.device_frames_queued = 0;
     state.underruns = 0;
     state.total_frames = 0;
     state.initialised = true;
@@ -180,6 +182,7 @@ static int queue_converted(const int16_t *stereo, size_t frames)
         const size_t out = resample_run(&state.resample, stereo, piece, resample_buffer, RESAMPLE_BUFFER_FRAMES);
         if (out > 0u && SDL_QueueAudio(state.device, resample_buffer, (Uint32)(out * BYTES_PER_SAMPLE_FRAME)) != 0)
             return sdl_error("SDL_QueueAudio");
+        state.device_frames_queued += out;
         stereo += piece * CHANNELS;
         frames -= piece;
     }
@@ -216,6 +219,7 @@ int audio_queue(const int16_t *stereo, size_t frames)
     if (state.device_rate_hz == state.sample_rate_hz) {
         if (SDL_QueueAudio(state.device, stereo, (Uint32)(frames * BYTES_PER_SAMPLE_FRAME)) != 0)
             return sdl_error("SDL_QueueAudio");
+        state.device_frames_queued += frames;
     } else if (queue_converted(stereo, frames) != 0) {
         return -1;
     }
@@ -275,4 +279,12 @@ void audio_report(void)
                   state.device_rate_hz != state.sample_rate_hz ? " (converted here)" : "",
                   (unsigned)state.device_buffer_samples, 1000.0 * state.device_buffer_samples / state.device_rate_hz,
                   DEVICE_BUFFER_SAMPLES, MAX_QUEUED_VIDEO_FRAMES);
+}
+
+uint64_t audio_device_frames_played(void)
+{
+    if (!state.initialised || state.silent)
+        return 0;
+    const uint64_t waiting = SDL_GetQueuedAudioSize(state.device) / BYTES_PER_SAMPLE_FRAME;
+    return state.device_frames_queued > waiting ? state.device_frames_queued - waiting : 0u;
 }
