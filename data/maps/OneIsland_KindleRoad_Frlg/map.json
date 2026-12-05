@@ -216,7 +216,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_13"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_1"
     },
     {
       "type": "object",
@@ -230,7 +230,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_15"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_2"
     },
     {
       "type": "object",
@@ -244,7 +244,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_16"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_3"
     },
     {
       "type": "object",
@@ -258,7 +258,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_17"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_4"
     },
     {
       "type": "object",
@@ -272,7 +272,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_18"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_5"
     },
     {
       "type": "object",
@@ -286,7 +286,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_19"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_6"
     },
     {
       "type": "object",
@@ -300,7 +300,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1A"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_7"
     },
     {
       "type": "object",
@@ -314,7 +314,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1B"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_8"
     },
     {
       "type": "object",
@@ -328,7 +328,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1C"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_9"
     },
     {
       "type": "object",
@@ -342,7 +342,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1D"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_10"
     },
     {
       "type": "object",
@@ -356,7 +356,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1E"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_11"
     },
     {
       "type": "object",
@@ -370,7 +370,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_1F"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_12"
     },
     {
       "type": "object",
@@ -384,7 +384,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_11"
+      "flag": "FLAG_CLEARED_ONE_ISLAND_KINDLE_ROAD_13"
     },
     {
       "type": "object",

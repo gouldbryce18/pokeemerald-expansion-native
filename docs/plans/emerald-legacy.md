@@ -195,3 +195,7 @@ Seadra with a Dragon Scale, Karrablast with Shelmet (both), Onix without its ite
 Pikachu (won't). The check found an older crash, now fixed: choosing a move to forget after any
 evolution crashed natively (the summary screen's category icon; UPSTREAM_MODIFICATIONS).
 Not checked in the game: the three NPCs' places in their Centers.
+
+## Fast Save, rocks and trees (built 2026-12-05)
+Fast Save as decided (the "different game" warning kept). Rocks and trees: a flag each from
+`tools/universe/obstacle_flags.py` (GAME_CHANGES); new regions: `docs/REGION_TEMPLATE.md`.

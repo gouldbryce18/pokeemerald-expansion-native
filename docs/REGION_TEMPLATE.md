@@ -76,6 +76,10 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 - [ ] Its flags, vars and trainers' "beaten" flags in the numbers above; hidden items' flags in
       its block (a hidden item's flag is counted from the start of the block). Its maps name
       only its own (`check_region_names.py`); anything of the whole journey is the universe's.
+- [ ] Its breakable rocks and cuttable trees stay cleared: add the region to `REGIONS` in
+      `tools/universe/obstacle_flags.py` (a range in its block, 0x6A00-0x6AFF as Kanto's and
+      Johto's) and to `check_region_names.py`'s headers, then run the script; the merge test runs
+      its `--check`.
 - [ ] Its row in the region table (`gRegionInfo`, `src/regions.c`), `keepsOwnData` TRUE.
 - [ ] Its own 8 badges. Obedience and HM use go by the badges of the region the player is in.
       Nothing to write: scripts use `FLAG_BADGE01_GET`-`08` as in Emerald, and the flag code leads
