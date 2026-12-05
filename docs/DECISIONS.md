@@ -3678,7 +3678,9 @@ and nothing else. `tools/test-merge.sh` runs the set (about an hour):
 
 Not in the set: Windows, macOS, 32-bit builds (H1) and the GBA ROM (H10).
 The port's GitHub workflows (`native.yml`, `windows.yml`, `release.yml`)
-still describe the port's targets; they do not run, as nothing is pushed.
+still describe the port's targets; they run on GitHub when main is pushed
+and nightly, and whether they pass there is not checked from here (`gh` is
+not installed in WSL).
 Before this, the set lived only in a session's scratch folder and did not
 include the handheld; the save scripts still expected save layout 1 (it
 is 2 since expansion 1.17.2) and were corrected.
