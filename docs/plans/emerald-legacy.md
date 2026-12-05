@@ -31,7 +31,7 @@ moves, learnsets, abilities as tables), read 2026-12-04. Nothing below is built 
 | Species ability changes | | the spreadsheet's species table against ours: to list |
 | Move changes | | 131 changed moves: 9 already as Legacy, 122 to do; see question 1 |
 | Learnset changes | | **not taken** (owner, 2026-12-04): expansion's learnsets stay |
-| Trade evolutions without trading, not by level | the Linking Cord exists and 12 of 30 trade evolutions take it | Legacy itself uses levels for Haunter, Kadabra, Graveler, Machoke: we do not (owner). Linking Cord for the other 18 and/or a trade-back NPC: still undecided (owner) |
+| Trade evolutions without trading, not by level | the Linking Cord exists and 12 of 30 trade evolutions take it | Legacy itself uses levels for Haunter, Kadabra, Graveler, Machoke: we do not (owner). Decided 2026-12-05: an NPC, one per region (owner); no Linking Cord. Plan below |
 | Hoenn only: Steven Champion, Wallace Sootopolis leader, Juan after the game | | story and trainer data; Legacy's teams are in the spreadsheet's trainer table |
 
 ## The moves, compared with ours
@@ -58,7 +58,7 @@ the effects by hand (`docs/GAME_CHANGES.md`). Legacy's effect texts were read fr
 
 Answered 2026-12-04: 1 (b) Legacy's numbers exactly; 2: neither, changed the same day: keep
 expansion's learnsets as they are, no Legacy learnset changes; 4: Fast Save as proposed, no Fast Surf for now; 5: every breakable rock and
-cut tree in every region. Open: 3 (trade evolutions) and 6 (sandstorm).
+cut tree in every region. Open: 6 (sandstorm). 3 answered 2026-12-05 (an NPC).
 
 
 1. **Moves below ours** (26 values): (a) keep whichever is higher, ours or Legacy's, but take
@@ -68,7 +68,7 @@ cut tree in every region. Open: 3 (trade evolutions) and 6 (sandstorm).
    Gen 3: a move Legacy gives earlier is learned at Legacy's level if that is earlier than ours,
    and a move Legacy adds is added; (b) use Legacy's learnsets as they are for the Gen 1-3
    Pokémon (Gen 3 movepools: no moves from later games).
-3. **Trade evolutions**: Linking Cord, a trade-back NPC, or both (open since the list).
+3. **Trade evolutions**: answered 2026-12-05: an NPC, one per region, and the Pokémon stays the player's.
 4. **Fast Save and Fast Surf**: Legacy's documentation only names them. Proposed: Fast Save
    skips the "already a saved game, overwrite?" question and the save's waits; Fast Surf moves at
    running speed on water (B held). Or something else?
@@ -120,3 +120,52 @@ Decided:
 The owner reviewed Legacy's main-game location changes (51 Hoenn maps) and took them all.
 Not taken (not reviewed yet): Legacy's post-game tables (42 maps switch Pokémon after the
 Champion; needs new code), Altering Cave, the Battle Pike and Pyramid.
+
+## Trade evolutions: the NPC (planned 2026-12-05, not built)
+The owner's choice: an NPC who "trades" a Pokémon away and straight back so that it evolves, one
+NPC per region, and the Pokémon stays the player's.
+
+**What the player sees.** Talking to the NPC: "Got a Pokémon that evolves by trading? I'll trade
+with you and send it right back!" The player picks a party Pokémon (the party menu, as the Move
+Tutor and Day Care do). If it can evolve by trade now, the trade evolution scene plays ("…is
+evolving!", the player may not cancel, as in a real trade), and it is the player's again. If not:
+"That one won't evolve by trading." with a hint when the cause is a held item ("Seadra needs to
+hold something…") is a maybe, not planned.
+
+**The Pokémon stays the player's.** Its original trainer, ID, nickname, level, moves and
+friendship do not change: it obeys as before and gets no traded-Pokémon EXP bonus. Only the
+species changes, as a real trade evolution does it (held items such as the Metal Coat are used
+up, as in a trade).
+
+**Which Pokémon.** All 30 trade evolutions expansion knows, through its own check
+(`GetEvolutionTargetSpecies(mon, EVO_MODE_TRADE, …)`, `src/pokemon.c`), so none are listed by
+hand and new ones come with expansion upgrades:
+- 12 plain (Kadabra, Machoke, Graveler, Haunter, Boldore, Gurdurr, …);
+- 16 holding an item (Onix + Metal Coat, Seadra + Dragon Scale, Poliwhirl + King's Rock, …);
+- Karrablast and Shelmet, which evolve only when traded for each other: if the player picks one
+  and has the other in the party, both evolve (the second scene right after the first). With
+  only one: "It needs a trading partner… a Shelmet, maybe?"
+
+Learnsets that grow by region (its own plan) do not affect this: the species changes, the moves
+stay.
+
+**Where (one per region; proposed, the owner may move them).** Each in a Pokémon Center of a
+city the player reaches early, so Kadabra and Machoke can evolve soon after they're caught:
+- Hoenn: Rustboro City (Abra and Machop are near; Graveler soon after);
+- Kanto (Gen 1, FRLG maps): Cerulean City;
+- Johto: Goldenrod City;
+- Gen 2 Kanto: none needed (Johto's is reachable; or Saffron if the owner wants one);
+- later regions: one each, chosen when the region is added (`docs/REGION_TEMPLATE.md` gets a line).
+
+**How it is built.**
+- One shared script (`data/scripts/trade_evolution_npc.inc`) that every region's NPC calls, plus
+  the NPC object on each chosen map (each region's own map, `REGION_TEMPLATE.md`'s rules).
+- Two specials in a new `src/universe_trade_evo.c`: one that answers whether the chosen party
+  Pokémon can evolve by trade now (and whether it lacks a partner), one that starts the trade
+  evolution scene (`TradeEvolutionScene`, `src/evolution_scene.c`) and returns to the script
+  when it ends. For the pair, the partner is the other party Pokémon.
+- No save changes; no new flags.
+- Tests: a replay that gives a Kadabra and a Seadra holding a Dragon Scale, talks to the NPC, and
+  checks the party's species afterwards (`party_species` fact or a dump), on the PC and the
+  handheld; plus the opening and debug-menu replays.
+- Logged in `docs/GAME_CHANGES.md`.
