@@ -17,7 +17,7 @@
 #define SPECIAL_SECTOR_SENTINEL 0xB39D
 
 // Pokémon Universe: the save is sized for the whole game (all regions, every Pokémon), not
-// the GBA's 128 KiB chip: 256 sectors, 1 MiB (docs/DECISIONS.md, "A save sized for the
+// the GBA's 128 KiB chip: 256 sectors, 1 MiB (docs/UNIVERSE_DECISIONS.md, "A save sized for the
 // whole game"). Each part has room to grow, so nothing moves when a region is added.
 // Each save slot has 64 sectors:
 #define SECTOR_ID_SAVEBLOCK2          0

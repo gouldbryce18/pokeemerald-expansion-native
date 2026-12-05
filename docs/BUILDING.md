@@ -284,7 +284,7 @@ in place, which would reach through a link into the GBA build's file.
 ## FireRed and LeafGreen (reference builds)
 
 Expansion's FireRed and LeafGreen build natively too, as a reference for the
-Kanto work (`DECISIONS.md`, "FireRed builds natively as a reference"):
+Kanto work (`UNIVERSE_DECISIONS.md`, "FireRed builds natively as a reference"):
 
 ```
 tools/build-native.sh --os linux --game firered          # build/native64-firered/pokeemerald-native
@@ -298,7 +298,7 @@ Emerald's, and a save of the other pointer width is refused, not converted.
 
 ## Gates
 
-**This project (2026-12-03, `DECISIONS.md`, "CI checks only the 64-bit native
+**This project (2026-12-03, `UNIVERSE_DECISIONS.md`, "CI checks only the 64-bit native
 game"):** gate (c) is dropped, since no GBA ROM is shipped. The 32-bit builds
 in (a), (b), (d), (e) and (f) and the whole of (h) are not required: run them
 with `BITS=64` only (the 64-bit build itself still checks its data against the

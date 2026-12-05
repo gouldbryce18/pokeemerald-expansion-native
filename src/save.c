@@ -37,7 +37,7 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
  * Sectors 132 - 255:   spare
  *
  * Pokémon Universe: the GBA's chip had 32 sectors (14 per slot); this layout is sized
- * for the whole game (include/save.h; docs/DECISIONS.md, "A save sized for the whole game").
+ * for the whole game (include/save.h; docs/UNIVERSE_DECISIONS.md, "A save sized for the whole game").
  *
  * There are two save slots for saving the player's game data. We alternate between
  * them each time the game is saved, so that if the current save slot is corrupt,

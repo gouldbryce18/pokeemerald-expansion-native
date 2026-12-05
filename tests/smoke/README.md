@@ -31,7 +31,7 @@ ASAN_OPTIONS=halt_on_error=0 tests/smoke/run.sh build/native64-san/pokeemerald-n
 ASAN_OPTIONS=halt_on_error=0 tests/smoke/run_debug_menu.sh build/native64-san/pokeemerald-native out-san/
 ```
 
-`--update` is run on the 64-bit build (`CLAUDE.md` H1). The 32-bit build differs on `25_saved.ppm` only: a cry 2 frames longer in the first battle (`docs/DECISIONS.md`, 2026-12-02).
+`--update` is run on the 64-bit build (`CLAUDE.md` H1). The 32-bit build differs on `25_saved.ppm` only: a cry 2 frames longer in the first battle (`docs/UNIVERSE_DECISIONS.md`, 2026-12-02).
 
 `run.sh` builds nothing. It runs the replay with `--headless --silent
 --unthrottled --rtc-fixed 1700000000` and a save file and RTC offset file in
@@ -120,7 +120,7 @@ value. Both `run.sh` and `run_debug_menu.sh` run them, as the first lines of the
 
 ## The key sequence
 
-The player is the boy JOEY, named by New Game (no speech, no naming screen; `docs/DECISIONS.md`, 2026-12-02). The names are `opening.replay`'s dump names.
+The player is the boy JOEY, named by New Game (no speech, no naming screen; `docs/UNIVERSE_DECISIONS.md`, 2026-12-02). The names are `opening.replay`'s dump names.
 
 | Step | Keys | Waits for |
 |---|---|---|

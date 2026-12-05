@@ -39,7 +39,7 @@
 # `native64` (the plain 64-bit build and suite) and `native64-san` (the
 # sanitized build, both replays and the suite). The GBA ROM job and the
 # 32-bit jobs (`gba`, `native32`, `native32-san`, `cross-width`) were removed
-# on 2026-12-03 (docs/DECISIONS.md, "CI checks only the 64-bit native game"):
+# on 2026-12-03 (docs/UNIVERSE_DECISIONS.md, "CI checks only the 64-bit native game"):
 # this project ships no GBA ROM and no 32-bit build.
 #
 # Upstream's build.yml (the GBA ROMs) is removed (same decision). docs.yml and

@@ -46,7 +46,7 @@
  * The GBA's chip had 32 ("128 KBytes - 1Mbit Flash ROM", the count in
  * expansion's MX29L010 and LE26FV10N1TS entries); Pokémon Universe's save is
  * sized for the whole game, 256 sectors, 1 MiB (include/save.h;
- * docs/DECISIONS.md, "A save sized for the whole game"). No real chip is that
+ * docs/UNIVERSE_DECISIONS.md, "A save sized for the whole game"). No real chip is that
  * size: the native chip has no banks and no GBA counterpart to match. */
 #define FLASH_SECTOR_SIZE 0x1000u
 #define FLASH_SECTOR_COUNT 256u
