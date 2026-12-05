@@ -42,6 +42,12 @@
 # on 2026-12-03 (docs/UNIVERSE_DECISIONS.md, "CI checks only the 64-bit native game"):
 # this project ships no GBA ROM and no 32-bit build.
 #
+# The handheld (job `handheld`, every push and nightly): the AArch64 build and
+# package for the RG35XXSP and both replays under qemu-aarch64 (rule H9). The
+# Windows and release workflows (windows.yml, release.yml) were removed on
+# 2026-12-04: the game ships as the PC build and the handheld build only
+# (docs/UNIVERSE_DECISIONS.md, "The GitHub checks: the PC and the handheld").
+#
 # Upstream's build.yml (the GBA ROMs) is removed (same decision). docs.yml and
 # labels.yml are not this file's concern: they are filtered to master and
 # upcoming, which this repository does not have (UPSTREAM_MODIFICATIONS.md).
@@ -112,6 +118,61 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: replay-outputs-push
+          # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
+          path: |
+            out/**/*.txt
+            out/**/*.log
+            out/**/*.ppm
+            out/**/*.png
+            out/**/*.sav
+            out/**/*.rtc
+            out/**/*.diff
+            out/**/*.replay
+            out/**/*.all
+            out/**/*.known-patterns
+          if-no-files-found: ignore
+
+  handheld:
+    name: The handheld (AArch64 build and package, replays under qemu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      QEMU_LD_PREFIX: /usr/aarch64-linux-gnu
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/native-setup
+        with:
+          ccache-name: handheld
+          aarch64: true
+
+      - name: Cache SDL2 for AArch64 (built from its pinned tarball)
+        uses: actions/cache@v4
+        with:
+          path: build/sdl2-aarch64
+          key: sdl2-aarch64-${{ runner.os }}-${{ hashFiles('Makefile.native') }}
+
+      - name: SDL2 for AArch64
+        run: make -f Makefile.native sdl2-aarch64 BITS=64 NATIVE_ARCH=aarch64
+
+      - name: The handheld build and its package
+        run: |
+          make -f Makefile.native -j"$(nproc)" handheld-package BITS=64 NATIVE_ARCH=aarch64
+
+      - name: Gates d and e under qemu-aarch64
+        run: |
+          tests/smoke/run.sh build/native64-aarch64/pokeemerald-native out/open-arm
+          tests/smoke/run_debug_menu.sh build/native64-aarch64/pokeemerald-native out/dbg-arm
+
+      - name: ccache statistics
+        if: always()
+        run: ccache -s
+
+      - name: Keep the replay outputs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-outputs-handheld
           # No braces in these patterns: @actions/glob sets nobrace, so {a,b} matches nothing.
           path: |
             out/**/*.txt

@@ -362,10 +362,28 @@ and nothing else. `tools/test-merge.sh` runs the set (about an hour):
   `tests/smoke/run_cross_os.sh`, which was made for Windows).
 
 Not in the set: Windows, macOS, 32-bit builds (H1) and the GBA ROM (H10).
-The port's GitHub workflows (`native.yml`, `windows.yml`, `release.yml`)
-still describe the port's targets; they run on GitHub when main is pushed
-and nightly, and whether they pass there is not checked from here (`gh` is
-not installed in WSL).
+GitHub's checks follow the same rule (next entry).
 Before this, the set lived only in a session's scratch folder and did not
 include the handheld; the save scripts still expected save layout 1 (it
 is 2 since expansion 1.17.2) and were corrected.
+
+## 2026-12-04: The GitHub checks: the PC and the handheld
+
+The owner: trim GitHub's checks to the two builds the game ships as. "The PC"
+is the Linux x86-64 build run from WSL (the window `./pokemoninfinite` opens),
+not the Windows `.exe`.
+
+- `native.yml` keeps the PC's jobs (every push to main or `ci/**`: the build,
+  the platform gate and both replays; nightly: the suite, plain and
+  sanitized) and gains `handheld` (every push and nightly): the AArch64 build
+  and its package, both replays under qemu-aarch64. Its packages differ from
+  the PC's (`native-setup`, input `aarch64`): Ubuntu does not install the
+  32-bit `gcc-multilib` beside the AArch64 cross-compiler.
+- Removed: `windows.yml` (the Windows build and its tests), `release.yml` (a
+  release archive for Linux and Windows) and the two actions only they used
+  (`windows-cross-setup`, `delete-run-artifacts`). The Windows and macOS code
+  stays in the platform layer; `.github/release/` (the archive's README and
+  launcher) is kept for a release, should one be wanted.
+- The merged branches were deleted on GitHub as well (12 of them);
+  `work/macos` and `work/spike`, the port's own unmerged work, are kept.
+
