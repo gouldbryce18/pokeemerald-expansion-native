@@ -7,7 +7,20 @@ SootopolisCity_Gym_1F_MapScripts::
 
 SootopolisCity_Gym_1F_OnTransition:
 	setvar VAR_ICE_STEP_COUNT, 1
+	@ Pokémon Universe (Emerald Legacy): Wallace leads the GYM until HOENN is cleared (its Hall of
+	@ Fame), then Juan returns. Both stand at (8,2); the one not here is hidden by its temp flag.
+	specialvar VAR_RESULT, IsCurrentRegionCleared
+	call_if_eq VAR_RESULT, FALSE, SootopolisCity_Gym_1F_EventScript_HideJuan
+	call_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_HideWallace
 	end
+
+SootopolisCity_Gym_1F_EventScript_HideJuan::
+	setflag FLAG_TEMP_1
+	return
+
+SootopolisCity_Gym_1F_EventScript_HideWallace::
+	setflag FLAG_TEMP_2
+	return
 
 SootopolisCity_Gym_1F_OnResume:
 	setstepcallback STEP_CB_SOOTOPOLIS_ICE
@@ -79,17 +92,17 @@ SootopolisCity_Gym_1F_Movement_FallThroughIce:
 	set_invisible
 	step_end
 
-SootopolisCity_Gym_1F_EventScript_Juan::
-	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
+@ Pokémon Universe (Emerald Legacy): Wallace, the GYM LEADER, gives the RAIN BADGE (Emerald's Juan
+@ script, with Wallace's trainer and lines; Juan's PokéNav entry comes with Juan after the game)
+SootopolisCity_Gym_1F_EventScript_Wallace::
+	trainerbattle_single TRAINER_WALLACE_LEADER, SootopolisCity_Gym_1F_Text_WallaceIntro, SootopolisCity_Gym_1F_Text_WallaceDefeat, SootopolisCity_Gym_1F_EventScript_WallaceDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
 	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
-	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Gym_1F_Text_WallacePostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+SootopolisCity_Gym_1F_EventScript_WallaceDefeated::
 	message SootopolisCity_Gym_1F_Text_ReceivedRainBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -104,6 +117,22 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	setvar VAR_0x8008, 8
 	call Common_EventScript_SetGymTrainers
 	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
+	release
+	end
+
+@ Pokémon Universe (Emerald Legacy): after HOENN is cleared Juan is back. The first battle gives a
+@ DRAGON SCALE (Legacy's reward) and his PokéNav entry; then Emerald's rematches.
+SootopolisCity_Gym_1F_EventScript_Juan::
+	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
+	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+	msgbox SootopolisCity_Gym_1F_Text_JuanTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_DRAGON_SCALE
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -178,9 +207,9 @@ SootopolisCity_Gym_1F_EventScript_GymStatue::
 SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Yo! How's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "SOOTOPOLIS's GYM LEADER JUAN is\n"
+	.string "SOOTOPOLIS's GYM LEADER WALLACE is\n"
 	.string "a master of WATER-type POKéMON.\p"
-	.string "And, to get to JUAN, an icy floor\n"
+	.string "And, to get to WALLACE, an icy floor\n"
 	.string "will hamper your progress…\p"
 	.string "Listen, I'm sorry, but that's all the\n"
 	.string "advice that I have for you.\p"
@@ -188,53 +217,68 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "go for it yourself!$"
 
 SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
-	.string "Yow! You've beaten even JUAN, who\n"
+	.string "Yow! You've beaten even WALLACE, who\n"
 	.string "was supposedly the best in all HOENN!\p"
 	.string "Okay! Check out your TRAINER CARD.\p"
 	.string "If you've gotten all the BADGES, you're\n"
 	.string "set for the POKéMON LEAGUE challenge!$"
 
-SootopolisCity_Gym_1F_Text_JuanIntro:
-	.string "Let me ask you.\n"
-	.string "Did you know?\l"
-	.string "Ah, I should not be so coy.\p"
-	.string "It was I who taught WALLACE everything\n"
-	.string "there is to know about POKéMON.\p"
-	.string "Once, I had given up my position as\n"
-	.string "the GYM LEADER.\p"
-	.string "In my place, I had entrusted WALLACE\n"
-	.string "with the GYM.\p"
-	.string "However, a compelling reason arose for\n"
-	.string "me to make a comeback.\p"
-	.string "Ah, but enough chatter.\n"
-	.string "Let us begin our match, shall we?\p"
-	.string "Please, you shall bear witness to\n"
-	.string "our artistry.\p"
+@ Pokémon Universe (Emerald Legacy): Wallace's lines and Juan's after the game (ours)
+SootopolisCity_Gym_1F_Text_WallaceIntro:
+	.string "WALLACE: Welcome, {PLAYER}{KUN}.\p"
+	.string "Here we meet again, after the crisis\n"
+	.string "that shook SOOTOPOLIS.\p"
+	.string "My mentor JUAN taught me that a\n"
+	.string "battle is a performance, and the\l"
+	.string "POKéMON and TRAINER its dancers.\p"
+	.string "As the GYM LEADER of SOOTOPOLIS,\n"
+	.string "I shall show you that performance.\p"
 	.string "A grand illusion of water sculpted\n"
 	.string "by POKéMON and myself!$"
 
-@ NOTE: This defeat text actually causes a buffer overflow. It's about 50 bytes too long for
-@ the gDisplayedStringBattle buffer that it's put into, and it stomps all over the gBattleTextBuffs
-@ after, as well as the otherwise unused array after that. One wonders if that's the reason for
-@ the existence of that unused array of ints.
+SootopolisCity_Gym_1F_Text_WallaceDefeat:
+	.string "Bravo! Your POKéMON danced\n"
+	.string "more beautifully than mine.\p"
+	.string "Please, accept the RAIN BADGE!$"
+
+SootopolisCity_Gym_1F_Text_WallacePostBattle:
+	.string "WALLACE: The TRAINERS who have\n"
+	.string "gathered all the GYM BADGES of HOENN\l"
+	.string "should make way to EVER GRANDE.\p"
+	.string "There, the POKéMON LEAGUE and its\n"
+	.string "CHAMPION, STEVEN, await.\p"
+	.string "Perhaps, one day, I shall stand\n"
+	.string "before him as well…$"
+
+SootopolisCity_Gym_1F_Text_JuanIntro:
+	.string "JUAN: Ah, the new CHAMPION!\n"
+	.string "Did you know?\p"
+	.string "It was I who taught WALLACE everything\n"
+	.string "there is to know about POKéMON.\p"
+	.string "WALLACE has gone to EVER GRANDE,\n"
+	.string "to train for the LEAGUE.\p"
+	.string "And so, I have returned to the GYM.\p"
+	.string "Please, you shall bear witness to\n"
+	.string "our artistry!$"
+
 SootopolisCity_Gym_1F_Text_JuanDefeat:
 	.string "Ahahaha, excellent!\n"
 	.string "Very well, you are the winner.\p"
-	.string "From you, I sense the brilliant shine\n"
-	.string "of skill that will overcome all.\p"
-	.string "However, compared with me or even\n"
-	.string "WALLACE, you are lacking in elegance.\p"
-	.string "Perhaps I should make you a loan\n"
-	.string "of my outfit?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "Hahaha, I merely jest!\p"
-	.string "Rather than my clothes, I shall reward\n"
-	.string "you with this, the RAIN BADGE!$"
+	.string "Truly, a CHAMPION's elegance!$"
+
+SootopolisCity_Gym_1F_Text_JuanTakeThis:
+	.string "JUAN: So that you never forget the\n"
+	.string "battle we shared, take this…$"
+
+SootopolisCity_Gym_1F_Text_JuanPostBattle:
+	.string "JUAN: WALLACE trains day and night\n"
+	.string "now, I hear.\p"
+	.string "Should he come knocking at the\n"
+	.string "LEAGUE, I do hope you are ready!$"
 
 SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} received the RAIN BADGE\n"
-	.string "from JUAN.$"
+	.string "from WALLACE.$"
 
 SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Having the RAIN BADGE shall assure you\n"
@@ -257,16 +301,6 @@ SootopolisCity_Gym_1F_Text_RegisteredJuan:
 	.string "Registered GYM LEADER JUAN\n"
 	.string "in the POKéNAV.$"
 
-SootopolisCity_Gym_1F_Text_JuanPostBattle:
-	.string "The TRAINERS who have gathered all\n"
-	.string "the GYM BADGES of HOENN should make\l"
-	.string "way to the ultimate destination.\p"
-	.string "The POKéMON LEAGUE.\p"
-	.string "Travel to the easternmost reaches\n"
-	.string "of HOENN, to the island EVER GRANDE.\p"
-	.string "There, you shall find the POKéMON\n"
-	.string "LEAGUE.$"
-
 SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "There remains but one BADGE to\n"
 	.string "obtain in HOENN.\p"
@@ -279,7 +313,7 @@ SootopolisCity_Gym_1F_Text_GymStatue:
 
 SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "SOOTOPOLIS CITY POKéMON GYM\p"
-	.string "JUAN'S CERTIFIED TRAINERS:\n"
+	.string "WALLACE'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 SootopolisCity_Gym_1F_Text_JuanPreRematch:

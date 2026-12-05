@@ -169,3 +169,14 @@ city the player reaches early, so Kadabra and Machoke can evolve soon after they
   checks the party's species afterwards (`party_species` fact or a dump), on the PC and the
   handheld; plus the opening and debug-menu replays.
 - Logged in `docs/GAME_CHANGES.md`.
+
+## Hoenn's League: Steven the Champion (done 2026-12-05)
+Owner's choices: Legacy's teams for Steven (Champion, Lv 56-58) and Wallace (Sootopolis Gym
+Leader, Lv 48-51); Juan in the Gym after Hoenn's Hall of Fame, with Emerald's rematches; Steven
+again in Elite Four rematches (the same team: Emerald's rematches are not stronger either).
+Legacy's documentation shows species as pictures: Wallace's were read from them (Tentacruel,
+Whiscash, Masquerain, Ludicolo, Milotic), Steven's from their moves. Not done: Wallace as a
+challenger in the Champion room (Legacy's post-game), Legacy's own Juan teams (55/60/65; Emerald's
+Juan 1 is Lv 41-46 after the game), Wallace's PokéNav entry (registered by beating Champion
+Wallace, so it no longer appears). A save made after Wallace gave Waterfall (before this change)
+has him both outside and inside the Gym until the badge.
