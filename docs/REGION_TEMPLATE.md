@@ -82,13 +82,16 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 
 **Source and import** (for a region imported from another project)
 - [ ] The source project, its pinned commit and the owner's permission are written in
-      `docs/DECISIONS.md`.
-- [ ] One command re-imports it (`tools/universe/import_<prefix>.sh`), checking the pinned
-      commit. Its outputs are committed, so building never needs the source.
-- [ ] Our changes to imported maps live in the importer, never in hand-edited output: script
-      changes as patches (`tools/universe/<prefix>_patches/`), map changes as the importer's
-      cut lists (`CUT_WARPS`, `CUT_OBJECTS`).
+      `docs/UNIVERSE_DECISIONS.md`.
 - [ ] Only what the original game has: the source project's own additions are cut.
+- [ ] **While it is being imported** (batch by batch): the import is a tool
+      (`tools/universe/`), and our changes to imported maps live in it, never in hand-edited
+      output: script changes as patches, map changes as the importer's cut lists. Re-running it
+      must give the same files.
+- [ ] **Once every map is in, the region is frozen** (owner decision, 2026-12-04, Johto first):
+      the imported files become ours and are edited by hand (Porymap or a text editor); the
+      import tools are marked retired and refuse to run; the generated files' headers say so.
+      Anything more from the source is copied over by hand or by a one-off script.
 
 **Tests and documents**
 - [ ] A replay per batch of maps that warps into each one (`tests/smoke/<prefix>_*_maps.replay`),
@@ -108,4 +111,4 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 | Badges, starter, got-a-Pokémon | own (common part): done | own (common part): done | Emerald's |
 | Wild, music, region map by region | **build-time FRLG choices** (second pass) | done, music stand-ins | Emerald's |
 | Way in and out | Mom's truck (test) | Mom (test) | the truck |
-| One-command import | n/a (expansion's maps) | **to do** | n/a |
+| Import | n/a (expansion's maps) | frozen 2026-12-04: edited by hand | n/a |
