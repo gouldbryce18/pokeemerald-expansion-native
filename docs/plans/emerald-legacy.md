@@ -115,3 +115,8 @@ Decided:
   a game of an unlocked generation (expansion's per-game data, `tools/learnset_helpers/
   porymoves_files/`, kept per generation instead of merged).
 - Tutors stay as they are: each region's tutors are in that region only.
+
+## Wild Pokémon (done 2026-12-05)
+The owner reviewed Legacy's main-game location changes (51 Hoenn maps) and took them all.
+Not taken (not reviewed yet): Legacy's post-game tables (42 maps switch Pokémon after the
+Champion; needs new code), Altering Cave, the Battle Pike and Pyramid.
