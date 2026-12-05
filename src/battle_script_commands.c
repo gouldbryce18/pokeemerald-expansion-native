@@ -871,6 +871,39 @@ static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner =
 
 #define _ 0
 
+#if !TESTING // Pokémon Universe (Emerald Legacy): its Pickup table (its site's Ability Changes; the
+             // Gen 3 odds: the 11 items of a level band at 30/10/10/10/10/10/10/4/4/1/1%). expansion's below
+static const struct PickupItem sPickupTable[] =
+{//   Item                      1+  11+  21+  31+  41+  51+  61+  71+  81+  91+   Levels
+    { ITEM_POTION,           {  30,   _,   _,   _,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_SUPER_POTION,     {  10,  30,   _,   _,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_GREAT_BALL,       {  10,  10,  30,   _,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_SUPER_REPEL,      {  10,  10,  10,  30,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_ETHER,            {  10,  10,  10,  10,  30,   _,   _,   _,   _,   _, } },
+    { ITEM_FULL_HEAL,        {  10,  10,  10,  10,  10,  30,   _,   _,   _,   _, } },
+    { ITEM_ULTRA_BALL,       {  10,  10,  10,  10,  10,  10,  30,   _,   _,   _, } },
+    { ITEM_HYPER_POTION,     {   4,  10,  10,  10,  10,  10,  10,  30,   _,   _, } },
+    { ITEM_RARE_CANDY,       {   4,   4,  10,  10,  10,  10,  10,  10,  30,   1, } },
+    { ITEM_FULL_RESTORE,     {   1,   _,   _,   _,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_NUGGET,           {   1,   5,   4,  10,  10,  10,  10,  10,  10,  30, } },
+    { ITEM_KINGS_ROCK,       {   _,   1,   1,   _,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_PP_UP,            {   _,   _,   4,   4,  10,  10,  10,  10,  10,  10, } },
+    { ITEM_LEFTOVERS,        {   _,   _,   1,   1,   _,   _,   _,   _,   _,   _, } },
+    { ITEM_HP_UP,            {   _,   _,   _,   4,   4,  10,  10,  10,  10,  10, } },
+    { ITEM_BRIGHT_POWDER,    {   _,   _,   _,   1,   1,   _,   _,   _,   _,   _, } },
+    { ITEM_PROTEIN,          {   _,   _,   _,   _,   4,   4,  10,  10,  10,  10, } },
+    { ITEM_WHITE_HERB,       {   _,   _,   _,   _,   1,   1,   _,   _,   _,   _, } },
+    { ITEM_IRON,             {   _,   _,   _,   _,   _,   4,   4,  10,  10,  10, } },
+    { ITEM_TM_FLAMETHROWER,  {   _,   _,   _,   _,   _,   1,   1,   _,   _,   _, } },
+    { ITEM_CARBOS,           {   _,   _,   _,   _,   _,   _,   4,   4,  10,  10, } },
+    { ITEM_TM_ICE_BEAM,      {   _,   _,   _,   _,   _,   _,   1,   1,   _,   _, } },
+    { ITEM_ZINC,             {   _,   _,   _,   _,   _,   _,   _,   4,   4,  10, } },
+    { ITEM_TM_THUNDERBOLT,   {   _,   _,   _,   _,   _,   _,   _,   1,   1,   _, } },
+    { ITEM_MAX_REVIVE,       {   _,   _,   _,   _,   _,   _,   _,   _,   4,   4, } },
+    { ITEM_TM_EARTHQUAKE,    {   _,   _,   _,   _,   _,   _,   _,   _,   1,   1, } },
+    { ITEM_MAX_ELIXIR,       {   _,   _,   _,   _,   _,   _,   _,   _,   _,   4, } },
+};
+#else
 static const struct PickupItem sPickupTable[] =
 {//   Item                      1+  11+  21+  31+  41+  51+  61+  71+  81+  91+   Levels
     { ITEM_POTION,          {  35,   _,   _,   _,   _,   _,   _,   _,   _,   _, } },
@@ -904,6 +937,7 @@ static const struct PickupItem sPickupTable[] =
     { ITEM_MAX_ELIXIR,      {   _,   _,   _,   _,   _,   _,   1,   1,   4,   5, } },
     { ITEM_BOTTLE_CAP,      {   _,   _,   _,   _,   _,   _,   _,   1,   1,   1, } },
 };
+#endif
 
 #undef _
 

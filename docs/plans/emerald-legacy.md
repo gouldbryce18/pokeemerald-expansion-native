@@ -186,3 +186,12 @@ has him both outside and inside the Gym until the badge.
 - Post-game (Legacy's post-game wild tables, Juan's 55/60/65 teams, Wallace's challenge): wait
   until Sinnoh is fully in.
 - Next phase: the trade-evolution NPC and the abilities, together.
+
+## Abilities and the trade-evolution NPC (done 2026-12-05)
+Built together (owner). Abilities: the 7 species (Legacy's two slots, hidden kept), Magma Armor,
+Stench (evasion only, owner), Sand Veil, Pickup's table; Illuminate needed nothing. The NPC as
+planned above. Checked in the game (a debug replay, normal and sanitized builds): Kadabra,
+Seadra with a Dragon Scale, Karrablast with Shelmet (both), Onix without its item (the hint),
+Pikachu (won't). The check found an older crash, now fixed: choosing a move to forget after any
+evolution crashed natively (the summary screen's category icon; UPSTREAM_MODIFICATIONS).
+Not checked in the game: the three NPCs' places in their Centers.

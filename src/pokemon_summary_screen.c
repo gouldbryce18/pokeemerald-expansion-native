@@ -822,7 +822,14 @@ static const union AnimCmd sSpriteAnim_CategoryIcon2[] =
 
 static const union AnimCmd *const sSpriteAnimTable_CategoryIcons[] =
 {
+#ifdef PLATFORM_NATIVE
+    // DAMAGE_CATEGORY_NONE has no icon, but CreateSprite reads animation 0 before the caller picks
+    // the category: NULL there is read harmlessly on the GBA and crashes here (the summary screen's
+    // move details, the move relearner, the battle move info)
+    sSpriteAnim_CategoryIcon0,
+#else
     NULL,
+#endif
     sSpriteAnim_CategoryIcon0,
     sSpriteAnim_CategoryIcon1,
     sSpriteAnim_CategoryIcon2,
