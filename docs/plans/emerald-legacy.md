@@ -54,6 +54,11 @@ The full comparison is made by a script from the spreadsheet (to be added as
 
 ## Questions for the owner
 
+Answered 2026-12-04: 1 (b) Legacy's numbers exactly; 2 (b) Legacy's learnsets as they are for
+the Gen 1-3 Pokémon; 4: Fast Save as proposed, no Fast Surf for now; 5: every breakable rock and
+cut tree in every region. Open: 3 (trade evolutions) and 6 (sandstorm).
+
+
 1. **Moves below ours** (26 values): (a) keep whichever is higher, ours or Legacy's, but take
    Legacy's 8 deliberate cuts (they pay for a buff); (b) Legacy's numbers exactly; (c) never
    lower anything.

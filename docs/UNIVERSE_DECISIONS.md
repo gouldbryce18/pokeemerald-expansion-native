@@ -517,3 +517,16 @@ flags' room), and trainer ids at 0x1000 a region would reach 0x10000 at region 1
 - Found on the way, broken before: Continue on a save made in a map with no people (171 maps,
   Johto's bedroom, Sky Pillar 4F, Route 5 among them) crashed the PC build
   (`LoadSaveblockObjEventScripts`, `docs/UPSTREAM_MODIFICATIONS.md`).
+
+## 2026-12-04: Emerald Legacy's features
+
+The owner listed Emerald Legacy's features to build, for every region unless marked Hoenn-only
+(`docs/plans/emerald-legacy.md`, with what expansion already has). Built from Legacy's
+documentation, not its code (no license is stated). Decided:
+- **Moves**: Legacy's power, accuracy and PP exactly, also where that is below our modern value
+  (26 values); its type and effect changes. Not its Ghost-special/Dark-physical split.
+- **Learnsets**: Legacy's level-up learnsets as they are for the Gen 1-3 Pokémon (Gen 3 movepools).
+- **Fast Save** (no overwrite question, no waits); **no Fast Surf** for now.
+- **Smashed rocks and cut trees stay cleared** everywhere, every region.
+- **Trade evolutions** never by level (Legacy uses levels for four): the Linking Cord, a trade-back
+  NPC, or both, still open. Open too: whether sandstorm boosts Steel and Ground as well.
