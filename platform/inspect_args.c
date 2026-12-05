@@ -29,21 +29,21 @@
 /* Slots of a party; moves of a Pokemon; PC boxes; items; flags (GetFlagPointer indexes
  * gSaveBlock1Ptr->flags below SPECIAL_FLAGS_START, and FLAGS_COUNT bits are stored; from
  * SPECIAL_FLAGS_START it indexes sSpecialFlags, which holds the flags up to SPECIAL_FLAGS_END). */
-/* Pokémon Universe: an Emerald build also keeps each region's flags in a block of its own from
- * REGION_FLAGS_BASE (docs/REGION_TEMPLATE.md; numbers in between have no storage and read as 0),
- * and its vars right after Emerald's (constants/vars_kanto.h, vars_johto.h). */
+/* Pokémon Universe: an Emerald build also has the region's flags (the region the player is on;
+ * the same numbers in every region) from REGION_FLAGS_START, then the universe's, and the
+ * region's and the universe's vars right after Emerald's (constants/regions.h). */
 #if IS_FRLG
 #define LAST_SAVED_FLAG (FLAGS_COUNT - 1)
 #define LAST_SAVED_VAR VARS_END
 #define FIRST_REGION_FLAG 0
 #define LAST_REGION_FLAG 0
 #else
-_Static_assert(KANTO_VARS_START == VARS_END + 1 && JOHTO_VARS_START == KANTO_VARS_END + 1,
-               "the regions' vars follow Emerald's");
+_Static_assert(REGION_VARS_START == VARS_END + 1 && UNIVERSE_VARS_START == REGION_VARS_START + REGION_VARS_SIZE,
+               "the region's and the universe's vars follow Emerald's");
 #define LAST_SAVED_FLAG (FLAGS_COUNT - 1)
-#define FIRST_REGION_FLAG REGION_FLAGS_BASE
-#define LAST_REGION_FLAG (REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1)
-#define LAST_SAVED_VAR JOHTO_VARS_END
+#define FIRST_REGION_FLAG REGION_FLAGS_START
+#define LAST_REGION_FLAG (UNIVERSE_FLAGS_START + UNIVERSE_FLAGS_SIZE - 1)
+#define LAST_SAVED_VAR (UNIVERSE_VARS_START + UNIVERSE_VARS_SIZE - 1)
 #endif
 
 static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
@@ -65,6 +65,17 @@ static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
     [INSPECT_ARG_VAR] = {"var",
                          1,
                          {{VARS_START, LAST_SAVED_VAR, true, SPECIAL_VARS_START, SPECIAL_VARS_END, 0, 0}, NO_LIMITS}},
+#if !IS_FRLG
+    /* Pokémon Universe: a region's own flag or var, wherever the player is (constants/regions.h). */
+    [INSPECT_ARG_REGION_FLAG] = {"region_flag",
+                                 2,
+                                 {LIMITS(1, MAX_REGIONS),
+                                  LIMITS(REGION_FLAGS_START, REGION_FLAGS_START + REGION_FLAGS_SIZE - 1)}},
+    [INSPECT_ARG_REGION_VAR] = {"region_var",
+                                2,
+                                {LIMITS(1, MAX_REGIONS),
+                                 LIMITS(REGION_VARS_START, REGION_VARS_START + REGION_VARS_SIZE - 1)}},
+#endif
     /* An I/O register by its number: the halfword at GBA_IO_BASE + 2 * N, so none is misaligned. */
     [INSPECT_ARG_IO] = {"io", 1, {LIMITS(0, GBA_IO_SIZE / 2 - 1), NO_LIMITS}},
 };

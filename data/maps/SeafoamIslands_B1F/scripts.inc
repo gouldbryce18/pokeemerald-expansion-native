@@ -17,7 +17,7 @@ SeafoamIslands_B1F_EventScript_Articuno::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SeafoamIslands_B1F_EventScript_ArticunoRan
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_SEAFOAM_ARTICUNO
-	setflag FLAG_HIDE_ARTICUNO
+	setflag FLAG_GS_HIDE_ARTICUNO
 	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end

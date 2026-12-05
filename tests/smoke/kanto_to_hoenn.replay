@@ -68,7 +68,7 @@ wait-until controls_locked=0 max 600
 wait 20  # settle
 expect player_name=JOEY
 expect pos=1,6
-expect var:16976=0  # VAR_NEWBARK_TOWN_STATE: Johto's story not begun
+expect var:16720=0  # VAR_NEWBARK_TOWN_STATE: Johto's story not begun
 dump t04_new_bark_bedroom
 screenshot t04_new_bark_bedroom
 
@@ -100,7 +100,7 @@ press A
 wait-until callback2=CB2_Overworld max 600
 mash A until controls_locked=0 max 3000
 wait 20  # settle
-expect var:16976=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
+expect var:16720=1  # VAR_NEWBARK_TOWN_STATE: the clock is set
 
 # ---- 6. Downstairs (as johto_j1.replay): Mom's intro trigger at (10,3) ------
 hold LEFT
@@ -117,7 +117,7 @@ release DOWN
 mash A until controls_locked=0 max 6000
 wait 20  # settle
 expect pos=10,4
-expect var:16976=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
+expect var:16720=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
 dump t05_new_bark_mom
 screenshot t05_new_bark_mom
 

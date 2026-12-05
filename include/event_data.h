@@ -25,6 +25,13 @@ u8 FlagToggle(u16 id);
 u8 FlagClear(u16 id);
 bool8 FlagGet(u16 id);
 bool32 PlayerHasGotAPokemon(void); // Pokémon Universe: in any region (src/event_data.c)
+// Pokémon Universe: a flag or var of the region named, wherever the player is (constants/regions.h:
+// REGION_FLAGS_START.. and REGION_VARS_START.. are the same numbers in every region).
+bool8 FlagGetIn(u32 region, u16 id);
+void FlagSetIn(u32 region, u16 id);
+void FlagClearIn(u32 region, u16 id);
+u16 VarGetIn(u32 region, u16 id);
+void VarSetIn(u32 region, u16 id, u16 value);
 
 extern u16 gSpecialVar_0x8000;
 extern u16 gSpecialVar_0x8001;

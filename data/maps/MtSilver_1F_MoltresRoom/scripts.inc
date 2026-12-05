@@ -24,7 +24,7 @@ MtSilver_1F_MoltresRoom_EventScript_Moltres::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtSilver_1F_MoltresRoom_EventScript_MoltresRan
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_MTSILVER_MOLTRES
-	setflag FLAG_HIDE_MOLTRES
+	setflag FLAG_GS_HIDE_MOLTRES
 	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end

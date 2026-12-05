@@ -53,7 +53,7 @@ wait-until callback2=CB2_Overworld max 600
 mash A until controls_locked=0 max 3000
 wait 20  # settle
 screenshot j02_clock_set
-expect var:16976=1  # VAR_NEWBARK_TOWN_STATE (0x4250)
+expect var:16720=1  # VAR_NEWBARK_TOWN_STATE (0x4150)
 # Downstairs: the stairs at (9,2), then Mom's intro trigger at (10,3)
 hold LEFT
 wait-until map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F max 200
@@ -70,7 +70,7 @@ wait 20  # settle
 screenshot j04_mom_done
 dump j04
 expect pos=10,4
-expect var:16976=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
+expect var:16720=2  # VAR_NEWBARK_TOWN_STATE: Mom has sent the player to Elm
 # Out of the house: down, left to the door mat's column, down through the door (9,8)
 hold DOWN
 wait-until pos=10,7 max 200
@@ -117,7 +117,7 @@ wait 20  # settle
 screenshot j08_elm_done
 dump j08
 expect pos=6,4
-expect var:16978=1  # VAR_NEWBARKTOWN_LABSTATE: choose a starter
+expect var:16722=1  # VAR_NEWBARKTOWN_LABSTATE: choose a starter
 # The balls are on the table at (8,4) Chikorita, (9,4), (10,4): step east, face the first
 hold RIGHT
 wait-until pos=7,4 max 100
@@ -148,7 +148,7 @@ wait 6  # turn on the spot
 press A
 mash A until controls_locked=0 max 3000
 wait 20  # settle
-expect var:16978=2  # VAR_NEWBARKTOWN_LABSTATE: sent to Mr. Pokemon
+expect var:16722=2  # VAR_NEWBARKTOWN_LABSTATE: sent to Mr. Pokemon
 # South to the door; the aide's Potion trigger is on the door mat (6,12)
 hold DOWN
 wait-until script_running=1 max 400
@@ -278,8 +278,8 @@ wait 20  # settle
 screenshot j13_cherrygrove
 dump j13
 # Debug menu: the return from Mr. Pokemon (Route 30, not imported yet): Silver shown in Cherrygrove
-# (FLAG_HIDE_SILVER_CHERRYGROVE 0x7353 = 29523 cleared) and VAR_CHERRYGROVE_CITY_STATE (0x4253 =
-# 16979) to 3, his battle's trigger
+# (FLAG_HIDE_SILVER_CHERRYGROVE 0x6353 = 25427 cleared) and VAR_CHERRYGROVE_CITY_STATE (0x4153 =
+# 16723) to 3, his battle's trigger
 hold R
 press START
 release R
@@ -287,39 +287,41 @@ wait-until debug_menu_open=1 max 60
 press DOWN times 8 # Flags & Vars
 press A
 wait-until task_last=DebugTask_HandleMenuInput_General max 60
-expect flag:29523=1
+expect flag:25427=1
 press A # Set Flag XYZ
 wait-until debug_step=0.0 max 60
-press UP times 2
+press UP times 6
 press RIGHT
 press UP times 2
+press RIGHT
+press UP times 4
 press RIGHT
 press UP times 5
 press RIGHT
-press UP times 9
-press RIGHT
 press UP times 2
-expect debug_input=29523
+expect debug_input=25427
+wait 2  # one press fewer than the old number 29523 took: the same frames, so the same random rolls after
 press A
-wait-until flag:29523=0 max 10 # toggled; the entry stays open
+wait-until flag:25427=0 max 10 # toggled; the entry stays open
 press B
 wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
 press DOWN # Set Var XYZ
 press A
 wait-until debug_step=0.0 max 60
-press UP times 5
-press RIGHT
 press UP times 9
 press RIGHT
-press UP times 5
-expect debug_input=16979
+press UP times 3
+press RIGHT
+press UP times 3
+expect debug_input=16723
+wait 8  # four presses fewer than the old number 16979 took: the same frames, so the same random rolls after
 press A
 wait-until debug_step=1.0 max 60
 expect debug_input=1  # the entry starts at the var's value: 1 after the gent's tour
 press UP times 2
 expect debug_input=3
 press A
-wait-until var:16979=3 max 10
+wait-until var:16723=3 max 10
 press B
 wait-until task_last=DebugTask_HandleMenuInput_General max 60 # back to the Flags & Vars list
 press B
@@ -364,6 +366,6 @@ mash A until controls_locked=0 max 6000
 wait 20  # settle
 screenshot j15_after_rival
 dump j15
-expect var:16979=4  # VAR_CHERRYGROVE_CITY_STATE: Silver has left
-expect flag:29523=1  # FLAG_HIDE_SILVER_CHERRYGROVE
-expect flag:32302=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (Johto id 0x222e: JOHTO_TRAINER_FLAGS_START 0x7c00 + 558): Chikorita's rival
+expect var:16723=4  # VAR_CHERRYGROVE_CITY_STATE: Silver has left
+expect flag:25427=1  # FLAG_HIDE_SILVER_CHERRYGROVE
+expect flag:28206=1  # the trainer flag of TRAINER_RIVAL_CYNDAQUIL_1 (Johto id 0x122e: REGION_TRAINER_FLAGS_START 0x6c00 + 558): Chikorita's rival

@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-04: the map folders are in (room for 16 regions); GitHub's checks pass;
-next, the region table.
+Last updated: 2026-12-04: the region table and the same numbers in every region, on
+`feature/region-table`; next, the big data files split per region.
 
 ## In the game
 
@@ -22,17 +22,20 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 
 ## In progress
 
-- Nothing on a branch. Merged into main 2026-12-04: GitHub's checks pass for the PC and the
-  handheld; Johto is frozen; past 32 MB proven; the map folders (every region in the same four
-  folders, room for 16 regions; a bug where Kanto's 54 special areas loaded their neighbour).
+- `feature/region-table`: every region uses the same flag, var and trainer numbers, which mean
+  the region the player is in; the universe's own flags and vars; one save sector a region (16
+  regions, save layout 3); the region table `gRegionInfo`; "in region X" for scripts and C; a
+  check that a region's maps name only their own (`docs/UNIVERSE_DECISIONS.md`, "The same
+  numbers in every region"). Also fixed: Continue on a map with no people crashed.
+- Merged into main 2026-12-04: GitHub's checks pass for the PC and the handheld; Johto is
+  frozen; past 32 MB proven; the map folders (room for 16 regions).
 
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
 2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`, all four questions answered):
-   next the region table (one row a region, in place of six hand-edited places; Kanto and Johto
-   converted), with the big data files (wild encounters, layouts) split per region; count the
-   real heal locations (Johto's 47: 22 are used by nothing).
+   the region table is done (above); next the big data files (wild encounters, layouts) split
+   per region, and the real heal locations counted (Johto's 47: 22 are used by nothing).
 3. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
    region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
    The review: `docs/reviews/2026-12-04-architecture.md`.

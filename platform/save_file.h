@@ -94,8 +94,12 @@
  * 1: the GBA's 128 KiB chip, 14 sectors per save slot.
  * 2: Pokémon Universe's 1 MiB chip, 64 sectors per save slot, with each
  *    region's space (include/save.h, include/region_save.h). A layout 1 save
- *    is not read or converted (the owner's decision, 2026-12-03). */
-#define SAVE_FILE_LAYOUT_ID 2u
+ *    is not read or converted (the owner's decision, 2026-12-03).
+ * 3: the universe's space and one sector for each of 16 regions, every one
+ *    laid out the same (docs/UNIVERSE_DECISIONS.md, "The same numbers in
+ *    every region"). A layout 2 save is not read or converted: no real
+ *    saves existed (2026-12-04). */
+#define SAVE_FILE_LAYOUT_ID 3u
 
 /* The ABI an image was written with. */
 struct save_file_layout {

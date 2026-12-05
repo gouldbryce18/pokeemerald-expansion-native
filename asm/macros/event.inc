@@ -3042,3 +3042,16 @@
 	getbraillestringwidth \text
 	call EventScript_BrailleCursorWaitButton
 	.endm
+
+	@ Pokémon Universe: the region whose flags, vars and trainers the commands after it use, wherever
+	@ the player is (docs/UNIVERSE_DECISIONS.md, "The same numbers in every region"); REGION_NONE: the
+	@ map's region again. It ends with the script.
+	@ The region numbers of enum Region (constants/regions.h; src/regions.c checks they match).
+	.set REGION_NONE, 0
+	.set REGION_KANTO, 1
+	.set REGION_JOHTO, 2
+	.set REGION_HOENN, 3
+	.macro useregion region:req
+	setvar VAR_0x8004, \region
+	special UseDataRegion
+	.endm

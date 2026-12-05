@@ -476,3 +476,43 @@ cap on a region's size, every region the same.
 - `tools/universe/retarget_warp_replays.py` renumbers the debug menu's warps
   in the test replays when numbers move.
 
+
+## 2026-12-04: The same numbers in every region
+
+Before this, each region had its own block of numbers: Kanto's flags from 0x6000, Johto's from
+0x7000, and so on. A 16-bit flag number runs out at the fifth region (0xA000 is past the special
+flags' room), and trainer ids at 0x1000 a region would reach 0x10000 at region 16. Asked
+(scalability review, question 2), the owner chose **the same numbers in every region**:
+
+- A region's story flags are 0x6000-0x6BFF, its trainers' "beaten" flags 0x6C00-0x6FFF, its vars
+  0x4100-0x41FF and its trainer ids 0x1001-0x13FF, in every region. Which region's they are is the
+  region of the map the player is on (`GetDataRegion`, `src/regions.c`). Kanto kept its numbers;
+  Johto's moved down (flags 0x7xxx to 0x6xxx, vars 0x42xx to 0x41xx, trainer ids 0x2xxx to
+  0x1xxx). Hoenn keeps Emerald's own numbers; the region numbers read 0 there.
+- **The universe**: flags 0x7000-0x7FFF and vars 0x4200-0x42FF, the same everywhere, for things
+  of the whole journey (the Union Room's players, the trainer card, "opened the start menu"),
+  numbered in one place, `include/constants/universe.h`.
+- **Another region's data** is reached by naming it: `useregion REGION_KANTO` in a script (it
+  ends with the script), `FlagGetIn`/`FlagSetIn`/`FlagClearIn`/`VarGetIn`/`VarSetIn` in C,
+  `region_flag:R:ID`/`region_var:R:ID` in a replay. This does not stop a later world-map Fly to
+  every region, or anything else that reads every region: C code can read any region's data
+  (`docs/FIXES.md`). Shared code that runs anywhere now names its region: whiteout and Fly reset
+  Kanto's Safari Zone var; the Bug-Catching Contest's flag and var are Johto's, read on any
+  whiteout; the region map and the Fly map read Kanto's "visited" flags for Kanto's places;
+  the debug menu's Kanto flags; the new game's Kanto and Johto flags (`new_game.inc`).
+- **The region table** `gRegionInfo` (`include/region_info.h`, `src/regions.c`): one row a region
+  (its name, whether it keeps its own data, its trainer table and battle lines), which the
+  trainer lookups (`data.h`, `battle_setup.c`, `battle_util.c`, `trainer_slide.c`) read instead
+  of naming Kanto and Johto.
+- **The save**: one sector a region, every one laid out the same (`struct RegionSave`: flags 512
+  bytes, vars 512, the region's own data 2,880, the common part 64), for the universe and regions
+  1-16: 17 sectors, 41-57 (before: 2 sectors for each of 10 regions, each with its own layout).
+  Kanto's story uses about a third of a sector. The save file's layout id is 3; a layout 2 save
+  is refused (no real saves existed).
+- **A check**: `tools/universe/check_region_names.py` refuses a region's map that names another
+  region's flag, var or trainer (run by the merge test and GitHub). The Gen 2 port's maps named
+  seven of FRLG's flags (`FLAG_HIDE_MEWTWO` and the other legendaries, `FLAG_GOT_EEVEE`, ...),
+  which were Kanto's; they are Johto's own now (`FLAG_GS_...`).
+- Found on the way, broken before: Continue on a save made in a map with no people (171 maps,
+  Johto's bedroom, Sky Pillar 4F, Route 5 among them) crashed the PC build
+  (`LoadSaveblockObjEventScripts`, `docs/UPSTREAM_MODIFICATIONS.md`).

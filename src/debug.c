@@ -1487,6 +1487,7 @@ static u32 Debug_GenerateListOutbreakMenu(const struct DebugMenuOption *items)
     return totalItems;
 }
 
+// Pokémon Universe: Hoenn's flags and Kanto's, read and set in Kanto (FlagGetIn), wherever the menu is opened
 static const u16 sLocationFlags[] =
 {
     FLAG_VISITED_LITTLEROOT_TOWN,
@@ -1557,7 +1558,7 @@ static u32 Debug_CheckToggleFlags(u8 id)
             if (sLocationFlags[i] == 0) // Location flags for Frlg are set to flag 0 in Emerald and vice versa
                 continue;
 
-            if (!FlagGet(sLocationFlags[i]))
+            if (!FlagGetIn(REGION_KANTO, sLocationFlags[i]))
             {
                 result = FALSE;
                 break;
@@ -2850,7 +2851,7 @@ static const struct DebugSelectionStep sFlagSelectionStep = {
     .stepUpdate = DebugSelectionStep_UpdateFlag,
     .stepConfirm = DebugSelectionStep_GenericInputConfirm,
     .minValue = FLAG_TEMP_1,
-    .maxValue = REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1, // Pokémon Universe: the regions' blocks (docs/REGION_TEMPLATE.md)
+    .maxValue = UNIVERSE_FLAGS_START + UNIVERSE_FLAGS_SIZE - 1, // Pokémon Universe: the region's block and the universe's (constants/regions.h)
     .digits = 5
 };
 
@@ -3035,13 +3036,13 @@ static void DebugAction_FlagsVars_ToggleFlyFlags(u8 taskId)
     {
         PlaySE(SE_PC_OFF);
         for (u32 i = 0; i < ARRAY_COUNT(sLocationFlags); i++)
-            FlagClear(sLocationFlags[i]);
+            FlagClearIn(REGION_KANTO, sLocationFlags[i]);
     }
     else
     {
         PlaySE(SE_PC_LOGIN);
         for (u32 i = 0; i < ARRAY_COUNT(sLocationFlags); i++)
-            FlagSet(sLocationFlags[i]);
+            FlagSetIn(REGION_KANTO, sLocationFlags[i]);
     }
 }
 

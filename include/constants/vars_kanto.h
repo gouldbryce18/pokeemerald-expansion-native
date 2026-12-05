@@ -43,16 +43,6 @@
 #define VAR_0x403F                                                       0x413f // FRLG 0x403f
 #define VAR_MAGIKARP_SIZE_RECORD                                         0x4140 // FRLG 0x4040
 #define VAR_0x4041                                                       0x4141 // FRLG 0x4041
-#define VAR_TRAINER_CARD_MON_ICON_TINT_IDX                               0x4142 // FRLG 0x4042
-#define VAR_TRAINER_CARD_MON_ICON_1                                      0x4143 // FRLG 0x4043
-#define VAR_TRAINER_CARD_MON_ICON_2                                      0x4144 // FRLG 0x4044
-#define VAR_TRAINER_CARD_MON_ICON_3                                      0x4145 // FRLG 0x4045
-#define VAR_TRAINER_CARD_MON_ICON_4                                      0x4146 // FRLG 0x4046
-#define VAR_TRAINER_CARD_MON_ICON_5                                      0x4147 // FRLG 0x4047
-#define VAR_TRAINER_CARD_MON_ICON_6                                      0x4148 // FRLG 0x4048
-#define VAR_HOF_BRAG_STATE                                               0x4149 // FRLG 0x4049
-#define VAR_EGG_BRAG_STATE                                               0x414a // FRLG 0x404a
-#define VAR_LINK_WIN_BRAG_STATE                                          0x414b // FRLG 0x404b
 #define VAR_QL_ENTRANCE                                                  0x414d // FRLG 0x404d
 #define VAR_NATIONAL_DEX_FRLG                                            0x414e // FRLG 0x404e
 #define VAR_MAP_SCENE_PALLET_TOWN_OAK                                    0x4150 // FRLG 0x4050

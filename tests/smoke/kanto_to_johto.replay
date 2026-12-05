@@ -66,6 +66,52 @@ wait-until controls_locked=0 max 600
 wait 20  # settle
 expect player_name=JOEY
 expect pos=1,6
-expect var:16976=0  # VAR_NEWBARK_TOWN_STATE: Johto's story not begun
+expect var:16720=0  # VAR_NEWBARK_TOWN_STATE (0x4150): Johto's story not begun
 dump t04_new_bark_bedroom
 screenshot t04_new_bark_bedroom
+# ---- 6. Each region's own flags, the same numbers (docs/UNIVERSE_DECISIONS.md, "The same numbers
+# in every region"): flag 24587 (0x600b) is Kanto's FLAG_HIDE_OAK_IN_HIS_LAB, set by Kanto's new
+# game, and Johto's FLAG_SYS_SET_BATTLE_BGM, clear; flag 25421 (0x634d) is Johto's
+# FLAG_HIDE_MOMS_FRIEND2, set by Johto's new game, and in Kanto a flag no new game sets.
+expect flag:24587=0  # in Johto, Johto's
+expect region_flag:2:24587=0
+expect region_flag:1:24587=1
+expect flag:25421=1
+expect region_flag:2:25421=1
+expect region_flag:1:25421=0
+expect region_var:2:16720=0  # VAR_NEWBARK_TOWN_STATE
+# ---- 7. Save from the Start menu: no Pokemon yet, so BAG, the player, SAVE: two down ----
+expect save_counter=0
+press START
+wait-until task_last=Task_ShowStartMenu max 300
+wait 10  # settle
+screenshot t05_start_menu
+expect flag:28680=1  # FLAG_OPENED_START_MENU (0x7008), the universe's
+press DOWN
+wait 8  # cursor moves
+press DOWN
+wait 8  # cursor moves
+press A
+# "Would you like to save the game?" Yes; the save runs; the menu closes
+mash A until controls_locked=0 max 3000
+wait 20  # settle
+expect save_counter=1
+# ---- 8. Cold restart, Continue: every region's flags as they were ----------
+restart
+wait-until callback2=MainCB2 max 20000
+wait-until task_first=Task_TitleScreenPhase3 max 600
+press START
+wait-until task_first=Task_HandleMainMenuInput max 600
+press A  # CONTINUE
+wait-until callback2=CB2_Overworld max 1200
+wait 10  # settle
+wait-until controls_locked=0 max 600
+dump t06_continued
+screenshot t06_continued
+expect map_name=MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F
+expect save_counter=1
+expect flag:24587=0
+expect region_flag:1:24587=1
+expect flag:25421=1
+expect region_flag:1:25421=0
+expect flag:28680=1

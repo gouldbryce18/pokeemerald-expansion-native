@@ -6,7 +6,7 @@
 // A name FRLG does not use stays 0, as expansion stubbed it.
 
 // Plain numbers: FRLG scripts pass flags to macros without commas.
-#define KANTO_FLAGS_START 0x6000 // REGION_FLAGS_START(REGION_KANTO)
+#define KANTO_FLAGS_START 0x6000 // REGION_FLAGS_START: the same numbers in every region
 #define KANTO_FLAGS_END   0x68df
 #define KANTO_FLAG(frlgFlag) (KANTO_FLAGS_START + (frlgFlag) - 0x20)
 
@@ -69,14 +69,6 @@
 #define FLAG_HIDE_DOJO_HITMONLEE_BALL                                    0x6040 // FRLG 0x060
 #define FLAG_HIDE_DOJO_HITMONCHAN_BALL                                   0x6041 // FRLG 0x061
 #define FLAG_HIDE_CINNABAR_BILL                                          0x6042 // FRLG 0x062
-#define FLAG_HIDE_UNION_ROOM_PLAYER_1                                    0x6043 // FRLG 0x063
-#define FLAG_HIDE_UNION_ROOM_PLAYER_2                                    0x6044 // FRLG 0x064
-#define FLAG_HIDE_UNION_ROOM_PLAYER_3                                    0x6045 // FRLG 0x065
-#define FLAG_HIDE_UNION_ROOM_PLAYER_4                                    0x6046 // FRLG 0x066
-#define FLAG_HIDE_UNION_ROOM_PLAYER_5                                    0x6047 // FRLG 0x067
-#define FLAG_HIDE_UNION_ROOM_PLAYER_6                                    0x6048 // FRLG 0x068
-#define FLAG_HIDE_UNION_ROOM_PLAYER_7                                    0x6049 // FRLG 0x069
-#define FLAG_HIDE_UNION_ROOM_PLAYER_8                                    0x604a // FRLG 0x06a
 #define FLAG_HIDE_CINNABAR_SEAGALLOP                                     0x604b // FRLG 0x06b
 #define FLAG_HIDE_SAFFRON_FAN_CLUB_BLACKBELT                             0x604c // FRLG 0x06c
 #define FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER                                0x604d // FRLG 0x06d
@@ -704,7 +696,6 @@
 #define FLAG_DEFEATED_CHAMP                                              0x649c // FRLG 0x4bc
 #define FLAG_0x82A                                                       0x680a // FRLG 0x82a
 #define FLAG_0x82B                                                       0x680b // FRLG 0x82b
-#define FLAG_SYS_SET_TRAINER_CARD_PROFILE                                0x680d // FRLG 0x82d
 #define FLAG_0x82E                                                       0x680e // FRLG 0x82e
 #define FLAG_SYS_ON_CYCLING_ROAD                                         0x6810 // FRLG 0x830
 #define FLAG_0x831                                                       0x6811 // FRLG 0x831
@@ -716,7 +707,6 @@
 #define FLAG_0x83A                                                       0x681a // FRLG 0x83a
 #define FLAG_SYS_SAW_HELP_SYSTEM_INTRO                                   0x681c // FRLG 0x83c
 #define FLAG_0x83D                                                       0x681d // FRLG 0x83d
-#define FLAG_OPENED_START_MENU                                           0x681e // FRLG 0x83e
 #define FLAG_SYS_PC_STORAGE_DISABLED                                     0x6821 // FRLG 0x841
 #define FLAG_SYS_SEVII_MAP_123                                           0x6825 // FRLG 0x845
 #define FLAG_SYS_SEVII_MAP_4567                                          0x6826 // FRLG 0x846

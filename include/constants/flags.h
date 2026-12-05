@@ -2439,6 +2439,8 @@
 // tools/universe/gen_kanto_ids.py, which gives each FRLG-only flag a number in Kanto's block
 // (docs/REGION_TEMPLATE.md; src/event_data.c checks it is in its slot).
 #include "constants/flags_kanto.h"
+// Pokémon Universe: the universe's flags (the whole journey's, the same everywhere)
+#include "constants/universe.h"
 // Pokémon Universe: Johto's flags, from the Gen 2 port (tools/universe/gen_johto_ids.py).
 #include "constants/flags_johto.h"
 #endif // KANTO_GEN

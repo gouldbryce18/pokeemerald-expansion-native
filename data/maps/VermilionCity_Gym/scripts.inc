@@ -14,7 +14,7 @@ VermilionCity_Gym_MapScripts::
 
 Gs_VermilionCity_Gym_OnLoad::
 	call_if_set FOUND_FIRST_SWITCH, Gs_VermilionCity_Gym_EventScript_SetOneBeamOff
-	call_if_set FLAG_FOUND_BOTH_VERMILION_GYM_SWITCHES, Gs_VermilionCity_Gym_EventScript_SetBeamsOff
+	call_if_set FLAG_GS_FOUND_BOTH_VERMILION_GYM_SWITCHES, Gs_VermilionCity_Gym_EventScript_SetBeamsOff
 	end
 
 Gs_VermilionCity_Gym_EventScript_SetOneBeamOff::
@@ -48,7 +48,7 @@ Gs_VermilionCity_Gym_OnTransition::
 	end
 
 Gs_VermilionCity_Gym_EventScript_InitTrashCans::
-	goto_if_set FLAG_FOUND_BOTH_VERMILION_GYM_SWITCHES, VermilionCity_Gym_EventScript_Return
+	goto_if_set FLAG_GS_FOUND_BOTH_VERMILION_GYM_SWITCHES, VermilionCity_Gym_EventScript_Return
 	special SetVermilionTrashCans
 	copyvar VAR_TEMP_0, SWITCH1_ID
 	copyvar VAR_TEMP_1, SWITCH2_ID
@@ -150,7 +150,7 @@ Gs_VermilionCity_Gym_EventScript_TrashCan15::
 Gs_VermilionCity_Gym_EventScript_TrashCan::
 	copyvar SWITCH1_ID, VAR_TEMP_0
 	copyvar SWITCH2_ID, VAR_TEMP_1
-	goto_if_set FLAG_FOUND_BOTH_VERMILION_GYM_SWITCHES, Gs_VermilionCity_Gym_EventScript_LocksAlreadyOpen
+	goto_if_set FLAG_GS_FOUND_BOTH_VERMILION_GYM_SWITCHES, Gs_VermilionCity_Gym_EventScript_LocksAlreadyOpen
 	goto_if_set FOUND_FIRST_SWITCH, Gs_VermilionCity_Gym_EventScript_TrySwitchTwo
 	goto_if_eq SWITCH1_ID, TRASH_CAN_ID, Gs_VermilionCity_Gym_EventScript_FoundSwitchOne
 	msgbox Gs_VermilionCity_Gym_Text_NopeOnlyTrashHere
@@ -186,7 +186,7 @@ Gs_VermilionCity_Gym_EventScript_FoundSwitchTwo::
 	special DrawWholeMapView
 	playse SE_UNLOCK
 	waitse
-	setflag FLAG_FOUND_BOTH_VERMILION_GYM_SWITCHES
+	setflag FLAG_GS_FOUND_BOTH_VERMILION_GYM_SWITCHES
 	releaseall
 	end
 

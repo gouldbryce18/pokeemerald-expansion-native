@@ -11,6 +11,7 @@
 #include "constants/flags.h"
 #include "constants/map_scripts.h"
 #include "constants/script_commands.h"
+#include "region_info.h"
 #include "field_message_box.h"
 
 #include "dexnav.h"
@@ -299,6 +300,7 @@ bool8 ScriptContext_RunScript(void)
     if (!RunScriptCommand(&sGlobalScriptContext))
     {
         sGlobalScriptContextStatus = CONTEXT_SHUTDOWN;
+        SetDataRegion(REGION_NONE); // Pokémon Universe: a script's `useregion` ends with it
         UnlockPlayerFieldControls();
         return FALSE;
     }
@@ -311,6 +313,7 @@ void ScriptContext_SetupScript(const u8 *ptr)
 {
     InitScriptContext(&sGlobalScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
     SetupBytecodeScript(&sGlobalScriptContext, ptr);
+    SetDataRegion(REGION_NONE); // Pokémon Universe: a new script starts in the map's region
     LockPlayerFieldControls();
     if (OW_FOLLOWERS_SCRIPT_MOVEMENT)
         FlagSet(FLAG_SAFE_FOLLOWER_MOVEMENT);
@@ -366,9 +369,14 @@ void ScriptContext_SetupGlobalContextFromStack(struct ScriptStack *stk)
 // scripts (except the frame table scripts).
 void RunScriptImmediately(const u8 *ptr)
 {
+    // Pokémon Universe: a map's script runs in the map's region, whatever a script around it
+    // named with `useregion`, which holds again after it.
+    u32 namedRegion = SetDataRegion(REGION_NONE);
+
     InitScriptContext(&sImmediateScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
     SetupBytecodeScript(&sImmediateScriptContext, ptr);
     while (RunScriptCommand(&sImmediateScriptContext) == TRUE);
+    SetDataRegion(namedRegion);
 }
 
 const u8 *MapHeaderGetScriptTable(u8 tag)

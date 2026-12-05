@@ -106,8 +106,8 @@ struct
     SAVEBLOCK_CHUNK(struct PokemonStorage, 30),
     SAVEBLOCK_CHUNK(struct PokemonStorage, 31), // SECTOR_ID_PKMN_STORAGE_END
 
-    SAVEBLOCK_CHUNK(struct SaveRegions, 0), // SECTOR_ID_REGIONS_START
-    SAVEBLOCK_CHUNK(struct SaveRegions, 1),
+    SAVEBLOCK_CHUNK(struct SaveRegions, 0), // SECTOR_ID_REGIONS_START: the universe
+    SAVEBLOCK_CHUNK(struct SaveRegions, 1), // region 1 (Kanto)
     SAVEBLOCK_CHUNK(struct SaveRegions, 2),
     SAVEBLOCK_CHUNK(struct SaveRegions, 3),
     SAVEBLOCK_CHUNK(struct SaveRegions, 4),
@@ -122,12 +122,12 @@ struct
     SAVEBLOCK_CHUNK(struct SaveRegions, 13),
     SAVEBLOCK_CHUNK(struct SaveRegions, 14),
     SAVEBLOCK_CHUNK(struct SaveRegions, 15),
-    SAVEBLOCK_CHUNK(struct SaveRegions, 16),
-    SAVEBLOCK_CHUNK(struct SaveRegions, 17),
-    SAVEBLOCK_CHUNK(struct SaveRegions, 18),
-    SAVEBLOCK_CHUNK(struct SaveRegions, 19), // SECTOR_ID_REGIONS_END
+    SAVEBLOCK_CHUNK(struct SaveRegions, 16), // SECTOR_ID_REGIONS_END: region 16
 
     {0, 0}, // spare
+    {0, 0},
+    {0, 0},
+    {0, 0},
     {0, 0},
     {0, 0},
 };
@@ -139,9 +139,9 @@ STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 STATIC_ASSERT(sizeof(struct SaveRegions) == SECTOR_DATA_SIZE * (SECTOR_ID_REGIONS_END - SECTOR_ID_REGIONS_START + 1), SaveRegionsFillTheirSectors);
+STATIC_ASSERT(sizeof(struct RegionSave) == REGION_SAVE_SIZE, RegionSaveFillsItsSector);
 #if !IS_FRLG
-STATIC_ASSERT(sizeof(struct KantoSaveData) <= REGION_SAVE_SIZE, KantoSaveDataFreeSpace);
-STATIC_ASSERT(sizeof(struct JohtoSaveData) <= REGION_SAVE_SIZE, JohtoSaveDataFreeSpace);
+STATIC_ASSERT(sizeof(struct JohtoOwnSave) <= REGION_OWN_SIZE, JohtoOwnSaveFreeSpace);
 #endif
 STATIC_ASSERT(NUM_SECTORS_PER_SLOT <= 64, ValidSectorFlagsHoldEverySectorOfASlot);
 STATIC_ASSERT(SECTOR_ID_RECORDED_BATTLE <= SECTOR_ID_SPECIAL_END && SECTOR_ID_SPECIAL_END < SECTORS_COUNT, SpecialSectorsOnTheChip);

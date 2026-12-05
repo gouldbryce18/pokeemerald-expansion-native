@@ -49,7 +49,7 @@ void BugContestHoldParty(struct ScriptContext *ctx)
 
 void EnterBugContestMode(void)
 {
-    FlagSet(FLAG_SYS_BUG_CONTEST_MODE);
+    FlagSetIn(REGION_JOHTO, FLAG_SYS_BUG_CONTEST_MODE);
     gJohtoSave.bugContestLeadPersonality = GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY);
     gJohtoSave.bugContestLeadOtId = GetMonData(&gPlayerParty[0], MON_DATA_OT_ID);
 }
@@ -59,9 +59,9 @@ void ExitBugContestMode(void)
     struct Pokemon lead;
     u32 i, n = 1;
 
-    if (!FlagGet(FLAG_SYS_BUG_CONTEST_MODE))
+    if (!FlagGetIn(REGION_JOHTO, FLAG_SYS_BUG_CONTEST_MODE))
         return;
-    FlagClear(FLAG_SYS_BUG_CONTEST_MODE);
+    FlagClearIn(REGION_JOHTO, FLAG_SYS_BUG_CONTEST_MODE);
     lead = gPlayerParty[0];
     ZeroPlayerPartyMons();
     gPlayerParty[0] = lead;
@@ -79,11 +79,11 @@ void ExitBugContestMode(void)
 // Called by DoWhiteOut: the contest ends and the held Pokémon come back.
 void BugContest_OnWhiteOut(void)
 {
-    if (!FlagGet(FLAG_SYS_BUG_CONTEST_MODE))
+    if (!FlagGetIn(REGION_JOHTO, FLAG_SYS_BUG_CONTEST_MODE))
         return;
     ExitBugContestMode();
     RemoveSafariBalls();
-    VarSet(VAR_BUG_CONTEST_STATE, 0);
+    VarSetIn(REGION_JOHTO, VAR_BUG_CONTEST_STATE, 0);
 }
 
 bool8 TransferBugContestMon(void)

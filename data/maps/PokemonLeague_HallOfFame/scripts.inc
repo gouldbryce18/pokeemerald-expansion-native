@@ -70,13 +70,13 @@ PokemonLeague_HallOfFame_EventScript_SetGameClearFlags::
 	clearflag FLAG_HIDE_RAYQUAZA
 	clearflag FLAG_HIDE_GROUDON
 	clearflag FLAG_HIDE_KYOGRE
-	clearflag FLAG_HIDE_MEWTWO
+	clearflag FLAG_GS_HIDE_MEWTWO
 	clearflag FLAG_HIDE_VERMILION_SNORLAX
 	clearflag FLAG_HIDE_UNION_CAVE_LAPRAS
 	clearflag FLAG_HIDE_SUDOWOODO
-	clearflag FLAG_HIDE_ZAPDOS
-	clearflag FLAG_HIDE_ARTICUNO
-	clearflag FLAG_HIDE_MOLTRES
+	clearflag FLAG_GS_HIDE_ZAPDOS
+	clearflag FLAG_GS_HIDE_ARTICUNO
+	clearflag FLAG_GS_HIDE_MOLTRES
 	clearflag FLAG_ITEM_GS_BALL
 	setflag FLAG_HIDE_BATTLEFRONTIER_ENGINEER
 	setflag FLAG_IS_KANTO_CHAMPION
