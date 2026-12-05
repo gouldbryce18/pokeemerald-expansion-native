@@ -107,5 +107,9 @@ Decided:
 - The one lookup, `GetSpeciesLevelUpLearnset()` (`src/pokemon.c`), gains a player version that
   the player's level-ups, evolutions and Move Reminder call.
 
-Open: gifts and eggs (their first moves: the unlocked generations or Gen 9); TMs and tutors
-(unlocked region by region, or as now).
+- Gifts and eggs start with moves from the unlocked generations, like the player's other
+  Pokémon (the owner was unsure; this is the recommendation, easy to change).
+- **TMs unlock by region**: a TM teaches a species only if the species could learn that move in
+  a game of an unlocked generation (expansion's per-game data, `tools/learnset_helpers/
+  porymoves_files/`, kept per generation instead of merged).
+- Tutors stay as they are: each region's tutors are in that region only.
