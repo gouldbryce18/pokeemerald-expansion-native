@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-04: the region table and the same numbers in every region are merged;
-next, the big data files split per region.
+Last updated: 2026-12-04: the region table is merged; the unused heal locations are removed;
+the data-file split waits for the owner's own art (FIXES G3).
 
 ## In the game
 
@@ -33,9 +33,9 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
-2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`, all four questions answered):
-   the region table is done (above); next the big data files (wild encounters, layouts) split
-   per region, and the real heal locations counted (Johto's 47: 22 are used by nothing).
+2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`): done but the data-file split,
+   which waits until the owner starts on their own art (Porymap; FIXES G3). Heal locations
+   counted: 67, room for every region.
 3. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
    region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
    The review: `docs/reviews/2026-12-04-architecture.md`.

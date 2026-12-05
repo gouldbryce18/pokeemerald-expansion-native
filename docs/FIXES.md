@@ -151,6 +151,10 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
 ## G. The whole game
 
 - **G1 (later). The start room**: no way back in; not yet redrawn in Porymap.
+- **G3 (later). The big data files per region** (scalability review 3): put off until the owner
+  starts on their own art. Porymap edits only the single files, so splitting needs a choice:
+  keep them single (with a tool showing one region's part), split with a "split back" tool and a
+  build check, or split only `wild_encounters.json` (`docs/reviews/2026-12-04-scalability.md`).
 - **G2 (later). Fly to every region from one world map**: the owner wants, in the end, to fly
   to any town of any region and do things in every region. The numbers allow it (C code reads
   any region's flags with `FlagGetIn`; the Fly map already reads Kanto's for Kanto's places,

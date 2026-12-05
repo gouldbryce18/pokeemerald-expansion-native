@@ -513,22 +513,6 @@
       "respawn_npc": "0"
     },
     {
-      "id": "HEAL_LOCATION_GS_LAKE_OF_RAGE",
-      "map": "MAP_GS_LAKE_OF_RAGE",
-      "x": 31,
-      "y": 43,
-      "respawn_map": "MAP_GS_MAHOGANY_TOWN_POKEMON_CENTER",
-      "respawn_npc": "0"
-    },
-    {
-      "id": "HEAL_LOCATION_GS_INDIGO_PLATEAU",
-      "map": "MAP_GS_INDIGO_PLATEAU",
-      "x": 11,
-      "y": 7,
-      "respawn_map": "MAP_GS_INDIGO_PLATEAU_POKEMON_CENTER",
-      "respawn_npc": "0"
-    },
-    {
       "id": "HEAL_LOCATION_GS_SAFARI_ZONE_GATE",
       "map": "MAP_GS_SAFARI_ZONE_GATE",
       "x": 11,
@@ -545,140 +529,16 @@
       "respawn_npc": "0"
     },
     {
-      "id": "HEAL_LOCATION_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
-      "map": "MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
-      "x": 1,
-      "y": 6,
-      "respawn_map": "MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
-      "respawn_npc": "0"
-    },
-    {
-      "id": "HEAL_LOCATION_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
-      "map": "MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
-      "x": 2,
-      "y": 3,
-      "respawn_map": "MAP_GS_NEW_BARK_TOWN_PLAYERS_HOUSE_1F",
-      "respawn_npc": "0"
-    },
-    {
       "id": "HEAL_LOCATION_GS_ROUTE_32",
       "map": "MAP_GS_ROUTE32",
       "x": 25,
       "y": 85
     },
     {
-      "id": "HEAL_LOCATION_GS_ROUTE26NORTH",
-      "map": "MAP_GS_ROUTE26NORTH",
-      "x": 12,
-      "y": 6
-    },
-    {
       "id": "HEAL_LOCATION_GS_INDIGO_PLATEAU_POKEMON_CENTER",
       "map": "MAP_GS_INDIGO_PLATEAU_POKEMON_CENTER",
       "x": 19,
       "y": 12
-    },
-    {
-      "id": "HEAL_LOCATION_GS_AZALEA_TOWN_POKEMON_CENTER",
-      "map": "MAP_GS_AZALEA_TOWN_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_BLACKTHORN_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_BLACKTHORN_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_CELADON_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_CELADON_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_CERULEAN_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_CERULEAN_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_CHERRYGROVE_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_CHERRYGROVE_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_CINNABAR_ISLAND_POKEMON_CENTER",
-      "map": "MAP_GS_CINNABAR_ISLAND_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_ECRUTEAK_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_ECRUTEAK_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_FUCHSIA_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_FUCHSIA_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_GOLDENROD_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_GOLDENROD_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_LAVENDER_TOWN_POKEMON_CENTER",
-      "map": "MAP_GS_LAVENDER_TOWN_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_MAHOGANY_TOWN_POKEMON_CENTER",
-      "map": "MAP_GS_MAHOGANY_TOWN_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_OLIVINE_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_OLIVINE_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_PEWTER_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_PEWTER_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_SAFFRON_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_SAFFRON_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_VERMILION_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_VERMILION_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_VIOLET_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_VIOLET_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
-    },
-    {
-      "id": "HEAL_LOCATION_GS_VIRIDIAN_CITY_POKEMON_CENTER",
-      "map": "MAP_GS_VIRIDIAN_CITY_POKEMON_CENTER",
-      "x": 7,
-      "y": 4
     },
     {
       "id": "HEAL_LOCATION_GS_ROUTE10",
