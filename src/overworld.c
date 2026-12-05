@@ -81,6 +81,7 @@
 #include "constants/event_objects.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
+#include "region_info.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
@@ -689,6 +690,7 @@ static void LoadCurrentMapData(void)
 {
     sLastMapSectionId = gMapHeader.regionMapSectionId;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    SetDataRegion(REGION_NONE); // Pokémon Universe: a script's `useregion` ends when the map changes
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
 }

@@ -42,7 +42,7 @@ The universe (the whole journey: the trainer card, the Union Room, the start men
 place, `include/constants/universe.h`, and kept in `gSaveRegions.region[0]`.
 
 To reach another region's data: in a script, `useregion REGION_KANTO` before the commands (it
-lasts until the script ends or `useregion REGION_NONE`); in C, `FlagGetIn`, `FlagSetIn`,
+lasts until the script ends, the map changes or `useregion REGION_NONE`); in C, `FlagGetIn`, `FlagSetIn`,
 `FlagClearIn`, `VarGetIn`, `VarSetIn` (`include/event_data.h`); in a replay, `region_flag:R:ID`
 and `region_var:R:ID`. A map that names another region's flag, var or trainer is refused by
 `tools/universe/check_region_names.py` (run by the merge test and GitHub). Shared code that runs

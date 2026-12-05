@@ -209,10 +209,17 @@ u16 *GetVarPointer(u16 id)
     // Pokémon Universe: the starter of the data region (docs/REGION_TEMPLATE.md)
     else if (id == VAR_STARTER_MON && RegionKeepsOwnStory(GetDataRegion()))
         return &GetRegionCommonSave(GetDataRegion())->starter;
-    // The data region's vars, the same numbers in every region; none for a region whose
-    // vars are Emerald's (Hoenn)
+    // The data region's vars, the same numbers in every region. A region whose vars are
+    // Emerald's (Hoenn) has none: they read 0 and a write is dropped (as its region flags do).
     else if (id >= REGION_VARS_START && id < REGION_VARS_START + REGION_VARS_SIZE)
-        return GetDataRegionInfo()->keepsOwnData ? &GetRegionSave(GetDataRegion())->vars[id - REGION_VARS_START] : NULL;
+    {
+        static u16 sNoRegionVar;
+
+        if (GetDataRegionInfo()->keepsOwnData)
+            return &GetRegionSave(GetDataRegion())->vars[id - REGION_VARS_START];
+        sNoRegionVar = 0;
+        return &sNoRegionVar;
+    }
     else if (id >= UNIVERSE_VARS_START && id < UNIVERSE_VARS_START + UNIVERSE_VARS_SIZE)
         return &GetUniverseSave()->vars[id - UNIVERSE_VARS_START];
     else if (id > VARS_END && id < SPECIAL_VARS_START)

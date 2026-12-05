@@ -113,7 +113,7 @@ u32 GetCurrentSubregion(void)
 
 // Pokémon Universe: the region table (include/region_info.h; docs/UNIVERSE_DECISIONS.md, "The
 // same numbers in every region"). A region not in the game yet has a row of zeroes.
-#if !IS_FRLG
+#if !IS_FRLG && !TESTING // the test build has no Johto battle lines (src/trainer_slide.c)
 extern const u8 *const gJohtoTrainerSlides[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT][TRAINER_SLIDE_COUNT];
 #endif
 
@@ -134,7 +134,9 @@ const struct RegionInfo gRegionInfo[MAX_REGIONS + 1] =
         .keepsOwnData = TRUE,
         .trainers = &gJohtoTrainers[0][0],
         .trainersCount = JOHTO_TRAINERS_COUNT,
+#if !TESTING
         .trainerSlides = &gJohtoTrainerSlides[0][0][0],
+#endif
     },
 #endif
     [REGION_HOENN] = { .name = COMPOUND_STRING("HOENN") },

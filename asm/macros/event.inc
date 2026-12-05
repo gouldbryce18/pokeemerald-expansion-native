@@ -3045,7 +3045,7 @@
 
 	@ Pokémon Universe: the region whose flags, vars and trainers the commands after it use, wherever
 	@ the player is (docs/UNIVERSE_DECISIONS.md, "The same numbers in every region"); REGION_NONE: the
-	@ map's region again. It ends with the script.
+	@ map's region again. It ends with the script, or when the map changes.
 	@ The region numbers of enum Region (constants/regions.h; src/regions.c checks they match).
 	.set REGION_NONE, 0
 	.set REGION_KANTO, 1

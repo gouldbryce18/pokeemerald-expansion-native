@@ -493,7 +493,8 @@ flags' room), and trainer ids at 0x1000 a region would reach 0x10000 at region 1
   of the whole journey (the Union Room's players, the trainer card, "opened the start menu"),
   numbered in one place, `include/constants/universe.h`.
 - **Another region's data** is reached by naming it: `useregion REGION_KANTO` in a script (it
-  ends with the script), `FlagGetIn`/`FlagSetIn`/`FlagClearIn`/`VarGetIn`/`VarSetIn` in C,
+  ends with the script or when the map changes, so a new map's people are shown by its own
+  region's flags), `FlagGetIn`/`FlagSetIn`/`FlagClearIn`/`VarGetIn`/`VarSetIn` in C,
   `region_flag:R:ID`/`region_var:R:ID` in a replay. This does not stop a later world-map Fly to
   every region, or anything else that reads every region: C code can read any region's data
   (`docs/FIXES.md`). Shared code that runs anywhere now names its region: whiteout and Fly reset
