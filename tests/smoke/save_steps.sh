@@ -20,6 +20,11 @@ fixed_clock_frames_per_second=60
 fixed_clock_header="$here/../../platform/fixed_clock.h"
 
 # "BITS LAYOUT" of a save file with a header, or "none".
+# The layout id this build writes (platform/save_file.h), and one it does not know (step 3b).
+save_layout_id="$(sed -n 's/^#define SAVE_FILE_LAYOUT_ID \([0-9]*\)u.*/\1/p' "$(dirname "${BASH_SOURCE[0]}")/../../platform/save_file.h")"
+[ -n "$save_layout_id" ] || { echo "save_steps.sh: no SAVE_FILE_LAYOUT_ID in platform/save_file.h" >&2; exit 2; }
+save_other_layout_id=$((save_layout_id + 1))
+
 save_layout() {
     if [ "$(head -c ${#save_header_magic} "$1")" != "$save_header_magic" ]; then
         echo none
@@ -73,8 +78,8 @@ play_until_save() {
     compare_with_expected "$dir" 25_saved
     from_layout="$(save_layout "$dir/pokeemerald.sav")"
     case "$from_layout" in
-    "32 1" | "64 1") echo "FROM saved with layout tag {${from_layout/ /,}}" ;;
-    *) fail "the save FROM wrote has the layout tag '$from_layout', not {32,1} or {64,1}" ;;
+    "32 $save_layout_id" | "64 $save_layout_id") echo "FROM saved with layout tag {${from_layout/ /,}}" ;;
+    *) fail "the save FROM wrote has the layout tag '$from_layout', not {32,$save_layout_id} or {64,$save_layout_id}" ;;
     esac
     from_bits="${from_layout%% *}"
 }
@@ -127,16 +132,16 @@ continue_on() {
 refuse_other_layout() {
     local binary="$1" dir="$2" save="$3" status
     cp "$save" "$dir/" || die "cannot copy the save"
-    printf '\002' | dd of="$dir/pokeemerald.sav" bs=1 seek="$save_header_layout_id_at" conv=notrunc status=none \
+    printf "\\$(printf '%03o' "$save_other_layout_id")" | dd of="$dir/pokeemerald.sav" bs=1 seek="$save_header_layout_id_at" conv=notrunc status=none \
         || die "cannot patch the layout id"
     cp "$dir/pokeemerald.sav" "$dir/before.sav" || die "cannot copy the save"
-    echo "== other: $binary on a save with layout id 2"
+    echo "== other: $binary on a save with layout id $save_other_layout_id"
     "$binary" --headless --silent --unthrottled --frames 60 --save "$dir/pokeemerald.sav" \
         --rtc-offset "$dir/pokeemerald.rtc" > "$dir/stdout.log" 2> "$dir/stderr.log"
     status=$?
     [ "$status" -eq "$main_exit_failure" ] || fail "other: TO ended with status $status, not $main_exit_failure"
     grep -q "was written by a build with another save layout" "$dir/stderr.log" \
-        || fail "other: TO did not report refusing layout id 2"
+        || fail "other: TO did not report refusing layout id $save_other_layout_id"
     cmp -s "$dir/before.sav" "$dir/pokeemerald.sav" || fail "other: the refused save file changed"
     if new_sanitizer_reports "$dir/stderr.log" "$dir/sanitizer-new.log"; then
         fail "other: sanitizer reports in $dir/stderr.log"
@@ -152,8 +157,8 @@ save_again() {
     play "$binary" "$dir" "$here/cross_width_save.replay" --rtc-fixed "$epoch"
     to_layout="$(save_layout "$dir/pokeemerald.sav")"
     case "$to_layout" in
-    "32 1" | "64 1") ;;
-    *) fail "again: the save TO wrote has the layout tag '$to_layout', not {32,1} or {64,1}" ;;
+    "32 $save_layout_id" | "64 $save_layout_id") ;;
+    *) fail "again: the save TO wrote has the layout tag '$to_layout', not {32,$save_layout_id} or {64,$save_layout_id}" ;;
     esac
 }
 

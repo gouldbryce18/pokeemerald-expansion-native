@@ -29,8 +29,8 @@ SMOKE_NAME=run_cross_os.sh
 . "$here/save_steps.sh"
 
 usage="run_cross_os.sh save LINUX_BINARY OUTDIR | load WINDOWS_BINARY FROM_DIR OUTDIR | back LINUX_BINARY FROM_DIR AGAIN_DIR OUTDIR"
-# The layout both builds write: 64-bit pointers, layout 1.
-layout="64 1"
+# The layout both builds write: 64-bit pointers, this build's layout id (save_steps.sh).
+layout="64 $save_layout_id"
 
 # Standard error $1 says nothing about the save file (save_file.c reports a foreign or converted
 # save there); the directory's name is $2.
