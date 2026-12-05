@@ -62,9 +62,19 @@ EventScript_ContinueObtainedItem:
 	delay 10
 	showitemdescription
 	waitfanfare
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemAwayOrSentToPC
 	hideitemdescription
 	setvar VAR_RESULT, TRUE
+	return
+
+@ Pokémon Universe: "put away in the POCKET", or "sent to the PC" when the bag was full (additem).
+EventScript_PutItemAwayOrSentToPC::
+	specialvar VAR_RESULT, ItemWasSentToPC
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ItemSentToPC
+	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	return
+EventScript_ItemSentToPC:
+	msgbox gText_ItemSentToPC, MSGBOX_DEFAULT
 	return
 
 EventScript_NoRoomForItem::
@@ -135,7 +145,7 @@ EventScript_PickUpItem::
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, VAR_0x8005
 	pyramid_getlocation
 	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_FLOOR, EventScript_PutBattlePyramidItemInBag
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemAwayOrSentToPC
 	hideitemdescription
 	return
 
@@ -223,7 +233,7 @@ EventScript_PutHiddenItemInPocket::
 	waitfanfare
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, 1
 	copyvar VAR_0x8004, VAR_0x8008
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemAwayOrSentToPC
 	hideitemdescription
 	special TryPutTreasureInvestigatorsOnAir
 	special SetHiddenItemFlag
@@ -246,7 +256,7 @@ Std_PutItemAway::
 	bufferitemnameplural STR_VAR_2, VAR_0x8000, VAR_0x8001
 	checkitemtype VAR_0x8000
 	call EventScript_BufferPutAwayPocketName
-	msgbox gText_PutItemInPocket
+	call EventScript_PutItemAwayOrSentToPC
 	return
 
 EventScript_BufferPutAwayPocketName::

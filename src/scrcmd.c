@@ -642,7 +642,7 @@ bool8 ScrCmd_additem(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
-    gSpecialVar_Result = AddBagItem(itemId, quantity);
+    gSpecialVar_Result = AddBagItemOrSendToPC(itemId, quantity); // Pokémon Universe: the PC when the bag is full
     return FALSE;
 }
 
@@ -664,7 +664,7 @@ bool8 ScrCmd_checkitemspace(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1);
 
-    gSpecialVar_Result = CheckBagHasSpace(itemId, quantity);
+    gSpecialVar_Result = CheckBagOrPCHasSpace(itemId, quantity); // Pokémon Universe: or the PC's
     return FALSE;
 }
 
