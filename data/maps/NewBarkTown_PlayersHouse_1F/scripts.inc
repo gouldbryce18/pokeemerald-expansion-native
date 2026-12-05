@@ -23,8 +23,10 @@ NewBarkTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
 .if MOM_MOVES_TO_NEXT_REGION
-	@ Pokémon Universe: the move to Hoenn (for now at any time; later at the end of Johto)
-	goto NewBarkTown_PlayersHouse_1F_EventScript_MomMoveToHoenn
+	@ Pokémon Universe: the move to Hoenn, once Johto's Champion is beaten (the Hall of Fame
+	@ sets FLAG_REGION_CLEARED_JOHTO); before that, Mom as in HGSS
+	specialvar VAR_RESULT, IsCurrentRegionCleared
+	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_PlayersHouse_1F_EventScript_MomMoveToHoenn
 .endif
 	goto_if_set FLAG_MOM_VISITED, NewBarkTown_PlayersHouse_1F_EventScript_Mom_Regular
 	goto_if_set FLAG_ADVENTURE_STARTED, NewBarkTown_PlayersHouse_1F_MomEventScript_GoodLuck

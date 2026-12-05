@@ -54,6 +54,7 @@ release LEFT
 wait 20  # step finishes
 press LEFT
 wait 10  # turn on the spot
+include steps/kanto_cleared.steps # Kanto's Champion beaten, as far as Mom knows
 press A
 wait-until script_running=1 max 300
 mash A until task_last=Task_HandleYesNoInput max 3000
@@ -128,6 +129,7 @@ release LEFT
 wait 20  # step finishes
 press LEFT
 wait 10  # turn on the spot
+include steps/johto_cleared.steps # Johto's Champion beaten, as far as Mom knows
 press A
 wait-until script_running=1 max 300
 mash A until task_last=Task_HandleYesNoInput max 3000
