@@ -26,7 +26,7 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
   |---|-------|-----------|
   | S1 | 64MB+ of dummy data built into the program (done) | Builds, starts, reaches the title screen |
   | S2 | A copy of a real Emerald map (renamed, sign reads "past 32MB") **after** the padding; warp into it | Map loads, draws, sign reads correctly, can walk out |
-  | S3 | 64MB+ loaded from a separate file at runtime into low memory; a map/text read from the far end | Same as S2, for file-loaded data |
+  | S3 | ~~64MB+ loaded from a separate file at runtime~~ Dropped 2026-12-04 (owner): everything is linked in and S4 found no wall; separate region files only if optional or downloadable regions are ever wanted | — |
   | S4 | Anything assuming game data fits the GBA's 32MB window (0x08000000-0x09FFFFFF, linker or memory-map limits, build-tool size limits) | Nothing found, or each finding listed with a fix |
   | S5 | Memory use and frame time with padding in | Memory well under 512 MB; frame time unchanged |
   | S6 | Expansion's test suite on the padded build | Same results as unpadded |
