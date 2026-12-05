@@ -2,8 +2,11 @@ VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_DoubleEdgePostGame
 	goto_if_set FLAG_TUTOR_DOUBLE_EDGE, EventScript_DoubleEdgeTaught
 .endif
+EventScript_DoubleEdgePostGame:
 	msgbox Text_DoubleEdgeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DoubleEdgeDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -32,8 +35,11 @@ EventScript_ThunderWaveTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ThunderWavePostGame
 	goto_if_set FLAG_TUTOR_THUNDER_WAVE, EventScript_ThunderWaveTaught
 .endif
+EventScript_ThunderWavePostGame:
 	msgbox Text_ThunderWaveTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_ThunderWaveDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -62,8 +68,11 @@ RockTunnel_B1F_EventScript_RockSlideTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_RockSlidePostGame
 	goto_if_set FLAG_TUTOR_ROCK_SLIDE, EventScript_RockSlideTaught
 .endif
+EventScript_RockSlidePostGame:
 	msgbox Text_RockSlideTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_RockSlideDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -92,8 +101,11 @@ MtEmber_Exterior_EventScript_ExplosionTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ExplosionPostGame
 	goto_if_set FLAG_TUTOR_EXPLOSION, EventScript_ExplosionTaught
 .endif
+EventScript_ExplosionPostGame:
 	msgbox Text_ExplosionTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_ExplosionDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -122,8 +134,11 @@ Route4_EventScript_MegaPunchTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_MegaPunchPostGame
 	goto_if_set FLAG_TUTOR_MEGA_PUNCH, EventScript_MegaPunchTaught
 .endif
+EventScript_MegaPunchPostGame:
 	msgbox Text_MegaPunchTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaPunchDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -152,8 +167,11 @@ Route4_EventScript_MegaKickTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_MegaKickPostGame
 	goto_if_set FLAG_TUTOR_MEGA_KICK, EventScript_MegaKickTaught
 .endif
+EventScript_MegaKickPostGame:
 	msgbox Text_MegaKickTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaKickDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -182,8 +200,11 @@ EventScript_DreamEaterTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_DreamEaterPostGame
 	goto_if_set FLAG_TUTOR_DREAM_EATER, EventScript_DreamEaterTaught
 .endif
+EventScript_DreamEaterPostGame:
 	msgbox Text_DreamEaterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DreamEaterDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -212,8 +233,11 @@ EventScript_SoftboiledTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_SoftboiledPostGame
 	goto_if_set FLAG_TUTOR_SOFT_BOILED, EventScript_SoftboiledTaught
 .endif
+EventScript_SoftboiledPostGame:
 	msgbox Text_SoftboiledTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SoftboiledDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -242,8 +266,11 @@ FuchsiaCity_EventScript_SubstituteTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_SubstitutePostGame
 	goto_if_set FLAG_TUTOR_SUBSTITUTE, EventScript_SubstituteTaught
 .endif
+EventScript_SubstitutePostGame:
 	msgbox Text_SubstituteTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -272,8 +299,11 @@ SevenIsland_EventScript_SwordsDanceTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_SwordsDancePostGame
 	goto_if_set FLAG_TUTOR_SWORDS_DANCE, EventScript_SwordsDanceTaught
 .endif
+EventScript_SwordsDancePostGame:
 	msgbox Text_SwordsDanceTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SwordsDanceDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -302,8 +332,11 @@ PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_SeismicTossPostGame
 	goto_if_set FLAG_TUTOR_SEISMIC_TOSS, EventScript_SeismicTossTaught
 .endif
+EventScript_SeismicTossPostGame:
 	msgbox Text_SeismicTossTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SeismicTossDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -332,8 +365,11 @@ EventScript_CounterTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_CounterPostGame
 	goto_if_set FLAG_TUTOR_COUNTER, EventScript_CounterTaught
 .endif
+EventScript_CounterPostGame:
 	msgbox Text_CounterTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_CounterDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -362,8 +398,11 @@ EventScript_MetronomeTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_MetronomePostGame
 	goto_if_set FLAG_TUTOR_METRONOME, EventScript_MetronomeTaught
 .endif
+EventScript_MetronomePostGame:
 	msgbox Text_MetronomeTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MetronomeDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -390,8 +429,11 @@ EventScript_MetronomeTaught::
 
 EventScript_MimicTutor::
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_MimicPostGame
 	goto_if_set FLAG_TUTOR_MIMIC, EventScript_MimicTaught
 .endif
+EventScript_MimicPostGame:
 	msgbox Text_MimicTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MimicDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -433,8 +475,11 @@ FourIsland_House1_EventScript_BodySlamTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, EventScript_BodySlamPostGame
 	goto_if_set FLAG_TUTOR_BODY_SLAM, EventScript_BodySlamTaught
 .endif
+EventScript_BodySlamPostGame:
 	msgbox Text_BodySlamTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_BodySlamDeclined
 	call EventScript_CanOnlyBeLearnedOnce
@@ -550,6 +595,8 @@ EventScript_ChooseMoveTutorMon::
 	return
 
 EventScript_CanOnlyBeLearnedOnce::
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: no warning after the game
+	goto_if_eq VAR_RESULT, TRUE, MoveTutor_EventScript_ReusableAfterGame
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special DisableMsgBoxWalkaway
 	signmsg

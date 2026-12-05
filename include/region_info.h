@@ -29,6 +29,8 @@ extern const struct RegionInfo gRegionInfo[MAX_REGIONS + 1];
 // The region whose flags, vars and trainers REGION_FLAGS_START.. and the like mean now: the one a
 // script or the code named (FlagGetIn, `setflag_in`), else the one of the map the player is on.
 u32 GetDataRegion(void);
+bool32 IsRegionCleared(enum Region region);
+bool8 IsCurrentRegionCleared(void);
 // Names the region for what follows (REGION_NONE: none named, the map's again). Returns the one
 // named before, to put back.
 u32 SetDataRegion(u32 region);

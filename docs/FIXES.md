@@ -160,6 +160,13 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
   any region's flags with `FlagGetIn`; the Fly map already reads Kanto's for Kanto's places,
   `src/region_map.c`); what is missing is a world map with every region's towns and a way
   between regions' maps (`docs/UNIVERSE_DECISIONS.md`, "The same numbers in every region").
+- **G4. Emerald's "Champion" system flags are shared by every region**: `FLAG_SYS_GAME_CLEAR`
+  and `FLAG_IS_CHAMPION` are Emerald's numbers, the same in every region. Johto's Hall of Fame
+  sets `FLAG_IS_CHAMPION` (`data/maps/PokemonLeague_HallOfFame/scripts.inc`), and Gen 1 Kanto's
+  scripts read `FLAG_SYS_GAME_CLEAR` (Lance's and Agatha's rooms, Celadon, One Island), so
+  clearing one region changes what another shows. Found 2026-12-04 while adding
+  `FLAG_REGION_CLEARED_*` (one per region, `include/constants/universe.h`), which new code uses
+  instead; the old uses still need sorting into each region's own flag.
 
 ## Done
 

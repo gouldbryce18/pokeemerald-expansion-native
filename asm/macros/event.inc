@@ -2739,9 +2739,14 @@
 	msgbox \tradeCompleteMsg, MSGBOX_DEFAULT
 	.endm
 
+	@ Pokémon Universe (Emerald Legacy): once the region is cleared (IsCurrentRegionCleared), a
+	@ one-time tutor teaches again, without the "only once" warning.
 	.macro move_tutor moveId:req, wantTeachingMsg:req, monSelectMsg:req, declinedJmp:req, taughtJmp:req, flagId=0
 	.if \flagId
+		specialvar VAR_RESULT, IsCurrentRegionCleared
+		goto_if_eq VAR_RESULT, TRUE, MoveTutor_PostGame\@
 		goto_if_set \flagId, \taughtJmp
+	MoveTutor_PostGame\@:
 	.endif
 	msgbox \wantTeachingMsg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, \declinedJmp

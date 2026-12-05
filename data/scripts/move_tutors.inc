@@ -174,7 +174,13 @@ MoveTutor_EventScript_OpenBox::
 	return
 
 MoveTutor_EventScript_CanOnlyBeLearnedOnce::
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: no warning after the game
+	goto_if_eq VAR_RESULT, TRUE, MoveTutor_EventScript_ReusableAfterGame
 	msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
+	return
+
+MoveTutor_EventScript_ReusableAfterGame::
+	setvar VAR_RESULT, YES
 	return
 
 MoveTutor_AfterChooseBoxMon::

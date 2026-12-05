@@ -242,7 +242,10 @@ IlexForest_EventScript_HeadbuttMoveTutor::
 IlexForest_EventScript_HeadbuttTutorFinite::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, IsCurrentRegionCleared @ Pokémon Universe: teaches again after the game
+	goto_if_eq VAR_RESULT, TRUE, IlexForest_EventScript_HeadbuttTutorPostGame
 	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_HEADBUTT, MoveTutor_EventScript_HeadbuttTaught
+IlexForest_EventScript_HeadbuttTutorPostGame:
 	msgbox MoveTutor_Text_HeadbuttTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_HeadbuttDeclined
 	call MoveTutor_EventScript_CanOnlyBeLearnedOnceFinite
