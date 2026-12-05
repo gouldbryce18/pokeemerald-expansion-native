@@ -107,6 +107,7 @@ build; do it with the region table (1b), not before.
 
 ## Questions for the owner
 1. ~~1a~~ answered: unsigned bytes, the same four folders for every region (no cap).
-2. 1b: the region table, converting Kanto and Johto now?
-3. 1c, 1d: count real heal locations first; two-tier tests (touched regions at merge, all nightly)?
-4. 3: split the big data files per region, with the region table?
+2. ~~1b~~ answered 2026-12-04: yes, the region table, converting Kanto and Johto now.
+3. ~~1c, 1d~~ answered: count the real heal locations first; no test tiers for now (the merge
+   test is ~15 minutes; look again past ~30).
+4. ~~3~~ answered: yes, split the big data files per region, with the region table.
