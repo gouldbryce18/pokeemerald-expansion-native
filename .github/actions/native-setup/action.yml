@@ -58,7 +58,7 @@ runs:
         fi
 
     - name: Cache the build tools
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           tools/bin2c/bin2c
@@ -80,7 +80,7 @@ runs:
         key: tools-native-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h', 'make_tools.mk') }}
 
     - name: Cache the compiler cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ccache
         key: ccache-${{ inputs.ccache-name }}-${{ runner.os }}-${{ github.sha }}

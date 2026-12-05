@@ -70,7 +70,7 @@ PTEST(the_same_rate_is_a_copy_one_frame_late)
 {
     struct resample_state state;
     resample_init(&state, DEVICE_RATE, DEVICE_RATE);
-    int16_t in[8] = {10, 11, 20, 21, 30, 31, 40, 41};
+    const int16_t in[8] = {10, 11, 20, 21, 30, 31, 40, 41};
     int16_t out[16] = {0};
     size_t n = resample_run(&state, in, 4u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 4);
@@ -82,7 +82,7 @@ PTEST(half_the_rate_takes_every_other_frame)
 {
     struct resample_state state;
     resample_init(&state, 2u, 1u);
-    int16_t in[8] = {10, 11, 20, 21, 30, 31, 40, 41};
+    const int16_t in[8] = {10, 11, 20, 21, 30, 31, 40, 41};
     int16_t out[16] = {0};
     size_t n = resample_run(&state, in, 4u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 2);
@@ -94,7 +94,7 @@ PTEST(twice_the_rate_draws_the_line_between)
 {
     struct resample_state state;
     resample_init(&state, 1u, 2u);
-    int16_t in[4] = {100, -100, 200, -200};
+    const int16_t in[4] = {100, -100, 200, -200};
     int16_t out[16] = {0};
     size_t n = resample_run(&state, in, 2u, out, 8u);
     PT_ASSERT_EQ_INT((int)n, 4);

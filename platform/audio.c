@@ -105,12 +105,13 @@ static int open_device(void)
     SDL_AudioSpec have;
     SDL_zero(want);
     SDL_zero(have);
-    want.freq = (int)state.sample_rate_hz;
 #if defined(__aarch64__)
     /* The RG35XXSP's SDL 2.0.12 reported 64000 Hz for a 65536 Hz request but
      * its device took 32000 frames a second (2026-12-04): ask for that rate
      * outright, and convert to it here. */
     want.freq = (int)HANDHELD_DEVICE_RATE_HZ;
+#else
+    want.freq = (int)state.sample_rate_hz;
 #endif
     want.format = AUDIO_S16SYS;
     want.channels = (Uint8)CHANNELS;
@@ -127,8 +128,12 @@ static int open_device(void)
     state.device = SDL_OpenAudioDevice(NULL, 0, &want, &have, allowed_changes);
     if (state.device == 0)
         return sdl_error("SDL_OpenAudioDevice");
-    if ((allowed_changes == 0 && have.freq != want.freq) || have.freq <= 0 || have.format != want.format
-        || have.channels != want.channels) {
+#if defined(__aarch64__)
+    const bool rate_ok = have.freq > 0; /* any rate: converted to (resample.c) */
+#else
+    const bool rate_ok = have.freq == want.freq;
+#endif
+    if (!rate_ok || have.format != want.format || have.channels != want.channels) {
         (void)fprintf(stderr, MODULE ": SDL_OpenAudioDevice returned a different spec than requested\n");
         return -1;
     }
