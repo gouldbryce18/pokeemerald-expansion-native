@@ -4225,6 +4225,12 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
             {
                 gBattleMons[cv->battlerAtk].volatiles.stockpileCounter = 0;
 
+                // Pokémon Universe (Emerald Legacy): the defenses Stockpile raised stay
+                if (B_STOCKPILE_KEEPS_DEFS)
+                {
+                    gBattleMons[gBattlerAttacker].volatiles.stockpileDef = 0;
+                    gBattleMons[gBattlerAttacker].volatiles.stockpileSpDef = 0;
+                }
                 if (gBattleMons[cv->battlerAtk].volatiles.stockpileDef > 0)
                 {
                     SetStatChange(gBattlerAttacker, STAT_DEF, -1 * gBattleMons[gBattlerAttacker].volatiles.stockpileDef);

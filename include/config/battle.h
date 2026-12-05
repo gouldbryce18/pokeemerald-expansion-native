@@ -334,6 +334,7 @@
 #define B_ICE_WEATHER_SNOW              2
 
 #define B_ABILITY_WEATHER               GEN_LATEST // In Gen6+, Ability-induced weather lasts 5 turns. In Gen5 and earlier, it lasted until the battle ended or until it was changed by another weather condition.
+#define B_STOCKPILE_KEEPS_DEFS          (!TESTING) // Pokémon Universe (Emerald Legacy): Spit Up and Swallow leave the Def and Sp. Def that Stockpile raised.
 #define B_HAIL_ICE_DEF_BOOST            TRUE       // Pokémon Universe (Emerald Legacy): hail raises Ice types' Defense by 1.5x, as snow does.
 #define B_SANDSTORM_SPDEF_BOOST         GEN_LATEST // In Gen4+, sandstorm increases the Sp. Def of Rock-type Pokémon by 1.5x.
 #define B_SANDSTORM_SOLAR_BEAM          GEN_LATEST // In Gen3+, sandstorm decreases the power of Solar Beam.
