@@ -24,7 +24,7 @@ Ours: STATUS (where we are), FIXES (known problems), GAME_CHANGES, REGION_TEMPLA
 UNIVERSE_DECISIONS (our decisions; DECISIONS.md is the port's), JOURNAL (the history).
 
 ## Testing
-- Before a merge into main: `tools/test-merge.sh` (about an hour): the PC's plain and sanitized
+- Before a merge into main: `tools/test-merge.sh` (about 15 minutes; longer after a clean build): the PC's plain and sanitized
   builds and the handheld's AArch64 build under qemu (docs/UNIVERSE_DECISIONS.md, "The merge
   test set"). A merge needs every check to pass.
 - While working: the replays a change touches (`tests/smoke/*.replay`) and `make -C platform

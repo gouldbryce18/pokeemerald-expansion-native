@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-04: past 32 MB proven safe (Phase 0B done); the scalability review is
-written and waits on the owner; GitHub's checks are being fixed on `ci/handheld`.
+Last updated: 2026-12-04: the map folders are in (room for 16 regions); GitHub's checks pass;
+next, the region table.
 
 ## In the game
 
@@ -22,19 +22,17 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 
 ## In progress
 
-- **Branch `ci/handheld`**: GitHub's checks made to pass (PC: 64-bit gate and replays;
-  handheld: build, package, replays under qemu); current actions (Node 24); the debug menu's
-  ROM size readout; the scalability review. Merge when GitHub is green.
-- **Branch `feature/map-folders`** (worktree `~/personal/pu-maps`): every region in the same
-  map folders, map numbers unsigned (the scalability review, 1a).
+- Nothing on a branch. Merged into main 2026-12-04: GitHub's checks pass for the PC and the
+  handheld; Johto is frozen; past 32 MB proven; the map folders (every region in the same four
+  folders, room for 16 regions; a bug where Kanto's 54 special areas loaded their neighbour).
 
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
-2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`). Owner, 2026-12-04: room for 16
-   regions, every region treated the same, no taking others' updates. Under way on
-   `feature/map-folders`: map numbers unsigned, every region in the same four folders.
-   Then: the region table (one row a region, in place of six hand-edited places).
+2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`, all four questions answered):
+   next the region table (one row a region, in place of six hand-edited places; Kanto and Johto
+   converted), with the big data files (wild encounters, layouts) split per region; count the
+   real heal locations (Johto's 47: 22 are used by nothing).
 3. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
    region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
    The review: `docs/reviews/2026-12-04-architecture.md`.
@@ -44,8 +42,7 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 ## Open questions for the owner
 
-- The scalability review's questions 2-4 (end of `docs/reviews/2026-12-04-scalability.md`);
-  1 is answered (room for 16 regions, every region the same).
+- None open.
 
 ## Sources and setup
 
@@ -62,6 +59,6 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 - To play: `./pokemoninfinite` in the project folder (builds what changed, then starts the game).
 - Tests at merge time: after each change, build it, commit it (noting it is untested) and let
-  the owner try it. Before a merge into main: `tools/test-merge.sh` (about an hour). Re-record
+  the owner try it. Before a merge into main: `tools/test-merge.sh` (about 15 minutes; longer after a clean build). Re-record
   replays that are out of date.
 - Explain in plain language; the owner is new to C.

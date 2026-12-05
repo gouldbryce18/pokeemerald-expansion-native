@@ -32,7 +32,7 @@ The numbers (all made from `R` by the macros in `include/constants/regions.h`):
 | Trainer ids | `R*0x1000` + the region's own number | 1024 trainers |
 | Save space | `gSaveRegions.region[R-1]` (`include/region_save.h`) | 2 sectors, 7936 bytes |
 | Common part | the last 64 bytes of its save space (`struct RegionCommonSave`): its badges 1-8, "got a Pokémon", starter | the same for every region |
-| Map groups | a run of groups of its own, appended after the last region's | as needed |
+| Map folders (groups) | `gMapGroup_<Region>_Outdoor`, `_Indoor`, `_Dungeons`, `_Special`, appended after the last region's (`tools/universe/map_folders.py`) | 254 maps a folder, then `_2`; 253 folders in all |
 
 Hoenn (R=3) keeps Emerald's flags, vars, trainers and SaveBlock1; its slots are left empty.
 Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build's at 0x5000.
@@ -43,10 +43,15 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 - [ ] Every map's id, layout, map section and heal location carries the region's prefix
       (`MAP_GS_NEW_BARK_TOWN`, `LAYOUT_GS_...`, `MAPSEC_GS_...`, `HEAL_LOCATION_GS_...`), so a
       name tells you its region. Not for Hoenn or Gen 1 Kanto (expansion's own names).
-- [ ] Its map groups are named `gMapGroup_<Prefix>_*`, in a run of their own.
-- [ ] **Map groups are append-only.** A map is never removed from the middle of a group, or a
-      group from the middle of the order: saves and test replays hold group and map numbers.
-      A cut map stays as an empty stub (one blank room, no exits in).
+- [ ] Its maps are in the four region folders: run `tools/universe/map_folders.py` after the
+      maps are in `data/maps/map_groups.json` (in any folder); it files each by its region
+      (`map.json`'s `"region"`) and kind (towns and routes, buildings, dungeons, special areas).
+      A map reached only from a menu or a game system (the link rooms) goes in
+      `gMapGroup_Shared`. The build refuses any other folder name.
+- [ ] **Map folders are append-only.** A map is never removed from the middle of a folder, or a
+      folder from the middle of the order: saves and test replays hold folder and map numbers.
+      A cut map stays as an empty stub (one blank room, no exits in). If numbers do move, run
+      `tools/universe/retarget_warp_replays.py` (the debug menu's warps in the replays).
 - [ ] Every `map.json` has `"region": "REGION_<NAME>"`; sub-regions are told apart by map
       section (`GetSubregion`, `src/regions.c`).
 - [ ] Exits go only to the region's own maps, except its agreed ways in and out. The link check

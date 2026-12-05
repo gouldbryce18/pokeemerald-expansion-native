@@ -154,6 +154,8 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
 
 ## Done
 
+- ~~Kanto's special-area maps load their neighbour~~ (found 2026-12-04, never listed): a
+  left-out FRLG map still took a number; fixed with the map folders (`docs/UNIVERSE_DECISIONS.md`).
 - ~~H2. Phase 0B size checks S2-S6~~: passed (S3 dropped), 2026-12-04; results in
   `docs/UNIVERSE_DECISIONS.md`, "Past 32 MB is safe".
 - ~~Badges, the starter and "got a Pokémon" shared between regions~~ (was 3): each region's own,
