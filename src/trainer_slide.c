@@ -1,4 +1,5 @@
 #include "global.h"
+#include "region_info.h"
 #include "battle.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
@@ -68,7 +69,7 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 // Pokémon Universe: Johto's trainers' lines (gJohtoTrainers), indexed from 0 as their table is:
 // [TRAINER_GS_JOEY - JOHTO_TRAINERS_START] = { [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("...") },
 // None yet: Heart & Soul gives its trainers none.
-static const u8* const sJohtoTrainerSlides[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
+const u8* const gJohtoTrainerSlides[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
     {
@@ -144,9 +145,14 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
 #if !IS_FRLG
-    // Pokémon Universe: Johto's trainers have their own lines.
-    else if (IsJohtoTrainerId(trainerId))
-        return sJohtoTrainerSlides[difficulty][trainerId - JOHTO_TRAINERS_START];
+    // Pokémon Universe: a region's trainers have their region's lines (include/region_info.h).
+    else if (IsRegionTrainerId(trainerId))
+    {
+        const struct RegionInfo *info = GetDataRegionInfo();
+        if (info->trainerSlides == NULL)
+            return sNoTrainerSlides;
+        return &info->trainerSlides[((u32)difficulty * info->trainersCount + trainerId - REGION_TRAINERS_START) * TRAINER_SLIDE_COUNT];
+    }
 #endif
     // Pokémon Universe: any other id past the end of sTrainerSlides has none.
     else if (trainerId >= ARRAY_COUNT(sTrainerSlides[0]))

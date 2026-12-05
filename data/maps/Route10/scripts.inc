@@ -79,7 +79,7 @@ Route10_EventScript_Zapdos::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route10_EventScript_ZapdosRan
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_ROUTE10_ZAPDOS
-	setflag FLAG_HIDE_ZAPDOS
+	setflag FLAG_GS_HIDE_ZAPDOS
 	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end

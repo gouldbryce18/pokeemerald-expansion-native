@@ -276,6 +276,7 @@ EventScript_ResetAllMapFlags::
 	end
 
 EventScript_ResetAllMapFlagsFrlg::
+	useregion REGION_KANTO  @ Pokémon Universe: Kanto's flags, whichever map the game starts on
 	setflag FLAG_HIDE_OAK_IN_HIS_LAB
 	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
 	setflag FLAG_HIDE_BILL_HUMAN_SEA_COTTAGE
@@ -326,11 +327,13 @@ EventScript_ResetAllMapFlagsFrlg::
 	setflag FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL
 	setflag FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS
 	setvar VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 500
+	useregion REGION_NONE
 	end
 
 @ Pokémon Universe: Johto's map flags at the start of a game (Johto is in every game), from
 @ smithk200's Gen 2 port (its EventScript_ResetAllMapFlags, Johto's flags only).
 EventScript_ResetAllMapFlagsJohto::
+	useregion REGION_JOHTO  @ Pokémon Universe: Johto's flags, whichever map the game starts on
 	setflag FLAG_HIDE_MOMS_FRIEND2
 	setflag FLAG_HIDE_SILVER_CHERRYGROVE
 	setflag FLAG_HIDE_ROUTE_30_NPCS
@@ -436,4 +439,5 @@ EventScript_ResetAllMapFlagsJohto::
 	setvar VAR_ROUTE27_BAOBA_CALL, 0
 	clearflag FLAG_SILLY_SCOPE
 	setflag FLAG_VS_SEEKER_ENABLED
+	useregion REGION_NONE
 	end

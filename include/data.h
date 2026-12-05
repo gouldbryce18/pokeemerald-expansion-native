@@ -7,6 +7,7 @@
 #include "constants/pokeball.h"
 #include "difficulty.h"
 #include "debug.h"
+#include "region_info.h"
 
 #define MAX_TRAINER_ITEMS 4
 
@@ -263,28 +264,9 @@ static inline bool32 IsSpecialTrainer(u16 trainerId)
     return FALSE;
 }
 
-// Pokémon Universe: a trainer of a region's own table (Kanto's, Johto's), not Emerald's gTrainers.
-static inline bool32 IsKantoTrainerId(u16 trainerId)
-{
-#if !IS_FRLG
-    return trainerId > KANTO_TRAINERS_START && trainerId < KANTO_TRAINERS_START + KANTO_TRAINERS_COUNT;
-#else
-    return FALSE;
-#endif
-}
-
-static inline bool32 IsJohtoTrainerId(u16 trainerId)
-{
-#if !IS_FRLG
-    return trainerId >= JOHTO_TRAINERS_START && trainerId < JOHTO_TRAINERS_START + JOHTO_TRAINERS_COUNT;
-#else
-    return FALSE;
-#endif
-}
-
 static inline u16 SanitizeTrainerId(u16 trainerId)
 {
-    assertf(trainerId < TRAINERS_COUNT || IsKantoTrainerId(trainerId) || IsJohtoTrainerId(trainerId), "invalid trainer: %d", trainerId)
+    assertf(trainerId < TRAINERS_COUNT || IsRegionTrainerId(trainerId), "invalid trainer: %d", trainerId)
     {
         return TRAINER_NONE;
     }
@@ -292,16 +274,15 @@ static inline u16 SanitizeTrainerId(u16 trainerId)
     return trainerId;
 }
 
-// Pokémon Universe: the table entry of a trainer id that is already valid (sanitized),
-// in whichever region's table it belongs to.
+// Pokémon Universe: the table entry of a trainer id that is already valid (sanitized): ids
+// from REGION_TRAINERS_START are the data region's own (include/region_info.h).
 static inline const struct Trainer *GetTrainerTableEntry(enum DifficultyLevel difficulty, u16 trainerId)
 {
-#if !IS_FRLG
-    if (IsKantoTrainerId(trainerId))
-        return &gKantoTrainers[difficulty][trainerId - KANTO_TRAINERS_START];
-    if (IsJohtoTrainerId(trainerId))
-        return &gJohtoTrainers[difficulty][trainerId - JOHTO_TRAINERS_START];
-#endif
+    if (IsRegionTrainerId(trainerId))
+    {
+        const struct RegionInfo *info = GetDataRegionInfo();
+        return &info->trainers[(u32)difficulty * info->trainersCount + trainerId - REGION_TRAINERS_START];
+    }
     return &gTrainers[difficulty][trainerId];
 }
 

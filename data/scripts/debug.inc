@@ -72,6 +72,7 @@ Debug_CheatStart::
 	end
 
 Debug_CheatStartFrlg::
+	useregion REGION_KANTO  @ Pokémon Universe: Kanto's flags, wherever the menu is opened
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_PALLET_LADY_NOT_BLOCKING_SIGN
 	setflag FLAG_OPENED_START_MENU

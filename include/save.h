@@ -25,9 +25,9 @@
 #define SECTOR_ID_SAVEBLOCK1_END      8     // 8 sectors (Emerald's SaveBlock1 needs 4)
 #define SECTOR_ID_PKMN_STORAGE_START  9
 #define SECTOR_ID_PKMN_STORAGE_END   40     // 32 sectors (14 boxes need 9)
-#define SECTOR_ID_REGIONS_START      41     // 2 sectors per region (struct SaveRegions, include/region_save.h)
-#define SECTOR_ID_REGIONS_END        60
-#define NUM_SECTORS_PER_SLOT         64     // 61-63 spare
+#define SECTOR_ID_REGIONS_START      41     // the universe, then 1 sector per region (struct SaveRegions, include/region_save.h)
+#define SECTOR_ID_REGIONS_END        57     // MAX_REGIONS + 1 sectors
+#define NUM_SECTORS_PER_SLOT         64     // 58-63 spare
 // Save Slot 1: 0-63;  Save Slot 2: 64-127
 // 128-191: Hall of Fame and the other special sectors; 192-255 spare
 #define SECTOR_ID_HOF_1              128

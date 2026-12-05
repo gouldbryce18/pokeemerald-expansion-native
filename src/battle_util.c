@@ -10031,7 +10031,7 @@ bool32 AreMultiPartiesFullTeams(void)
 #if PLATFORM_NATIVE
      // The debug menu's Try Battle sets opponentB to 0xFFFF (no second trainer); the GBA read
      // gTrainers past its end here.
-     || ((TRAINER_BATTLE_PARAM.opponentB < TRAINERS_COUNT || IsJohtoTrainerId(TRAINER_BATTLE_PARAM.opponentB))
+     || ((TRAINER_BATTLE_PARAM.opponentB < TRAINERS_COUNT || IsRegionTrainerId(TRAINER_BATTLE_PARAM.opponentB))
       && GetTrainerTableEntry(difficulty, TRAINER_BATTLE_PARAM.opponentB)->multiTeamSize == MULTI_TEAM_SIZE_HALF))
 #else
      || (GetTrainerTableEntry(difficulty, TRAINER_BATTLE_PARAM.opponentB)->multiTeamSize == MULTI_TEAM_SIZE_HALF))

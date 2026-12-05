@@ -151,9 +151,19 @@ Heart & Soul), **later** (comes with maps not imported yet, or a big separate jo
 ## G. The whole game
 
 - **G1 (later). The start room**: no way back in; not yet redrawn in Porymap.
+- **G2 (later). Fly to every region from one world map**: the owner wants, in the end, to fly
+  to any town of any region and do things in every region. The numbers allow it (C code reads
+  any region's flags with `FlagGetIn`; the Fly map already reads Kanto's for Kanto's places,
+  `src/region_map.c`); what is missing is a world map with every region's towns and a way
+  between regions' maps (`docs/UNIVERSE_DECISIONS.md`, "The same numbers in every region").
 
 ## Done
 
+- ~~Continue crashes on a map with no people~~ (found 2026-12-04, never listed): 171 maps,
+  Johto's bedroom among them; fixed with the region table (`docs/UPSTREAM_MODIFICATIONS.md`,
+  `src/overworld.c` fourth change).
+- ~~16 regions do not fit in separate number blocks~~ (scalability review, question 2): the
+  same numbers in every region, 2026-12-04 (`docs/UNIVERSE_DECISIONS.md`).
 - ~~Kanto's special-area maps load their neighbour~~ (found 2026-12-04, never listed): a
   left-out FRLG map still took a number; fixed with the map folders (`docs/UNIVERSE_DECISIONS.md`).
 - ~~H2. Phase 0B size checks S2-S6~~: passed (S3 dropped), 2026-12-04; results in

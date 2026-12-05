@@ -30,11 +30,11 @@ static inline enum Region GetCurrentRegion(void)
 }
 
 // Pokémon Universe: a hidden item's flag (asm/macros/map.inc, bg_hidden_item_event): with bit
-// 12 set, its place in the current map's region's block; else Emerald's, as before.
+// 12 set, its place in the region's block (the same numbers in every region); else Emerald's.
 static inline u16 GetHiddenItemFlag(u32 hiddenItemId)
 {
     if (hiddenItemId & 0x1000)
-        return REGION_FLAGS_START(GetCurrentRegion()) + (hiddenItemId & 0xFFF);
+        return REGION_FLAGS_START + (hiddenItemId & 0xFFF);
     return hiddenItemId + FLAG_HIDDEN_ITEMS_START;
 }
 

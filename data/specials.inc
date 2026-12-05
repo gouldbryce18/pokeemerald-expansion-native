@@ -650,6 +650,8 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	@ Pokémon Universe: `useregion` (asm/macros/event.inc, src/event_data.c)
+	def_special UseDataRegion
 	@ Pokémon Universe: Johto (src/johto.c)
 	def_special NameRival
 	def_special DoSlidingPuzzle       @ src/sliding_puzzle.c, Ruins of Alph

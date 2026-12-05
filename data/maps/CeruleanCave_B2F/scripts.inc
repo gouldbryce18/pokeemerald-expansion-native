@@ -15,7 +15,7 @@ CeruleanCave3_EventScript_MewtwoNew::
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, CeruleanCave3_EventScript_MewtwoRan
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_CERULEANCAVE_MEWTWO
-	setflag FLAG_HIDE_MEWTWO
+	setflag FLAG_GS_HIDE_MEWTWO
 	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end

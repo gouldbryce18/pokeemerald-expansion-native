@@ -78,6 +78,9 @@
  *                     holds, SPECIAL_FLAGS_START to SPECIAL_FLAGS_END)
  *   var:ID            VarGet(ID) (ID from VARS_START to VARS_END, or a special variable,
  *                     SPECIAL_VARS_START to SPECIAL_VARS_END; inspect_args.c)
+ *   region_flag:R:ID  Pokémon Universe: FlagGetIn(R, ID): flag ID of region R (1 to 16) wherever the
+ *                     player is (ID a region flag, REGION_FLAGS_START to its block's end)
+ *   region_var:R:ID   VarGetIn(R, ID): var ID of region R (ID from REGION_VARS_START, 256 of them)
  *   io:N              the I/O register number N, the halfword at 04000000h + 2 * N, as "0x%04X"
  *                     (N from 0 to 511; io:0 is DISPCNT): the one fact that reads the hardware's
  *                     side, for a screen the game puts up behind its own variables' back

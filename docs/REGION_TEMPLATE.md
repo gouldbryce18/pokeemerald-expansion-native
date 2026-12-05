@@ -10,9 +10,11 @@ Gen 1 Kanto keeps expansion's own FRLG map names (they are upstream's), but meet
 
 ## Regions and their numbers
 
-A region's number `R` is its value in `enum Region` (`include/constants/regions.h`). Everything a
-region owns is in a fixed slot worked out from `R`, so adding a region moves nothing, and a save
-stays valid.
+A region's number `R` is its value in `enum Region` (`include/constants/regions.h`), 1 to 16
+(`MAX_REGIONS`). Every region uses **the same numbers** for its flags, vars and trainers
+(`docs/UNIVERSE_DECISIONS.md`, "The same numbers in every region"): a number means the region of
+the map the player is on. Each region's data is stored in its own save space, worked out from
+`R`, so adding a region moves nothing, and a save stays valid.
 
 | R | Region | Map prefix | Sub-regions |
 |---|---|---|---|
@@ -22,19 +24,32 @@ stays valid.
 | 4 | Sinnoh | to choose | |
 | 5-10 | Unova, Kalos, Alola, Galar, Hisui, Paldea | to choose | |
 
-The numbers (all made from `R` by the macros in `include/constants/regions.h`):
+The numbers (`include/constants/regions.h`), the same in every region:
 
-| What | Where region R's are | Size |
+| What | Numbers | Size |
 |---|---|---|
-| Story flags | `0x6000 + (R-1)*0x1000` + `0x000`-`0xBFF` | 3072 flags |
-| Trainers' "beaten" flags | the same block + `0xC00`-`0xFFF` | 1024 trainers |
-| Vars | `0x4100 + (R-1)*0x100` | 256 vars |
-| Trainer ids | `R*0x1000` + the region's own number | 1024 trainers |
-| Save space | `gSaveRegions.region[R-1]` (`include/region_save.h`) | 2 sectors, 7936 bytes |
+| Story flags | `0x6000`-`0x6BFF` | 3072 flags |
+| Trainers' "beaten" flags | `0x6C00`-`0x6FFF`, one per trainer id | 1024 trainers |
+| Vars | `0x4100`-`0x41FF` | 256 vars |
+| Trainer ids | `0x1000` + the region's own number (0 is no trainer) | 1023 trainers |
+| Save space | `gSaveRegions.region[R]` (`include/region_save.h`) | 1 sector, 3968 bytes: flags 512, vars 512, its own data 2880, common part 64 |
 | Common part | the last 64 bytes of its save space (`struct RegionCommonSave`): its badges 1-8, "got a Pokémon", starter | the same for every region |
+| Region table | its row in `gRegionInfo` (`src/regions.c`): name, trainer table, battle lines | |
 | Map folders (groups) | `gMapGroup_<Region>_Outdoor`, `_Indoor`, `_Dungeons`, `_Special`, appended after the last region's (`tools/universe/map_folders.py`) | 254 maps a folder, then `_2`; 253 folders in all |
 
-Hoenn (R=3) keeps Emerald's flags, vars, trainers and SaveBlock1; its slots are left empty.
+The universe (the whole journey: the trainer card, the Union Room, the start menu) has flags
+`0x7000`-`0x7FFF` and vars `0x4200`-`0x42FF`, the same wherever the player is, numbered in one
+place, `include/constants/universe.h`, and kept in `gSaveRegions.region[0]`.
+
+To reach another region's data: in a script, `useregion REGION_KANTO` before the commands (it
+lasts until the script ends, the map changes or `useregion REGION_NONE`); in C, `FlagGetIn`, `FlagSetIn`,
+`FlagClearIn`, `VarGetIn`, `VarSetIn` (`include/event_data.h`); in a replay, `region_flag:R:ID`
+and `region_var:R:ID`. A map that names another region's flag, var or trainer is refused by
+`tools/universe/check_region_names.py` (run by the merge test and GitHub). Shared code that runs
+anywhere (whiteout, Fly, the bag, the PC, the region map) names the region it means.
+
+Hoenn (R=3) keeps Emerald's flags, vars, trainers and SaveBlock1; its save space is left empty,
+and the region numbers read 0 there.
 Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build's at 0x5000.
 
 ## The checklist
@@ -58,8 +73,10 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
       (`tools/universe/check_links.py`) passes.
 
 **Story state (in the region's save space)**
-- [ ] Its flags, vars and trainers' "beaten" flags in its slots above; hidden items' flags in
-      its block (a hidden item's flag is counted from the start of the region's block).
+- [ ] Its flags, vars and trainers' "beaten" flags in the numbers above; hidden items' flags in
+      its block (a hidden item's flag is counted from the start of the block). Its maps name
+      only its own (`check_region_names.py`); anything of the whole journey is the universe's.
+- [ ] Its row in the region table (`gRegionInfo`, `src/regions.c`), `keepsOwnData` TRUE.
 - [ ] Its own 8 badges. Obedience and HM use go by the badges of the region the player is in.
       Nothing to write: scripts use `FLAG_BADGE01_GET`-`08` as in Emerald, and the flag code leads
       them to the common part of the region the player is in (`src/event_data.c`).
@@ -71,7 +88,7 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
       in Hoenn's SaveBlock1.
 
 **People and Pokémon**
-- [ ] Its own trainer table (`g<Region>Trainers`), ids in its slot; pictures and classes it
+- [ ] Its own trainer table (`g<Region>Trainers`, in its `gRegionInfo` row), ids from 0x1000; pictures and classes it
       adds, named with its prefix where they clash.
 - [ ] Its wild Pokémon (`src/data/wild_encounters.json`, by map), its overworld sprites
       (generated `*_<prefix>.h`), its in-game trades and gifts.
@@ -111,8 +128,8 @@ Flags at 0x4000-0x5FFF are not used: special flags are at 0x4000, the test build
 | Map names | expansion's | `GS` on every name: done | Emerald's |
 | Region in each map header | done | done (was Hoenn's) | done |
 | Sub-regions | done (Sevii) | Gen 2 Kanto: done | — |
-| Flags, vars in slots | done | done | Emerald's |
-| Trainers | own table at 0x1000: done | own table at 0x2000: done | Emerald's |
+| Flags, vars (the same numbers) | done | done | Emerald's |
+| Trainers | own table: done | own table: done | Emerald's |
 | Badges, starter, got-a-Pokémon | own (common part): done | own (common part): done | Emerald's |
 | Wild, music, region map by region | **build-time FRLG choices** (second pass) | done, music stand-ins | Emerald's |
 | Way in and out | Mom's truck (test) | Mom (test) | the truck |

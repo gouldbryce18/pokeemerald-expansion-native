@@ -109,6 +109,9 @@ jobs:
       - name: No upload can hold the game (docs/DECISIONS.md, "No workflow uploads the game")
         run: python3 -I platform/build_glue/check_workflow_uploads.py
 
+      - name: Every region map names only its own flags, vars and trainers (docs/UNIVERSE_DECISIONS.md)
+        run: python3 -I tools/universe/check_region_names.py
+
       - name: Gates d and e, 64-bit
         run: |
           set -o pipefail; mkdir -p ci-logs

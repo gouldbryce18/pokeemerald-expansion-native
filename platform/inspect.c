@@ -810,9 +810,28 @@ static void arg_io(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, s
     (void)snprintf(out, size, "0x%04X", (unsigned)*gba_io_u16(arguments[0] * 2u));
 }
 
+#if !IS_FRLG
+/* Pokémon Universe: a region's own flag or var, wherever the player is (FlagGetIn, VarGetIn). */
+static void arg_region_flag(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, size_t size)
+{
+    (void)snprintf(out, size, "%u",
+                   (inspect_save_blocks_ready() && FlagGetIn(arguments[0], (u16)arguments[1])) ? 1u : 0u);
+}
+
+static void arg_region_var(const uint32_t arguments[INSPECT_MAX_ARGUMENTS], char *out, size_t size)
+{
+    (void)snprintf(out, size, "%u",
+                   inspect_save_blocks_ready() ? (unsigned)VarGetIn(arguments[0], (u16)arguments[1]) : 0u);
+}
+#endif
+
 static const struct inspect_arg_reader state_arg_readers[] = {
     {INSPECT_ARG_FLAG, arg_flag},
     {INSPECT_ARG_VAR, arg_var},
+#if !IS_FRLG
+    {INSPECT_ARG_REGION_FLAG, arg_region_flag},
+    {INSPECT_ARG_REGION_VAR, arg_region_var},
+#endif
     {INSPECT_ARG_IO, arg_io},
 };
 

@@ -19,7 +19,7 @@
 #include "constants/vars.h"
 
 #include "constants/regions.h"
-_Static_assert(FLAGS_COUNT == 2400 && KANTO_FLAGS_START == 24576 && JOHTO_FLAGS_START == 28672,
+_Static_assert(FLAGS_COUNT == 2400 && REGION_FLAGS_START == 24576 && UNIVERSE_FLAGS_START == 28672,
                "the parse cases' flag numbers");
 #include "pokemon_storage_system.h"
 
@@ -61,10 +61,10 @@ static const struct bound_case bound_cases[] = {
     {"flag", 0, JOHTO_TRAINER_FLAGS_START, true},
     {"flag", 0, JOHTO_TRAINER_FLAGS_END, true},
     {"flag", 0, FLAGS_COUNT, false},
-    {"flag", 0, REGION_FLAGS_BASE - 1, false},
-    {"flag", 0, REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1,
-     true}, /* a block's numbers read 0 where unused */
-    {"flag", 0, REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE, false},
+    {"flag", 0, REGION_FLAGS_START - 1, false},
+    {"flag", 0, UNIVERSE_FLAGS_START, true},
+    {"flag", 0, UNIVERSE_FLAGS_START + UNIVERSE_FLAGS_SIZE - 1, true},
+    {"flag", 0, UNIVERSE_FLAGS_START + UNIVERSE_FLAGS_SIZE, false},
     {"flag", 0, SPECIAL_FLAGS_START - 1, false},
     {"flag", 0, SPECIAL_FLAGS_START, true},
     {"flag", 0, SPECIAL_FLAGS_END, true},
@@ -75,11 +75,11 @@ static const struct bound_case bound_cases[] = {
     {"var", 0, VARS_START - 1, false},
     {"var", 0, VARS_START, true},
     {"var", 0, VARS_END, true},
-    {"var", 0, KANTO_VARS_START, true}, /* Kanto's, right after (constants/vars_kanto.h) */
-    {"var", 0, KANTO_VARS_END, true},
-    {"var", 0, JOHTO_VARS_START, true}, /* Johto's, right after Kanto's (constants/vars_johto.h) */
-    {"var", 0, JOHTO_VARS_END, true},
-    {"var", 0, JOHTO_VARS_END + 1, false},
+    {"var", 0, REGION_VARS_START, true}, /* the region's, right after (constants/regions.h) */
+    {"var", 0, REGION_VARS_START + REGION_VARS_SIZE - 1, true},
+    {"var", 0, UNIVERSE_VARS_START, true}, /* the universe's, right after the region's */
+    {"var", 0, UNIVERSE_VARS_START + UNIVERSE_VARS_SIZE - 1, true},
+    {"var", 0, UNIVERSE_VARS_START + UNIVERSE_VARS_SIZE, false},
     {"var", 0, 20000, false},
     {"var", 0, SPECIAL_VARS_START - 1, false},
     {"var", 0, SPECIAL_VARS_START, true},
@@ -132,10 +132,10 @@ static const struct parse_case parse_cases[] = {
     {"flag", "2144", 0, 2144, 0},
     {"flag", "2399", 0, 2399, 0},   /* FLAGS_COUNT - 1 */
     {"flag", "2400", -1, 0, 0},     /* FLAGS_COUNT */
-    {"flag", "24575", -1, 0, 0},    /* REGION_FLAGS_BASE - 1 */
-    {"flag", "24576", 0, 24576, 0}, /* KANTO_FLAGS_START */
-    {"flag", "28672", 0, 28672, 0}, /* JOHTO_FLAGS_START */
-    {"flag", "32767", 0, 32767, 0}, /* the end of Johto's block */
+    {"flag", "24575", -1, 0, 0},    /* REGION_FLAGS_START - 1 */
+    {"flag", "24576", 0, 24576, 0}, /* REGION_FLAGS_START */
+    {"flag", "28672", 0, 28672, 0}, /* UNIVERSE_FLAGS_START */
+    {"flag", "32767", 0, 32767, 0}, /* the end of the universe's flags */
     {"flag", "32768", -1, 0, 0},    /* past it */
     {"flag", "", -1, 0, 0},
     {"flag", "16383", -1, 0, 0},
