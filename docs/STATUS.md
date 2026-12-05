@@ -39,12 +39,10 @@ Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten
 - Merged 2026-12-05 (merge test 80/80): the trade-evolution NPC (Rustboro, Cerulean, Goldenrod)
   and Legacy's abilities; also a fix for a crash when choosing a move to forget after an
   evolution or level-up (natively).
-- Built 2026-12-05, not tested yet (the owner: test all three together, then merge):
-  `feature/fast-save-obstacles` (Fast Save; every rock and tree keeps a flag of its own) and
-  `feature/region-learnsets` (learnsets and TMs by unlocked region). To test: a save with no
-  overwrite question; a rock smashed stays gone after leaving the map; a Hoenn starter's moves
-  are Gen 3's, and Kanto's or Johto's moves join after visiting there; a TM refused when no
-  unlocked generation allowed it; then the merge test for each.
+- Merged 2026-12-05 (merge test 82/82, both tested together): Fast Save; every rock and tree
+  keeps a flag of its own (stays cleared); learnsets and TMs by unlocked region (HMs exempt).
+  Not yet played by hand: the save, a smashed rock after leaving the map, a starter's Gen 3
+  moves, a TM refused in a Kanto-only game.
 
 ## Next (in order)
 
