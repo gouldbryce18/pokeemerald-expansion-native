@@ -224,3 +224,11 @@ changed in the file, where it changed anything, is not the guarded site. One
 row went, `src/daycare.c` (above). Necessity was not tested again: upstream
 left every other guarded site as it was (`DECISIONS.md`, "2026-11-29: The pin
 moves to expansion 1.17.2").
+
+### The bigger bag moves SaveBlock1 (2026-12-04)
+`platform/save_layout32.h`, `platform/save_layout64.h`: the offsets after the bag (object event
+templates, flags, Enigma Berry, Mystery Gift, the size and data end) are 776 bytes later, measured
+with offsetof. `platform/save_file.h`: `SAVE_FILE_LAYOUT_ID` 4 (a layout 3 save is refused).
+`platform/test/test_save_file_store.c` (layout byte 4) and `platform/test/test_save_convert.c`
+(its copies of the offsets; the last chunk is now worked out from the size, as SaveBlock1 now
+ends in its fifth sector).

@@ -49,22 +49,28 @@
 #define REGIONS_FIRST_ID 41u
 #define SPARE_FIRST_ID 61u
 
-/* SaveBlock1 at 32 and 64 bits. */
-#define SB1_32 15496u
-#define SB1_64 15768u
-#define TEMPLATES 3144u
+/* SaveBlock1 at 32 and 64 bits (with the universe's bigger bag: 776 bytes more before these). */
+#define SB1_32 16272u
+#define SB1_64 16544u
+#define TEMPLATES 3920u
 #define TEMPLATE_COUNT 64u
 #define TEMPLATE_32 24u
 #define TEMPLATE_64 28u
-#define FLAGS_32 4680u
-#define FLAGS_64 4936u
-#define ENIGMA_32 12720u
-#define ENIGMA_64 12976u
+#define FLAGS_32 5456u
+#define FLAGS_64 5712u
+#define ENIGMA_32 13496u
+#define ENIGMA_64 13752u
 #define ENIGMA_SUMMED_32 48u /* the bytes before the checksum */
 #define ENIGMA_SUMMED_64 60u
-#define MYSTERY_GIFT_32 12772u
-#define MYSTERY_GIFT_64 13040u
-#define DATA_END_64 15764u /* then 4 bytes of tail padding */
+#define MYSTERY_GIFT_32 13548u
+#define MYSTERY_GIFT_64 13816u
+/* SaveBlock1's last chunk: the same one at 32 and 64 bits (asserted below). */
+#define LAST_CHUNK ((SB1_64 - 1u) / SECTOR_DATA)
+#define LAST_SECTOR_ID (LAST_CHUNK + 1u)
+#define LAST_64 (SB1_64 - LAST_CHUNK * SECTOR_DATA)
+#define LAST_32 (SB1_32 - LAST_CHUNK * SECTOR_DATA)
+_Static_assert((SB1_32 - 1u) / SECTOR_DATA == LAST_CHUNK, "SaveBlock1 ends in the same chunk at 32 and 64 bits");
+#define DATA_END_64 16540u /* then 4 bytes of tail padding */
 
 _Static_assert(FLASH_CHIP_SIZE == CHIP_BYTES, "chip size");
 
@@ -319,15 +325,15 @@ PTEST(the_last_chunk_grows_and_its_checksum_covers_it)
 {
     make_image_32();
     PT_ASSERT_EQ_INT(save_convert_image(image, 32, 64), 2);
-    /* id 4 holds 15768 - 3 * 3968 = 3864 bytes at 64 bits, 3592 at 32; its
-     * last 4 bytes are the tail padding, the 268 before them the block's
-     * last members, shifted. */
-    const uint8_t *last = sector_of_id(0, ROTATION_0, 4);
-    PT_ASSERT_EQ_U32(chunk_size(SB1_64, 3), 3864);
-    PT_ASSERT_EQ_U32(last[3859], block0[SB1_32 - 1]);
-    PT_ASSERT_EQ_U32(last[3860], 0);
-    PT_ASSERT_EQ_U32(get_u16(last + CHECKSUM_AT), calculate_checksum(last, 3864));
-    PT_ASSERT(get_u16(last + CHECKSUM_AT) != calculate_checksum(last, 3592));
+    /* The last chunk holds what is left after the full ones (LAST_64 bytes
+     * at 64 bits, LAST_32 at 32); its last 4 bytes are the tail padding,
+     * the bytes before them the block's last members, shifted. */
+    const uint8_t *last = sector_of_id(0, ROTATION_0, LAST_SECTOR_ID);
+    PT_ASSERT_EQ_U32(chunk_size(SB1_64, LAST_CHUNK), LAST_64);
+    PT_ASSERT_EQ_U32(last[LAST_64 - 5], block0[SB1_32 - 1]);
+    PT_ASSERT_EQ_U32(last[LAST_64 - 4], 0);
+    PT_ASSERT_EQ_U32(get_u16(last + CHECKSUM_AT), calculate_checksum(last, LAST_64));
+    PT_ASSERT(get_u16(last + CHECKSUM_AT) != calculate_checksum(last, LAST_32));
 }
 
 PTEST(the_enigma_berry_checksum_holds_after_the_move_only_if_it_held_before)
@@ -652,7 +658,7 @@ PTEST(the_way_back_truncates_descriptions_and_recomputes_a_valid_enigma_checksum
     memcpy(original, image, sizeof image);
 
     PT_ASSERT_EQ_INT(save_convert_image(image, 64, 32), 2);
-    /* The 32-bit record: in chunk 3 (12720 - 3 * 3968 = 816). */
+    /* The 32-bit record: in chunk 3 (ENIGMA_32 - 3 * 3968). */
     const uint8_t *valid = sector_of_id(0, ROTATION_0, 4) + (ENIGMA_32 - 3 * SECTOR_DATA);
     const uint8_t *invalid = sector_of_id(1, ROTATION_1, 4) + (ENIGMA_32 - 3 * SECTOR_DATA);
     PT_ASSERT_MEM_EQ(valid, record, 12);
@@ -662,11 +668,11 @@ PTEST(the_way_back_truncates_descriptions_and_recomputes_a_valid_enigma_checksum
     PT_ASSERT_EQ_U32(get_u32(valid + ENIGMA_SUMMED_32), enigma_sum(valid, ENIGMA_SUMMED_32));
     PT_ASSERT(get_u32(valid + ENIGMA_SUMMED_32) != get_u32(record + ENIGMA_SUMMED_64));
     PT_ASSERT_EQ_U32(get_u32(invalid + ENIGMA_SUMMED_32), enigma_sum(record, ENIGMA_SUMMED_64) + 7);
-    /* The last chunk shrinks to 3592 bytes and the rest of the data area is zero. */
-    const uint8_t *last = sector_of_id(0, ROTATION_0, 4);
-    for (uint32_t i = 3592; i < SECTOR_DATA; i++)
+    /* The last chunk shrinks to LAST_32 bytes and the rest of the data area is zero. */
+    const uint8_t *last = sector_of_id(0, ROTATION_0, LAST_SECTOR_ID);
+    for (uint32_t i = LAST_32; i < SECTOR_DATA; i++)
         PT_ASSERT_EQ_U32(last[i], 0);
-    PT_ASSERT_EQ_U32(get_u16(last + CHECKSUM_AT), calculate_checksum(last, 3592));
+    PT_ASSERT_EQ_U32(get_u16(last + CHECKSUM_AT), calculate_checksum(last, LAST_32));
     check_special_sectors_untouched();
 }
 
