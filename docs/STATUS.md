@@ -44,7 +44,6 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 - Delete the merged branches on GitHub too? (Deleted on this computer, 2026-12-04.)
 - Trim the port's GitHub workflows (Windows, macOS, release) to the PC and handheld builds?
-- Push main and the branches to GitHub (main is ahead of GitHub)?
 
 ## Sources and setup
 
