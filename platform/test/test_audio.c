@@ -3,6 +3,7 @@
  * call). The device is left paused so the dummy driver does not drain the
  * queue and the queued sizes are exact.
  */
+// deps: resample.c
 #include <stdlib.h>
 #include <string.h>
 

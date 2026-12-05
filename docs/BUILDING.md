@@ -436,6 +436,24 @@ one once in a known order, quit (power off if nothing works), and read
 `log.txt`: the `device_report: joystick ... button N` lines give the mapping
 line for `pokemonuniverse/gamecontrollerdb.txt`.
 
+**What the first device runs found (2026-12-04)**, and what the package does
+about it:
+- The buttons work through PortMaster's mapping, but SDL names face buttons by
+  an Xbox pad's places, so X and Y came out swapped. The package ships its own
+  `pokemonuniverse/gamecontrollerdb.txt` (PortMaster's line, x and y swapped).
+- To quit: hold **Select + Start** for about 2 seconds (any controller), or
+  Y (help) then X. Then shut the handheld down from its menu: switching it off
+  while the game writes leaves the card's games partition needing a repair
+  (Windows: F: > Properties > Tools > Check).
+- The help overlay's text was too small to read: the package's `settings.ini`
+  sets `scale = 1` (letters 2x on the screen; the game's picture is the same).
+- The sound was choppy: SDL 2.0.12 played the 65536 Hz queue at half speed
+  (`--perf`: half the samples dropped, none ran dry). On aarch64 the device
+  opens at its own rate and `platform/resample.c` converts to it; the device
+  buffer is 2048 samples and the queue up to 10 frames.
+- Speed: a frame's work was 13.8 ms of 16.7 at `-O1`, 11 ms with the platform
+  at `-O2` and `-mcpu=cortex-a53` (the aarch64 build's flags). Peak memory 37 MB.
+
 ## Windows (cross-build from Linux)
 
 The Windows executable is x86-64 only and is built on Linux with MinGW-w64

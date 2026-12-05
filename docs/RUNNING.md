@@ -571,3 +571,5 @@ depends on how it was started:
 If no data directory can be found at all, the log is written beside the
 executable and says so. Linux and macOS programs print to the terminal as
 they always have; nothing changes there.
+
+**Quitting with a controller only** (a handheld): hold Select + Start for about 2 seconds.

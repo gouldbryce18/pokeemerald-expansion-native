@@ -285,3 +285,15 @@ const char *controller_function_label(enum controller_function function)
     return controller_control_label(controller.enabled ? controller.bindings.controls[function]
                                                        : functions[function].default_control);
 }
+
+bool controller_quit_chord_held(void)
+{
+    if (!controller.enabled)
+        return false;
+    const uint32_t chord = control_bit(SDL_CONTROLLER_BUTTON_BACK) | control_bit(SDL_CONTROLLER_BUTTON_START);
+    for (size_t i = 0; i < INPUT_MAX_CONTROLLERS; i++) {
+        if (controller.slots[i].used && (controller.slots[i].held & chord) == chord)
+            return true;
+    }
+    return false;
+}

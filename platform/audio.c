@@ -17,6 +17,11 @@
  * reaches them resampled by SDL, as 32768 Hz did. The obtained spec is still
  * compared and a mismatch is an error.
  *
+ * Except on the handheld (64-bit ARM): there SDL 2.0.12 consumed the queue
+ * at half speed (the RG35XXSP, 2026-12-04: half the sound dropped, heard as
+ * choppy). There the device may open at its own rate, and the sound is
+ * converted to it here (resample.c) before it is queued.
+ *
  * Queue bound: the GBA frame period is 280896 cycles at 16777216 Hz
  * (59.7275 Hz, GBATEK "LCD Dimensions and Timings"). Four frame periods
  * (67 ms) is the most audio allowed to wait: enough to absorb a late frame
@@ -25,6 +30,7 @@
  * SDL docs: https://wiki.libsdl.org/SDL2/CategoryAudio
  */
 #include "audio.h"
+#include "resample.h"
 
 #include <stdio.h>
 
@@ -66,7 +72,13 @@ static struct {
     uint64_t underruns;
     uint64_t total_frames;
     uint16_t device_buffer_samples; /* what SDL gave, which may differ from DEVICE_BUFFER_SAMPLES */
+    uint32_t device_rate_hz;        /* the device's rate: sample_rate_hz unless converted (above) */
+    struct resample_state resample; /* used when device_rate_hz differs */
 } state = {.paused = true};
+
+/* The converted sound of one call to SDL_QueueAudio, at most. */
+#define RESAMPLE_BUFFER_FRAMES 4096u
+static int16_t resample_buffer[RESAMPLE_BUFFER_FRAMES * CHANNELS];
 
 static int sdl_error(const char *call)
 {
@@ -95,14 +107,22 @@ static int open_device(void)
     if (SDL_InitSubSystem(SDL_INIT_AUDIO) != 0)
         return sdl_error("SDL_InitSubSystem(SDL_INIT_AUDIO)");
     state.owns_audio_subsystem = true;
-    state.device = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
+#if defined(__aarch64__)
+    const int allowed_changes = SDL_AUDIO_ALLOW_FREQUENCY_CHANGE;
+#else
+    const int allowed_changes = 0;
+#endif
+    state.device = SDL_OpenAudioDevice(NULL, 0, &want, &have, allowed_changes);
     if (state.device == 0)
         return sdl_error("SDL_OpenAudioDevice");
-    if (have.freq != want.freq || have.format != want.format || have.channels != want.channels) {
+    if ((allowed_changes == 0 && have.freq != want.freq) || have.freq <= 0 || have.format != want.format ||
+        have.channels != want.channels) {
         (void)fprintf(stderr, MODULE ": SDL_OpenAudioDevice returned a different spec than requested\n");
         return -1;
     }
     state.device_buffer_samples = have.samples;
+    state.device_rate_hz = (uint32_t)have.freq;
+    resample_init(&state.resample, state.sample_rate_hz, state.device_rate_hz);
     return 0; /* SDL opens devices paused */
 }
 
@@ -118,6 +138,7 @@ int audio_init(uint32_t sample_rate_hz, enum audio_output output)
         return -1;
     }
     state.sample_rate_hz = sample_rate_hz;
+    state.device_rate_hz = sample_rate_hz;
     state.silent = (output == AUDIO_SILENT);
     state.paused = true;
     state.dropped_frames = 0;
@@ -149,6 +170,22 @@ bool audio_paused(void)
     return state.paused;
 }
 
+/* Converts to the device's rate and queues, in pieces that fit resample_buffer. */
+static int queue_converted(const int16_t *stereo, size_t frames)
+{
+    while (frames > 0u) {
+        size_t piece = frames;
+        while (piece > 1u && resample_max_output(&state.resample, piece) > RESAMPLE_BUFFER_FRAMES)
+            piece /= 2u;
+        const size_t out = resample_run(&state.resample, stereo, piece, resample_buffer, RESAMPLE_BUFFER_FRAMES);
+        if (out > 0u && SDL_QueueAudio(state.device, resample_buffer, (Uint32)(out * BYTES_PER_SAMPLE_FRAME)) != 0)
+            return sdl_error("SDL_QueueAudio");
+        stereo += piece * CHANNELS;
+        frames -= piece;
+    }
+    return 0;
+}
+
 int audio_queue(const int16_t *stereo, size_t frames)
 {
     if (!state.initialised || (stereo == NULL && frames != 0u)) {
@@ -169,12 +206,19 @@ int audio_queue(const int16_t *stereo, size_t frames)
     uint32_t queued = SDL_GetQueuedAudioSize(state.device);
     if (queued == 0u && !state.paused)
         state.underruns++;
-    if ((size_t)queued / BYTES_PER_SAMPLE_FRAME + frames > max_frames) {
+    /* The queue holds the device's frames: compare in those. */
+    const size_t device_max = audio_max_queued_frames(state.device_rate_hz);
+    const size_t device_frames = (size_t)((uint64_t)frames * state.device_rate_hz / state.sample_rate_hz);
+    if ((size_t)queued / BYTES_PER_SAMPLE_FRAME + device_frames > device_max) {
         state.dropped_frames += frames;
         return 0;
     }
-    if (SDL_QueueAudio(state.device, stereo, (Uint32)(frames * BYTES_PER_SAMPLE_FRAME)) != 0)
-        return sdl_error("SDL_QueueAudio");
+    if (state.device_rate_hz == state.sample_rate_hz) {
+        if (SDL_QueueAudio(state.device, stereo, (Uint32)(frames * BYTES_PER_SAMPLE_FRAME)) != 0)
+            return sdl_error("SDL_QueueAudio");
+    } else if (queue_converted(stereo, frames) != 0) {
+        return -1;
+    }
     state.total_frames += frames;
     return 0;
 }
@@ -224,8 +268,11 @@ void audio_report(void)
         (void)fprintf(stderr, MODULE ": no audio device\n");
         return;
     }
-    (void)fprintf(stderr, MODULE ": %u Hz, device buffer %u samples (%.1f ms; asked for %u), queue up to %u frames\n",
-                  (unsigned)state.sample_rate_hz, (unsigned)state.device_buffer_samples,
-                  1000.0 * state.device_buffer_samples / state.sample_rate_hz, DEVICE_BUFFER_SAMPLES,
-                  MAX_QUEUED_VIDEO_FRAMES);
+    (void)fprintf(stderr,
+                  MODULE ": the game's sound %u Hz, the device's %u Hz%s; device buffer %u samples (%.1f ms; "
+                  "asked for %u), queue up to %u frames\n",
+                  (unsigned)state.sample_rate_hz, (unsigned)state.device_rate_hz,
+                  state.device_rate_hz != state.sample_rate_hz ? " (converted here)" : "",
+                  (unsigned)state.device_buffer_samples, 1000.0 * state.device_buffer_samples / state.device_rate_hz,
+                  DEVICE_BUFFER_SAMPLES, MAX_QUEUED_VIDEO_FRAMES);
 }

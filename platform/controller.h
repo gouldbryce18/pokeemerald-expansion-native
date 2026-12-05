@@ -136,6 +136,12 @@ struct controller_edge controller_handle_event(const union SDL_Event *event);
 /* Whether any controller holds the function's control now. */
 bool controller_held(enum controller_function function);
 
+/* Select (SDL's "back") and Start held together on one controller: held for
+ * CONTROLLER_QUIT_CHORD_FRAMES frames, it ends the game (frame.c), the way a
+ * handheld without a keyboard quits (docs/RUNNING.md). */
+#define CONTROLLER_QUIT_CHORD_FRAMES 120u /* about 2 seconds */
+bool controller_quit_chord_held(void);
+
 /* The label of the control the function is bound to (the defaults before
  * init): the hint of the overlay names them. */
 const char *controller_function_label(enum controller_function function);
