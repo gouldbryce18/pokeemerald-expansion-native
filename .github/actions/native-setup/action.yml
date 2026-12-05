@@ -9,6 +9,9 @@ inputs:
   i386:
     description: "'true' for the 32-bit build: adds the i386 SDL2 (the comment on that step says how)."
     default: 'false'
+  aarch64:
+    description: "'true' for the handheld's build: the AArch64 cross-compiler and qemu instead of the 32-bit packages, which Ubuntu does not install beside it."
+    default: 'false'
   lint-tools:
     description: "'true' for the platform gate: adds clang, clang-format, clang-tidy and cppcheck."
     default: 'false'
@@ -23,9 +26,13 @@ runs:
       shell: bash
       env:
         I386: ${{ inputs.i386 }}
+        AARCH64: ${{ inputs.aarch64 }}
         LINT_TOOLS: ${{ inputs.lint-tools }}
       run: |
         packages="build-essential gcc-multilib g++-multilib libc6-dev-i386 pkg-config git python3 libpng-dev libsdl2-dev ccache python3-yaml"
+        if [ "$AARCH64" = true ]; then
+          packages="build-essential gcc-13-multilib libc6-dev-i386 pkg-config git python3 libpng-dev libsdl2-dev ccache python3-yaml gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user qemu-user-binfmt"
+        fi
         if [ "$LINT_TOOLS" = true ]; then
           packages="$packages clang clang-format clang-tidy cppcheck"
         fi
@@ -51,7 +58,7 @@ runs:
         fi
 
     - name: Cache the build tools
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           tools/bin2c/bin2c
@@ -73,7 +80,7 @@ runs:
         key: tools-native-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h', 'make_tools.mk') }}
 
     - name: Cache the compiler cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ccache
         key: ccache-${{ inputs.ccache-name }}-${{ runner.os }}-${{ github.sha }}

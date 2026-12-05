@@ -1929,9 +1929,21 @@ static u8 *ConvertQ22_10ToDecimalString(u8 *string, u32 q22_10, u32 decimalDigit
 void CheckROMSize(struct ScriptContext *ctx)
 {
     extern u8 __rom_end[];
+#if PLATFORM_NATIVE
+    // Natively the "ROM" is the executable image, from its first byte (PlatformAllocationSiteBase,
+    // platform/game_hooks.h) to the end of its initialised data (__rom_end, platform/gba_game.ld),
+    // and its limit is 4 GiB (CLAUDE.md H12), not the cartridge's 32 MiB.
+    extern const char PlatformAllocationSiteBase[];
+    u32 currROMSizeB = (u32)((uintptr_t)__rom_end - (uintptr_t)PlatformAllocationSiteBase);
+    u32 currROMSizeKB = (currROMSizeB + 1023) / 1024;
+    u32 currROMFreeKB = (u32)((UINT64_C(0x100000000) - (uintptr_t)__rom_end) / 1024);
+#else
+#line 1923
     u32 currROMSizeB = __rom_end - (const u8 *)ROM_START;
     u32 currROMSizeKB = (currROMSizeB + 1023) / 1024;
     u32 currROMFreeKB = ((const u8 *)ROM_END - __rom_end) / 1024;
+#endif
+#line 1926
     ConvertQ22_10ToDecimalString(gStringVar1, currROMSizeKB, 2, ROUND_CEILING);
     ConvertQ22_10ToDecimalString(gStringVar2, currROMFreeKB, 2, ROUND_FLOOR);
 }

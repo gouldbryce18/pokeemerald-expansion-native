@@ -71,7 +71,9 @@ check "platform tests" $?
 
 echo "== handheld (AArch64 under qemu)"
 export QEMU_LD_PREFIX=/usr/aarch64-linux-gnu
-make -f Makefile.native -j"$jobs" handheld-package BITS=64 NATIVE_ARCH=aarch64 > "$out/arm_build.log" 2>&1
+# native as well: the package leaves out libSDL2 (the device has its own), qemu needs it beside
+# the executable.
+make -f Makefile.native -j"$jobs" native handheld-package BITS=64 NATIVE_ARCH=aarch64 > "$out/arm_build.log" 2>&1
 check "handheld build and package" $?
 arm=build/native64-aarch64/pokeemerald-native
 smoke arm "$arm"

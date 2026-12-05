@@ -44,7 +44,7 @@ runs:
 
     - name: Restore build/assets-native
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: build/assets-native
         key: assets-native-${{ steps.key.outputs.hash }}

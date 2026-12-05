@@ -89,6 +89,7 @@ uintptr_t host_fault_register(const struct host_fault *fault, enum host_fault_re
     return slot != NULL ? *slot : 0u;
 }
 
+// cppcheck-suppress constParameterPointer ; host_process.h declares it writable for every OS
 void host_fault_set_register(struct host_fault *fault, enum host_fault_register name, uintptr_t value)
 {
     uintptr_t *const slot = aarch64_named_slot(fault, name);

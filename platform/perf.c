@@ -12,6 +12,7 @@
  */
 #include "perf.h"
 
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -58,12 +59,12 @@ void perf_init(void)
     state.report_start = SDL_GetPerformanceCounter();
     state.budget_ticks = hz * GBA_CYCLES_PER_FRAME / GBA_CPU_HZ;
     (void)fprintf(stderr, MODULE ": a frame has %.2f ms; a report every %u frames\n",
-                  (double)(state.budget_ticks * US_PER_SECOND / hz) / US_PER_MS, PERF_REPORT_FRAMES);
+                  (double)state.budget_ticks * US_PER_SECOND / (double)hz / US_PER_MS, PERF_REPORT_FRAMES);
 }
 
 static double ticks_to_ms(uint64_t ticks)
 {
-    return (double)(ticks * US_PER_SECOND / state.counter_hz) / US_PER_MS;
+    return (double)ticks * US_PER_SECOND / (double)state.counter_hz / US_PER_MS;
 }
 
 static void report(void)
@@ -73,16 +74,18 @@ static void report(void)
      * should play its own rate's worth of sound a second. */
     const uint64_t now = SDL_GetPerformanceCounter();
     const uint64_t played = audio_device_frames_played();
-    const double seconds = state.report_start != 0u ? (double)(now - state.report_start) / (double)state.counter_hz : 0.0;
+    const double seconds = state.report_start != 0u ? (double)(now - state.report_start) / (double)state.counter_hz
+                                                    : 0.0;
     if (seconds > 0.0)
-        (void)fprintf(stderr, MODULE ": %u frames in %.2f s (%.2f a second); the sound device played %.0f samples a second\n",
-                      (unsigned)state.frames, seconds, state.frames / seconds,
-                      (double)(played - state.played_before) / seconds);
+        (void)fprintf(
+            stderr, MODULE ": %u frames in %.2f s (%.2f a second); the sound device played %.0f samples a second\n",
+            (unsigned)state.frames, seconds, state.frames / seconds, (double)(played - state.played_before) / seconds);
     state.report_start = now;
     state.played_before = played;
-    (void)fprintf(stderr, MODULE ": frames %llu-%llu: work average %.2f ms, longest %.2f ms, %u over the frame's time; ",
-                  (unsigned long long)(state.frame_count + 1u),
-                  (unsigned long long)(state.frame_count + state.frames), ticks_to_ms(state.work_sum / state.frames),
+    (void)fprintf(stderr,
+                  MODULE ": frames %" PRIu64 "-%" PRIu64
+                         ": work average %.2f ms, longest %.2f ms, %u over the frame's time; ",
+                  state.frame_count + 1u, state.frame_count + state.frames, ticks_to_ms(state.work_sum / state.frames),
                   ticks_to_ms(state.work_max), (unsigned)state.over_budget);
     if (peak_kib < 0)
         (void)fprintf(stderr, "peak memory unknown; ");

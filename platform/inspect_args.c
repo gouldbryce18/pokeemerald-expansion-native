@@ -17,12 +17,12 @@
 #include "constants/vars.h"
 #include "pokemon_storage_system.h"
 
-#define LIMITS(a, b)          \
-    {                         \
+#define LIMITS(a, b)                \
+    {                               \
         (a), (b), false, 0, 0, 0, 0 \
     }
-#define NO_LIMITS         \
-    {                     \
+#define NO_LIMITS               \
+    {                           \
         0, 0, false, 0, 0, 0, 0 \
     }
 
@@ -38,7 +38,8 @@
 #define FIRST_REGION_FLAG 0
 #define LAST_REGION_FLAG 0
 #else
-_Static_assert(KANTO_VARS_START == VARS_END + 1 && JOHTO_VARS_START == KANTO_VARS_END + 1, "the regions' vars follow Emerald's");
+_Static_assert(KANTO_VARS_START == VARS_END + 1 && JOHTO_VARS_START == KANTO_VARS_END + 1,
+               "the regions' vars follow Emerald's");
 #define LAST_SAVED_FLAG (FLAGS_COUNT - 1)
 #define FIRST_REGION_FLAG REGION_FLAGS_BASE
 #define LAST_REGION_FLAG (REGION_FLAGS_START(REGION_JOHTO) + REGION_FLAGS_SIZE - 1)
@@ -54,10 +55,16 @@ static const struct inspect_arg_spec specs[INSPECT_ARG_FACT_COUNT] = {
     [INSPECT_ARG_BAG_ITEM_COUNT] = {"bag_item_count", 1, {LIMITS(0, ITEMS_COUNT - 1), NO_LIMITS}},
     [INSPECT_ARG_PC_BOX_COUNT] = {"pc_box_count", 1, {LIMITS(0, TOTAL_BOXES_COUNT - 1), NO_LIMITS}},
     [INSPECT_ARG_PC_BOX_SPECIES] = {"pc_box_species", 1, {LIMITS(0, TOTAL_BOXES_COUNT - 1), NO_LIMITS}},
-    [INSPECT_ARG_FLAG] = {"flag", 1, {{0, LAST_SAVED_FLAG, true, SPECIAL_FLAGS_START, SPECIAL_FLAGS_END, FIRST_REGION_FLAG, LAST_REGION_FLAG}, NO_LIMITS}},
+    [INSPECT_ARG_FLAG] = {"flag",
+                          1,
+                          {{0, LAST_SAVED_FLAG, true, SPECIAL_FLAGS_START, SPECIAL_FLAGS_END, FIRST_REGION_FLAG,
+                            LAST_REGION_FLAG},
+                           NO_LIMITS}},
     /* VarGet: ids below VARS_START return the id, so they are not variables; between
      * the last saved var and SPECIAL_VARS_START and above SPECIAL_VARS_END there is no storage. */
-    [INSPECT_ARG_VAR] = {"var", 1, {{VARS_START, LAST_SAVED_VAR, true, SPECIAL_VARS_START, SPECIAL_VARS_END, 0, 0}, NO_LIMITS}},
+    [INSPECT_ARG_VAR] = {"var",
+                         1,
+                         {{VARS_START, LAST_SAVED_VAR, true, SPECIAL_VARS_START, SPECIAL_VARS_END, 0, 0}, NO_LIMITS}},
     /* An I/O register by its number: the halfword at GBA_IO_BASE + 2 * N, so none is misaligned. */
     [INSPECT_ARG_IO] = {"io", 1, {LIMITS(0, GBA_IO_SIZE / 2 - 1), NO_LIMITS}},
 };

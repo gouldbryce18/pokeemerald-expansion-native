@@ -5,8 +5,8 @@ and updates it whenever work is committed or a decision is made. Keep it to one 
 history is in `docs/JOURNAL.md` and the commits. **Pull before you start, push before you
 switch computers.**
 
-Last updated: 2026-12-04: the handheld runs the game with good sound; the merge tests now
-cover the PC and the handheld; the architecture review's document tidy-up (C1-C4) is done.
+Last updated: 2026-12-04: past 32 MB proven safe (Phase 0B done); the scalability review is
+written and waits on the owner; GitHub's checks are being fixed on `ci/handheld`.
 
 ## In the game
 
@@ -22,28 +22,30 @@ Journey: Kanto → Johto → Hoenn, by Mom (test transitions). Every region foll
 
 ## In progress
 
-- **Branch `review/organize`**: the architecture review's tidy-up: CLAUDE.md, this file,
-  `docs/JOURNAL.md`, `docs/INDEX.md`, our decisions in `docs/UNIVERSE_DECISIONS.md`, FIXES
-  regrouped by region. Documents only.
-
-Merged into main, 2026-12-04: the handheld (`feature/handheld`): all 64 checks of
-`tools/test-merge.sh` pass (PC plain and sanitized, handheld under qemu, a save carried PC →
-handheld → PC; `make check` 5438 passed, unchanged).
+- **Branch `ci/handheld`**: GitHub's checks made to pass (PC: 64-bit gate and replays;
+  handheld: build, package, replays under qemu); current actions (Node 24); the debug menu's
+  ROM size readout; the scalability review. Merge when GitHub is green.
+- **Branch `feature/map-folders`** (worktree `~/personal/pu-maps`): every region in the same
+  map folders, map numbers unsigned (the scalability review, 1a).
 
 ## Next (in order)
 
 1. On the device: FIXES H1 (buttons, help text, Select + Start, then a 15-30 minute play).
-2. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
+2. **Scalability** (`docs/reviews/2026-12-04-scalability.md`). Owner, 2026-12-04: room for 16
+   regions, every region treated the same, no taking others' updates. Under way on
+   `feature/map-folders`: map numbers unsigned, every region in the same four folders.
+   Then: the region table (one row a region, in place of six hand-edited places).
+3. Architecture review, what is left: D2 (story play-through tests: review phase 2), A5 (move
    region code into our own files as it is touched). B1 is gone: Johto is frozen (2026-12-04).
    The review: `docs/reviews/2026-12-04-architecture.md`.
-3. Gen 1 Kanto's second pass (`IS_FRLG` choices), then Sinnoh to test the template.
+4. Gen 1 Kanto's second pass (`IS_FRLG` choices), then Sinnoh to test the template.
 
 Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 ## Open questions for the owner
 
-- Delete the merged branches on GitHub too? (Deleted on this computer, 2026-12-04.)
-- Trim the port's GitHub workflows (Windows, macOS, release) to the PC and handheld builds?
+- The scalability review's questions 2-4 (end of `docs/reviews/2026-12-04-scalability.md`);
+  1 is answered (room for 16 regions, every region the same).
 
 ## Sources and setup
 
