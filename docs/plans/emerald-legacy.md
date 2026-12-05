@@ -58,7 +58,7 @@ the effects by hand (`docs/GAME_CHANGES.md`). Legacy's effect texts were read fr
 
 Answered 2026-12-04: 1 (b) Legacy's numbers exactly; 2: neither, changed the same day: keep
 expansion's learnsets as they are, no Legacy learnset changes; 4: Fast Save as proposed, no Fast Surf for now; 5: every breakable rock and
-cut tree in every region. Open: 6 (sandstorm). 3 answered 2026-12-05 (an NPC).
+cut tree in every region. All answered: 3 on 2026-12-05 (an NPC), 6 on 2026-12-05 (Rock only).
 
 
 1. **Moves below ours** (26 values): (a) keep whichever is higher, ours or Legacy's, but take
@@ -180,3 +180,9 @@ challenger in the Champion room (Legacy's post-game), Legacy's own Juan teams (5
 Juan 1 is Lv 41-46 after the game), Wallace's PokéNav entry (registered by beating Champion
 Wallace, so it no longer appears). A save made after Wallace gave Waterfall (before this change)
 has him both outside and inside the Gym until the badge.
+
+## Decided 2026-12-05 (owner)
+- Sandstorm: Rock types only (expansion's behaviour; nothing to build).
+- Post-game (Legacy's post-game wild tables, Juan's 55/60/65 teams, Wallace's challenge): wait
+  until Sinnoh is fully in.
+- Next phase: the trade-evolution NPC and the abilities, together.

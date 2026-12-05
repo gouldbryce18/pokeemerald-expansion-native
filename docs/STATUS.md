@@ -36,8 +36,8 @@ Journey: Kanto → Johto → Hoenn, by Mom, once the region's Champion is beaten
   mark the region cleared through the debug menu (`tests/smoke/steps/`).
 - Merged 2026-12-05 (`feature/legacy-hoenn-league`, all 80 passed): Steven is Hoenn's Champion
   (Legacy's team), Wallace the Sootopolis Gym Leader, Juan back in the Gym after the Hall of Fame.
-- Planned, not built: the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod);
-  abilities; Fast Save; rocks and trees staying cleared; learnsets that
+- Next phase (owner): the trade-evolution NPC (one per region: Rustboro, Cerulean, Goldenrod)
+  and Legacy's abilities, together. Later: Fast Save; rocks and trees staying cleared; learnsets that
   grow region by region (own branch).
 
 ## Next (in order)
@@ -55,9 +55,8 @@ Everything known to be broken or untested: `docs/FIXES.md` (the one list).
 
 ## Open questions for the owner
 
-- Sandstorm: should it also boost Steel and Ground types' Sp. Def (Legacy)? For now Rock only.
-- Juan after the game: Emerald's Lv 41-46 team, or Legacy's stronger ones (55/60/65)?
-- Legacy's post-game wild Pokémon (42 maps switch after the Champion; needs new code)?
+- None open. Waiting until Sinnoh is fully in (owner, 2026-12-05): Hoenn's post-game from Legacy
+  (its post-game wild Pokémon, Juan's stronger teams, Wallace challenging the Champion).
 
 ## Sources and setup
 

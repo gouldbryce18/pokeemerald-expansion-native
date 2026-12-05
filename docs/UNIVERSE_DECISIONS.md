@@ -541,3 +541,7 @@ documentation, not its code (no license is stated). Decided:
 - **Trade evolutions: an NPC, one per region** (2026-12-05, owner): an NPC "trades" a
   Pokémon away and back so it evolves; the Pokémon keeps its trainer and ID (it obeys and gets no
   traded EXP bonus). Not by level, no Linking Cord. Plan: `docs/plans/emerald-legacy.md`.
+- **Sandstorm boosts Rock types only** (2026-12-05, owner): not Legacy's Steel and Ground too.
+- **Post-game content waits until Sinnoh is fully in** (2026-12-05, owner): Legacy's post-game wild
+  Pokémon, Juan's stronger post-game teams and Wallace's Champion challenge.
+- **Next phase: the trade-evolution NPC and Legacy's abilities together** (2026-12-05, owner).
